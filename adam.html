@@ -219,4 +219,9 @@ addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release()});
 addEventListener("blur",release);
 $("again").onclick=reset;
 reset();showBest();world();requestAnimationFrame(step);
+// after a restart, bring the picture and the start button back into view
+$("again").addEventListener("click",()=>{
+ const bottom=$("go").getBoundingClientRect().bottom+scrollY+12;
+ scrollTo({top:Math.max(0,bottom-innerHeight),behavior:"smooth"});
+});
 </script>

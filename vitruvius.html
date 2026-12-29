@@ -201,4 +201,9 @@ $("go").addEventListener("pointerdown",stop);c.addEventListener("pointerdown",st
 addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&state==="spin"){e.preventDefault();if(!e.repeat)stop()}});
 $("again").onclick=reset;
 reset();showBest();world();requestAnimationFrame(step);
+// after a restart, bring the picture and the start button back into view
+$("again").addEventListener("click",()=>{
+ const bottom=$("go").getBoundingClientRect().bottom+scrollY+12;
+ scrollTo({top:Math.max(0,bottom-innerHeight),behavior:"smooth"});
+});
 </script>

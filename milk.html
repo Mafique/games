@@ -277,4 +277,9 @@ $("send").onclick=async()=>{
  }catch(e){$("send").disabled=false;$("sent").textContent="登録できませんでした（"+e.message+"）"}
 };
 world();
+// after a restart, bring the picture and the start button back into view
+$("again").addEventListener("click",()=>{
+ const bottom=$("pour").getBoundingClientRect().bottom+scrollY+12;
+ scrollTo({top:Math.max(0,bottom-innerHeight),behavior:"smooth"});
+});
 </script>
