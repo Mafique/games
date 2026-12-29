@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>グルグルキリコ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c1114;
+      --panel: #161e22;
+      --gold: #e3b25a;
+      --sand: #d8a55d;
+      --danger: #d94e4e;
+      --safe: #59b88a;
+      --text: #f3efe6;
+      --muted: #a6a297;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 15%, #1d262b 0%, #0c1114 75%);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 920px;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 16px;
+      gap: 10px;
+    }
+
+    .header { text-align: center; flex-shrink: 0; }
+    .title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(227, 178, 90, 0.35);
+    }
+    .subtitle { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid rgba(227, 178, 90, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      flex-shrink: 0;
+    }
+
+    .signal { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.92rem; }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--safe); box-shadow: 0 0 10px var(--safe);
+      transition: all 0.15s ease;
+    }
+    .signal.danger .dot { background: var(--danger); box-shadow: 0 0 14px var(--danger); }
+    .signal.danger { color: #ff8c8c; }
+
+    .goal-box { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .goal-top { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+    .goal-bar { height: 7px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+    .goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sand), var(--gold)); transition: width 0.12s linear; }
+
+    .stage {
+      position: relative; flex: 1; min-height: 280px; border-radius: 14px; overflow: hidden;
+      border: 2px solid rgba(227, 178, 90, 0.45); background: #101518;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); touch-action: none;
+    }
+
+    canvas#gameCanvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    canvas#gameCanvas:active { cursor: grabbing; }
+
+    .danger-flash {
+      position: absolute; inset: 0; pointer-events: none;
+      border: 4px solid rgba(217, 78, 78, 0); box-shadow: inset 0 0 0 rgba(217, 78, 78, 0);
+      transition: all 0.15s ease;
+    }
+    .danger-flash.active { border-color: rgba(217, 78, 78, 0.85); box-shadow: inset 0 0 36px rgba(217, 78, 78, 0.45); }
+
+    .controls { display: flex; gap: 8px; flex-shrink: 0; }
+    button { font-family: 'Noto Sans JP', sans-serif; border: none; border-radius: 11px; padding: 12px 14px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    button:active { transform: scale(0.97); }
+    .btn-primary { flex: 1.4; background: linear-gradient(180deg, #f3cf88 0%, #d49f43 100%); color: #191308; }
+    .btn-secondary { flex: 1; background: #232f36; color: var(--text); border: 1px solid rgba(255, 255, 255, 0.16); }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(6, 9, 12, 0.82);
+      display: flex; justify-content: center; align-items: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 30;
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: 100%; max-width: 330px; background: #172026; border: 2px solid var(--gold);
+      border-radius: 18px; padding: 22px 18px; text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+    }
+    .modal-card h2 { margin: 0 0 8px; font-family: 'Shippori Mincho', serif; color: var(--gold); font-size: 1.5rem; }
+    .modal-card p { margin: 0 0 18px; font-size: 0.92rem; line-height: 1.55; color: var(--text); }
+    .modal-card .btn-primary { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">グルグルキリコ</h1>
+      <div class="subtitle">上の影が出ている時に女の子を動かしたら負け！</div>
+    </header>
+
+    <section class="hud">
+      <div class="signal" id="signalBox">
+        <span class="dot"></span>
+        <span id="signalText">移動OK</span>
+      </div>
+      <div class="goal-box">
+        <div class="goal-top">
+          <span>ゴールまで</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="goal-bar">
+          <div class="goal-fill" id="goalFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="stage">
+      <canvas id="gameCanvas"></canvas>
+      <div class="danger-flash" id="dangerFlash"></div>
+    </main>
+
+    <div class="controls">
+      <button class="btn-secondary" id="btnReset">やり直す</button>
+      <button class="btn-primary" id="btnStart">再スタート</button>
+    </div>
+  </div>
+
+  <div class="modal" id="endModal">
+    <div class="modal-card">
+      <h2 id="modalTitle">GAME OVER</h2>
+      <p id="modalDesc">上の影が出ている時に女の子を動かしてしまいました！</p>
+      <button class="btn-primary" id="btnRetry">もう一度あそぶ</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const signalBox = document.getElementById('signalBox');
+    const signalText = document.getElementById('signalText');
+    const progressText = document.getElementById('progressText');
+    const goalFill = document.getElementById('goalFill');
+    const dangerFlash = document.getElementById('dangerFlash');
+    const btnReset = document.getElementById('btnReset');
+    const btnStart = document.getElementById('btnStart');
+    const endModal = document.getElementById('endModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const btnRetry = document.getElementById('btnRetry');
+
+    const ART_SOURCES = [
+      './chirico_girl.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Giorgio_de_Chirico_-_Mystery_and_Melancholy_of_a_Street_-_Google_Art_Project.jpg/800px-Giorgio_de_Chirico_-_Mystery_and_Melancholy_of_a_Street_-_Google_Art_Project.jpg'
+    ];
+
+    let artImg = null;
+    let width = 380;
+    let height = 520;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let girlProgress = 0;
+    let hoopAngle = 0;
+    let isPointerDown = false;
+    let lastPointer = null;
+    let gameState = 'playing';
+
+    let phase = 'safe';
+    let phaseTimer = 0;
+    let phaseDuration = 2.4;
+    let shadowAlpha = 0;
+
+    function loadArt(idx = 0) {
+      if (idx >= ART_SOURCES.length) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => { artImg = img; };
+      img.onerror = () => loadArt(idx + 1);
+      img.src = ART_SOURCES[idx];
+    }
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(260, Math.floor(rect.width));
+      height = Math.max(300, Math.floor(rect.height));
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function resetGame() {
+      girlProgress = 0; hoopAngle = 0; isPointerDown = false; lastPointer = null;
+      gameState = 'playing'; phase = 'safe'; phaseTimer = 0; phaseDuration = 2.2; shadowAlpha = 0;
+      endModal.classList.remove('open'); dangerFlash.classList.remove('active');
+      updateHUD();
+    }
+
+    function updateHUD() {
+      const pct = Math.min(100, Math.round(girlProgress * 100));
+      progressText.textContent = `${pct}%`;
+      goalFill.style.width = `${pct}%`;
+      signalBox.classList.toggle('danger', phase === 'shadow');
+      if (phase === 'shadow') signalText.textContent = '影が出ている！停止！';
+      else if (phase === 'warning') signalText.textContent = '影が来る…！';
+      else signalText.textContent = 'グルグル動かそう！';
+    }
+
+    function showEndModal(won) {
+      gameState = won ? 'won' : 'lost';
+      modalTitle.textContent = won ? 'CLEAR!' : 'GAME OVER';
+      modalDesc.textContent = won
+        ? '上の影を避けて、女の子を奥の広場まで導けました！'
+        : '上の影が出ている時に女の子を動かしてしまいました！';
+      endModal.classList.add('open');
+    }
+
+    function drawBackground() {
+      if (artImg && artImg.naturalWidth > 0) {
+        const imgAspect = artImg.naturalWidth / artImg.naturalHeight;
+        const boxAspect = width / height;
+        let dw, dh, dx, dy;
+        if (boxAspect > imgAspect) { dw = width; dh = width / imgAspect; dx = 0; dy = (height - dh) / 2; }
+        else { dh = height; dw = height * imgAspect; dx = (width - dw) / 2; dy = 0; }
+        ctx.drawImage(artImg, dx, dy, dw, dh);
+      } else {
+        const sky = ctx.createLinearGradient(0, 0, 0, height * 0.45);
+        sky.addColorStop(0, '#233336'); sky.addColorStop(1, '#5d6b66');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#ddd3be';
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.14); ctx.lineTo(width * 0.56, height * 0.30);
+        ctx.lineTo(width * 0.56, height * 0.54); ctx.lineTo(0, height * 0.76);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#d8a55d';
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.94); ctx.lineTo(width * 0.56, height * 0.30);
+        ctx.lineTo(width * 0.64, height * 0.32); ctx.lineTo(width * 0.45, height * 1.0);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#1b2220'; ctx.fillRect(width * 0.58, 0, width * 0.42, height);
+      }
+      ctx.save();
+      ctx.strokeStyle = 'rgba(227, 178, 90, 0.9)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(width * 0.55, height * 0.34, 15, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawUpperShadow() {
+      if (shadowAlpha <= 0.01) return;
+      ctx.save(); ctx.globalAlpha = shadowAlpha;
+      const sx = width * 0.54, sy = height * 0.40;
+      const grad = ctx.createRadialGradient(sx, sy, 6, sx, sy, width * 0.24);
+      grad.addColorStop(0, 'rgba(8, 10, 14, 0.95)'); grad.addColorStop(0.65, 'rgba(12, 16, 22, 0.75)'); grad.addColorStop(1, 'rgba(12, 16, 22, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.ellipse(sx, sy, width * 0.14, height * 0.032, -0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(8, 10, 14, 0.92)';
+      ctx.beginPath(); ctx.ellipse(sx - width * 0.08, sy + height * 0.014, width * 0.055, height * 0.022, -0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawGirlAndHoop() {
+      const t = girlProgress;
+      const x = width * (0.14 + t * 0.40);
+      const y = height * (0.83 - t * 0.48);
+      const scale = 1.05 - t * 0.52;
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.fillStyle = 'rgba(10, 12, 15, 0.65)';
+      ctx.beginPath(); ctx.ellipse(8, 18, 22, 5, 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3b1514';
+      ctx.beginPath(); ctx.arc(-4, -24, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-6, -18); ctx.lineTo(4, -18); ctx.lineTo(10, 2); ctx.lineTo(-14, 3); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#3b1514'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-4, 1); ctx.lineTo(-16, 15); ctx.moveTo(4, 1); ctx.lineTo(12, 14); ctx.stroke();
+      const hx = 28, hy = 2;
+      ctx.strokeStyle = '#241a14'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(hx, hy, 7, 17, 0.14, 0, Math.PI * 2); ctx.stroke();
+      if (isPointerDown && gameState === 'playing') {
+        ctx.save(); ctx.translate(hx, hy); ctx.rotate(hoopAngle);
+        ctx.strokeStyle = 'rgba(227, 178, 90, 0.85)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 1.5); ctx.stroke(); ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+    }
+
+    function onPointerDown(e) {
+      if (gameState !== 'playing') return;
+      e.preventDefault(); isPointerDown = true; lastPointer = getPointerPos(e);
+    }
+
+    function onPointerMove(e) {
+      if (!isPointerDown || gameState !== 'playing') return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      if (!lastPointer) { lastPointer = pos; return; }
+      const dist = Math.hypot(pos.x - lastPointer.x, pos.y - lastPointer.y);
+      lastPointer = pos;
+      if (dist < 2) return;
+      if (phase === 'shadow') { dangerFlash.classList.add('active'); showEndModal(false); return; }
+      hoopAngle += dist * 0.04;
+      girlProgress = Math.min(1, girlProgress + dist * 0.00145);
+      updateHUD();
+      if (girlProgress >= 1) showEndModal(true);
+    }
+
+    function onPointerUp() { isPointerDown = false; lastPointer = null; }
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      if (gameState === 'playing') {
+        phaseTimer += dt;
+        if (phase === 'safe') {
+          shadowAlpha = Math.max(0, shadowAlpha - dt * 2.2);
+          if (phaseTimer >= phaseDuration) { phase = 'warning'; phaseTimer = 0; phaseDuration = 0.85; updateHUD(); }
+        } else if (phase === 'warning') {
+          shadowAlpha = Math.min(0.45, (phaseTimer / phaseDuration) * 0.45);
+          if (phaseTimer >= phaseDuration) { phase = 'shadow'; phaseTimer = 0; phaseDuration = 1.65 + Math.random() * 1.1; updateHUD(); }
+        } else if (phase === 'shadow') {
+          shadowAlpha = Math.min(0.95, shadowAlpha + dt * 3.0);
+          if (phaseTimer >= phaseDuration) { phase = 'safe'; phaseTimer = 0; phaseDuration = 1.8 + Math.random() * 1.4; dangerFlash.classList.remove('active'); updateHUD(); }
+        }
+      }
+      ctx.clearRect(0, 0, width, height);
+      drawBackground(); drawUpperShadow(); drawGirlAndHoop();
+      requestAnimationFrame(loop);
+    }
+
+    canvas.addEventListener('mousedown', onPointerDown);
+    canvas.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+    canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+    canvas.addEventListener('touchmove', onPointerMove, { passive: false });
+    window.addEventListener('touchend', onPointerUp);
+    btnReset.addEventListener('click', resetGame);
+    btnStart.addEventListener('click', resetGame);
+    btnRetry.addEventListener('click', resetGame);
+    window.addEventListener('resize', resize);
+    loadArt(0); resize(); resetGame(); requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
