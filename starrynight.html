@@ -13,8 +13,8 @@
       --accent: #F7C948;
       --accent-glow: rgba(247, 201, 72, 0.65);
       --bg: #0F1D4A;
-      --panel: rgba(15, 29, 74, 0.85);
-      --border: rgba(247, 201, 72, 0.4);
+      --panel: rgba(15, 29, 74, 0.88);
+      --border: rgba(247, 201, 72, 0.45);
       --text: #F5F7FF;
       --text-muted: #B8C7F0;
     }
@@ -51,7 +51,6 @@
       position: relative;
     }
 
-    /* Header */
     .header {
       text-align: center;
       flex-shrink: 0;
@@ -76,7 +75,6 @@
       font-weight: 600;
     }
 
-    /* Status HUD */
     .hud {
       display: flex;
       align-items: center;
@@ -97,21 +95,9 @@
       min-width: 78px;
     }
 
-    .timer-icon {
-      font-size: 1.2rem;
-    }
-
-    .timer-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-
-    .timer-label {
-      font-size: 0.62rem;
-      color: var(--text-muted);
-    }
-
+    .timer-icon { font-size: 1.2rem; }
+    .timer-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .timer-label { font-size: 0.62rem; color: var(--text-muted); }
     .timer-value {
       font-size: 1.15rem;
       font-weight: 700;
@@ -119,13 +105,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .score-box {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .score-box { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .score-header {
       display: flex;
       justify-content: space-between;
@@ -133,12 +113,7 @@
       font-size: 0.75rem;
       font-weight: 600;
     }
-
-    .similarity-val {
-      color: var(--accent);
-      font-size: 0.92rem;
-      font-variant-numeric: tabular-nums;
-    }
+    .similarity-val { color: var(--accent); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
 
     .progress-track {
       width: 100%;
@@ -165,52 +140,57 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Canvas Stage */
     .stage-wrapper {
       position: relative;
       flex: 1;
       min-height: 260px;
       border-radius: 16px;
       overflow: hidden;
-      border: 2px solid rgba(247, 201, 72, 0.5);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(15, 29, 74, 0.8);
-      background: #0B1538;
+      border: 2px solid rgba(247, 201, 72, 0.55);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(0, 0, 0, 0.9);
+      background: #040814;
       touch-action: none;
     }
 
-    canvas#gameCanvas {
+    canvas#artCanvas,
+    canvas#maskCanvas,
+    canvas#glowCanvas,
+    canvas#hintCanvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      cursor: crosshair;
       touch-action: none;
     }
 
-    /* Hint Overlay */
-    .hint-overlay {
-      position: absolute;
-      inset: 0;
+    canvas#maskCanvas {
+      cursor: crosshair;
+    }
+
+    canvas#glowCanvas,
+    canvas#hintCanvas {
       pointer-events: none;
+    }
+
+    .hint-overlay {
       opacity: 0;
       transition: opacity 0.25s ease;
     }
+    .hint-overlay.active { opacity: 1; }
 
-    .hint-overlay.active {
-      opacity: 1;
-    }
-
-    /* Reference Mini Card */
     .reference-card {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      width: 104px;
-      background: rgba(15, 29, 74, 0.9);
+      width: 112px;
+      background: rgba(15, 29, 74, 0.92);
       border: 1.5px solid var(--accent);
       border-radius: 10px;
       padding: 4px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
       pointer-events: none;
+      z-index: 5;
     }
 
     .reference-label {
@@ -221,14 +201,14 @@
       font-weight: 700;
     }
 
-    canvas#refCanvas {
+    .reference-card img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
       display: block;
       border-radius: 6px;
     }
 
-    /* Guide Banner */
     .guide-bar {
       background: rgba(29, 59, 139, 0.45);
       border: 1px solid rgba(184, 199, 240, 0.25);
@@ -241,12 +221,7 @@
       flex-shrink: 0;
     }
 
-    /* Action Buttons */
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .controls { display: flex; gap: 8px; flex-shrink: 0; }
 
     button {
       font-family: 'Noto Sans JP', sans-serif;
@@ -256,10 +231,7 @@
       font-weight: 700;
       transition: transform 0.1s ease, filter 0.15s ease;
     }
-
-    button:active {
-      transform: scale(0.96);
-    }
+    button:active { transform: scale(0.96); }
 
     .btn-primary {
       flex: 1.4;
@@ -279,7 +251,6 @@
       border: 1px solid rgba(184, 199, 240, 0.35);
     }
 
-    /* Result Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -294,11 +265,7 @@
       transition: opacity 0.25s ease;
       z-index: 20;
     }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .modal-card {
       width: 100%;
@@ -310,45 +277,18 @@
       text-align: center;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75), 0 0 24px rgba(247, 201, 72, 0.25);
     }
-
-    .modal-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.5rem;
-      color: var(--accent);
-      margin: 0 0 6px;
-    }
-
-    .modal-rank {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin: 6px 0;
-      color: #FFF6C7;
-      text-shadow: 0 0 14px var(--accent-glow);
-    }
-
-    .modal-score {
-      font-size: 1.1rem;
-      margin: 4px 0 12px;
-      color: #E8EEFF;
-    }
-
-    .modal-comment {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
-    .modal-card .btn-primary {
-      width: 100%;
-    }
+    .modal-title { font-family: 'Shippori Mincho', serif; font-size: 1.5rem; color: var(--accent); margin: 0 0 6px; }
+    .modal-rank { font-size: 2.2rem; font-weight: 800; margin: 6px 0; color: #FFF6C7; text-shadow: 0 0 14px var(--accent-glow); }
+    .modal-score { font-size: 1.1rem; margin: 4px 0 12px; color: #E8EEFF; }
+    .modal-comment { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px; }
+    .modal-card .btn-primary { width: 100%; }
   </style>
 </head>
 <body>
   <div class="app-container">
     <header class="header">
       <h1 class="title">グルグル星月夜</h1>
-      <div class="subtitle">指で夜空を回して、本物に近づけよう！</div>
+      <div class="subtitle">真っ暗な夜空をなぞって、本物の油絵を浮かび上がらせよう！</div>
     </header>
 
     <section class="hud">
@@ -372,16 +312,18 @@
     </section>
 
     <main class="stage-wrapper" id="stageWrapper">
-      <canvas id="gameCanvas"></canvas>
+      <canvas id="artCanvas"></canvas>
+      <canvas id="maskCanvas"></canvas>
+      <canvas id="glowCanvas"></canvas>
       <canvas id="hintCanvas" class="hint-overlay"></canvas>
       <div class="reference-card">
-        <div class="reference-label">お手本</div>
-        <canvas id="refCanvas" width="120" height="100"></canvas>
+        <div class="reference-label">お手本（本物）</div>
+        <img id="refImg" alt="星月夜 お手本" decoding="async">
       </div>
     </main>
 
     <div class="guide-bar">
-      🌀 指でグルグル回して星空の渦を描こう！
+      🌀 指でグルグル回した場所だけ、本物の『星月夜』が浮かび上がります！
     </div>
 
     <div class="controls">
@@ -402,12 +344,15 @@
   </div>
 
   <script>
-    const gameCanvas = document.getElementById('gameCanvas');
-    const gCtx = gameCanvas.getContext('2d');
+    const artCanvas = document.getElementById('artCanvas');
+    const aCtx = artCanvas.getContext('2d');
+    const maskCanvas = document.getElementById('maskCanvas');
+    const mCtx = maskCanvas.getContext('2d');
+    const glowCanvas = document.getElementById('glowCanvas');
+    const glCtx = glowCanvas.getContext('2d');
     const hintCanvas = document.getElementById('hintCanvas');
     const hCtx = hintCanvas.getContext('2d');
-    const refCanvas = document.getElementById('refCanvas');
-    const rCtx = refCanvas.getContext('2d');
+    const refImg = document.getElementById('refImg');
 
     const timerDisplay = document.getElementById('timerDisplay');
     const similarityDisplay = document.getElementById('similarityDisplay');
@@ -422,20 +367,24 @@
     const modalComment = document.getElementById('modalComment');
     const btnRetryModal = document.getElementById('btnRetryModal');
 
-    // Target swirls inspired by "The Starry Night" (normalized 0..1 coordinates)
+    // Public domain high-res Starry Night sources (with local repo fallback starry_night.jpg)
+    const REF_IMAGE_SOURCES = [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',
+      './starry_night.jpg'
+    ];
+
     const TARGET_SWIRLS = [
-      { cx: 0.44, cy: 0.37, r: 0.14, dir: 1, weight: 2.0 },  // Center big swirl
-      { cx: 0.65, cy: 0.44, r: 0.08, dir: -1, weight: 1.5 }, // Right lower swirl
-      { cx: 0.84, cy: 0.17, r: 0.11, dir: 1, weight: 1.4 },  // Moon halo
-      { cx: 0.24, cy: 0.28, r: 0.07, dir: 1, weight: 1.0 },  // Left mid swirl
-      { cx: 0.36, cy: 0.56, r: 0.06, dir: 1, weight: 1.0 }   // Bright star halo
+      { cx: 0.48, cy: 0.36, r: 0.14, dir: 1, weight: 2.0 },
+      { cx: 0.67, cy: 0.44, r: 0.08, dir: -1, weight: 1.5 },
+      { cx: 0.87, cy: 0.18, r: 0.11, dir: 1, weight: 1.4 },
+      { cx: 0.25, cy: 0.25, r: 0.08, dir: 1, weight: 1.0 },
+      { cx: 0.34, cy: 0.56, r: 0.07, dir: 1, weight: 1.0 }
     ];
 
     let width = 380;
     let height = 460;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    // Offscreen field representing player's swirl coverage per target
+    let realArtImg = null;
     let swirlScores = TARGET_SWIRLS.map(() => 0);
     let particles = [];
     let isDrawing = false;
@@ -445,172 +394,67 @@
     let hintVisible = false;
     let gameEnded = false;
 
-    // Color palette for oil-paint strokes
-    const STROKE_COLORS = [
-      '#F7C948', // Gold
-      '#FFF3B0', // Pale yellow
-      '#5C8CE6', // Sky blue
-      '#3A64C4', // Cobalt mid
-      '#8AB4F8', // Light blue highlight
-      '#E2EEFF'  // White-blue accent
-    ];
-
-    function initStarsAndBackground(ctx, w, h, isRef = false) {
-      // Deep night sky gradient
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.8);
-      skyGrad.addColorStop(0, '#0F1D4A');
-      skyGrad.addColorStop(0.55, '#1D3B8B');
-      skyGrad.addColorStop(1, '#2B53A8');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle horizon glow
-      const glow = ctx.createLinearGradient(0, h * 0.55, 0, h * 0.78);
-      glow.addColorStop(0, 'rgba(138, 180, 248, 0)');
-      glow.addColorStop(1, 'rgba(247, 201, 72, 0.22)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, h * 0.55, w, h * 0.25);
-
-      // Oil-paint horizontal base strokes
-      for (let i = 0; i < (isRef ? 70 : 120); i++) {
-        const y = Math.random() * h * 0.72;
-        const x = Math.random() * w;
-        const len = (isRef ? 10 : 18) + Math.random() * (isRef ? 14 : 26);
-        ctx.strokeStyle = i % 5 === 0 ? 'rgba(138, 180, 248, 0.16)' : 'rgba(15, 29, 74, 0.35)';
-        ctx.lineWidth = isRef ? 1.5 : 3;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + len, y + (Math.random() - 0.5) * 4);
-        ctx.stroke();
-      }
-
-      // Draw reference swirls if miniature ref canvas
-      if (isRef) {
-        TARGET_SWIRLS.forEach((s, idx) => {
-          drawStylizedSwirl(ctx, s.cx * w, s.cy * h, s.r * w, s.dir, idx === 2 ? '#F7C948' : '#A9C6FF');
-        });
-      }
-
-      // Crescent moon
-      drawMoon(ctx, w * 0.84, h * 0.17, Math.min(w, h) * 0.068);
-
-      // Rolling hills
-      ctx.fillStyle = '#12224E';
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.76);
-      ctx.quadraticCurveTo(w * 0.28, h * 0.65, w * 0.58, h * 0.72);
-      ctx.quadraticCurveTo(w * 0.82, h * 0.62, w, h * 0.68);
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Village silhouettes & warm windows
-      drawVillage(ctx, w, h);
-
-      // Iconic tall cypress tree on the left
-      drawCypress(ctx, w, h);
+    function loadReferenceArtwork(index = 0) {
+      if (index >= REF_IMAGE_SOURCES.length) return;
+      const src = REF_IMAGE_SOURCES[index];
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      probe.onload = () => {
+        realArtImg = probe;
+        refImg.src = src;
+        drawRealArtBase();
+      };
+      probe.onerror = () => loadReferenceArtwork(index + 1);
+      probe.src = src;
     }
 
-    function drawStylizedSwirl(ctx, cx, cy, maxR, dir, color) {
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.2;
-      ctx.lineCap = 'round';
-      for (let arm = 0; arm < 2; arm++) {
-        ctx.beginPath();
-        const offset = arm * Math.PI;
-        for (let t = 0; t < Math.PI * 3.2; t += 0.18) {
-          const r = (t / (Math.PI * 3.2)) * maxR;
-          const angle = dir * t + offset;
-          const x = cx + Math.cos(angle) * r;
-          const y = cy + Math.sin(angle) * r;
-          if (t === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+    function drawRealArtBase() {
+      aCtx.clearRect(0, 0, width, height);
+      if (realArtImg && realArtImg.naturalWidth > 0) {
+        const imgAspect = realArtImg.naturalWidth / realArtImg.naturalHeight;
+        const canvasAspect = width / height;
+        let dw, dh, dx, dy;
+        if (canvasAspect > imgAspect) {
+          dw = width;
+          dh = width / imgAspect;
+          dx = 0;
+          dy = (height - dh) / 2;
+        } else {
+          dh = height;
+          dw = height * imgAspect;
+          dx = (width - dw) / 2;
+          dy = 0;
         }
-        ctx.stroke();
+        aCtx.drawImage(realArtImg, dx, dy, dw, dh);
+      } else {
+        // Fallback deep cobalt base while image loads
+        const g = aCtx.createLinearGradient(0, 0, 0, height);
+        g.addColorStop(0, '#0F1D4A');
+        g.addColorStop(0.6, '#1D3B8B');
+        g.addColorStop(1, '#0B1538');
+        aCtx.fillStyle = g;
+        aCtx.fillRect(0, 0, width, height);
       }
-      ctx.restore();
     }
 
-    function drawMoon(ctx, x, y, r) {
-      ctx.save();
-      // Outer glow
-      const halo = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 2.2);
-      halo.addColorStop(0, 'rgba(247, 201, 72, 0.55)');
-      halo.addColorStop(1, 'rgba(247, 201, 72, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 2.2, 0, Math.PI * 2);
-      ctx.fill();
+    function drawDarkNightMask() {
+      mCtx.globalCompositeOperation = 'source-over';
+      const bg = mCtx.createLinearGradient(0, 0, 0, height);
+      bg.addColorStop(0, '#040814');
+      bg.addColorStop(0.65, '#070E24');
+      bg.addColorStop(1, '#03060F');
+      mCtx.fillStyle = bg;
+      mCtx.fillRect(0, 0, width, height);
 
-      // Crescent
-      ctx.fillStyle = '#F7C948';
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#19357E';
-      ctx.beginPath();
-      ctx.arc(x - r * 0.34, y - r * 0.12, r * 0.78, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawVillage(ctx, w, h) {
-      ctx.fillStyle = '#0A132F';
-      // Church steeple
-      const sx = w * 0.56;
-      const sy = h * 0.78;
-      ctx.beginPath();
-      ctx.moveTo(sx - w * 0.025, sy);
-      ctx.lineTo(sx, h * 0.58);
-      ctx.lineTo(sx + w * 0.025, sy);
-      ctx.closePath();
-      ctx.fill();
-
-      // Houses
-      const houses = [
-        [0.42, 0.78, 0.07, 0.08],
-        [0.49, 0.76, 0.06, 0.10],
-        [0.61, 0.77, 0.08, 0.09],
-        [0.71, 0.79, 0.09, 0.08],
-        [0.82, 0.76, 0.11, 0.10]
-      ];
-      houses.forEach(([hx, hy, hw, hh]) => {
-        ctx.fillStyle = '#0C1636';
-        ctx.fillRect(hx * w, hy * h, hw * w, hh * h);
-        // Tiny warm window
-        ctx.fillStyle = '#F7C948';
-        ctx.fillRect((hx + hw * 0.35) * w, (hy + hh * 0.3) * h, hw * w * 0.28, hh * h * 0.25);
-      });
-
-      // Lower ground shadow
-      ctx.fillStyle = '#070E26';
-      ctx.fillRect(0, h * 0.85, w, h * 0.15);
-    }
-
-    function drawCypress(ctx, w, h) {
-      ctx.save();
-      ctx.fillStyle = '#0D1C18';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.04, h);
-      ctx.quadraticCurveTo(w * 0.14, h * 0.65, w * 0.15, h * 0.42);
-      ctx.quadraticCurveTo(w * 0.18, h * 0.22, w * 0.16, h * 0.12);
-      ctx.quadraticCurveTo(w * 0.21, h * 0.26, w * 0.23, h * 0.46);
-      ctx.quadraticCurveTo(w * 0.31, h * 0.68, w * 0.32, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Subtle bark highlight
-      ctx.strokeStyle = 'rgba(72, 118, 72, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.16, h * 0.2);
-      ctx.quadraticCurveTo(w * 0.19, h * 0.55, w * 0.14, h * 0.95);
-      ctx.stroke();
-      ctx.restore();
+      for (let i = 0; i < 65; i++) {
+        const sx = Math.random() * width;
+        const sy = Math.random() * height * 0.85;
+        const sr = Math.random() * 1.15;
+        mCtx.fillStyle = `rgba(210, 225, 255, ${0.18 + Math.random() * 0.45})`;
+        mCtx.beginPath();
+        mCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+        mCtx.fill();
+      }
     }
 
     function drawHintGuides() {
@@ -620,7 +464,7 @@
         const cy = s.cy * height;
         const r = s.r * width;
         hCtx.save();
-        hCtx.strokeStyle = 'rgba(247, 201, 72, 0.72)';
+        hCtx.strokeStyle = 'rgba(247, 201, 72, 0.78)';
         hCtx.lineWidth = 2.5;
         hCtx.setLineDash([6, 6]);
         hCtx.beginPath();
@@ -628,7 +472,7 @@
         hCtx.stroke();
 
         hCtx.fillStyle = '#FFF6C7';
-        hCtx.font = 'bold 16px sans-serif';
+        hCtx.font = 'bold 18px sans-serif';
         hCtx.textAlign = 'center';
         hCtx.textBaseline = 'middle';
         hCtx.fillText(s.dir > 0 ? '↻' : '↺', cx, cy);
@@ -637,24 +481,26 @@
     }
 
     function resize() {
-      const rect = gameCanvas.parentElement.getBoundingClientRect();
+      const rect = maskCanvas.parentElement.getBoundingClientRect();
       width = Math.max(280, Math.floor(rect.width));
       height = Math.max(280, Math.floor(rect.height));
 
-      gameCanvas.width = width * dpr;
-      gameCanvas.height = height * dpr;
-      gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      hintCanvas.width = width * dpr;
-      hintCanvas.height = height * dpr;
+      [artCanvas, maskCanvas, glowCanvas, hintCanvas].forEach((c) => {
+        c.width = width * dpr;
+        c.height = height * dpr;
+      });
+      aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      glCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      initStarsAndBackground(rCtx, refCanvas.width, refCanvas.height, true);
+      drawRealArtBase();
       resetCanvas();
     }
 
     function resetCanvas() {
-      initStarsAndBackground(gCtx, width, height, false);
+      drawRealArtBase();
+      drawDarkNightMask();
       drawHintGuides();
       swirlScores = TARGET_SWIRLS.map(() => 0);
       particles = [];
@@ -676,70 +522,110 @@
         if (gameEnded) return;
         timeLeft--;
         updateTimerDisplay();
-        if (timeLeft <= 0) {
-          finishGame();
-        }
+        if (timeLeft <= 0) finishGame();
       }, 1000);
     }
 
     function getPointerPos(e) {
-      const rect = gameCanvas.getBoundingClientRect();
+      const rect = maskCanvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
+      return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
-    function addSwirlStroke(from, to) {
+    function revealWithBrush(from, to) {
       const dx = to.x - from.x;
       const dy = to.y - from.y;
       const dist = Math.hypot(dx, dy);
-      if (dist < 1.5) return;
+      if (dist < 1.2) return;
 
-      // Paint oil-brush layered stroke
       const angle = Math.atan2(dy, dx);
       const nx = -Math.sin(angle);
       const ny = Math.cos(angle);
 
-      const numBrushes = 4;
-      for (let i = 0; i < numBrushes; i++) {
-        const offset = (i - (numBrushes - 1) / 2) * 3.8;
-        const color = STROKE_COLORS[Math.floor(Math.random() * STROKE_COLORS.length)];
-        gCtx.save();
-        gCtx.strokeStyle = color;
-        gCtx.globalAlpha = 0.72;
-        gCtx.lineWidth = 2.6 + Math.random() * 2.4;
-        gCtx.lineCap = 'round';
-        gCtx.shadowColor = color === '#F7C948' || color === '#FFF3B0' ? 'rgba(247, 201, 72, 0.55)' : 'transparent';
-        gCtx.shadowBlur = color === '#F7C948' ? 8 : 0;
-        gCtx.beginPath();
-        gCtx.moveTo(from.x + nx * offset, from.y + ny * offset);
-        gCtx.lineTo(to.x + nx * offset, to.y + ny * offset);
-        gCtx.stroke();
-        gCtx.restore();
+      mCtx.save();
+      mCtx.globalCompositeOperation = 'destination-out';
+
+      const steps = Math.max(1, Math.min(8, Math.floor(dist / 5)));
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const bx = from.x + dx * t;
+        const by = from.y + dy * t;
+
+        const rGrad = mCtx.createRadialGradient(bx, by, 4, bx, by, 26);
+        rGrad.addColorStop(0, 'rgba(0,0,0,0.92)');
+        rGrad.addColorStop(0.55, 'rgba(0,0,0,0.45)');
+        rGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        mCtx.fillStyle = rGrad;
+        mCtx.beginPath();
+        mCtx.arc(bx, by, 26, 0, Math.PI * 2);
+        mCtx.fill();
+
+        for (let b = 0; b < 3; b++) {
+          const off = (Math.random() - 0.5) * 24;
+          const len = 10 + Math.random() * 14;
+          mCtx.save();
+          mCtx.translate(bx + nx * off, by + ny * off);
+          mCtx.rotate(angle + (Math.random() - 0.5) * 0.25);
+          mCtx.fillStyle = 'rgba(0,0,0,0.8)';
+          mCtx.beginPath();
+          mCtx.ellipse(0, 0, len, 3.2, 0, 0, Math.PI * 2);
+          mCtx.fill();
+          mCtx.restore();
+        }
+      }
+      mCtx.restore();
+
+      for (let i = 0; i < 3; i++) {
+        particles.push({
+          x: to.x + (Math.random() - 0.5) * 18,
+          y: to.y + (Math.random() - 0.5) * 18,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          life: 1.0,
+          r: 1.5 + Math.random() * 2.5
+        });
       }
 
-      // Evaluate closeness & swirl curvature around each target
       TARGET_SWIRLS.forEach((s, idx) => {
         const cx = s.cx * width;
         const cy = s.cy * height;
         const targetR = s.r * width;
         const d = Math.hypot(to.x - cx, to.y - cy);
-
-        // Reward strokes passing along the swirl ring
-        if (d < targetR * 1.45 && d > targetR * 0.12) {
+        if (d < targetR * 1.45 && d > targetR * 0.1) {
           const rx = to.x - cx;
           const ry = to.y - cy;
-          // Cross product sign indicates clockwise vs counter-clockwise motion
           const cross = rx * dy - ry * dx;
-          const alignment = (cross * s.dir) > 0 ? 1.0 : 0.45;
+          const alignment = (cross * s.dir) > 0 ? 1.0 : 0.5;
           swirlScores[idx] = Math.min(100, swirlScores[idx] + dist * 0.24 * alignment);
         }
       });
 
       updateScoreHUD();
+    }
+
+    function animateGlow() {
+      glCtx.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.032;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        glCtx.save();
+        glCtx.globalAlpha = p.life;
+        glCtx.fillStyle = '#FFE484';
+        glCtx.shadowColor = '#F7C948';
+        glCtx.shadowBlur = 10;
+        glCtx.beginPath();
+        glCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        glCtx.fill();
+        glCtx.restore();
+      }
+      requestAnimationFrame(animateGlow);
     }
 
     function computeSimilarity() {
@@ -767,16 +653,16 @@
       const score = Math.round(sim * 100);
 
       let rank = 'C';
-      let comment = 'まだ静かな夜空です。ヒントを見ながら大きな渦をグルグル描いてみましょう！';
+      let comment = 'まだ静かな夜空です。ヒントを見ながら大きな渦をグルグル回して、本物の星月夜を浮かび上がらせましょう！';
       if (sim >= 90) {
         rank = 'S';
-        comment = '圧巻の星月夜！本物に匹敵する美しいうねりと光の表現です。';
+        comment = '圧巻の星月夜！本物の筆致と見事に響き合う美しい仕上がりです。';
       } else if (sim >= 75) {
         rank = 'A';
-        comment = 'とても華やかな星空です！渦の向きと配置がしっかり再現されています。';
+        comment = 'とても華やかな星空です！渦の向きと配置がしっかり浮かび上がっています。';
       } else if (sim >= 50) {
         rank = 'B';
-        comment = '良い流れが生まれています。中央と右下の渦をもう少し重ねてみましょう。';
+        comment = '良い流れが生まれています。中央と右下の渦をもう少しグルグルなぞってみましょう。';
       }
 
       modalRank.textContent = rank;
@@ -785,7 +671,6 @@
       resultModal.classList.add('open');
     }
 
-    // Event bindings
     function handleStart(e) {
       if (gameEnded) return;
       e.preventDefault();
@@ -797,7 +682,7 @@
       if (!isDrawing || gameEnded) return;
       e.preventDefault();
       const pos = getPointerPos(e);
-      if (lastPos) addSwirlStroke(lastPos, pos);
+      if (lastPos) revealWithBrush(lastPos, pos);
       lastPos = pos;
     }
 
@@ -806,12 +691,11 @@
       lastPos = null;
     }
 
-    gameCanvas.addEventListener('mousedown', handleStart);
-    gameCanvas.addEventListener('mousemove', handleMove);
+    maskCanvas.addEventListener('mousedown', handleStart);
+    maskCanvas.addEventListener('mousemove', handleMove);
     window.addEventListener('mouseup', handleEnd);
-
-    gameCanvas.addEventListener('touchstart', handleStart, { passive: false });
-    gameCanvas.addEventListener('touchmove', handleMove, { passive: false });
+    maskCanvas.addEventListener('touchstart', handleStart, { passive: false });
+    maskCanvas.addEventListener('touchmove', handleMove, { passive: false });
     window.addEventListener('touchend', handleEnd);
 
     btnScore.addEventListener('click', finishGame);
@@ -830,7 +714,9 @@
     });
 
     window.addEventListener('resize', resize);
+    loadReferenceArtwork(0);
     resize();
+    animateGlow();
   </script>
 </body>
 </html>
