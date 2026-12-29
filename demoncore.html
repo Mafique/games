@@ -641,6 +641,32 @@
       text-align: center;
     }
 
+    .lang-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      background: rgba(16, 24, 44, 0.85);
+      color: #ffe8a3;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .lang-btn:active {
+      transform: scale(0.94);
+    }
+    .lang-btn .dim {
+      opacity: 0.45;
+      font-weight: 600;
+    }
+
     .modal.result-survived {
       border-color: rgba(56, 217, 150, 0.68);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78), 0 0 46px rgba(56, 217, 150, 0.28);
@@ -784,6 +810,70 @@
     .gyudon-card .g-note {
       font-size: 9px;
       color: rgba(255, 224, 178, 0.72);
+    }
+
+    .snapshot-wrap {
+      margin: 8px 0 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 212, 59, 0.52);
+      background: #050814;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .snapshot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 10px;
+      color: #ffe28a;
+      background: rgba(12, 18, 34, 0.94);
+      border-bottom: 1px solid rgba(255, 212, 59, 0.25);
+    }
+
+    .snapshot-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .poem-card {
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 26, 48, 0.9), rgba(10, 14, 28, 0.95));
+      border: 1px solid rgba(110, 225, 255, 0.35);
+      text-align: left;
+    }
+    .poem-card .p-rank {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffd43b;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+    .poem-card .p-text {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #dcebff;
+    }
+
+    .burned-notice {
+      display: none;
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(34, 10, 18, 0.85);
+      border: 1px dashed rgba(255, 92, 120, 0.48);
+      color: #ffb8c6;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .burned-notice.show {
+      display: block;
     }
 
     .result-stats {
@@ -995,7 +1085,7 @@
     <div class="hud-top">
       <div class="hud-row">
         <div class="score-card">
-          <div class="score-label">☢️ 核分裂カウント <span id="bestInline" style="margin-left:auto;color:#ffd43b;"></span></div>
+          <div class="score-label"><span id="lblFission">☢️ 核分裂カウント</span> <span id="bestInline" style="margin-left:auto;color:#ffd43b;"></span></div>
           <div class="score-value" id="fissionDisplay">0</div>
         </div>
         <div class="beacon-housing" id="alertLamp" aria-label="警告ランプ" title="臨界アラートランプ">
@@ -1007,28 +1097,28 @@
 
       <div class="metrics-bar">
         <div class="metric-pill">
-          <div class="lbl">隙間 GAP</div>
+          <div class="lbl" id="lblGap">隙間 GAP</div>
           <div class="val" id="gapDisplay">12.00 mm</div>
         </div>
         <div class="metric-pill">
-          <div class="lbl">分裂速度</div>
+          <div class="lbl" id="lblRate">分裂速度</div>
           <div class="val" id="rateDisplay">0 /s</div>
         </div>
         <div class="metric-pill" id="timerPill">
-          <div class="lbl">残り時間</div>
+          <div class="lbl" id="lblTime">残り時間</div>
           <div class="val" id="timeDisplay">30.0 s</div>
         </div>
       </div>
 
       <div class="dual-meters">
         <div class="meter-box">
-          <div class="meter-head"><span>☢️ 臨界度</span><span id="critPct">0%</span></div>
+          <div class="meter-head"><span id="lblCrit">☢️ 臨界度</span><span id="critPct">0%</span></div>
           <div class="crit-meter-wrap" aria-label="臨界ゲージ">
             <div class="crit-meter-fill" id="critBar"></div>
           </div>
         </div>
         <div class="meter-box">
-          <div class="meter-head"><span>🤲 手の疲れ</span><span id="fatiguePct">0%</span></div>
+          <div class="meter-head"><span id="lblFatigue">🤲 手の疲れ</span><span id="fatiguePct">0%</span></div>
           <div class="crit-meter-wrap" aria-label="手の疲れゲージ">
             <div class="fatigue-fill" id="fatigueBar"></div>
           </div>
@@ -1047,20 +1137,20 @@
       <div class="control-hint" id="controlHint">上下ドラッグ / スライダーでマイナスドライバーを調整</div>
       <div class="screwdriver-bar">
         <button class="nudge-btn close" id="btnClose" type="button">
-          <span>閉じる</span>
-          <span style="font-size:10px;opacity:0.85;">▼ 危険</span>
+          <span id="lblClose">閉じる</span>
+          <span id="lblCloseSub" style="font-size:10px;opacity:0.85;">▼ 危険</span>
         </button>
         <div class="slider-wrap">
           <div class="slider-labels">
-            <span>0.000mm 臨界</span>
-            <span>ドライバー挿入量</span>
-            <span>18.0mm 安全</span>
+            <span id="lblSliderL">0.000mm 臨界</span>
+            <span id="lblSliderM">ドライバー挿入量</span>
+            <span id="lblSliderR">18.0mm 安全</span>
           </div>
           <input type="range" id="gapSlider" class="gap-slider" min="0" max="18" step="0.001" value="12" aria-label="隙間幅の調整" />
         </div>
         <button class="nudge-btn open" id="btnOpen" type="button">
-          <span>開く</span>
-          <span style="font-size:10px;opacity:0.85;">▲ 安全</span>
+          <span id="lblOpen">開く</span>
+          <span id="lblOpenSub" style="font-size:10px;opacity:0.85;">▲ 安全</span>
         </button>
       </div>
     </div>
@@ -1071,11 +1161,14 @@
   <!-- Title Overlay -->
   <div class="overlay" id="titleOverlay">
     <div class="modal">
-      <div class="eyebrow">Quantum Containment · 30s Challenge</div>
-      <h1 class="title-main">デーモンコア<br>30秒臨界チャレンジ</h1>
-      <p class="title-sub">ここは電子の軌道が巡る原子の深淵。<br>制限時間は<strong>30秒</strong>。臆病者は記録を残せず、<br>欲張りすぎれば蒼い閃光に呑まれる。</p>
+      <div class="lang-row">
+        <button type="button" class="lang-btn" id="langToggleBtn" aria-label="Switch Language JP/EN">JP <span class="dim">/ EN</span></button>
+      </div>
+      <div class="eyebrow" id="tEyebrow">Quantum Containment · 30s Challenge</div>
+      <h1 class="title-main" id="tMain">デーモンコア<br>30秒臨界チャレンジ</h1>
+      <p class="title-sub" id="tSub">ここは電子の軌道が巡る原子の深淵。<br>制限時間は<strong>30秒</strong>。臆病者は記録を残せず、<br>欲張りすぎれば蒼い閃光に呑まれる。</p>
 
-      <div class="rules-box">
+      <div class="rules-box" id="tRules">
         <div>⏱️ <strong>30秒間</strong>の総核分裂カウントで最高得点を競う</div>
         <div>🔍 <strong>1.00 mm未満</strong>で自動拡大し <strong>0.001 mm</strong>精密領域へ</div>
         <div>🤲 焦るほど<strong>手の震え</strong>とスリップが牙を剥く</div>
@@ -1084,19 +1177,19 @@
 
       <div class="driver-select" role="group" aria-label="マイナスドライバー選択">
         <button type="button" class="driver-card selected" id="driverStdBtn">
-          <div class="d-name"><span>🪛 標準</span><span>安定</span></div>
-          <div class="d-desc">木琥珀ハンドル。<br>厚みがあり閉じにくいが疲れやすい。</div>
+          <div class="d-name"><span id="stdTitle">🪛 標準</span><span id="stdTag">安定</span></div>
+          <div class="d-desc" id="stdDesc">木琥珀ハンドル。<br>厚みがあり閉じにくいが疲れやすい。</div>
         </button>
         <button type="button" class="driver-card locked" id="driverThinBtn">
-          <div class="d-name"><span>🗡️ 極薄</span><span id="thinLockLabel">🔒要生還</span></div>
-          <div class="d-desc">紅柄の精密刃。疲れにくく長持ちだが、<br>薄すぎて臨界しやすい。</div>
+          <div class="d-name"><span id="thinTitle">🗡️ 極薄</span><span id="thinLockLabel">🔒要生還</span></div>
+          <div class="d-desc" id="thinDesc">紅柄の精密刃。疲れにくく長持ちだが、<br>薄すぎて臨界しやすい。</div>
         </button>
       </div>
 
       <button class="btn-primary" id="startBtn" type="button">30秒の賭けを始める</button>
 
       <div class="ranking" id="titleRanking" style="display:none;margin-top:12px;">
-        <div class="ranking-title"><span>🏆 ハイスコア (この端末)</span><span>核分裂回数</span></div>
+        <div class="ranking-title"><span id="tRankTitleLeft">🏆 ハイスコア (この端末)</span><span id="tRankTitleRight">核分裂回数</span></div>
         <div id="titleRankingList"></div>
       </div>
     </div>
@@ -1126,6 +1219,24 @@
         <div class="g-note">※ 1カウント＝10¹⁵回核分裂（200MeV/回）、牛丼並盛り＝700kcal換算</div>
       </div>
 
+      <div class="poem-card" id="poemCard">
+        <div class="p-rank" id="poemRankTitle">-</div>
+        <div class="p-text" id="poemRankText">-</div>
+      </div>
+
+      <div class="burned-notice" id="burnedNotice">
+        ☢️ 臨界により最接近フィルムは蒼い閃光で焼失しました。<br>
+        超拡大スナップと画像付きシェアは<strong>30秒生還</strong>した者だけの特権です。
+      </div>
+
+      <div class="snapshot-wrap" id="snapshotWrap">
+        <div class="snapshot-head">
+          <span>📸 最接近スナップ（超拡大）</span>
+          <span id="snapshotGapTag">-</span>
+        </div>
+        <img id="bestShotPreview" class="snapshot-img" alt="最接近瞬間の超拡大画像" />
+      </div>
+
       <div class="result-stats">
         <div class="result-stat">
           <div class="k">最小隙間</div>
@@ -1152,9 +1263,10 @@
       </div>
 
       <button class="btn-primary" id="retryBtn" type="button">もう一度、30秒に挑む</button>
-      <div class="btn-row">
-        <button class="btn-secondary" id="shareBtn" type="button">結果をシェア</button>
-        <button class="btn-secondary" id="toTitleBtn" type="button">タイトルへ</button>
+      <div class="btn-row" style="grid-template-columns: 1.35fr 1fr 0.9fr;">
+        <button class="btn-secondary" id="shareBtn" type="button" style="border-color:rgba(255,212,59,0.58);color:#ffe8a3;">画像付きシェア</button>
+        <button class="btn-secondary" id="downloadImgBtn" type="button">画像を保存</button>
+        <button class="btn-secondary" id="toTitleBtn" type="button">タイトル</button>
       </div>
     </div>
   </div>
@@ -1173,6 +1285,7 @@
       const STORAGE_KEY = 'demon_core_30s_scores_v1';
       const NAME_KEY = 'demon_core_player_name_v1';
       const UNLOCK_KEY = 'demon_core_unlock_thin_v1';
+      const LANG_KEY = 'demon_core_lang_v1';
 
       const DRIVERS = {
         standard: {
@@ -1199,6 +1312,330 @@
       // Standard Gyudon regular bowl ≈ 700 kcal = 2,928,800 J
       const JOULES_PER_COUNT = 32040;
       const JOULES_PER_GYUDON = 700 * 4184;
+
+      // Dedicated offscreen canvas for X-ready 16:9 ultra-zoomed closest-moment snapshot
+      const shareCanvas = document.createElement('canvas');
+      shareCanvas.width = 1200;
+      shareCanvas.height = 675;
+      const sctx = shareCanvas.getContext('2d');
+      let bestShotState = {
+        gap: INITIAL_GAP,
+        driverType: 'standard',
+        handJitterX: 0,
+        handJitterY: 0,
+        captured: false
+      };
+
+      function recordBestShotMoment(gap) {
+        bestShotState.gap = Math.max(0.001, gap);
+        bestShotState.driverType = state.driverType;
+        bestShotState.handJitterX = state.handJitterX;
+        bestShotState.handJitterY = state.handJitterY;
+        bestShotState.captured = true;
+      }
+
+      // Render crisp ultra-zoomed close-up of the closest gap moment + stats overlay
+      function renderBestShotCard(survived, finalCount, bowls) {
+        const W = shareCanvas.width;
+        const H = shareCanvas.height;
+        const gap = Math.max(0.001, bestShotState.gap);
+        const isThin = bestShotState.driverType === 'thin';
+        const bluePower = Math.min(1, gap >= 8.5 ? 0 : Math.pow(1 - gap / 8.5, 1.45) * 1.18);
+
+        // Background quantum deep space
+        const bg = sctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.45, W * 0.72);
+        bg.addColorStop(0, bluePower > 0.25 ? '#0f2b57' : '#162042');
+        bg.addColorStop(0.55, '#080e22');
+        bg.addColorStop(1, '#02040a');
+        sctx.fillStyle = bg;
+        sctx.fillRect(0, 0, W, H);
+
+        // Subtle quantum orbital arc in background
+        sctx.save();
+        sctx.strokeStyle = `rgba(90, 215, 255, ${(0.18 + bluePower * 0.35).toFixed(2)})`;
+        sctx.lineWidth = 2;
+        sctx.beginPath();
+        sctx.ellipse(W * 0.5, H * 0.47, 540, 140, -0.18, 0, Math.PI * 2);
+        sctx.stroke();
+        sctx.restore();
+
+        // Ultra-zoomed gap slit geometry
+        const cy = H * 0.47;
+        // Scale visual slit dramatically so even 0.001mm - 0.5mm looks like an electric razor-thin gap
+        const visualGap = Math.max(5, Math.min(130, 8 + Math.pow(Math.min(gap, 4) / 4, 0.72) * 110));
+        const lowerTopY = cy + visualGap * 0.5;
+        const upperBottomY = cy - visualGap * 0.5;
+        const lipW = W * 0.78;
+        const lipLeft = (W - lipW) * 0.5;
+
+        // Big dramatic Cherenkov glow bloom from the slit
+        const bloom = sctx.createRadialGradient(W * 0.5, cy, 12, W * 0.5, cy, 460);
+        bloom.addColorStop(0, `rgba(215, 252, 255, ${(0.25 + bluePower * 0.72).toFixed(2)})`);
+        bloom.addColorStop(0.28, `rgba(0, 185, 255, ${(0.18 + bluePower * 0.58).toFixed(2)})`);
+        bloom.addColorStop(0.62, `rgba(0, 85, 210, ${(0.08 + bluePower * 0.28).toFixed(2)})`);
+        bloom.addColorStop(1, 'rgba(0, 20, 80, 0)');
+        sctx.fillStyle = bloom;
+        sctx.fillRect(0, 0, W, H);
+
+        // Inner plutonium sphere peeking inside the slit
+        const puGrad = sctx.createRadialGradient(W * 0.45, cy, 10, W * 0.48, cy, 180);
+        puGrad.addColorStop(0, bluePower > 0.35 ? '#f2fdff' : '#fff0d4');
+        puGrad.addColorStop(0.45, bluePower > 0.35 ? '#6ee6ff' : '#bfa88a');
+        puGrad.addColorStop(1, bluePower > 0.35 ? '#0e4c8a' : '#3a332e');
+        sctx.fillStyle = puGrad;
+        sctx.beginPath();
+        sctx.ellipse(W * 0.46, cy, 220, Math.max(40, visualGap * 0.85), 0, 0, Math.PI * 2);
+        sctx.fill();
+
+        // Cherenkov electric beam filling the slit
+        const slitGrad = sctx.createLinearGradient(lipLeft, cy, lipLeft + lipW, cy);
+        slitGrad.addColorStop(0, 'rgba(34, 184, 255, 0)');
+        slitGrad.addColorStop(0.2, `rgba(80, 226, 255, ${(0.25 + bluePower * 0.72).toFixed(2)})`);
+        slitGrad.addColorStop(0.5, `rgba(235, 254, 255, ${(0.35 + bluePower * 0.65).toFixed(2)})`);
+        slitGrad.addColorStop(0.8, `rgba(80, 226, 255, ${(0.25 + bluePower * 0.72).toFixed(2)})`);
+        slitGrad.addColorStop(1, 'rgba(34, 184, 255, 0)');
+        sctx.fillStyle = slitGrad;
+        sctx.fillRect(lipLeft, upperBottomY - 4, lipW, visualGap + 8);
+
+        // Brushed-metal LOWER (larger southern) hemisphere bowl close-up
+        sctx.save();
+        const lGrad = sctx.createLinearGradient(0, lowerTopY, 0, H);
+        lGrad.addColorStop(0, '#eef4fa');
+        lGrad.addColorStop(0.06, '#8f9cac');
+        lGrad.addColorStop(0.25, '#46515e');
+        lGrad.addColorStop(0.7, '#1b222a');
+        lGrad.addColorStop(1, '#0c1016');
+        sctx.fillStyle = lGrad;
+        sctx.beginPath();
+        sctx.ellipse(W * 0.5, lowerTopY + 560, 740, 570, 0, Math.PI, 0, false);
+        sctx.lineTo(W, H);
+        sctx.lineTo(0, H);
+        sctx.closePath();
+        sctx.fill();
+        if (brushedPattern) {
+          sctx.globalAlpha = 0.7;
+          sctx.fillStyle = brushedPattern;
+          sctx.fill();
+          sctx.globalAlpha = 1;
+        }
+        // Bright Cherenkov reflection along top lip of lower bowl
+        sctx.strokeStyle = `rgba(145, 240, 255, ${(0.35 + bluePower * 0.65).toFixed(2)})`;
+        sctx.lineWidth = 4;
+        sctx.beginPath();
+        sctx.moveTo(W * 0.08, lowerTopY);
+        sctx.lineTo(W * 0.92, lowerTopY);
+        sctx.stroke();
+        sctx.restore();
+
+        // Ultra-zoomed flathead screwdriver blade wedged inside right side
+        sctx.save();
+        const drvX = W * 0.62;
+        const tipHalf = isThin ? Math.max(2, visualGap * 0.19) : Math.max(4, visualGap * 0.36);
+        const shaftHalf = isThin ? 12 : 24;
+        sctx.translate(drvX, cy);
+        sctx.rotate(-0.045);
+
+        const sGrad = sctx.createLinearGradient(0, -shaftHalf, 0, shaftHalf);
+        if (isThin) {
+          sGrad.addColorStop(0, '#cfd8e3');
+          sGrad.addColorStop(0.4, '#566070');
+          sGrad.addColorStop(1, '#191d26');
+        } else {
+          sGrad.addColorStop(0, '#f4f8fc');
+          sGrad.addColorStop(0.4, '#9fb0c2');
+          sGrad.addColorStop(1, '#2b333c');
+        }
+        sctx.fillStyle = sGrad;
+        sctx.beginPath();
+        sctx.moveTo(-125, -tipHalf);
+        sctx.lineTo(10, -shaftHalf);
+        sctx.lineTo(290, -shaftHalf);
+        sctx.lineTo(290, shaftHalf);
+        sctx.lineTo(10, shaftHalf);
+        sctx.lineTo(-125, tipHalf);
+        sctx.closePath();
+        sctx.fill();
+        sctx.strokeStyle = isThin ? '#ff5c84' : 'rgba(20, 28, 36, 0.7)';
+        sctx.lineWidth = isThin ? 2.5 : 2;
+        sctx.stroke();
+
+        // Handle edge peeking from right
+        const hGrad = sctx.createLinearGradient(290, -48, 290, 48);
+        if (isThin) {
+          hGrad.addColorStop(0, '#ff9bb3');
+          hGrad.addColorStop(0.32, '#e62e5c');
+          hGrad.addColorStop(1, '#4c0719');
+        } else {
+          hGrad.addColorStop(0, '#ffd470');
+          hGrad.addColorStop(0.35, '#e39224');
+          hGrad.addColorStop(1, '#582904');
+        }
+        sctx.fillStyle = hGrad;
+        sctx.beginPath();
+        sctx.roundRect(290, -46, 220, 92, [14, 0, 0, 14]);
+        sctx.fill();
+        sctx.restore();
+
+        // Brushed-metal UPPER (smaller northern) hemisphere lip close-up
+        sctx.save();
+        const uGrad = sctx.createLinearGradient(0, upperBottomY - 360, 0, upperBottomY);
+        uGrad.addColorStop(0, '#10151c');
+        uGrad.addColorStop(0.55, '#4c5765');
+        uGrad.addColorStop(0.92, '#c8d4e0');
+        uGrad.addColorStop(1, '#ffffff');
+        sctx.fillStyle = uGrad;
+        sctx.beginPath();
+        sctx.ellipse(W * 0.5, upperBottomY - 460, 620, 470, 0, 0, Math.PI, false);
+        sctx.lineTo(0, 0);
+        sctx.lineTo(W, 0);
+        sctx.closePath();
+        sctx.fill();
+        if (brushedPattern) {
+          sctx.globalAlpha = 0.72;
+          sctx.fillStyle = brushedPattern;
+          sctx.fill();
+          sctx.globalAlpha = 1;
+        }
+        // Cherenkov glow along lower lip of upper dome
+        sctx.strokeStyle = `rgba(145, 240, 255, ${(0.35 + bluePower * 0.65).toFixed(2)})`;
+        sctx.lineWidth = 4;
+        sctx.beginPath();
+        sctx.moveTo(W * 0.14, upperBottomY);
+        sctx.lineTo(W * 0.86, upperBottomY);
+        sctx.stroke();
+        sctx.restore();
+
+        // Subtle red alert vignette edge on snapshot when < 1.0mm
+        if (gap < 1.0 || !survived) {
+          sctx.save();
+          sctx.strokeStyle = survived ? 'rgba(56, 217, 150, 0.45)' : 'rgba(255, 45, 58, 0.62)';
+          sctx.lineWidth = 18;
+          sctx.strokeRect(0, 0, W, H);
+          sctx.restore();
+        }
+
+        // Precision measurement bracket & huge golden-amber gap readout
+        const mx = W * 0.25;
+        sctx.save();
+        sctx.strokeStyle = '#ffd43b';
+        sctx.lineWidth = 3;
+        sctx.beginPath();
+        sctx.moveTo(mx - 16, upperBottomY);
+        sctx.lineTo(mx + 16, upperBottomY);
+        sctx.moveTo(mx - 16, lowerTopY);
+        sctx.lineTo(mx + 16, lowerTopY);
+        sctx.moveTo(mx, upperBottomY);
+        sctx.lineTo(mx, lowerTopY);
+        sctx.stroke();
+
+        // Pill behind huge gap text
+        sctx.fillStyle = 'rgba(6, 10, 20, 0.88)';
+        sctx.strokeStyle = '#ffd43b';
+        sctx.lineWidth = 2.5;
+        sctx.beginPath();
+        sctx.roundRect(mx - 195, cy - 52, 300, 104, 18);
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.fillStyle = '#ffe58f';
+        sctx.font = '700 20px sans-serif';
+        sctx.textAlign = 'center';
+        sctx.fillText('最接近 GAP (超拡大)', mx - 45, cy - 22);
+
+        sctx.fillStyle = '#ffd43b';
+        sctx.font = '900 46px ui-monospace, Menlo, monospace';
+        sctx.fillText(formatGap(gap), mx - 45, cy + 28);
+        sctx.restore();
+
+        // Top header bar pills
+        sctx.save();
+        sctx.fillStyle = 'rgba(6, 10, 20, 0.86)';
+        sctx.beginPath();
+        sctx.roundRect(36, 28, 390, 52, 14);
+        sctx.fill();
+        sctx.fillStyle = '#ffd43b';
+        sctx.font = '800 24px sans-serif';
+        sctx.textAlign = 'left';
+        sctx.textBaseline = 'middle';
+        sctx.fillText('ギリギリ臨界｜最接近スナップ', 58, 54);
+
+        // Outcome pill top-right
+        const badgeText = survived ? '30秒 生還！' : '臨界・蒼色閃光';
+        sctx.fillStyle = survived ? 'rgba(18, 76, 54, 0.92)' : 'rgba(110, 18, 28, 0.92)';
+        sctx.strokeStyle = survived ? '#38d996' : '#ff5c77';
+        sctx.lineWidth = 2;
+        sctx.beginPath();
+        sctx.roundRect(W - 290, 28, 254, 52, 14);
+        sctx.fill();
+        sctx.stroke();
+        sctx.fillStyle = survived ? '#99ffd6' : '#ffd1d9';
+        sctx.font = '800 24px sans-serif';
+        sctx.textAlign = 'center';
+        sctx.fillText(badgeText, W - 163, 54);
+        sctx.restore();
+
+        // Science-poetic tier ribbon right above bottom stats bar
+        const tier = getGapPoemTier(gap);
+        sctx.save();
+        sctx.fillStyle = 'rgba(6, 12, 26, 0.84)';
+        sctx.fillRect(0, H - 172, W, 50);
+        sctx.fillStyle = '#ffd43b';
+        sctx.font = '800 18px sans-serif';
+        sctx.textAlign = 'left';
+        sctx.textBaseline = 'middle';
+        sctx.fillText(tier.rank, 44, H - 147);
+        sctx.fillStyle = '#dcebff';
+        sctx.font = '600 18px sans-serif';
+        sctx.fillText(tier.poem, 262, H - 147, W - 298);
+        sctx.restore();
+
+        // Bottom dark glass stats bar
+        sctx.save();
+        sctx.fillStyle = 'rgba(5, 8, 18, 0.90)';
+        sctx.fillRect(0, H - 122, W, 122);
+        sctx.strokeStyle = 'rgba(255, 212, 59, 0.45)';
+        sctx.lineWidth = 2;
+        sctx.beginPath();
+        sctx.moveTo(0, H - 122);
+        sctx.lineTo(W, H - 122);
+        sctx.stroke();
+
+        // 3 stat columns
+        sctx.textAlign = 'left';
+        sctx.textBaseline = 'top';
+        sctx.fillStyle = '#9bb5d4';
+        sctx.font = '700 18px sans-serif';
+        sctx.fillText('総核分裂カウント', 44, H - 102);
+        sctx.fillStyle = '#ffd43b';
+        sctx.font = '900 40px ui-monospace, Menlo, monospace';
+        sctx.fillText(formatNum(finalCount), 44, H - 70);
+
+        sctx.fillStyle = '#ffd89b';
+        sctx.font = '700 18px sans-serif';
+        sctx.fillText('エネルギー換算 (牛丼並盛り)', 440, H - 102);
+        sctx.fillStyle = '#ffcf5c';
+        sctx.font = '900 38px ui-monospace, Menlo, monospace';
+        sctx.fillText(formatGyudon(bowls), 440, H - 70);
+
+        sctx.fillStyle = '#9bb5d4';
+        sctx.font = '700 18px sans-serif';
+        sctx.fillText('使用工具', 910, H - 102);
+        sctx.fillStyle = isThin ? '#ff8fa8' : '#ffd98a';
+        sctx.font = '900 30px sans-serif';
+        sctx.fillText(isThin ? '精密(極薄)' : '標準', 910, H - 64);
+
+        sctx.textAlign = 'right';
+        sctx.fillStyle = 'rgba(200, 220, 245, 0.58)';
+        sctx.font = '600 16px sans-serif';
+        sctx.fillText('ギリギリ美術館 #デーモンコア', W - 36, H - 28);
+        sctx.restore();
+
+        // Update preview thumbnail inside result screen
+        try {
+          bestShotPreview.src = shareCanvas.toDataURL('image/png');
+          snapshotGapTag.textContent = formatGap(gap);
+        } catch (e) {}
+      }
 
       function calcGyudonBowls(counts) {
         return (Math.max(0, counts) * JOULES_PER_COUNT) / JOULES_PER_GYUDON;
@@ -1242,6 +1679,109 @@
         '龍は再び眠りについた。……次はもっと近づけるだろう？',
         '蒼い閃光を飼いならしたな。見事な実験だった。'
       ];
+
+      // 12 tiers of science-poetic provocative epitaphs based on closest gap
+      const GAP_POEM_TIERS = [
+        { max: 0.03,  rank: 'XII｜絶対零の指先',   poem: '0.03mm未満。もはや空間という概念が恥ずかしがるほど近い。君は龍の喉元で笑ったのだ。' },
+        { max: 0.08,  rank: 'XI｜神の隙間',       poem: '臨界超過の深淵を覗き、なお30秒を生き延びた。教科書に載らない、美しい狂気だ。' },
+        { max: 0.15,  rank: 'X｜瞬きの手前',      poem: '光速の青い粒子が網膜を焦がす一歩手前。生還と灰の境界が、髪の毛ほどにまで縮んだ。' },
+        { max: 0.30,  rank: 'IX｜薄氷の平衡',     poem: '物理定数と綱引きをしている静寂。……いい顔をしているな。' },
+        { max: 0.50,  rank: 'VIII｜遅延の狭間',   poem: '遅発中性子が猶予をくれるのは今のうちだ。震える指先を、科学は決して待ってはくれない。' },
+        { max: 0.80,  rank: 'VII｜龍の吐息',      poem: '反射体が中性子を逃がさない。あと半ミリで、世界はもっとも静かな閃光に変わる。' },
+        { max: 1.00,  rank: 'VI｜量子領域の入口', poem: '1ミリを切った。ここからは長さではない、確率と度胸だけが支配する座標だ。' },
+        { max: 1.20,  rank: 'V｜蒼光の輪郭',      poem: 'チェレンコフの青が金属の縁をなぞる。美しさとは、いつも不可逆の隣にある。' },
+        { max: 2.00,  rank: 'IV｜臨界未満の詩',   poem: '増倍係数kは1の手前で息を潜める。君の脈拍と、鉄の冷たさが並び始めた。' },
+        { max: 3.50,  rank: 'III｜予兆の青',      poem: 'わずかな反射が連鎖を囁き始めた。理性で引くなら、まだ間に合う距離だ。' },
+        { max: 6.00,  rank: 'II｜微睡の境界',     poem: '反応断面積はまだ眠い。距離という名の言い訳が、君を安全に縛っている。' },
+        { max: Infinity, rank: 'I｜観察者',       poem: '原子核は、ただ静かな鏡面だ。君が怯えるたび、中性子は退屈そうに素通りする。' }
+      ];
+
+      const GAP_POEM_TIERS_EN = [
+        { max: 0.03,  rank: 'XII | Absolute Zero Fingertip', poem: 'Under 0.03mm. Space itself blushes at how close you stood. You laughed in the dragon’s throat.' },
+        { max: 0.08,  rank: 'XI | Gap of the Gods',          poem: 'You peered into supercriticality and still lived 30 seconds. A beautiful madness no textbook dares print.' },
+        { max: 0.15,  rank: 'X | One Blink Away',            poem: 'Faster-than-light blue nearly seared your retinas. Survival and ash narrowed to a single hair.' },
+        { max: 0.30,  rank: 'IX | Thin-Ice Equilibrium',     poem: 'A quiet tug-of-war with the constants of physics. ...That look suits you.' },
+        { max: 0.50,  rank: 'VIII | Delayed Threshold',      poem: 'Delayed neutrons grant mercy only for now. Science never waits for a trembling hand.' },
+        { max: 0.80,  rank: 'VII | Dragon’s Breath',         poem: 'The reflector traps every escaping neutron. Half a millimeter more, and silence turns electric blue.' },
+        { max: 1.00,  rank: 'VI | Gate to the Quantum',      poem: 'Below one millimeter. Length no longer rules here—only probability and nerve.' },
+        { max: 1.20,  rank: 'V | Outline of Blue',           poem: 'Cherenkov light traces the machined lip. Beauty always sleeps beside irreversibility.' },
+        { max: 2.00,  rank: 'IV | Subcritical Verse',        poem: 'Multiplication factor k holds its breath just beneath 1. Your pulse matches the cold metal.' },
+        { max: 3.50,  rank: 'III | Omen of Azure',           poem: 'Faint reflections whisper of a chain reaction. If reason still leads you, step back now.' },
+        { max: 6.00,  rank: 'II | Border of Slumber',        poem: 'The cross-section is still half asleep. Safety is just another word for an excuse.' },
+        { max: Infinity, rank: 'I | The Observer',           poem: 'The core is merely a quiet mirror. Every time you flinch, neutrons pass by in boredom.' }
+      ];
+
+      let currentLang = 'ja';
+      try {
+        if (localStorage.getItem(LANG_KEY) === 'en') currentLang = 'en';
+      } catch (e) {}
+
+      function isEN() { return currentLang === 'en'; }
+
+      function getGapPoemTier(gap) {
+        const list = isEN() ? GAP_POEM_TIERS_EN : GAP_POEM_TIERS;
+        for (const tier of list) {
+          if (gap < tier.max) return tier;
+        }
+        return list[list.length - 1];
+      }
+
+      function applyLanguage() {
+        const en = isEN();
+        document.documentElement.lang = en ? 'en' : 'ja';
+        langToggleBtn.innerHTML = en
+          ? '<span class="dim">JP /</span> EN'
+          : 'JP <span class="dim">/ EN</span>';
+
+        tEyebrow.textContent = en ? 'Quantum Containment · 30s Challenge' : 'Quantum Containment · 30s Challenge';
+        tMain.innerHTML = en ? 'Demon Core<br>30s Criticality' : 'デーモンコア<br>30秒臨界チャレンジ';
+        tSub.innerHTML = en
+          ? 'An atomic abyss where electrons orbit.<br>You have <strong>30 seconds</strong>. Cowards leave no mark;<br>greed ends in an electric blue flash.'
+          : 'ここは電子の軌道が巡る原子の深淵。<br>制限時間は<strong>30秒</strong>。臆病者は記録を残せず、<br>欲張りすぎれば蒼い閃光に呑まれる。';
+        tRules.innerHTML = en
+          ? '<div>⏱️ Compete for max <strong>fission counts</strong> in 30s</div><div>🔍 Auto-zoom below <strong>1.00 mm</strong> for <strong>0.001 mm</strong> control</div><div>🤲 Fatigue &amp; random <strong>hand tremors</strong> intensify</div><div>🍚 Energy yield measured in <strong>beef bowls (gyudon)</strong></div>'
+          : '<div>⏱️ <strong>30秒間</strong>の総核分裂カウントで最高得点を競う</div><div>🔍 <strong>1.00 mm未満</strong>で自動拡大し <strong>0.001 mm</strong>精密領域へ</div><div>🤲 焦るほど<strong>手の震え</strong>とスリップが牙を剥く</div><div>🍚 取り出した核エネルギーは<strong>牛丼並盛り換算</strong>で判定</div>';
+
+        stdTitle.textContent = en ? '🪛 Standard' : '🪛 標準';
+        stdTag.textContent = en ? 'Stable' : '安定';
+        stdDesc.innerHTML = en
+          ? 'Amber handle. Thicker &amp; steadier,<br>but tires your hand faster.'
+          : '木琥珀ハンドル。<br>厚みがあり閉じにくいが疲れやすい。';
+        thinTitle.textContent = en ? '🗡️ Ultra-Thin' : '🗡️ 極薄';
+        thinDesc.innerHTML = en
+          ? 'Crimson precision blade. Low fatigue,<br>yet dangerously easy to slip.'
+          : '紅柄の精密刃。疲れにくく長持ちだが、<br>薄すぎて臨界しやすい。';
+        startBtn.textContent = en ? 'Begin the 30s Gamble' : '30秒の賭けを始める';
+        tRankTitleLeft.textContent = en ? '🏆 High Scores (Device)' : '🏆 ハイスコア (この端末)';
+        tRankTitleRight.textContent = en ? 'Fissions' : '核分裂回数';
+
+        lblFission.textContent = en ? '☢️ FISSION COUNT' : '☢️ 核分裂カウント';
+        lblGap.textContent = en ? 'GAP' : '隙間 GAP';
+        lblRate.textContent = en ? 'RATE' : '分裂速度';
+        lblTime.textContent = en ? 'TIME LEFT' : '残り時間';
+        lblCrit.textContent = en ? '☢️ CRITICALITY' : '☢️ 臨界度';
+        lblFatigue.textContent = en ? '🤲 FATIGUE' : '🤲 手の疲れ';
+        lblClose.textContent = en ? 'CLOSE' : '閉じる';
+        lblCloseSub.textContent = en ? '▼ Risk' : '▼ 危険';
+        lblOpen.textContent = en ? 'OPEN' : '開く';
+        lblOpenSub.textContent = en ? '▲ Safe' : '▲ 安全';
+        lblSliderL.textContent = en ? '0.000mm CRIT' : '0.000mm 臨界';
+        lblSliderM.textContent = en ? 'SCREWDRIVER DEPTH' : 'ドライバー挿入量';
+        lblSliderR.textContent = en ? '18.0mm SAFE' : '18.0mm 安全';
+        retryBtn.textContent = en ? 'Gamble Another 30s' : 'もう一度、30秒に挑む';
+        toTitleBtn.textContent = en ? 'Title' : 'タイトル';
+        downloadImgBtn.textContent = en ? 'Save Image' : '画像を保存';
+        saveNameBtn.textContent = en ? 'Save' : '記録';
+        playerNameInput.placeholder = en ? 'Name (for ranking)' : '名前（ランキング用）';
+        if (state.mode === 'title') {
+          poeticLine.textContent = en ? 'Dance between quanta and steel for 30 seconds.' : '30秒間、量子と鉄の狭間で踊れ。';
+          controlHint.textContent = en ? 'Drag vertically or use the slider to adjust the screwdriver' : '上下ドラッグ / スライダーでマイナスドライバーを調整';
+        }
+        updateDriverUI();
+        refreshBestInline();
+      }
+
+
 
       function pickLine(arr) {
         return arr[Math.floor(Math.random() * arr.length)];
@@ -1298,7 +1838,39 @@
       const gameoverRankingList = document.getElementById('gameoverRankingList');
       const retryBtn = document.getElementById('retryBtn');
       const shareBtn = document.getElementById('shareBtn');
+      const downloadImgBtn = document.getElementById('downloadImgBtn');
       const toTitleBtn = document.getElementById('toTitleBtn');
+      const bestShotPreview = document.getElementById('bestShotPreview');
+      const snapshotGapTag = document.getElementById('snapshotGapTag');
+      const snapshotWrap = document.getElementById('snapshotWrap');
+      const burnedNotice = document.getElementById('burnedNotice');
+      const poemRankTitle = document.getElementById('poemRankTitle');
+      const poemRankText = document.getElementById('poemRankText');
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const tEyebrow = document.getElementById('tEyebrow');
+      const tMain = document.getElementById('tMain');
+      const tSub = document.getElementById('tSub');
+      const tRules = document.getElementById('tRules');
+      const stdTitle = document.getElementById('stdTitle');
+      const stdTag = document.getElementById('stdTag');
+      const stdDesc = document.getElementById('stdDesc');
+      const thinTitle = document.getElementById('thinTitle');
+      const thinDesc = document.getElementById('thinDesc');
+      const tRankTitleLeft = document.getElementById('tRankTitleLeft');
+      const tRankTitleRight = document.getElementById('tRankTitleRight');
+      const lblFission = document.getElementById('lblFission');
+      const lblGap = document.getElementById('lblGap');
+      const lblRate = document.getElementById('lblRate');
+      const lblTime = document.getElementById('lblTime');
+      const lblCrit = document.getElementById('lblCrit');
+      const lblFatigue = document.getElementById('lblFatigue');
+      const lblClose = document.getElementById('lblClose');
+      const lblCloseSub = document.getElementById('lblCloseSub');
+      const lblOpen = document.getElementById('lblOpen');
+      const lblOpenSub = document.getElementById('lblOpenSub');
+      const lblSliderL = document.getElementById('lblSliderL');
+      const lblSliderM = document.getElementById('lblSliderM');
+      const lblSliderR = document.getElementById('lblSliderR');
       const toastEl = document.getElementById('toast');
 
       // Procedural brushed metal texture pattern
@@ -1764,7 +2336,9 @@
       function updateDriverUI() {
         const unlocked = isThinUnlocked();
         driverThinBtn.classList.toggle('locked', !unlocked);
-        thinLockLabel.textContent = unlocked ? '解放済' : '🔒要生還';
+        thinLockLabel.textContent = isEN()
+          ? (unlocked ? 'Unlocked' : '🔒Survive')
+          : (unlocked ? '解放済' : '🔒要生還');
         driverStdBtn.classList.toggle('selected', state.driverType === 'standard');
         const thinSelected = state.driverType === 'thin' && unlocked;
         driverThinBtn.classList.toggle('selected', false);
@@ -1812,6 +2386,9 @@
         state.rate = calcFissionRate(INITIAL_GAP);
         state.maxRate = state.rate;
         state.minGap = INITIAL_GAP;
+        bestShotState.gap = INITIAL_GAP;
+        bestShotState.driverType = state.driverType;
+        bestShotState.captured = false;
         state.elapsed = 0;
         state.remaining = GAME_DURATION;
         state.fatigue = 0;
@@ -1936,6 +2513,22 @@
         saveScores(merged);
 
         const bowls = calcGyudonBowls(finalCount);
+        const poemTier = getGapPoemTier(state.minGap);
+        poemRankTitle.textContent = poemTier.rank;
+        poemRankText.textContent = poemTier.poem;
+
+        if (survived) {
+          snapshotWrap.style.display = 'block';
+          burnedNotice.classList.remove('show');
+          downloadImgBtn.style.display = 'inline-block';
+          shareBtn.textContent = '画像付きシェア';
+          renderBestShotCard(true, finalCount, bowls);
+        } else {
+          snapshotWrap.style.display = 'none';
+          burnedNotice.classList.add('show');
+          downloadImgBtn.style.display = 'none';
+          shareBtn.textContent = '結果をシェア';
+        }
         playerNameInput.value = defaultName;
         newRecordBadge.style.display = isNewRecord ? 'inline-block' : 'none';
         unlockBanner.classList.toggle('show', justUnlocked);
@@ -1969,19 +2562,71 @@
         showToast('名前をランキングに反映しました');
       }
 
+      function downloadBestShot() {
+        try {
+          const url = shareCanvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `demoncore-${state.minGap.toFixed(3)}mm.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('最接近の超拡大画像を保存しました');
+        } catch (e) {
+          showToast('画像を保存できませんでした');
+        }
+      }
+
       function shareResult() {
         const bowls = formatGyudon(calcGyudonBowls(state.fissions));
         const outcome = state.lastOutcomeSurvived ? '【30秒生還！】' : '【臨界・蒼色閃光】';
         const drv = state.driverType === 'thin' ? '精密（極薄）ドライバー' : '標準ドライバー';
-        const text = `【デーモンコア30秒臨界チャレンジ】${outcome}\n使用工具: ${drv}\n核分裂カウント: ${formatNum(state.fissions)}回\nエネルギー換算: 牛丼並盛り ${bowls}\n最小隙間: ${formatGap(state.minGap)} / 到達: ${(state.lastOutcomeSurvived ? '30.0' : state.elapsed.toFixed(1))}秒\n#デーモンコア`;
-        if (navigator.share) {
-          navigator.share({ title: 'デーモンコア30秒臨界チャレンジ', text }).catch(() => {});
+        const poemTier = getGapPoemTier(state.minGap);
+        const text = `【ギリギリ臨界｜デーモンコア】${outcome}\n称号: ${poemTier.rank}\n「${poemTier.poem}」\n使用工具: ${drv}\n核分裂カウント: ${formatNum(state.fissions)}回\nエネルギー換算: 牛丼並盛り ${bowls}\n最接近隙間: ${formatGap(state.minGap)} / 到達: ${(state.lastOutcomeSurvived ? '30.0' : state.elapsed.toFixed(1))}秒\n#ギリギリ美術館 #デーモンコア`;
+
+        // Only attach ultra-zoomed image when survived 30s!
+        if (!state.lastOutcomeSurvived) {
+          if (navigator.share) {
+            navigator.share({ title: 'ギリギリ臨界｜デーモンコア', text }).catch(() => {});
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(() => showToast('結果をコピーしました'))
+              .catch(() => fallbackCopy(text));
+          } else {
+            fallbackCopy(text);
+          }
           return;
         }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast('結果をコピーしました'))
-            .catch(() => fallbackCopy(text));
+
+        if (shareCanvas.toBlob) {
+          shareCanvas.toBlob((blob) => {
+            if (blob && typeof File === 'function') {
+              const file = new File([blob], 'demoncore-closest.png', { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({
+                  title: 'ギリギリ臨界｜デーモンコア',
+                  text,
+                  files: [file]
+                }).catch(() => {});
+                return;
+              }
+            }
+            // Fallback for desktop / browsers without file share
+            downloadBestShot();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text)
+                .then(() => showToast('画像を保存＆テキストをコピー！Xに添付して投稿できます'))
+                .catch(() => fallbackCopy(text));
+            } else {
+              fallbackCopy(text);
+            }
+          }, 'image/png');
+          return;
+        }
+        if (navigator.share) {
+          navigator.share({ title: 'ギリギリ臨界｜デーモンコア', text }).catch(() => {});
         } else {
           fallbackCopy(text);
         }
@@ -2083,6 +2728,12 @@
         }
       });
 
+      langToggleBtn.addEventListener('click', () => {
+        currentLang = isEN() ? 'ja' : 'en';
+        try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+        applyLanguage();
+      });
+
       muteBtn.addEventListener('click', () => {
         AudioEngine.unlock();
         AudioEngine.setMuted(!AudioEngine.muted);
@@ -2094,6 +2745,7 @@
         if (e.key === 'Enter') saveCurrentPlayerName();
       });
       shareBtn.addEventListener('click', shareResult);
+      downloadImgBtn.addEventListener('click', downloadBestShot);
       toTitleBtn.addEventListener('click', () => {
         gameoverOverlay.classList.add('hidden');
         titleOverlay.classList.remove('hidden');
@@ -2366,7 +3018,10 @@
           return;
         }
 
-        if (state.actualGap < state.minGap) state.minGap = state.actualGap;
+        if (state.actualGap < state.minGap) {
+          state.minGap = state.actualGap;
+          recordBestShotMoment(state.actualGap);
+        }
         state.rate = calcFissionRate(state.actualGap);
         if (state.rate > state.maxRate) state.maxRate = state.rate;
         state.fissions += state.rate * dt;
@@ -2985,8 +3640,7 @@
 
       window.addEventListener('load', () => {
         resizeCanvas();
-        updateDriverUI();
-        refreshBestInline();
+        applyLanguage();
         updateHUD();
         if (state.rafId) cancelAnimationFrame(state.rafId);
         state.rafId = requestAnimationFrame(loop);
