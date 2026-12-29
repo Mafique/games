@@ -1,23 +1,90 @@
 <!doctype html>
+<html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ギリギリ美術館</title>
+<title>ギリギリ美術館｜The Brink Gallery</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;background:#1d1a15;color:#efe6d2;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;text-align:center}
-main{max-width:460px;margin:0 auto;padding:32px 16px;display:flex;flex-direction:column;gap:14px}
+body{margin:0;background:#1d1a15;color:#efe6d2;font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif;text-align:center}
+main{max-width:460px;margin:0 auto;padding:24px 16px 36px;display:flex;flex-direction:column;gap:14px}
+.lang-row{display:flex;justify-content:flex-end}
+.lang-btn{background:transparent;border:1px solid #5a4526;border-radius:999px;color:#d9b24c;padding:5px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.lang-btn .dim{opacity:.45}
 h1{margin:0;font-size:24px;letter-spacing:.14em}
-p{margin:0;color:#d9b24c}
-a{display:block;padding:18px;border:2px solid #5a4526;border-radius:4px;color:inherit;text-decoration:none;font-size:19px}
+p{margin:0;color:#d9b24c;font-size:14px}
+a{display:block;padding:18px;border:2px solid #5a4526;border-radius:4px;color:inherit;text-decoration:none;font-size:19px;transition:border-color .15s ease,background .15s ease}
+a:hover{border-color:#d9b24c;background:rgba(217,178,76,.06)}
 a span{display:block;font-size:13px;color:#b5aa91;margin-top:4px}
 a:focus-visible{outline:3px solid #fff}
 </style>
+</head>
+<body>
 <main>
-<h1>ギリギリ美術館</h1>
-<p>名画の前で、あなたはどこまで耐えられるか。</p>
-<a href="milk.html">ギリギリミルク<span>その一滴を、信じられるか。</span></a>
-<a href="adam.html">ギリギリアダム<span>触れずに、どこまで近づけるか。</span></a>
-<a href="vitruvius.html">グルグルウィトルウィウス<span>回る完璧を、指一本で。</span></a>
-<a href="sakebi.html">ギリギリ叫び<span>空の本当の色を、聞き分けよ。</span></a>
-<a href="demoncore.html">ギリギリ臨界<span>蒼い閃光の手前で、どこまで耐えられるか。</span></a>
+  <div class="lang-row">
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Switch Language JP/EN">JP <span class="dim">/ EN</span></button>
+  </div>
+  <h1 id="gTitle">ギリギリ美術館</h1>
+  <p id="gSub">名画の前で、あなたはどこまで耐えられるか。</p>
+  <a href="milk.html"><strong id="t1">ギリギリミルク</strong><span id="s1">その一滴を、信じられるか。</span></a>
+  <a href="adam.html"><strong id="t2">ギリギリアダム</strong><span id="s2">触れずに、どこまで近づけるか。</span></a>
+  <a href="vitruvius.html"><strong id="t3">グルグルウィトルウィウス</strong><span id="s3">回る完璧を、指一本で。</span></a>
+  <a href="sakebi.html"><strong id="t4">ギリギリ叫び</strong><span id="s4">空の本当の色を、聞き分けよ。</span></a>
+  <a href="demoncore.html"><strong id="t5">ギリギリ臨界</strong><span id="s5">蒼い閃光の手前で、どこまで耐えられるか。</span></a>
 </main>
+<script>
+(() => {
+  const KEY = 'demon_core_lang_v1';
+  const langBtn = document.getElementById('langBtn');
+  const DATA = {
+    ja: {
+      doc: 'ギリギリ美術館',
+      title: 'ギリギリ美術館',
+      sub: '名画の前で、あなたはどこまで耐えられるか。',
+      items: [
+        ['ギリギリミルク', 'その一滴を、信じられるか。'],
+        ['ギリギリアダム', '触れずに、どこまで近づけるか。'],
+        ['グルグルウィトルウィウス', '回る完璧を、指一本で。'],
+        ['ギリギリ叫び', '空の本当の色を、聞き分けよ。'],
+        ['ギリギリ臨界', '蒼い閃光の手前で、どこまで耐えられるか。']
+      ]
+    },
+    en: {
+      doc: 'The Brink Gallery',
+      title: 'The Brink Gallery',
+      sub: 'How close to the edge can you stand before a masterpiece?',
+      items: [
+        ['Brink of Milk', 'Can you trust a single trembling drop?'],
+        ['Brink of Adam', 'How close can you reach without touching?'],
+        ['Spinning Vitruvius', 'Hold rotating perfection with a single finger.'],
+        ['Brink of the Scream', 'Hear the true color of the sky.'],
+        ['Brink of Criticality', 'How close to the blue flash can you survive?']
+      ]
+    }
+  };
+  let lang = 'ja';
+  try { if (localStorage.getItem(KEY) === 'en') lang = 'en'; } catch (e) {}
+  function render() {
+    const d = DATA[lang];
+    document.documentElement.lang = lang;
+    document.title = d.doc;
+    document.getElementById('gTitle').textContent = d.title;
+    document.getElementById('gSub').textContent = d.sub;
+    d.items.forEach(([t, s], i) => {
+      document.getElementById('t' + (i + 1)).textContent = t;
+      document.getElementById('s' + (i + 1)).textContent = s;
+    });
+    langBtn.innerHTML = lang === 'en'
+      ? '<span class="dim">JP /</span> EN'
+      : 'JP <span class="dim">/ EN</span>';
+  }
+  langBtn.addEventListener('click', () => {
+    lang = lang === 'ja' ? 'en' : 'ja';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

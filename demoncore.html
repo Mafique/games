@@ -1208,15 +1208,15 @@
       <p class="title-sub" id="deathReason" style="margin-bottom:8px;">指先が怯えたな。球殻は慈悲なく閉じた。</p>
 
       <div class="result-hero">
-        <div class="lbl">総核分裂カウント</div>
+        <div class="lbl" id="resScoreLbl">総核分裂カウント</div>
         <div class="num" id="finalScore">0</div>
         <div class="driver-used-badge std" id="resultDriverBadge">使用工具：標準ドライバー</div>
       </div>
 
       <div class="gyudon-card">
-        <div class="g-lbl">🍚 取り出したエネルギー量（牛丼並盛り換算）</div>
+        <div class="g-lbl" id="resGyudonLbl">🍚 取り出したエネルギー量（牛丼並盛り換算）</div>
         <div class="g-val" id="gyudonValue">0 杯分</div>
-        <div class="g-note">※ 1カウント＝10¹⁵回核分裂（200MeV/回）、牛丼並盛り＝700kcal換算</div>
+        <div class="g-note" id="resGyudonNote">※ 1カウント＝10¹⁵回核分裂（200MeV/回）、牛丼並盛り＝700kcal換算</div>
       </div>
 
       <div class="poem-card" id="poemCard">
@@ -1231,7 +1231,7 @@
 
       <div class="snapshot-wrap" id="snapshotWrap">
         <div class="snapshot-head">
-          <span>📸 最接近スナップ（超拡大）</span>
+          <span id="snapHeadLbl">📸 最接近スナップ（超拡大）</span>
           <span id="snapshotGapTag">-</span>
         </div>
         <img id="bestShotPreview" class="snapshot-img" alt="最接近瞬間の超拡大画像" />
@@ -1239,15 +1239,15 @@
 
       <div class="result-stats">
         <div class="result-stat">
-          <div class="k">最小隙間</div>
+          <div class="k" id="resMinLbl">最小隙間</div>
           <div class="v" id="finalMinGap">-</div>
         </div>
         <div class="result-stat">
-          <div class="k">到達時間</div>
+          <div class="k" id="resTimeLbl">到達時間</div>
           <div class="v" id="finalTime">-</div>
         </div>
         <div class="result-stat">
-          <div class="k">最大速度</div>
+          <div class="k" id="resRateLbl">最大速度</div>
           <div class="v" id="finalMaxRate">-</div>
         </div>
       </div>
@@ -1258,7 +1258,7 @@
       </div>
 
       <div class="ranking">
-        <div class="ranking-title"><span>🏆 ローカルランキング</span><span>核分裂回数</span></div>
+        <div class="ranking-title"><span id="resRankL">🏆 ローカルランキング</span><span id="resRankR">核分裂回数</span></div>
         <div id="gameoverRankingList"></div>
       </div>
 
@@ -1540,7 +1540,7 @@
         sctx.fillStyle = '#ffe58f';
         sctx.font = '700 20px sans-serif';
         sctx.textAlign = 'center';
-        sctx.fillText('最接近 GAP (超拡大)', mx - 45, cy - 22);
+        sctx.fillText(isEN() ? 'CLOSEST GAP (ULTRA-ZOOM)' : '最接近 GAP (超拡大)', mx - 45, cy - 22);
 
         sctx.fillStyle = '#ffd43b';
         sctx.font = '900 46px ui-monospace, Menlo, monospace';
@@ -1557,10 +1557,10 @@
         sctx.font = '800 24px sans-serif';
         sctx.textAlign = 'left';
         sctx.textBaseline = 'middle';
-        sctx.fillText('ギリギリ臨界｜最接近スナップ', 58, 54);
+        sctx.fillText(isEN() ? 'THE BRINK | CLOSEST SNAP' : 'ギリギリ臨界｜最接近スナップ', 58, 54);
 
         // Outcome pill top-right
-        const badgeText = survived ? '30秒 生還！' : '臨界・蒼色閃光';
+        const badgeText = isEN() ? (survived ? '30s SURVIVED!' : 'CRITICAL FLASH') : (survived ? '30秒 生還！' : '臨界・蒼色閃光');
         sctx.fillStyle = survived ? 'rgba(18, 76, 54, 0.92)' : 'rgba(110, 18, 28, 0.92)';
         sctx.strokeStyle = survived ? '#38d996' : '#ff5c77';
         sctx.lineWidth = 2;
@@ -1605,30 +1605,30 @@
         sctx.textBaseline = 'top';
         sctx.fillStyle = '#9bb5d4';
         sctx.font = '700 18px sans-serif';
-        sctx.fillText('総核分裂カウント', 44, H - 102);
+        sctx.fillText(isEN() ? 'FISSION COUNT' : '総核分裂カウント', 44, H - 102);
         sctx.fillStyle = '#ffd43b';
         sctx.font = '900 40px ui-monospace, Menlo, monospace';
         sctx.fillText(formatNum(finalCount), 44, H - 70);
 
         sctx.fillStyle = '#ffd89b';
         sctx.font = '700 18px sans-serif';
-        sctx.fillText('エネルギー換算 (牛丼並盛り)', 440, H - 102);
+        sctx.fillText(isEN() ? 'ENERGY (BEEF BOWLS)' : 'エネルギー換算 (牛丼並盛り)', 440, H - 102);
         sctx.fillStyle = '#ffcf5c';
         sctx.font = '900 38px ui-monospace, Menlo, monospace';
         sctx.fillText(formatGyudon(bowls), 440, H - 70);
 
         sctx.fillStyle = '#9bb5d4';
         sctx.font = '700 18px sans-serif';
-        sctx.fillText('使用工具 / 時間', 840, H - 102);
+        sctx.fillText(isEN() ? 'TOOL / TIME' : '使用工具 / 時間', 840, H - 102);
         sctx.fillStyle = isThin ? '#ff8fa8' : '#ffd98a';
         sctx.font = '900 28px sans-serif';
         const timeStr = (survived ? '30.0' : state.elapsed.toFixed(1)) + 's';
-        sctx.fillText((isThin ? '精密(極薄)' : '標準') + ' · ' + timeStr, 840, H - 64);
+        sctx.fillText((isEN() ? (isThin ? 'Ultra-Thin' : 'Standard') : (isThin ? '精密(極薄)' : '標準')) + ' · ' + timeStr, 840, H - 64);
 
         sctx.textAlign = 'right';
         sctx.fillStyle = 'rgba(200, 220, 245, 0.58)';
         sctx.font = '600 16px sans-serif';
-        sctx.fillText('ギリギリ美術館 #デーモンコア', W - 36, H - 28);
+        sctx.fillText(isEN() ? 'The Brink Gallery #DemonCore' : 'ギリギリ美術館 #デーモンコア', W - 36, H - 28);
         sctx.restore();
 
         // Update preview thumbnail inside result screen
@@ -1643,6 +1643,11 @@
       }
 
       function formatGyudon(bowls) {
+        if (isEN()) {
+          if (bowls < 1) return bowls.toFixed(2) + '× bowl';
+          if (bowls < 100) return bowls.toFixed(1) + ' bowls';
+          return Math.floor(bowls).toLocaleString('en-US') + ' bowls';
+        }
         if (bowls < 1) return bowls.toFixed(2) + ' 倍';
         if (bowls < 100) return bowls.toFixed(1) + ' 杯分';
         return Math.floor(bowls).toLocaleString('ja-JP') + ' 杯分';
@@ -1679,6 +1684,38 @@
         '30秒を生還した。君の指先は鋼より冷たい。',
         '龍は再び眠りについた。……次はもっと近づけるだろう？',
         '蒼い閃光を飼いならしたな。見事な実験だった。'
+      ];
+
+      const POETIC_SAFE_EN = [
+        'The clock ticks. Will you just admire orbiting electrons?',
+        'Satisfied at this distance? The dragon hasn’t even yawned.',
+        'Thirty seconds is short. Without nerve, it’s just a tour.'
+      ];
+      const POETIC_MID_EN = [
+        'Orbits accelerate. An azure breath begins to leak.',
+        'Your pulse echoes in the lattice. Listen closely.',
+        'Beautiful, isn’t it? The closer you get, the purer the light.'
+      ];
+      const POETIC_HOT_EN = [
+        'Red screams, blue smiles. One fingertip writes history.',
+        'Fear and curiosity always smell like cold metal.',
+        'Just tenths of a millimeter more. Dare to cross 30s?'
+      ];
+      const POETIC_PRECISION_EN = [
+        'Silence at 0.001mm. Bet with God, electrons, and your nerve.',
+        'Hold your breath. The clearest edge of the soul lives here.',
+        'Thinner than paper. Beyond it waits an electric blue dawn.'
+      ];
+      const POETIC_DEATHS_EN = [
+        'Your fingertip flinched. The steel showed no mercy.',
+        'One flash burned an azure brighter than eternity.',
+        'The dragon woke—and quietly etched your name.',
+        'One millimeter of greed turned all to blue silence.'
+      ];
+      const POETIC_SURVIVED_EN = [
+        'You survived 30 seconds. Your hand is colder than steel.',
+        'The dragon sleeps again. ...Next time, closer?',
+        'You tamed the blue flash. A brilliant experiment.'
       ];
 
       // 12 tiers of science-poetic provocative epitaphs based on closest gap
@@ -1774,6 +1811,30 @@
         downloadImgBtn.textContent = en ? 'Save Image' : '画像を保存';
         saveNameBtn.textContent = en ? 'Save' : '記録';
         playerNameInput.placeholder = en ? 'Name (for ranking)' : '名前（ランキング用）';
+        document.title = en ? 'The Brink · Demon Core 30s' : 'ギリギリ臨界｜デーモンコア30秒チャレンジ';
+        resScoreLbl.textContent = en ? 'TOTAL FISSION COUNT' : '総核分裂カウント';
+        resGyudonLbl.textContent = en ? '🍚 Energy Yield (Beef Bowl Equivalent)' : '🍚 取り出したエネルギー量（牛丼並盛り換算）';
+        resGyudonNote.textContent = en ? '* 1 count = 10¹⁵ fissions (200 MeV), 1 beef bowl = 700 kcal' : '※ 1カウント＝10¹⁵回核分裂（200MeV/回）、牛丼並盛り＝700kcal換算';
+        resMinLbl.textContent = en ? 'Closest Gap' : '最小隙間';
+        resTimeLbl.textContent = en ? 'Time' : '到達時間';
+        resRateLbl.textContent = en ? 'Peak Rate' : '最大速度';
+        resRankL.textContent = en ? '🏆 Local Ranking' : '🏆 ローカルランキング';
+        resRankR.textContent = en ? 'Fissions' : '核分裂回数';
+        snapHeadLbl.textContent = en ? '📸 Closest Moment (Ultra-Zoom)' : '📸 最接近スナップ（超拡大）';
+        burnedNotice.innerHTML = en
+          ? '☢️ Criticality burned the close-up film in a blue flash.<br>The ultra-zoom snapshot is reserved for <strong>30s survivors</strong>.'
+          : '☢️ 臨界により最接近フィルムは蒼い閃光で焼失しました。<br>超拡大スナップと画像付きシェアは<strong>30秒生還</strong>した者だけの特権です。';
+        unlockBanner.innerHTML = en
+          ? '<strong>🔓 Unlocked: Ultra-Thin Precision Screwdriver!</strong><br>Lower hand fatigue for longer control, but its razor-thin blade slips into criticality far more easily.'
+          : '<strong>🔓 新装備解放：極薄精密マイナスドライバー！</strong><br>疲れづらく制御が長持ちする代わりに、刃が薄すぎて一気に閉じやすくなります。タイトル画面で装備できます。';
+        if (state.mode === 'gameover' || state.mode === 'survived') {
+          resultDriverBadge.textContent = en
+            ? (state.driverType === 'thin' ? 'Tool: Ultra-Thin Precision' : 'Tool: Standard Screwdriver')
+            : (state.driverType === 'thin' ? '使用工具：精密ドライバー（極薄）' : '使用工具：標準ドライバー');
+          shareBtn.textContent = state.lastOutcomeSurvived
+            ? (en ? 'Share w/ Image' : '画像付きシェア')
+            : (en ? 'Share Result' : '結果をシェア');
+        }
         if (state.mode === 'title') {
           poeticLine.textContent = en ? 'Dance between quanta and steel for 30 seconds.' : '30秒間、量子と鉄の狭間で踊れ。';
           controlHint.textContent = en ? 'Drag vertically or use the slider to adjust the screwdriver' : '上下ドラッグ / スライダーでマイナスドライバーを調整';
@@ -1872,6 +1933,15 @@
       const lblSliderL = document.getElementById('lblSliderL');
       const lblSliderM = document.getElementById('lblSliderM');
       const lblSliderR = document.getElementById('lblSliderR');
+      const resScoreLbl = document.getElementById('resScoreLbl');
+      const resGyudonLbl = document.getElementById('resGyudonLbl');
+      const resGyudonNote = document.getElementById('resGyudonNote');
+      const resMinLbl = document.getElementById('resMinLbl');
+      const resTimeLbl = document.getElementById('resTimeLbl');
+      const resRateLbl = document.getElementById('resRateLbl');
+      const resRankL = document.getElementById('resRankL');
+      const resRankR = document.getElementById('resRankR');
+      const snapHeadLbl = document.getElementById('snapHeadLbl');
       const toastEl = document.getElementById('toast');
 
       // Procedural brushed metal texture pattern
@@ -2303,7 +2373,7 @@
       function renderRanking(container, highlightId) {
         const scores = loadScores();
         if (!scores.length) {
-          container.innerHTML = '<div style="font-size:11px;color:#7f93a8;text-align:center;padding:4px 0;">まだ記録がありません</div>';
+          container.innerHTML = `<div style="font-size:11px;color:#7f93a8;text-align:center;padding:4px 0;">${isEN() ? 'No records yet' : 'まだ記録がありません'}</div>`;
           return;
         }
         container.innerHTML = scores.map((item, idx) => {
@@ -2315,11 +2385,11 @@
           const gapVal = Number(item.minGap);
           const gapStr = gapVal < 1 ? gapVal.toFixed(3) : gapVal.toFixed(2);
           const tag = item.survived
-            ? '<span class="rank-tag ok">生還</span>'
-            : '<span class="rank-tag ng">臨界</span>';
+            ? `<span class="rank-tag ok">${isEN() ? 'LIVE' : '生還'}</span>`
+            : `<span class="rank-tag ng">${isEN() ? 'CRIT' : '臨界'}</span>`;
           const drvTag = item.driver === 'thin'
-            ? '<span class="rank-tag drv-thin">精密</span>'
-            : '<span class="rank-tag drv-std">標準</span>';
+            ? `<span class="rank-tag drv-thin">${isEN() ? 'THIN' : '精密'}</span>`
+            : `<span class="rank-tag drv-std">${isEN() ? 'STD' : '標準'}</span>`;
           return `
             <div class="rank-item ${isCurrent ? 'current' : ''}">
               <div class="rank-left">
@@ -2459,13 +2529,13 @@
           alertLamp.className = 'beacon-housing';
           spawnVictoryBurst(cx, cy);
           AudioEngine.victoryChime();
-          statusBadge.textContent = 'COMPLETE · 30秒生還';
+          statusBadge.textContent = isEN() ? 'COMPLETE · SURVIVED 30s' : 'COMPLETE · 30秒生還';
           statusBadge.className = 'status-badge warn';
-          poeticLine.textContent = '龍は再び眠りについた。見事な30秒だったな。';
+          poeticLine.textContent = isEN() ? 'The dragon sleeps again. A fine 30 seconds.' : '龍は再び眠りについた。見事な30秒だったな。';
           resultModal.className = 'modal result-survived';
           resultEyebrow.textContent = 'TIME UP · SURVIVED 30.0s';
           resultEyebrow.style.color = '#6ef2b8';
-          resultHeading.textContent = '30秒、生還完了。';
+          resultHeading.textContent = isEN() ? 'Survived 30 Seconds.' : '30秒、生還完了。';
         } else {
           state.actualGap = 0;
           state.targetGap = 0;
@@ -2483,11 +2553,11 @@
           }
           statusBadge.textContent = 'CRITICAL · BLUE FLASH';
           statusBadge.className = 'status-badge danger';
-          poeticLine.textContent = '静寂に戻ったな。次の挑戦者は、もう少し勇敢だろうか。';
+          poeticLine.textContent = isEN() ? 'Silence returns. Will the next challenger be braver?' : '静寂に戻ったな。次の挑戦者は、もう少し勇敢だろうか。';
           resultModal.className = 'modal result-critical';
           resultEyebrow.textContent = 'CHERENKOV FLASH · GAME OVER';
           resultEyebrow.style.color = '#ffd43b';
-          resultHeading.textContent = '蒼く、美しく、終わった。';
+          resultHeading.textContent = isEN() ? 'Azure, Brief, and Over.' : '蒼く、美しく、終わった。';
         }
 
         const prevScores = loadScores();
@@ -2522,22 +2592,22 @@
           snapshotWrap.style.display = 'block';
           burnedNotice.classList.remove('show');
           downloadImgBtn.style.display = 'inline-block';
-          shareBtn.textContent = '画像付きシェア';
+          shareBtn.textContent = isEN() ? 'Share w/ Image' : '画像付きシェア';
           renderBestShotCard(true, finalCount, bowls);
         } else {
           snapshotWrap.style.display = 'none';
           burnedNotice.classList.add('show');
           downloadImgBtn.style.display = 'none';
-          shareBtn.textContent = '結果をシェア';
+          shareBtn.textContent = isEN() ? 'Share Result' : '結果をシェア';
         }
         playerNameInput.value = defaultName;
         newRecordBadge.style.display = isNewRecord ? 'inline-block' : 'none';
         unlockBanner.classList.toggle('show', justUnlocked);
         updateDriverUI();
-        deathReason.textContent = reasonText || (survived ? pickLine(POETIC_SURVIVED) : pickLine(POETIC_DEATHS));
+        deathReason.textContent = reasonText || (survived ? pickLine(isEN() ? POETIC_SURVIVED_EN : POETIC_SURVIVED) : pickLine(isEN() ? POETIC_DEATHS_EN : POETIC_DEATHS));
         finalScore.textContent = formatNum(finalCount);
         const usedThin = state.driverType === 'thin';
-        resultDriverBadge.textContent = usedThin ? '使用工具：精密ドライバー（極薄）' : '使用工具：標準ドライバー';
+        resultDriverBadge.textContent = isEN() ? (usedThin ? 'Tool: Ultra-Thin Precision' : 'Tool: Standard Screwdriver') : (usedThin ? '使用工具：精密ドライバー（極薄）' : '使用工具：標準ドライバー');
         resultDriverBadge.className = 'driver-used-badge ' + (usedThin ? 'thin' : 'std');
         gyudonValue.textContent = formatGyudon(bowls);
         finalMinGap.textContent = formatGap(state.minGap);
@@ -2781,15 +2851,15 @@
         if (zone !== state.poeticZone || state.poeticChangeTimer > 6.0) {
           state.poeticZone = zone;
           state.poeticChangeTimer = 0;
-          if (zone === 'precision') state.poeticText = pickLine(POETIC_PRECISION);
-          else if (zone === 'hot') state.poeticText = pickLine(POETIC_HOT);
-          else if (zone === 'mid') state.poeticText = pickLine(POETIC_MID);
-          else state.poeticText = pickLine(POETIC_SAFE);
+          if (zone === 'precision') state.poeticText = pickLine(isEN() ? POETIC_PRECISION_EN : POETIC_PRECISION);
+          else if (zone === 'hot') state.poeticText = pickLine(isEN() ? POETIC_HOT_EN : POETIC_HOT);
+          else if (zone === 'mid') state.poeticText = pickLine(isEN() ? POETIC_MID_EN : POETIC_MID);
+          else state.poeticText = pickLine(isEN() ? POETIC_SAFE_EN : POETIC_SAFE);
         }
         if (state.slipWarningTimer > 0) {
-          poeticLine.textContent = '指先が震えたな。鉄は待ってくれないぞ。';
+          poeticLine.textContent = isEN() ? 'Your hand twitched. Iron never waits.' : '指先が震えたな。鉄は待ってくれないぞ。';
         } else if (state.fatigue >= 0.78) {
-          poeticLine.textContent = '腕が鉛のように重い。まだ握り続けられるか？';
+          poeticLine.textContent = isEN() ? 'Your arm feels like lead. Can you still hold?' : '腕が鉛のように重い。まだ握り続けられるか？';
         } else {
           poeticLine.textContent = state.poeticText;
         }
@@ -2819,12 +2889,12 @@
 
         if (inPrecisionZone) {
           zoomBadge.classList.add('visible');
-          zoomBadge.textContent = `ZOOM ${state.zoom.toFixed(1)}× · 0.001mm精密`;
-          controlHint.textContent = '精密ズーム中｜指先の震えに抗い 0.001mm を保て';
+          zoomBadge.textContent = `ZOOM ${state.zoom.toFixed(1)}× · ${isEN() ? '0.001mm' : '0.001mm精密'}`;
+          controlHint.textContent = isEN() ? 'Precision zoom | Fight the tremor to hold 0.001mm' : '精密ズーム中｜指先の震えに抗い 0.001mm を保て';
         } else {
           zoomBadge.classList.remove('visible');
           if (state.mode === 'playing') {
-            controlHint.textContent = '残り30秒の勝負｜1.00mm未満で自動拡大';
+            controlHint.textContent = isEN() ? '30s gamble | Auto-zoom below 1.00mm' : '残り30秒の勝負｜1.00mm未満で自動拡大';
           }
         }
 
@@ -2840,16 +2910,16 @@
 
         if (state.mode === 'playing') {
           if (state.slipWarningTimer > 0) {
-            statusBadge.textContent = '⚠ 手の震え / スリップ発生';
+            statusBadge.textContent = isEN() ? '⚠ TREMOR / SLIP' : '⚠ 手の震え / スリップ発生';
             statusBadge.className = 'status-badge danger';
           } else if (gap < ZOOM_THRESHOLD) {
-            statusBadge.textContent = '0.001mm 精密臨界領域';
+            statusBadge.textContent = isEN() ? '0.001mm PRECISION ZONE' : '0.001mm 精密臨界領域';
             statusBadge.className = 'status-badge danger';
           } else if (gap < 3.5) {
-            statusBadge.textContent = 'CAUTION · 蒼い光が漏れ出す';
+            statusBadge.textContent = isEN() ? 'CAUTION · AZURE LEAK' : 'CAUTION · 蒼い光が漏れ出す';
             statusBadge.className = 'status-badge warn';
           } else {
-            statusBadge.textContent = 'QUANTUM · 眠れる龍';
+            statusBadge.textContent = isEN() ? 'QUANTUM · SLEEPING DRAGON' : 'QUANTUM · 眠れる龍';
             statusBadge.className = 'status-badge';
           }
         } else if (state.mode === 'title') {
@@ -2917,7 +2987,7 @@
         state.elapsed += dt;
         state.remaining = Math.max(0, GAME_DURATION - state.elapsed);
         if (state.remaining <= 0) {
-          finishGame(true, pickLine(POETIC_SURVIVED));
+          finishGame(true, pickLine(isEN() ? POETIC_SURVIVED_EN : POETIC_SURVIVED));
           return;
         }
 
@@ -3021,7 +3091,7 @@
         }
 
         if (state.actualGap <= 0.002 || state.targetGap <= 0.0) {
-          finishGame(false, pickLine(POETIC_DEATHS));
+          finishGame(false, pickLine(isEN() ? POETIC_DEATHS_EN : POETIC_DEATHS));
           return;
         }
 
