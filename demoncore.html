@@ -1619,10 +1619,11 @@
 
         sctx.fillStyle = '#9bb5d4';
         sctx.font = '700 18px sans-serif';
-        sctx.fillText('使用工具', 910, H - 102);
+        sctx.fillText('使用工具 / 時間', 840, H - 102);
         sctx.fillStyle = isThin ? '#ff8fa8' : '#ffd98a';
-        sctx.font = '900 30px sans-serif';
-        sctx.fillText(isThin ? '精密(極薄)' : '標準', 910, H - 64);
+        sctx.font = '900 28px sans-serif';
+        const timeStr = (survived ? '30.0' : state.elapsed.toFixed(1)) + 's';
+        sctx.fillText((isThin ? '精密(極薄)' : '標準') + ' · ' + timeStr, 840, H - 64);
 
         sctx.textAlign = 'right';
         sctx.fillStyle = 'rgba(200, 220, 245, 0.58)';
@@ -2579,10 +2580,16 @@
 
       function shareResult() {
         const bowls = formatGyudon(calcGyudonBowls(state.fissions));
-        const outcome = state.lastOutcomeSurvived ? '【30秒生還！】' : '【臨界・蒼色閃光】';
-        const drv = state.driverType === 'thin' ? '精密（極薄）ドライバー' : '標準ドライバー';
-        const poemTier = getGapPoemTier(state.minGap);
-        const text = `【ギリギリ臨界｜デーモンコア】${outcome}\n称号: ${poemTier.rank}\n「${poemTier.poem}」\n使用工具: ${drv}\n核分裂カウント: ${formatNum(state.fissions)}回\nエネルギー換算: 牛丼並盛り ${bowls}\n最接近隙間: ${formatGap(state.minGap)} / 到達: ${(state.lastOutcomeSurvived ? '30.0' : state.elapsed.toFixed(1))}秒\n#ギリギリ美術館 #デーモンコア`;
+        const pageUrl = (location.protocol === 'http:' || location.protocol === 'https:')
+          ? location.href.split('?')[0].split('#')[0]
+          : '';
+        const text = isEN()
+          ? (state.lastOutcomeSurvived
+              ? `Survived 30s! Closest: ${formatGap(state.minGap)} (${formatNum(state.fissions)} fissions)\n#DemonCore ${pageUrl}`
+              : `Blue flash at ${formatGap(state.minGap)}! (${formatNum(state.fissions)} fissions)\n#DemonCore ${pageUrl}`)
+          : (state.lastOutcomeSurvived
+              ? `ギリギリ臨界 30秒生還！\n最接近 ${formatGap(state.minGap)} / ${formatNum(state.fissions)}回\n#ギリギリ美術館 #デーモンコア\n${pageUrl}`
+              : `ギリギリ臨界で蒼く光った…！\n最接近 ${formatGap(state.minGap)} / ${formatNum(state.fissions)}回\n#ギリギリ美術館 #デーモンコア\n${pageUrl}`);
 
         // Only attach ultra-zoomed image when survived 30s!
         if (!state.lastOutcomeSurvived) {
