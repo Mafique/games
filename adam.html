@@ -32,19 +32,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff}
 <main>
 <h1>ギリギリアダム</h1>
 <p id="lead"></p>
-<p>長押しで神が近づき、指を離すと止まります。<br>指先が触れたら0点。神はときどき、衝動に駆られます。</p>
+<p>長押しで神が近づく。触れたら0点。</p>
 <canvas id="c" width="1200" height="1000" aria-label="アダムの創造"></canvas>
 <button id="go">長押しで神を近づける</button>
 <div id="result" hidden aria-live="polite">
 <div id="score"></div><p id="msg"></p>
 <a class="btn" id="share" target="_blank" rel="noopener">Xに投稿して挑戦状を送る</a>
+<button class="sec" id="again">もう一度</button>
 <p id="hint" hidden></p>
 <div id="entry">
 <input id="name" maxlength="12" placeholder="名前（12文字まで・公開されます）" aria-label="ランキングに載せる名前" autocomplete="nickname">
 <button id="send">みんなの順位に登録</button>
 </div>
 <p id="sent" role="status"></p>
-<button class="sec" id="again">もう一度</button>
 </div>
 <table id="world" hidden><caption>みんなのベスト10</caption><tbody id="wrows"></tbody></table>
 <table id="rank" hidden><caption>この端末のベスト10</caption><tbody id="rows"></tbody></table>
@@ -115,6 +115,7 @@ function draw(){
   if(flash>0){g.fillStyle=`rgba(255,252,240,${flash})`;g.fillRect(0,0,VW,VH)}
  }
 if(near)overflow((AT[0]+d/2-m.x)*m.s,(820.5-m.y)*m.s);
+ if(state==="ready")badge(600,720,"ここを長押しで神を近づける",48);
  // the untouched original appears on top once the fingers are close
  if(state!=="ready"&&!near&&d<55&&real.complete){
   g.save();g.globalAlpha=clamp((55-d)/20,0,1);
@@ -219,9 +220,13 @@ addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release()});
 addEventListener("blur",release);
 $("again").onclick=reset;
 reset();showBest();world();requestAnimationFrame(step);
-// after a restart, bring the picture and the start button back into view
-$("again").addEventListener("click",()=>{
- const bottom=$("go").getBoundingClientRect().bottom+scrollY+12;
- scrollTo({top:Math.max(0,bottom-innerHeight),behavior:"smooth"});
-});
+// after a restart, put the picture at the top of the screen
+$("again").addEventListener("click",()=>scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-8),behavior:"smooth"}));
+// a sign in the middle of the picture, gone as soon as the game starts
+function badge(x,y,text,size){
+ g.save();g.font=`bold ${size}px "Hiragino Mincho ProN","Yu Mincho",serif`;g.textAlign="center";g.textBaseline="middle";
+ const w=g.measureText(text).width+size*1.6,h=size*2.3,k=1+.025*Math.sin(performance.now()/260);
+ g.translate(x,y);g.scale(k,k);g.beginPath();g.roundRect(-w/2,-h/2,w,h,h/2);g.fillStyle="rgba(217,178,76,.94)";g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=24;g.fill();g.shadowBlur=0;
+ g.lineWidth=4;g.strokeStyle="#fff4cf";g.stroke();g.fillStyle="#221a06";g.fillText(text,0,2);g.restore();
+}
 </script>

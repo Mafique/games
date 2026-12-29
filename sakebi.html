@@ -33,19 +33,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff}
 <main>
 <h1>ギリギリ叫び</h1>
 <p id="lead"></p>
-<p>空が<b>原画の色</b>になったら長押しで耳をふさぐ。<br>ほかの色では指を離す。何秒耐えられますか。</p>
+<p><b>原画の色</b>なら長押しで耳をふさぐ。手を下ろした時間が記録。ふさぎ続けると限界。</p>
 <canvas id="c" width="720" height="918" aria-label="叫び"></canvas>
 <button id="go">はじめる</button>
 <div id="result" hidden aria-live="polite">
 <div id="score"></div><p id="msg"></p>
 <a class="btn" id="share" target="_blank" rel="noopener">Xに投稿して挑戦状を送る</a>
+<button class="sec" id="again">もう一度、あの橋へ</button>
 <p id="hint" hidden></p>
 <div id="entry">
 <input id="name" maxlength="12" placeholder="名前（12文字まで・公開されます）" aria-label="ランキングに載せる名前" autocomplete="nickname">
 <button id="send">みんなの順位に登録</button>
 </div>
 <p id="sent" role="status"></p>
-<button class="sec" id="again">もう一度、あの橋へ</button>
 </div>
 <table id="world" hidden><caption>みんなのベスト10</caption><tbody id="wrows"></tbody></table>
 <table id="rank" hidden><caption>この端末のベスト10</caption><tbody id="rows"></tbody></table>
@@ -62,7 +62,7 @@ const LEADS=["その耳は、どこまで正直ですか。","色に騙される
 const PLAY=["その色、本当に本物ですか","瞬きは、命取り","空があなたをからかっている","まだ平気な顔ですね","指が、先走っていませんか","静けさほど、疑わしい","世界は、急に思い出す","耳を澄ますな、目を澄ませ","叫びは、すぐ後ろにいる","油断は、夕焼けの色をしている"];
 const LATE=["ここから先は、凡人お断り","あなたの正気、まだ残高がありますか","ムンクも少し驚いている","息をするのも忘れて","その集中、どこまで本物"];
 const MISS=["空が叫んだとき、あなたは耳を開いていた","本物の色は、遅れた者を待たない","夕焼けは、聞こえてしまった"];
-const EARLY=["偽りの空に、耳を閉ざした","怯えすぎた指が、真実を見失う","幻の叫びに、先に屈した"];
+const HELD=["沈黙に、閉じこもりすぎた","ふさいだ耳の内側で、叫びが育った","安全な場所など、橋の上にはない"];
 let variants=[],state="ready",held=false,time,orig_,cur,prev,mix,since,left,flips,lastHit,pop,line_,lineAt,why,shake,last,t=0;
 let top10=ranks(),mine=null,shot=null,shotText="",timer=0;
 // pre-paint the colour variations (hue rotation) once
@@ -75,8 +75,9 @@ function prepare(){
   for(let i=0;i<p.length;i+=4){const r=p[i],gr=p[i+1],b=p[i+2];p[i]=m[0]*r+m[1]*gr+m[2]*b;p[i+1]=m[3]*r+m[4]*gr+m[5]*b;p[i+2]=m[6]*r+m[7]*gr+m[8]*b}
   y.putImageData(d,0,0);return o});
 }
-const level=()=>Math.min(1,time/45),grace=()=>.75-.37*level();
-function reset(){clearTimeout(timer);shot=null;state="ready";held=false;time=0;orig_=true;cur=0;prev=0;mix=1;pop=0;why="";shake=0;
+const level=()=>Math.min(1,clock/50),grace=()=>.9-.35*level();
+let clock=0,breath=1;
+function reset(){clock=0;breath=1;clearTimeout(timer);shot=null;state="ready";held=false;time=0;orig_=true;cur=0;prev=0;mix=1;pop=0;why="";shake=0;
  $("lead").textContent=pick(LEADS);$("result").hidden=true;$("go").hidden=false;$("go").textContent="はじめる";$("go").classList.remove("held")}
 function segment(){const L=level();return grace()+(orig_?.25+Math.random()*1.3:.3+Math.random()*1.6)*(1-.5*L)}
 function change(){
@@ -88,7 +89,7 @@ function change(){
 }
 function start(){
  if(state!=="ready"||!variants.length)return;
- state="play";time=0;flips=0;orig_=false;prev=0;cur=1+(Math.random()*5|0);mix=0;since=-.8;left=1.4+Math.random();lastHit=true;line_=pick(PLAY);lineAt=2.5;
+ state="play";time=0;clock=0;breath=1;flips=0;orig_=false;prev=0;cur=1+(Math.random()*5|0);mix=0;since=-.8;left=1.4+Math.random();lastHit=true;line_=pick(PLAY);lineAt=2.5;
  $("go").textContent="長押しで耳をふさぐ";
 }
 function press(){if(state==="ready")start();if(state==="play"){held=true;$("go").classList.add("held")}}
@@ -96,11 +97,12 @@ function release(){held=false;$("go").classList.remove("held")}
 function step(now){
  const dt=Math.min((now-(last||now))/1000,.05);last=now;t+=dt;
  if(state==="play"){
-  time+=dt;since+=dt;left-=dt;mix=Math.min(1,mix+dt/(.32-.2*level()));
+  clock+=dt;if(!held)time+=dt;since+=dt;
+  breath=held?breath-dt/4:Math.min(1,breath+dt/2.5);left-=dt;mix=Math.min(1,mix+dt/(.32-.2*level()));
   if(left<=0)change();
   // praise a reaction that only just made it
-  if(!lastHit&&held===orig_){lastHit=true;if(since>grace()-.12&&since<=grace())pop=1}
-  if(since>grace()&&held!==orig_)fail();
+  if(!lastHit&&orig_&&held){lastHit=true;if(since>grace()-.12&&since<=grace())pop=1}
+  if(since>grace()&&orig_&&!held)fail("miss");else if(breath<=0)fail("hold");
   lineAt-=dt;if(lineAt<=0){lineAt=2.6;line_=pick(time>25?LATE:PLAY)}
  }
  pop=Math.max(0,pop-dt*1.4);shake=Math.max(0,shake-dt);
@@ -131,16 +133,18 @@ function draw(){
  const im=held?upImg:downImg;g.drawImage(im,BOX[0]*K,BOX[1]*K,BOX[2]*K,BOX[3]*K);
  omen();
  if(state==="play"){
-  g.fillStyle="rgba(16,10,6,.55)";g.fillRect(0,0,W,84);say(time.toFixed(2)+" 秒",60,52,"#fff2c8");
+  g.fillStyle="rgba(16,10,6,.55)";g.fillRect(0,0,W,84);say(time.toFixed(2)+" 秒",60,52,held?"#9a8f74":"#fff2c8");
+  g.fillStyle="rgba(16,10,6,.7)";g.fillRect(120,92,480,22);g.fillStyle=breath>.35?"#d9b24c":"#e0442a";g.fillRect(124,96,472*Math.max(0,breath),14);
+  say(held?"時は止まっている":"耳をふさげる残り",144,24,"#f6e7bd");
   say(line_,H-30,32,"#f6e7bd");
   if(pop>0){g.globalAlpha=Math.min(1,pop*2);say("ギリセーフ！",180-(1-pop)*40,62,"#ffe27a");g.globalAlpha=1}
- }else say("これが原画の色",H-30,34,"#fff2c8");
+ }else{say("これが原画の色",H-30,34,"#fff2c8");badge(W/2,380,"ここをタップではじめる",38)}
 }
 function ranks(){try{return JSON.parse(localStorage.getItem("screamTop"))||[]}catch(e){return []}}
-function fail(){
- state="done";why=orig_?"miss":"early";release();shake=.8;
+function fail(reason){
+ state="done";why=reason;release();shake=.8;
  const s=(Math.floor(time*100)/100).toFixed(2),n=+s;
- const title=pick(why==="miss"?MISS:EARLY);
+ const title=pick(why==="miss"?MISS:HELD);
  const rankWord=n>=60?"橋の賢者":n>=30?"正気の番人":n>=15?"夕焼けの目利き":n>=7?"見習いの耳":"叫びの新人";
  $("score").textContent=s+"秒";$("msg").textContent=`${title}（${rankWord}）`;$("msg").dataset.t=title;
  mine={s:n,f:Math.min(200,flips)};top10=top10.concat(mine).sort((a,b)=>b.s-a.s).slice(0,10);
@@ -212,9 +216,13 @@ addEventListener("blur",release);
 $("again").onclick=reset;
 reset();showBest();world();
 Promise.all([bgImg,upImg,downImg,orig].map(i=>i.decode())).then(()=>{prepare();requestAnimationFrame(step)});
-// after a restart, bring the picture and the start button back into view
-$("again").addEventListener("click",()=>{
- const bottom=$("go").getBoundingClientRect().bottom+scrollY+12;
- scrollTo({top:Math.max(0,bottom-innerHeight),behavior:"smooth"});
-});
+// after a restart, put the picture at the top of the screen
+$("again").addEventListener("click",()=>scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-8),behavior:"smooth"}));
+// a sign in the middle of the picture, gone as soon as the game starts
+function badge(x,y,text,size){
+ g.save();g.font=`bold ${size}px "Hiragino Mincho ProN","Yu Mincho",serif`;g.textAlign="center";g.textBaseline="middle";
+ const w=g.measureText(text).width+size*1.6,h=size*2.3,k=1+.025*Math.sin(performance.now()/260);
+ g.translate(x,y);g.scale(k,k);g.beginPath();g.roundRect(-w/2,-h/2,w,h,h/2);g.fillStyle="rgba(217,178,76,.94)";g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=24;g.fill();g.shadowBlur=0;
+ g.lineWidth=4;g.strokeStyle="#fff4cf";g.stroke();g.fillStyle="#221a06";g.fillText(text,0,2);g.restore();
+}
 </script>
