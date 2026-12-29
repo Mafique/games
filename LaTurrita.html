@@ -975,6 +975,21 @@
     </div>
   </div>
 
+  <!-- Finish Confirmation Modal -->
+  <div class="overlay" id="finishConfirmOverlay">
+    <div class="modal-card" style="max-width:320px;padding:20px 18px 16px;">
+      <div class="crest-line">Confirmazione · 落成の確認</div>
+      <h3 class="modal-title" style="font-size:20px;margin-bottom:8px;">完成していいですか？</h3>
+      <p style="font-size:12.5px;color:#4a3524;line-height:1.65;margin:0 0 16px;">
+        現在の街並みで銅版画を刻み、<br>築塔を終えます。
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="secondary-btn" id="finishNoBtn" type="button" style="margin:0;padding:10px;font-weight:700;">いいえ</button>
+        <button class="primary-btn" id="finishYesBtn" type="button" style="padding:10px;font-size:14px;">はい</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Title Overlay -->
   <div class="overlay show" id="titleOverlay">
     <div class="modal-card">
@@ -1011,8 +1026,13 @@
       <div class="crest-line" id="goSubtitle">Rovina delle Torri · 中世銅版画</div>
       <h2 class="modal-title" id="goTitle">塔は砕け散った</h2>
 
+      <div style="display:flex;justify-content:center;gap:6px;margin:4px 0 4px;">
+        <button class="secondary-btn" id="styleMonoBtn" type="button" style="margin:0;width:auto;padding:4px 12px;font-size:11px;font-weight:700;">白黒銅版画</button>
+        <button class="secondary-btn" id="styleColorBtn" type="button" style="margin:0;width:auto;padding:4px 12px;font-size:11px;font-weight:700;">水彩イラスト風</button>
+      </div>
+
       <div class="etch-frame">
-        <img id="etchPreview" alt="崩落したボローニャの白黒中世風景" src="">
+        <img id="etchPreview" alt="ボローニャの斜塔の風景版画" src="">
       </div>
 
       <p class="poem-quote" id="goPoem"></p>
@@ -1042,7 +1062,8 @@
           Xに投稿
         </button>
       </div>
-      <div class="share-note">※画像を保存してXの投稿画面で添付してください（iOSは銅版画を長押しでも保存できます）。</div>
+      <button class="secondary-btn" id="copyPromptBtn" type="button" style="margin:0 0 7px;padding:7px 12px;font-size:11.5px;font-weight:700;">AIイラスト化プロンプトをコピー</button>
+      <div class="share-note" id="shareNoteEl">※画像を保存してXの投稿画面で添付してください（iOSは長押しでも保存できます）。</div>
 
       <button class="primary-btn" id="retryBtn" type="button">再び築く</button>
       <button class="secondary-btn" id="inspectBtn" type="button">崩落した地図を眺める</button>
@@ -1068,6 +1089,13 @@
   const specGuildNote = document.getElementById('specGuildNote');
   const specCloseBtn = document.getElementById('specCloseBtn');
   const finishBtn = document.getElementById('finishBtn');
+  const finishConfirmOverlay = document.getElementById('finishConfirmOverlay');
+  const finishYesBtn = document.getElementById('finishYesBtn');
+  const finishNoBtn = document.getElementById('finishNoBtn');
+  const styleMonoBtn = document.getElementById('styleMonoBtn');
+  const styleColorBtn = document.getElementById('styleColorBtn');
+  const copyPromptBtn = document.getElementById('copyPromptBtn');
+  const shareNoteEl = document.getElementById('shareNoteEl');
   const demolishBtn = document.getElementById('demolishBtn');
   const demolishCountEl = document.getElementById('demolishCount');
   const helpBtn = document.getElementById('helpBtn');
@@ -1575,6 +1603,40 @@
   let lastFrame = 0;
   let lastPoemText = '';
   let lastEtchDataURL = '';
+  let lastMonoURL = '';
+  let lastColorURL = '';
+  let lastResultStats = { builtCount: 0, tallest: 0 };
+  let activeArtStyle = 'mono';
+  let brickPattern = null;
+
+  function buildBrickPattern() {
+    const pc = document.createElement('canvas');
+    pc.width = 24;
+    pc.height = 16;
+    const g = pc.getContext('2d');
+    g.clearRect(0, 0, 24, 16);
+    // Subtle dark mortar lines & slight brick tone variation
+    g.strokeStyle = 'rgba(38, 18, 10, 0.28)';
+    g.lineWidth = 0.85;
+    for (let row = 0; row < 4; row++) {
+      const y = row * 4;
+      g.beginPath();
+      g.moveTo(0, y);
+      g.lineTo(24, y);
+      g.stroke();
+      const offset = (row % 2) * 6;
+      for (let x = offset; x < 24; x += 12) {
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x, y + 4);
+        g.stroke();
+      }
+      // Subtle weathered brick highlight/shadow specks
+      g.fillStyle = row % 2 === 0 ? 'rgba(255, 232, 204, 0.08)' : 'rgba(28, 12, 6, 0.09)';
+      g.fillRect((offset + 1) % 24, y + 0.8, 9, 2.4);
+    }
+    brickPattern = ctx.createPattern(pc, 'repeat');
+  }
 
   // Camera state
   let camYaw = 0;        // current radians
@@ -2561,6 +2623,13 @@
       c.closePath();
       c.fillStyle = sideColor;
       c.fill();
+      if (!ghost && brickPattern && !t.isGolden && !t.isSilver) {
+        c.save();
+        c.globalAlpha = t.abandoned ? 0.85 : 0.65;
+        c.fillStyle = brickPattern;
+        c.fill();
+        c.restore();
+      }
 
       // Front face
       c.beginPath();
@@ -2571,6 +2640,13 @@
       c.closePath();
       c.fillStyle = frontColor;
       c.fill();
+      if (!ghost && brickPattern && !t.isGolden && !t.isSilver) {
+        c.save();
+        c.globalAlpha = t.abandoned ? 0.9 : 0.68;
+        c.fillStyle = brickPattern;
+        c.fill();
+        c.restore();
+      }
 
       // Subtle horizontal masonry ring
       if (!ghost && i > 0) {
@@ -3104,21 +3180,27 @@
         d[i+2] = Math.max(0, Math.min(255, cLum + grain - 6));
       }
     } else {
-      // Hand-tinted full-color Bologna terracotta, ochre gold & twilight parchment wash!
+      // Hand-tinted watercolor Bologna illustration: golden dusk left -> indigo twilight right!
       for (let i = 0; i < d.length; i += 4) {
-        const py = Math.floor((i / 4) / W);
-        const grain = (Math.random() - 0.5) * 26;
+        const pIdx = i / 4;
+        const px = pIdx % W;
+        const py = Math.floor(pIdx / W);
+        const fx = px / W;
+        const grain = (Math.random() - 0.5) * 22;
         const lum = (d[i] * 0.3 + d[i+1] * 0.59 + d[i+2] * 0.11) / 255;
-        if (py < H * 0.42 && lum > 0.68) {
-          // Warm Italian golden-azure sky wash
-          d[i]   = Math.min(255, Math.max(0, lum * 238 + grain + 14));
-          d[i+1] = Math.min(255, Math.max(0, lum * 224 + grain + 4));
-          d[i+2] = Math.min(255, Math.max(0, lum * 204 + grain - 10));
+        if (py < H * 0.56 && lum > 0.62) {
+          // Golden-rose sunrise/sunset fading into dusty indigo twilight
+          const rSky = (248 * (1 - fx) + 86 * fx) * (0.55 + lum * 0.45);
+          const gSky = (212 * (1 - fx) + 104 * fx) * (0.55 + lum * 0.45);
+          const bSky = (158 * (1 - fx) + 148 * fx) * (0.55 + lum * 0.45);
+          d[i]   = Math.min(255, Math.max(0, rSky + grain));
+          d[i+1] = Math.min(255, Math.max(0, gSky + grain));
+          d[i+2] = Math.min(255, Math.max(0, bSky + grain));
         } else {
-          // Rich terracotta / burnt sienna / antique gold tint
-          d[i]   = Math.min(255, Math.max(0, lum * 218 + 32 + grain));
-          d[i+1] = Math.min(255, Math.max(0, lum * 158 + 14 + grain * 0.8));
-          d[i+2] = Math.min(255, Math.max(0, lum * 112 + grain * 0.7));
+          // Rich Bologna terracotta, burnt sienna & olive ochre watercolor
+          d[i]   = Math.min(255, Math.max(0, lum * 224 + 34 + grain));
+          d[i+1] = Math.min(255, Math.max(0, lum * 150 + 18 + grain * 0.8));
+          d[i+2] = Math.min(255, Math.max(0, lum * 108 + 6 + grain * 0.7));
         }
       }
     }
@@ -3873,8 +3955,11 @@
     }
     goPoem.textContent = lastPoemText;
 
-    lastEtchDataURL = generateMonochromePanorama(builtCount, tallest, lastPoemText, useFullColor);
-    etchPreview.src = lastEtchDataURL;
+    lastResultStats = { builtCount, tallest };
+    lastMonoURL = generateMonochromePanorama(builtCount, tallest, lastPoemText, false);
+    lastColorURL = generateMonochromePanorama(builtCount, tallest, lastPoemText, true);
+    activeArtStyle = useFullColor ? 'color' : 'mono';
+    updateArtStyleView();
 
     gameOverOverlay.classList.add('show');
     updateHUD();
@@ -4553,8 +4638,71 @@
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
+  function updateArtStyleView() {
+    lastEtchDataURL = activeArtStyle === 'color' ? lastColorURL : lastMonoURL;
+    etchPreview.src = lastEtchDataURL;
+    styleMonoBtn.style.background = activeArtStyle === 'mono' ? '#242220' : 'rgba(255,255,255,0.55)';
+    styleMonoBtn.style.color = activeArtStyle === 'mono' ? '#f6f2e8' : '#242220';
+    styleColorBtn.style.background = activeArtStyle === 'color' ? '#9e3e24' : 'rgba(255,255,255,0.55)';
+    styleColorBtn.style.color = activeArtStyle === 'color' ? '#fff6e0' : '#242220';
+  }
+
+  styleMonoBtn.addEventListener('click', () => { activeArtStyle = 'mono'; updateArtStyleView(); });
+  styleColorBtn.addEventListener('click', () => { activeArtStyle = 'color'; updateArtStyleView(); });
+
+  function buildAIPrompt() {
+    const c = lastResultStats.builtCount || towers.length;
+    const tall = lastResultStats.tallest || Math.max(...towers.map(t => t.height));
+    const hasGold = towers.some(t => t.isGolden);
+    const hasSilver = towers.some(t => t.isSilver);
+    const ruins = towers.filter(t => t.abandoned).length;
+    const extras = [];
+    if (hasGold) extras.push('one gleaming perfectly vertical golden tower');
+    if (hasSilver) extras.push('one ultra-slender vertical silver needle spire');
+    if (ruins > 0) extras.push(`${ruins} crumbling unfinished gray stone ruin tower(s) with wooden scaffolding`);
+    return `12th-13th century medieval Bologna (La Turrita) panoramic bird's-eye illustration in aged parchment watercolor and copperplate ink hatching. ${c} leaning and gracefully curved terracotta brick towers crowded inside hexagonal fortified walls with patchwork green fields outside, tallest tower ${tall}m${extras.length ? ', featuring ' + extras.join(', ') : ''}. Season: ${currentSeason.latin}, time: ${getTimeLabel()}. Warm candlelit arched windows, antique woodcut sun/moon in the sky, fine paper grain, text-free, no watermarks.`;
+  }
+
+  copyPromptBtn.addEventListener('click', () => {
+    const promptTxt = buildAIPrompt();
+    const done = () => {
+      shareNoteEl.textContent = 'AIイラスト化用プロンプトをコピーしました！画像生成AIに貼り付けて使えます。';
+      setTimeout(() => {
+        shareNoteEl.textContent = '※画像を保存してXの投稿画面で添付してください（iOSは長押しでも保存できます）。';
+      }, 3600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptTxt).then(done).catch(() => {
+        fallbackCopy(promptTxt); done();
+      });
+    } else {
+      fallbackCopy(promptTxt); done();
+    }
+  });
+
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+  }
+
   finishBtn.addEventListener('click', () => {
     ensureAudio();
+    if (mode !== 'playing') return;
+    finishConfirmOverlay.classList.add('show');
+  });
+
+  finishNoBtn.addEventListener('click', () => {
+    finishConfirmOverlay.classList.remove('show');
+  });
+
+  finishYesBtn.addEventListener('click', () => {
+    finishConfirmOverlay.classList.remove('show');
     if (mode !== 'playing') return;
     isGameClear = towers.length >= 100;
     buildBtn.disabled = true;
@@ -4622,6 +4770,7 @@
 
   // ==================== INIT ====================
   window.addEventListener('load', () => {
+    buildBrickPattern();
     buildStaticMap();
     towers = createDueTorri();
     nextTower = rollNextTower();
