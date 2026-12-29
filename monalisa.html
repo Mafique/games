@@ -32,7 +32,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff}
 <main>
 <h1>ギリギリモナリザ</h1>
 <p id="lead"></p>
-<p>人垣がひらいた瞬間に<b>シャッター</b>。頭も看板もハエもなければ100点。撮れるのは一枚だけ。</p>
+<p>人垣がひらいた瞬間に<b>シャッター</b>。絵が切れず、何も写り込まなければ100点。撮れるのは一枚だけ。</p>
 <canvas id="c" width="720" height="960" aria-label="モナ・リザの展示室"></canvas>
 <button id="go">撮影をはじめる</button>
 <div id="result" hidden aria-live="polite">
@@ -62,12 +62,12 @@ const ease=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
 const LEADS=["五百年の微笑みは、背伸びの向こうに。","彼女は待っている。人垣は待ってくれない。","あなたは絵を見に来たのか、撮りに来たのか。","一瞬の隙間に、永遠を切り取れ。","微笑みまで、あと何人ぶん。","名画は動かない。動くのは、いつも他人。"];
 const PLAY=["まだ、誰かの後頭部","腕の森が揺れている","息を殺して、隙間を待て","焦るほど、人は増える","微笑みは、こちらを見ている","いま押せば、知らない人の記念写真","ルネサンスは、背の高い人のもの","羽音は、芸術を知らない","「立ち止まらないで」と言われても","指先を、軽く。心は、重く"];
 const WORDS={gold:["額縁の四隅まで、奇跡が行き渡った","その一枚に、群衆は一人もいない"],full:["微笑みは、いま、あなただけのもの","五百年が、まっすぐ届いた"],near:["あと髪の毛一本ぶんの未練","ほとんど、ふたりきりだった"],mid:["モナ・リザと、知らない誰かの午後","微笑みの隣に、他人の人生"],low:["思い出は撮れた。絵は撮れなかった","彼女は、誰かの肩越しに笑っている"],zero:["あなたが持ち帰ったのは、後頭部の肖像","ダ・ヴィンチも知らない名画が撮れた"]};
-let passes=[],flies=[],state="ready",t=0,last,occ,wins,left,shotAt,line_,lineAt,flash=0,photo,covered,gold=false,bugs=0,score=0,doneT=0,shot=null,shotText="",timer=0,top10=ranks(),mine=null;
+let slip=0,shoves=[],seen={x:0,y:0},passes=[],flies=[],state="ready",t=0,last,occ,wins,left,shotAt,line_,lineAt,flash=0,photo,covered,gold=false,bugs=0,score=0,doneT=0,shot=null,shotText="",timer=0,top10=ranks(),mine=null;
 
 // one spectator: where the top of the head (or phone) wants to be, and how it wanders
 const who=(img,x,s,lo,hi,o={})=>({img,x,s,lo,hi,ax:o.ax??rnd(14,46),wx:rnd(.5,1.5),px:rnd(0,7),wy:o.wy??rnd(1.3,2.9),py:rnd(0,7),margin:rnd(2,14),gap:o.gap??true});
 function crowd(){
- passes=[];flies=[0,1].map(()=>({a:rnd(.7,1.4),b:rnd(.6,1.3),c:rnd(1,1.9),p:rnd(0,7),q:rnd(0,7)}));
+ shoves=[];passes=[];flies=[0,1].map(()=>({a:rnd(.7,1.4),b:rnd(.6,1.3),c:rnd(1,1.9),p:rnd(0,7),q:rnd(0,7)}));
  const p=[...P].sort(()=>Math.random()-.5),a=[...A].sort(()=>Math.random()-.5);
  occ=[
   // edges: they never reach the painting
@@ -75,10 +75,10 @@ function crowd(){
   who(p[6],74,.62,520,590,{gap:false,ax:14}),who(p[7],652,.66,505,580,{gap:false,ax:14}),
   who(p[8],166,.5,585,640,{gap:false,ax:10}),who(p[9],560,.5,575,635,{gap:false,ax:10}),
   // the ones in your way
-  who(a[0],rnd(235,285),.6,250,800),who(p[0],rnd(215,290),.58,455,660),
-  who(a[1],rnd(430,490),.56,270,820),who(p[1],rnd(420,500),.6,470,660),
-  who(p[4],rnd(330,390),.52,505,640,{ax:60}),
-  who(a[2],rnd(320,400),.5,330,900,{wy:rnd(1.8,3.4),ax:70}),
+  {...who(a[0],rnd(235,285),.6,270,420),arm:1},{...who(p[0],rnd(215,290),.58,455,640,{ax:14}),mover:1},
+  {...who(a[1],rnd(430,490),.56,290,440),arm:1},{...who(p[1],rnd(420,500),.6,465,640,{ax:14}),mover:1},
+  {...who(p[4],rnd(330,390),.52,500,625,{ax:16}),mover:1},
+  {...who(a[2],rnd(300,420),.54,350,430,{wy:rnd(.6,1.1),ax:34,gap:false}),stubborn:1},
   {...who(p[5],0,.66,410,455),walk:{speed:rnd(120,175),offset:rnd(0,1500),dir:Math.random()<.5?1:-1}},
   who(p[2],360,.6,533,568,{ax:54}),
   // the row right in front of you
@@ -91,8 +91,19 @@ function reset(){
 }
 // short moments when the crowd happens to part; very rarely wide enough for the whole frame
 function schedule(){
- wins=[];for(let s=rnd(1.8,3.4);s<LIMIT-1;s+=rnd(3,5.4))wins.push({s,in:.28,hold:rnd(.03,.15),out:.17,depth:Math.random()<.6?1:rnd(.72,.93),line:IN.y+IN.h+2});
- if(Math.random()<.1){const w=pick(wins);Object.assign(w,{depth:1,hold:.3,line:FR.y+FR.h+3})}
+ wins=[];for(let s=rnd(1.8,3.4);s<LIMIT-1;s+=rnd(3.2,5.4))wins.push({s,in:.26,hold:rnd(.07,.18),out:.16,depth:Math.random()<.6?1:rnd(.72,.93),line:IN.y+IN.h+2});
+ let gold=null;if(Math.random()<.08){gold=pick(wins);Object.assign(gold,{depth:1,hold:.34,line:FR.y+FR.h+3})}
+ const span=w=>[w.s-.5,w.s+w.in+w.hold+w.out+.45];
+ // one of them holds the phone up for ages and lowers it only once or twice
+ const rest=[gold||pick(wins)];if(Math.random()<.5)rest.push(pick(wins));
+ for(const o of occ){
+  o.lag=o.gap&&!gold?rnd(-.05,.05):0;
+  if(o.arm){o.up=[];for(let s=rnd(-2,1);s<LIMIT+1;){const d=rnd(1.2,4.5);o.up.push([s,s+d]);s+=d+rnd(.5,1.8)}}
+  if(o.stubborn){o.up=[];let s=-1;for(const[a,b]of rest.map(span).sort((p,q)=>p[0]-q[0])){if(a>s)o.up.push([s,a]);s=Math.max(s,b)}o.up.push([s,LIMIT+2])}
+  if(o.mover){o.way=[[0,o.x]];for(let s=rnd(.4,1.6);s<LIMIT;s+=rnd(.9,2.4))o.way.push([s,rnd(185,535)])}
+ }
+ shoves=[];for(let s=rnd(1.2,3);s<LIMIT;s+=rnd(1.8,3.8)){const dur=rnd(.8,1.4);if(gold&&s<gold.s+1&&s+dur>gold.s-.3)continue;
+  shoves.push({s,dur,x:rnd(45,95)*(Math.random()<.5?1:-1),y:rnd(20,70)*(Math.random()<.5?1:-1)})}
  // the attendant walks through once or twice, never over a golden moment
  passes=[];for(const[a,b]of[[2,6.5],[9.5,14]]){if(passes.length&&Math.random()<.3)continue;
   for(let n=0;n<20;n++){const s=rnd(a,b),dur=rnd(2.8,3.6);if(wins.some(w=>w.line>FR.y+FR.h&&w.s<s+dur&&w.s+1>s))continue;passes.push({s,dur,dir:Math.random()<.5?1:-1});break}}
@@ -132,12 +143,23 @@ function gapAt(time){
   return{g:w.depth*(u<w.in?ease(u/w.in):u<w.in+w.hold?1:1-ease((u-w.in-w.hold)/w.out)),line:w.line}}
  return{g:0,line:0};
 }
+// spectators who shuffle sideways: a list of moments and the spot each one leads to
+function along(way,time){let x=way[0][1];for(const[at,to]of way){if(time<at)break;x+=(to-x)*ease((time-at)/.55)}return x}
+// you get shoved: the framing lurches and the painting can slip out of the picture
+function view(time){
+ if(state==="ready")return{x:0,y:0};
+ let x=Math.sin(time*2.3)*5+Math.sin(time*5.1)*2.5,y=Math.cos(time*1.9)*4+Math.sin(time*6.3)*2;
+ for(const e of shoves){const u=time-e.s;if(u<0||u>e.dur)continue;const k=u<.13?ease(u/.13):1-ease((u-.13)/(e.dur-.13));x+=e.x*k;y+=e.y*k}
+ return{x:Math.round(x),y:Math.round(y)};
+}
 function place(o,time,gap){
  const w=o.img.width*o.s,h=o.img.height*o.s;
- let x=o.x+Math.sin(time*o.wx+o.px)*o.ax;
+ let x=(o.way?along(o.way,time):o.x)+Math.sin(time*o.wx+o.px)*o.ax;
+ if(o.lag&&state!=="ready")gap=gapAt(time-o.lag);
  if(o.walk){const span=W+700,d=(o.walk.offset+time*o.walk.speed)%span;x=o.walk.dir>0?d-350:W+350-d}
  const k=.5+.5*Math.sin(time*o.wy+o.py+.6*Math.sin(time*.83+o.px));
  let y=o.lo+(o.hi-o.lo)*k;
+ if(o.up){let e=state==="ready"?1:0;for(const[a,b]of o.up)e=Math.max(e,Math.min(ease((time-a)/.35),ease((b-time)/.35)));y=720+(y-720)*e}
  if(o.gap&&gap.g>0)y+=Math.max(0,gap.line+o.margin-y)*gap.g;
  return{x:x-w/2,y,w,h};
 }
@@ -150,15 +172,17 @@ function people(x,time,only){
   if(r.y+r.h<H){const sw=o.img.width,sh=o.img.height;x.drawImage(o.img,0,sh-3,sw,3,r.x,r.y+r.h-1,r.w,H-r.y-r.h+1)}
  }
 }
-function scene(x,time){x.drawImage(bgImg,0,0,W,H);x.drawImage(frameImg,FR.x,FR.y,FR.w,FR.h);people(x,time);drawFlies(x,time)}
+function scene(x,time){const v=view(time);x.save();x.translate(v.x,v.y);x.drawImage(bgImg,-110,-147,W+220,H+293);x.drawImage(frameImg,FR.x,FR.y,FR.w,FR.h);people(x,time);drawFlies(x,time);x.restore()}
 // how much of the painting and of the frame is hidden at that moment
 const probe=document.createElement("canvas");probe.width=FR.w;probe.height=FR.h;const px=probe.getContext("2d",{willReadFrequently:true});
 function measure(time){
  px.setTransform(1,0,0,1,0,0);px.clearRect(0,0,FR.w,FR.h);px.translate(-FR.x,-FR.y);people(px,time,true);
- const d=px.getImageData(0,0,FR.w,FR.h).data,ix=IN.x-FR.x,iy=IN.y-FR.y;let inner=0,all=0;
- for(let y=0;y<FR.h;y++)for(let x=0;x<FR.w;x++)if(d[(y*FR.w+x)*4+3]>110){all++;if(x>=ix&&x<ix+IN.w&&y>=iy&&y<iy+IN.h)inner++}
+ const d=px.getImageData(0,0,FR.w,FR.h).data,ix=IN.x-FR.x,iy=IN.y-FR.y;
+ let inner=0,all=0,cut=0;const v=view(time);
+ for(let y=0;y<FR.h;y++)for(let x=0;x<FR.w;x++){const sx=FR.x+x+v.x-CROP.x,sy=FR.y+y+v.y-CROP.y,out=sx<0||sy<0||sx>=CROP.w||sy>=CROP.h;
+  if(out||d[(y*FR.w+x)*4+3]>110){all++;if(x>=ix&&x<ix+IN.w&&y>=iy&&y<iy+IN.h){inner++;if(out)cut++}}}
  let bugs=0;for(const f of flies){const p=flyAt(f,time),hit=(r,m)=>p.x>r.x-m&&p.x<r.x+r.w+m&&p.y>r.y-m&&p.y<r.y+r.h+m;if(hit(IN,5))bugs++;if(hit(FR,9))all+=999}
- return{inner:inner/(IN.w*IN.h),all,bugs};
+ return{inner:inner/(IN.w*IN.h),all,bugs,cut:cut/(IN.w*IN.h)};
 }
 function start(){
  if(state!=="ready"||!frameImg.complete)return;
@@ -169,7 +193,7 @@ function shutter(){
 }
 function press(){if(state==="ready")start();else if(state==="play")shutter()}
 function capture(time){
- const m=measure(time);covered=m.inner;gold=m.all<12;
+ const m=measure(time);covered=m.inner;seen=view(time);slip=m.cut;gold=m.all<12;
  score=gold?150:m.inner<.0004&&!m.bugs?100:Math.max(0,Math.min(99.99,Math.floor((100-m.inner*200-m.bugs*8)*100)/100));bugs=m.bugs;
  photo=document.createElement("canvas");photo.width=CROP.w*2;photo.height=CROP.h*2;
  const x=photo.getContext("2d");x.scale(2,2);x.translate(-CROP.x,-CROP.y);scene(x,time);
@@ -196,7 +220,7 @@ function draw(){
    g.strokeStyle="#f6e7bd";g.lineWidth=3;g.strokeRect(590,22,86,34);g.fillStyle="#f6e7bd";g.fillRect(678,31,8,16);
    g.fillStyle=low?"#ff5a3c":"#8fe08a";g.fillRect(595,27,76*rest/LIMIT,24);
    g.textAlign="left";g.font='28px "Hiragino Mincho ProN","Yu Mincho",serif';g.fillStyle=low?"#ff8a70":"#f6e7bd";g.fillText("充電切れまで "+rest.toFixed(1)+" 秒",28,49);
-   say(line_,H-32,32,"#f6e7bd");
+   const v=view(t);say(Math.hypot(v.x,v.y)>28?"押された！":line_,H-32,32,"#f6e7bd");
   }
  }
  if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*flash})`;g.fillRect(0,0,W,H)}
@@ -207,7 +231,7 @@ function drawPhoto(){
  const rx=CROP.x+(X-CROP.x)*grow,ry=CROP.y+(Y-CROP.y)*grow,rw=CROP.w+(w-CROP.w)*grow,rh=CROP.h+(h-CROP.h)*grow;
  g.shadowColor=gold?"rgba(255,205,70,.95)":"rgba(0,0,0,.7)";g.shadowBlur=gold?60:26;g.fillStyle="#f7f4ec";g.fillRect(rx-9,ry-9,rw+18,rh+18);g.shadowBlur=0;
  g.drawImage(photo,rx,ry,rw,rh);
- if(gold&&grow===1)shine(X+(FR.x-CROP.x)*k,Y+(FR.y-CROP.y)*k,FR.w*k,FR.h*k,(IN.x-FR.x)*k);
+ if(gold&&grow===1)shine(X+(FR.x+seen.x-CROP.x)*k,Y+(FR.y+seen.y-CROP.y)*k,FR.w*k,FR.h*k,(IN.x-FR.x)*k);
  if(grow===1){g.fillStyle="rgba(8,8,10,.72)";g.fillRect(0,H-74,W,74);say((score>=100?score:score.toFixed(2))+"点"+(gold?"　黄金の額縁":""),H-22,48,gold?"#ffd85a":"#fff2c8")}
 }
 // the miracle: the whole frame turns to shining gold
@@ -229,7 +253,7 @@ function finish(time){
  const kind=gold?"gold":score===100?"full":score>=90?"near":score>=60?"mid":score>=20?"low":"zero";
  const title=pick(WORDS[kind]),sc=score>=100?String(score):score.toFixed(2);
  const rankWord={gold:"黄金の目撃者",full:"ふたりきりの人",near:"隙間の名人",mid:"つま先立ちの詩人",low:"後方の巡礼者",zero:"後頭部の画家"}[kind];
- const hidden=gold?"額縁まで完璧":score===100?"絵に写り込みなし":[covered>=.0004?`絵の${Math.max(.01,covered*100).toFixed(covered<.1?2:0)}%が隠れた`:"",bugs?`ハエ${bugs}匹が写り込んだ`:""].filter(Boolean).join("・");
+ const hidden=gold?"額縁まで完璧":score===100?"絵に写り込みなし":[covered>=.0004?`絵の${Math.max(.01,covered*100).toFixed(covered<.1?2:0)}%が隠れた`:"",bugs?`ハエ${bugs}匹が写り込んだ`:"",slip>.001?"構図がずれて絵が切れた":""].filter(Boolean).join("・");
  $("score").textContent=sc+"点";$("msg").textContent=`${title}（${rankWord}・${hidden}）`;
  mine={s:score,f:Math.round(time*100)/100};top10=top10.concat(mine).sort((a,b)=>b.s-a.s).slice(0,10);
  try{localStorage.setItem("monaTop",JSON.stringify(top10))}catch(e){}
