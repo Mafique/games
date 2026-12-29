@@ -1282,6 +1282,7 @@
       const MAX_GAP = 18.0; // mm
       const INITIAL_GAP = 12.0; // mm
       const ZOOM_THRESHOLD = 1.0; // mm
+      const FINAL_TEN_CAP = 1.0; // mm (1.00mm precision cap during final 10 seconds)
       const STORAGE_KEY = 'demon_core_30s_scores_v1';
       const NAME_KEY = 'demon_core_player_name_v1';
       const UNLOCK_KEY = 'demon_core_unlock_thin_v1';
@@ -1643,6 +1644,10 @@
       }
 
       function formatGyudon(bowls) {
+        if (!Number.isFinite(bowls) || bowls <= 0) return isEN() ? '0 bowls' : '0 杯分';
+        if (bowls >= 1e7) {
+          return formatNum(bowls) + (isEN() ? ' bowls' : ' 杯分');
+        }
         if (isEN()) {
           if (bowls < 1) return bowls.toFixed(2) + '× bowl';
           if (bowls < 100) return bowls.toFixed(1) + ' bowls';
@@ -2248,6 +2253,7 @@
         minGap: INITIAL_GAP,
         elapsed: 0,
         remaining: GAME_DURATION,
+        finalTenTriggered: false,
         fatigue: 0,           // 0.0 -> 1.0
         driverType: 'standard',
         slipOffset: 0,
@@ -2293,12 +2299,13 @@
       }
 
       function calcFissionRate(gap) {
-        if (gap <= 0.001) return 240000;
-        const base = 180 / Math.pow(gap + 0.22, 2.08);
-        const bonus = gap < 3.0 ? Math.pow((3.0 - gap) / 3.0, 2.4) * 18000 : 0;
-        const micro = gap < 1.0 ? Math.pow((1.0 - gap) / 1.0, 2.9) * 120000 : 0;
-        const ultra = gap < 0.2 ? Math.pow((0.2 - gap) / 0.2, 2.2) * 100000 : 0;
-        return Math.round(base + bonus + micro + ultra);
+        const g = Math.max(0.001, gap);
+        // True exponential reactivity explosion:
+        // 18mm ~ 12/s | 10mm ~ 110/s | 5mm ~ 2,600/s | 2mm ~ 9.5e4/s | 1mm ~ 1.4e6/s | 0.2mm ~ 4.2e8/s | 0.02mm ~ 6e11/s
+        const baseExp = 12 * Math.exp((18.0 - g) * 0.49);
+        const microBoost = g < 1.2 ? Math.exp((1.2 - g) * 4.8) * 1.1e6 : 0;
+        const ultraBoost = g < 0.15 ? Math.exp((0.15 - g) * 18.0) * 1.2e10 : 0;
+        return Math.min(1e18, baseExp + microBoost + ultraBoost);
       }
 
       function calcDanger(gap) {
@@ -2366,8 +2373,19 @@
         }
       }
 
+      const SUP_MAP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':'' };
+      function toSup(str) {
+        return String(str).replace(/[0-9\-+]/g, (c) => SUP_MAP[c] || '');
+      }
+
       function formatNum(n) {
-        return Math.floor(n).toLocaleString('ja-JP');
+        if (!Number.isFinite(n) || n <= 0) return '0';
+        if (n >= 1e8) {
+          const exp = Math.floor(Math.log10(n));
+          const mant = n / Math.pow(10, exp);
+          return `${mant.toFixed(2)}×10${toSup(exp)}`;
+        }
+        return Math.floor(n).toLocaleString(isEN() ? 'en-US' : 'ja-JP');
       }
 
       function renderRanking(container, highlightId) {
@@ -2462,6 +2480,7 @@
         bestShotState.captured = false;
         state.elapsed = 0;
         state.remaining = GAME_DURATION;
+        state.finalTenTriggered = false;
         state.fatigue = 0;
         unlockBanner.classList.remove('show');
         state.slipOffset = 0;
@@ -2726,9 +2745,14 @@
       }
 
       // Input handlers
+      function getCurrentMaxGap() {
+        return (state.mode === 'playing' && state.remaining <= 10.0) ? FINAL_TEN_CAP : MAX_GAP;
+      }
+
       function setTargetGapFromUser(val) {
         if (state.mode !== 'playing') return;
-        state.targetGap = Math.max(0, Math.min(MAX_GAP, val));
+        const cap = getCurrentMaxGap();
+        state.targetGap = Math.max(0, Math.min(cap, val));
         gapSlider.value = state.targetGap.toFixed(3);
       }
 
@@ -2876,6 +2900,13 @@
         gapDisplay.style.color = gap < 1.0 ? '#ffd43b' : gap < 4.0 ? '#ffb74d' : '#fff6df';
         rateDisplay.textContent = formatNum(state.rate) + ' /s';
         timeDisplay.textContent = state.remaining.toFixed(1) + ' s';
+        if (state.mode === 'playing' && state.remaining <= 10.0) {
+          lblSliderR.textContent = isEN() ? '1.00mm MAX' : '1.00mm 上限';
+          lblSliderR.style.color = '#ffd43b';
+        } else {
+          lblSliderR.textContent = isEN() ? '18.0mm SAFE' : '18.0mm 安全';
+          lblSliderR.style.color = '';
+        }
         const isUrgent = state.mode === 'playing' && state.remaining <= 5.0;
         timerPill.classList.toggle('urgent', isUrgent);
         timeDisplay.style.color = isUrgent ? '#ffd43b' : '#fff6df';
@@ -2894,7 +2925,11 @@
         } else {
           zoomBadge.classList.remove('visible');
           if (state.mode === 'playing') {
-            controlHint.textContent = isEN() ? '30s gamble | Auto-zoom below 1.00mm' : '残り30秒の勝負｜1.00mm未満で自動拡大';
+            if (state.remaining <= 10.0) {
+              controlHint.textContent = isEN() ? 'FINAL 10s! Forced inside 1.00mm!' : '残り10秒｜1.00mm以内を強制！逃げ切り禁止！';
+            } else {
+              controlHint.textContent = isEN() ? '30s gamble | Auto-zoom below 1.00mm' : '残り30秒の勝負｜1.00mm未満で自動拡大';
+            }
           }
         }
 
@@ -2989,6 +3024,22 @@
         if (state.remaining <= 0) {
           finishGame(true, pickLine(isEN() ? POETIC_SURVIVED_EN : POETIC_SURVIVED));
           return;
+        }
+
+        // Final 10 seconds: Force gap within 10.0mm (1cm) — no escaping!
+        if (state.remaining <= 10.0) {
+          if (!state.finalTenTriggered) {
+            state.finalTenTriggered = true;
+            AudioEngine.slipWarning();
+            showToast(isEN() ? 'Final 10s! Forced inside 1.00mm!' : '残り10秒！1.00mm以内を強制！逃げ切り禁止！');
+          }
+          if (state.targetGap > FINAL_TEN_CAP) {
+            state.targetGap = Math.max(FINAL_TEN_CAP, state.targetGap - dt * 11.0);
+            gapSlider.value = state.targetGap.toFixed(3);
+          }
+          if (state.actualGap > FINAL_TEN_CAP) {
+            state.actualGap += (FINAL_TEN_CAP - state.actualGap) * Math.min(1, dt * 12);
+          }
         }
 
         updatePoeticLine(state.actualGap, dt);
@@ -3486,33 +3537,78 @@
         ctx.fill();
         ctx.restore();
 
-        // --- INNER PLUTONIUM CORE ---
-        const coreR = upperR * 0.48;
-        const coreY = lowerTopY - coreR * 0.18;
+        // --- INNER PLUTONIUM CORE (deep dark charcoal gray -> gradually ignites electric Cherenkov blue) ---
+        const coreR = upperR * 0.46;
+        const coreY = lowerTopY + coreR * 0.08;
+        const baseGrayGrad = ctx.createRadialGradient(cx - coreR * 0.26, coreY - coreR * 0.24, coreR * 0.06, cx, coreY, coreR);
+        baseGrayGrad.addColorStop(0, '#888f99');
+        baseGrayGrad.addColorStop(0.34, '#4b5058');
+        baseGrayGrad.addColorStop(0.74, '#24272d');
+        baseGrayGrad.addColorStop(1, 'rgba(14, 16, 20, 0.22)');
+
+        const glowBlueGrad = ctx.createRadialGradient(cx - coreR * 0.22, coreY - coreR * 0.2, coreR * 0.06, cx, coreY, coreR * 1.05);
+        glowBlueGrad.addColorStop(0, '#f2feff');
+        glowBlueGrad.addColorStop(0.28, '#6ce6ff');
+        glowBlueGrad.addColorStop(0.66, '#0d7fe0');
+        glowBlueGrad.addColorStop(1, 'rgba(8, 38, 92, 0.18)');
+
+        // 4a. Subtle recessed ghost silhouette inside lower bowl
         ctx.save();
-        const puGrad = ctx.createRadialGradient(cx - coreR * 0.34, coreY - coreR * 0.28, coreR * 0.06, cx, coreY, coreR);
-        if (bluePower > 0.38 || state.mode === 'gameover') {
-          puGrad.addColorStop(0, '#f4fdff');
-          puGrad.addColorStop(0.26, '#90eeff');
-          puGrad.addColorStop(0.62, '#1b8bd4');
-          puGrad.addColorStop(1, '#0b2c52');
-        } else {
-          puGrad.addColorStop(0, '#fff2dc');
-          puGrad.addColorStop(0.22, '#d8c3a5');
-          puGrad.addColorStop(0.52, '#8f8172');
-          puGrad.addColorStop(0.84, '#47403a');
-          puGrad.addColorStop(1, '#24201d');
-        }
+        ctx.globalAlpha = 0.36;
         ctx.beginPath();
         ctx.arc(cx, coreY, coreR, 0, Math.PI * 2);
-        ctx.fillStyle = puGrad;
+        ctx.fillStyle = baseGrayGrad;
+        ctx.fill();
+        if (bluePower > 0.02) {
+          ctx.globalAlpha = Math.min(0.62, bluePower * 0.65);
+          ctx.fillStyle = glowBlueGrad;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 4b. Top crown peeking out ABOVE the lower bowl rim
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cx - lowerR, lowerTopY - coreR * 1.4, lowerR * 2, coreR * 1.42);
+        ctx.clip();
+        ctx.globalAlpha = 0.80;
+        ctx.beginPath();
+        ctx.arc(cx, coreY, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = baseGrayGrad;
         ctx.fill();
         overlayMetalGrain(0.32);
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        // Smooth progressive Cherenkov blue glow layer as criticality nears
+        if (bluePower > 0.02) {
+          const pulse = 0.88 + Math.sin(state.corePulse) * 0.12;
+          ctx.globalAlpha = Math.min(0.96, bluePower * 1.08 * pulse);
+          ctx.fillStyle = glowBlueGrad;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 4b-extra. Radiating blue halo from the recessed core itself when hot
+        if (bluePower > 0.08) {
+          const pulse = 0.9 + Math.sin(state.corePulse) * 0.1;
+          ctx.save();
+          const cHalo = ctx.createRadialGradient(cx, coreY - coreR * 0.15, coreR * 0.12, cx, coreY - coreR * 0.15, coreR * 1.85);
+          cHalo.addColorStop(0, `rgba(140, 240, 255, ${(bluePower * 0.52 * pulse).toFixed(3)})`);
+          cHalo.addColorStop(0.5, `rgba(0, 168, 255, ${(bluePower * 0.28 * pulse).toFixed(3)})`);
+          cHalo.addColorStop(1, 'rgba(0, 80, 200, 0)');
+          ctx.fillStyle = cHalo;
+          ctx.beginPath();
+          ctx.arc(cx, coreY - coreR * 0.15, coreR * 1.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 4c. Front curved lip of the lower bowl overlapping in front to seat the core INSIDE
+        ctx.save();
+        ctx.strokeStyle = 'rgba(220, 236, 250, 0.42)';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.ellipse(cx - coreR * 0.30, coreY - coreR * 0.30, coreR * 0.18, coreR * 0.10, -0.55, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.ellipse(cx, lowerTopY, lowerR, lowerR * 0.135, 0, 0.08, Math.PI - 0.08, false);
+        ctx.stroke();
         ctx.restore();
 
         // Slit glow beam
