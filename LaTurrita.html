@@ -325,6 +325,142 @@
     transform: translateY(1px) scale(0.97);
   }
 
+  /* v4.0 Town Builder (箱庭モード) toggle button above Finish button */
+  .town-mode-btn {
+    position: absolute;
+    z-index: 10;
+    left: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 198px);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px 6px 10px;
+    border-radius: 4px;
+    border: 1.5px solid #c69a4b;
+    background: linear-gradient(180deg, rgba(64, 96, 70, 0.96) 0%, rgba(40, 64, 46, 0.97) 60%, rgba(26, 44, 30, 0.98) 100%);
+    color: #f4e6c2;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-shadow: 0 1px 2px rgba(8, 16, 10, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(224, 244, 198, 0.34),
+      inset 0 -2px 3px rgba(8, 20, 12, 0.6),
+      0 0 0 1px #16241a,
+      0 4px 10px rgba(14, 18, 10, 0.44);
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.12s ease;
+  }
+  .town-mode-btn.active {
+    background: linear-gradient(180deg, rgba(168, 128, 52, 0.97), rgba(112, 78, 24, 0.98));
+    border-color: #f2d58a;
+    color: #fff6dc;
+  }
+  .town-mode-btn:active { transform: translateY(1px) scale(0.97); }
+
+  /* v4.0 Diorama Town Dock */
+  .town-dock {
+    position: relative;
+    z-index: 12;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
+    padding: 7px 8px;
+    background: linear-gradient(180deg, rgba(244, 232, 204, 0.96), rgba(224, 204, 164, 0.96));
+    border: 1.5px solid #9e7838;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(24, 14, 6, 0.36), inset 0 1px 0 rgba(255, 250, 236, 0.72);
+    pointer-events: auto;
+  }
+  .town-dock.show { display: flex; }
+  .town-tools {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .town-tools::-webkit-scrollbar { display: none; }
+  .town-tool-chip {
+    flex: 1 0 auto;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(76, 52, 32, 0.38);
+    background: rgba(255, 248, 232, 0.78);
+    color: #3a2618;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .town-tool-chip.active {
+    background: linear-gradient(180deg, #9d3f28, #702616);
+    color: #fff2d4;
+    border-color: #46140a;
+    box-shadow: 0 2px 6px rgba(64, 20, 10, 0.35);
+  }
+  .town-tool-chip.locked {
+    opacity: 0.48;
+    border-style: dashed;
+    background: rgba(214, 202, 180, 0.62);
+    color: #5b4836;
+  }
+  .town-tool-chip[data-tool="cathedral"] {
+    border-color: #c9a14a;
+    background: linear-gradient(180deg, rgba(250, 232, 174, 0.85), rgba(226, 194, 112, 0.85));
+    color: #4b2d0a;
+  }
+  .town-tool-chip[data-tool="cathedral"].active {
+    background: linear-gradient(180deg, #b88424, #7c5210);
+    color: #fff6dc;
+    border-color: #f4d88a;
+  }
+  .town-tool-chip[data-tool="erase"].active {
+    background: linear-gradient(180deg, #4f545c, #2f3338);
+    border-color: #181b1e;
+  }
+  .town-dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .town-stats {
+    font-size: 10.5px;
+    color: #4b3420;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .town-actions { display: flex; align-items: center; gap: 5px; }
+  .town-mini-btn {
+    padding: 6px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(76, 52, 32, 0.45);
+    background: rgba(250, 240, 218, 0.9);
+    color: #362314;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .town-place-btn {
+    padding: 6px 15px;
+    border-radius: 8px;
+    border: 1.5px solid #c9a156;
+    background: linear-gradient(180deg, #4b7854, #2f5436);
+    color: #f6ead0;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    box-shadow: 0 3px 8px rgba(18, 32, 20, 0.35);
+    cursor: pointer;
+  }
+  .town-place-btn:active { transform: translateY(1px) scale(0.97); }
+
   /* Heavy medieval engraved brass & dark-walnut scale plaque */
   .map-scale-bar {
     position: absolute;
@@ -930,7 +1066,7 @@
       </div>
       <div class="hud-divider"></div>
       <div class="stat-group">
-        <span class="stat-label" id="seasonTag" style="font-weight:700;color:#6e3a1f;">春</span>
+        <span class="stat-label" id="yearSeasonTag" style="font-weight:700;color:#6e3a1f;font-variant-numeric:tabular-nums;">1201年 春</span>
         <span class="stat-sub" id="timeTag">昼</span>
       </div>
     </div>
@@ -973,6 +1109,9 @@
   <div class="toast-hint hidden" id="dragHint">離れた場所をなぞって塔を移動（指で隠れません）</div>
 
   <div class="spacer"></div>
+
+  <!-- v4.0 Town Builder Mode Toggle (above Finish button) -->
+  <button id="townModeBtn" class="town-mode-btn" type="button" title="街へ降りて道や住宅を並べる" aria-label="街づくりモード切替">街づくり</button>
 
   <!-- Heavy medieval Finish button cleanly separated above scale plaque -->
   <button id="finishBtn" class="finish-btn" type="button" title="街を完成させて銅版画を刻む" aria-label="街を完成させる">完成</button>
@@ -1055,6 +1194,40 @@
     </button>
   </div>
 
+  <!-- v4.0 Diorama Town Builder Palette -->
+  <div class="town-dock" id="townDock" aria-label="箱庭づくりツール">
+    <div class="town-tools" id="townTools">
+      <button class="town-tool-chip active" data-tool="road" type="button">石畳の道</button>
+      <button class="town-tool-chip" data-tool="canal" type="button">運河</button>
+      <button class="town-tool-chip" data-tool="plaza" type="button">広場</button>
+      <button class="town-tool-chip" data-tool="house" type="button">町家</button>
+      <button class="town-tool-chip" data-tool="rowhouse" type="button">連棟家屋</button>
+      <button class="town-tool-chip" data-tool="market" type="button">市場</button>
+      <button class="town-tool-chip" data-tool="stall" type="button">露店</button>
+      <button class="town-tool-chip" data-tool="palace" type="button">宮殿</button>
+      <button class="town-tool-chip" data-tool="church" type="button">小聖堂</button>
+      <button class="town-tool-chip" data-tool="cathedral" type="button">大聖堂</button>
+      <button class="town-tool-chip" data-tool="fountain" type="button">噴水</button>
+      <button class="town-tool-chip" data-tool="well" type="button">井戸</button>
+      <button class="town-tool-chip" data-tool="cypress" type="button">糸杉</button>
+      <button class="town-tool-chip" data-tool="olive" type="button">オリーブ</button>
+      <button class="town-tool-chip" data-tool="pine" type="button">傘松</button>
+      <button class="town-tool-chip" data-tool="autumn" type="button">紅葉樹</button>
+      <button class="town-tool-chip" data-tool="flower_rose" type="button">薔薇</button>
+      <button class="town-tool-chip" data-tool="flower_sun" type="button">金花</button>
+      <button class="town-tool-chip" data-tool="erase" type="button">撤去</button>
+    </div>
+    <div class="town-dock-row">
+      <div class="town-stats" id="townStats">建物 0 · 道 0 · 木 0</div>
+      <div class="town-actions">
+        <button class="town-mini-btn" id="townEvalBtn" type="button" title="街の年代記評価を見る">評価</button>
+        <button class="town-mini-btn" id="townSaveBtn" type="button" title="街を記録帳へ保存・復元">保存</button>
+        <button class="town-mini-btn" id="townRotBtn" type="button" title="建物の向きを回す">向き ⟳</button>
+        <button class="town-place-btn" id="townPlaceBtn" type="button">始点を置く</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Inspect mode bar after Game Over -->
   <div class="inspect-bar" id="inspectBar">
     <button class="inspect-btn dark" id="backToResultBtn" type="button">版画を見る</button>
@@ -1069,6 +1242,28 @@
       <div id="specRows" style="font-size:12.5px;line-height:1.85;color:#2f2116;border-top:1px solid rgba(76,52,32,0.25);border-bottom:1px solid rgba(76,52,32,0.25);padding:8px 2px;margin-bottom:10px;font-variant-numeric:tabular-nums;"></div>
       <p class="poem-quote" id="specGuildNote" style="font-size:12px;margin:0 0 12px;text-align:center;"></p>
       <button class="primary-btn" id="specCloseBtn" type="button" style="padding:9px 14px;font-size:14px;">閉じる</button>
+    </div>
+  </div>
+
+  <!-- v4.2 City Save / Load Ledger Modal -->
+  <div class="overlay" id="saveOverlay">
+    <div class="modal-card" style="max-width:350px;text-align:left;padding:18px 16px 15px;">
+      <div class="crest-line" style="text-align:center;">Archivio di Bononia · 街の記録帳</div>
+      <h3 class="modal-title" style="font-size:20px;text-align:center;margin-bottom:8px;">街の保存・復元</h3>
+      <div id="saveSlotsEl" style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;"></div>
+      <button class="secondary-btn" id="exportJsonBtn" type="button" style="margin:0 0 8px;padding:7px 10px;font-size:11.5px;font-weight:700;">保存ファイル（.json）として書き出す</button>
+      <button class="primary-btn" id="saveCloseBtn" type="button" style="padding:8px 14px;font-size:13.5px;">閉じる</button>
+    </div>
+  </div>
+
+  <!-- v4.2 Town Evaluation Chronicle Modal -->
+  <div class="overlay" id="evalOverlay">
+    <div class="modal-card" style="max-width:345px;text-align:left;padding:18px 16px 15px;">
+      <div class="crest-line" style="text-align:center;">Cronaca di Bologna · 都市年代記</div>
+      <h3 class="modal-title" id="evalRankTitle" style="font-size:20px;text-align:center;margin-bottom:8px;">—</h3>
+      <div id="evalRowsEl" style="font-size:12px;line-height:1.85;color:#2f2116;border-top:1px solid rgba(76,52,32,0.25);border-bottom:1px solid rgba(76,52,32,0.25);padding:8px 4px;margin-bottom:10px;font-variant-numeric:tabular-nums;"></div>
+      <p class="poem-quote" id="evalCommentEl" style="font-size:12px;margin:0 0 12px;text-align:center;"></p>
+      <button class="primary-btn" id="evalCloseBtn" type="button" style="padding:8px 14px;font-size:13.5px;">閉じる</button>
     </div>
   </div>
 
@@ -1179,6 +1374,7 @@
       <div class="share-note" id="shareNoteEl">※画像を保存してXの投稿画面で添付してください（iOSは長押しでも保存できます）。</div>
 
       <button class="primary-btn" id="retryBtn" type="button">再び築く</button>
+      <button class="secondary-btn" id="continueTownBtn" type="button" style="background:linear-gradient(180deg,#487050,#2f4e36);color:#f6ead0;border-color:#c69a4b;font-weight:700;margin-bottom:6px;">このまま街づくりへ（塔は建てられません）</button>
       <button class="secondary-btn" id="inspectBtn" type="button">崩落した地図を眺める</button>
     </div>
   </div>
@@ -1228,7 +1424,7 @@
   const tiltUpBtn = document.getElementById('tiltUpBtn');
   const tiltDownBtn = document.getElementById('tiltDownBtn');
   const camAngleTag = document.getElementById('camAngleTag');
-  const seasonTagEl = document.getElementById('seasonTag');
+  const yearSeasonTagEl = document.getElementById('yearSeasonTag');
   const timeTagEl = document.getElementById('timeTag');
   const scaleMidEl = document.getElementById('scaleMid');
   const scaleMaxEl = document.getElementById('scaleMax');
@@ -1280,15 +1476,52 @@
     { key: 'autumn', name: '秋', latin: 'Autunno',   stages: 3, color: '#9c4324', tint: 'rgba(220, 146, 86, 0.10)',  flake: 'leaf' },
     { key: 'winter', name: '冬', latin: 'Inverno',   stages: 5, color: '#3b6280', tint: 'rgba(182, 212, 240, 0.14)', flake: 'snow' }
   ];
+  let seasonIndex = 0;
+  let gameYear = 1201;
+  let seasonTimer = 0;
+  const SEASON_DURATION_SEC = 32; // Every 32s advances 春→夏→秋→冬→翌年春
   let currentSeason = SEASONS[0];
+  let towersLocked = false;
+  const TOWN_SAVE_KEY = 'bologna_town_saves_v42';
   let dayTime = 0.28; // 0..1: 0.0-0.25 morning, 0.25-0.55 day, 0.55-0.72 dusk, 0.72-1.0 night
   let weatherParticles = [];
   let streetTravelers = [];
+  // v4.4 Dynamic medieval sky life & weather
+  let skyClouds = Array.from({ length: 6 }, (_, i) => ({
+    x: (i / 6) * 1.2 - 0.1,
+    y: 0.11 + (i % 3) * 0.065 + Math.random() * 0.03,
+    w: 72 + Math.random() * 68,
+    h: 18 + Math.random() * 14,
+    speed: 0.004 + Math.random() * 0.0045
+  }));
+  let skyBirds = [];
+  let birdSpawnTimer = 1.5;
+  let owlState = null;
+  let rainActive = false;
+  let rainTimer = 18;
+  let rainDrops = [];
+  let riverFlowPhase = 0;
   let travelerSpawnTimer = 0;
   let seasonalProps = []; // { x, y, r, kind: 'flower'|'tree'|'autumn'|'snow', tint }
   let demolishesLeft = 3;
   let demolishMode = false;
   let inspectPickMode = false;
+  let townMode = false;
+  let townTool = 'road';
+  let townRot = 0;
+  let townCursor = { x: CX, y: CY };
+  let townRoadStart = null;
+  let cityCanals = [];
+  let cityPlazas = [];
+  let canalBoats = [];
+  let boatSpawnTimer = 0;
+  const townModeBtn = document.getElementById('townModeBtn');
+  const townDock = document.getElementById('townDock');
+  const hudBottomEl = document.getElementById('hudBottom');
+  const townStatsEl = document.getElementById('townStats');
+  const townPlaceBtn = document.getElementById('townPlaceBtn');
+  const townRotBtn = document.getElementById('townRotBtn');
+  const townToolsEl = document.getElementById('townTools');
   let isGameClear = false;
 
   const STORAGE_KEY = 'bologna_towers_best_v2';
@@ -1556,6 +1789,78 @@
     o.stop(t + dur + 0.05);
   }
 
+  // v4.5 Ambient wildlife calls (pure Web Audio API, respects mute)
+  function playBirdCall() {
+    if (muted || !audioCtx || audioCtx.state !== 'running') return;
+    const ac = audioCtx, t = ac.currentTime;
+    const base = 1850 + Math.random() * 650;
+    for (let k = 0; k < 2; k++) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine';
+      const st = t + k * 0.14;
+      o.frequency.setValueAtTime(base, st);
+      o.frequency.exponentialRampToValueAtTime(base * 1.42, st + 0.06);
+      o.frequency.exponentialRampToValueAtTime(base * 0.95, st + 0.12);
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.018, st + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.13);
+      o.connect(g); g.connect(ac.destination);
+      o.start(st); o.stop(st + 0.15);
+    }
+  }
+  function playRoosterCrow() {
+    if (muted || !audioCtx || audioCtx.state !== 'running') return;
+    const ac = audioCtx, t = ac.currentTime;
+    const notes = [[520, 660, 0.10], [660, 740, 0.10], [740, 990, 0.16], [960, 620, 0.34]];
+    let cur = t;
+    for (const [f0, f1, dur] of notes) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f0, cur);
+      o.frequency.linearRampToValueAtTime(f1, cur + dur);
+      g.gain.setValueAtTime(0.0001, cur);
+      g.gain.linearRampToValueAtTime(0.024, cur + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, cur + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(cur); o.stop(cur + dur + 0.03);
+      cur += dur + 0.03;
+    }
+  }
+  function playOwlHoot() {
+    if (muted || !audioCtx || audioCtx.state !== 'running') return;
+    const ac = audioCtx, t = ac.currentTime;
+    for (const [off, dur, f] of [[0, 0.28, 392], [0.42, 0.56, 330]]) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine';
+      const st = t + off;
+      o.frequency.setValueAtTime(f * 1.04, st);
+      o.frequency.exponentialRampToValueAtTime(f, st + dur);
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.028, st + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(st); o.stop(st + dur + 0.04);
+    }
+  }
+  function playUnlockChime() {
+    if (muted || !audioCtx || audioCtx.state !== 'running') return;
+    const ac = audioCtx, t = ac.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle';
+      const st = t + idx * 0.09;
+      o.frequency.setValueAtTime(f, st);
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.032, st + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.55);
+      o.connect(g); g.connect(ac.destination);
+      o.start(st); o.stop(st + 0.6);
+    });
+  }
+
+  let roosterPlayedThisMorning = false;
+  let birdCallTimer = 7;
+
   function startBGM() {
     if (bgmTimer || muted) return;
     bgmTimer = setInterval(() => {
@@ -1564,24 +1869,32 @@
       const beat = bgmStep % 4;
       const ch = MED_CHORDS[barIdx];
       const ac = audioCtx;
+      const nf = typeof getNightFactor === 'function' ? getNightFactor() : 0;
+      const isMorning = dayTime < 0.24;
+      const isNight = nf >= 0.45;
 
-      // Rich organ/hurdy-gurdy chord pad on bar downbeat
+      // Adapt organ pad, lute & flute mood smoothly to Morning (bright/airy) / Day (classic) / Night (hushed/eerie)!
       if (beat === 0) {
-        playChordPad(ac, [ch.bass, ...ch.notes], 2.15, ch.mood === 'climax' ? 0.014 : 0.010);
-        // Deep bass lute pluck
-        playLuteNote(ac, ch.bass, 1.8, 0.032);
+        const padNotes = isNight ? [ch.bass * 0.5, ch.bass, ch.notes[0]] : (isMorning ? ch.notes.map(n => n * 1.122) : [ch.bass, ...ch.notes]);
+        const padVol = isNight ? 0.007 : (isMorning ? 0.012 : (ch.mood === 'climax' ? 0.014 : 0.010));
+        playChordPad(ac, padNotes, isNight ? 2.55 : 2.15, padVol);
+        playLuteNote(ac, isNight ? ch.bass * 0.5 : ch.bass, isNight ? 2.1 : 1.8, isNight ? 0.020 : 0.032);
       }
 
-      // Layered medieval lute arpeggio pattern
-      const arpNote = ch.notes[beat % ch.notes.length] * (beat === 2 && ch.mood === 'climax' ? 2 : 1);
-      playLuteNote(ac, arpNote, 0.95, ch.mood === 'eerie' ? 0.024 : 0.029);
+      // Lute arpeggio: sparkling higher octave in morning, sparse hushed plucks at night
+      if (!isNight || beat === 0 || beat === 2) {
+        const mul = isMorning ? (beat % 2 === 1 ? 1.5 : 1.122) : (beat === 2 && ch.mood === 'climax' ? 2 : 1);
+        const arpNote = ch.notes[beat % ch.notes.length] * mul;
+        playLuteNote(ac, arpNote, isNight ? 1.25 : 0.95, isNight ? 0.016 : (isMorning ? 0.027 : (ch.mood === 'eerie' ? 0.024 : 0.029)));
+      }
 
-      // Expressive longer flute melody phrases (bright on climax, haunting on eerie!)
+      // Flute melody: airy & bright in morning, haunting flattened echoes at night
       if (beat === 0) {
-        playFluteNote(ac, ch.mel, ch.mood === 'climax' ? 1.55 : 1.15, ch.mood === 'climax' ? 0.022 : 0.015);
-      } else if (beat === 2) {
-        const passNote = ch.mood === 'eerie' ? ch.mel * 0.9438 : ch.notes[2] * 2 * 0.5;
-        playFluteNote(ac, passNote, 0.95, 0.013);
+        const fNote = isNight ? ch.mel * 0.9438 : (isMorning ? ch.mel * 1.122 : ch.mel);
+        playFluteNote(ac, fNote, isNight ? 1.65 : (ch.mood === 'climax' ? 1.55 : 1.15), isNight ? 0.010 : (isMorning ? 0.018 : 0.015));
+      } else if (beat === 2 && (!isNight || barIdx % 2 === 0)) {
+        const passNote = isNight ? ch.mel * 0.8909 : (isMorning ? ch.notes[2] * 1.122 : (ch.mood === 'eerie' ? ch.mel * 0.9438 : ch.notes[2]));
+        playFluteNote(ac, passNote, isNight ? 1.2 : 0.95, isNight ? 0.009 : 0.014);
       }
 
       bgmStep++;
@@ -3738,8 +4051,25 @@
 
     const deg = Math.round(((targetYaw * 180 / Math.PI) % 360 + 360) % 360);
     camAngleTag.textContent = `${deg}° · ${targetZoom.toFixed(1)}x`;
-    seasonTagEl.textContent = currentSeason.name;
-    seasonTagEl.style.color = currentSeason.color;
+    if (yearSeasonTagEl) {
+      yearSeasonTagEl.textContent = `${gameYear}年 ${currentSeason.name}`;
+      yearSeasonTagEl.style.color = currentSeason.color;
+    }
+    if (typeof TOWN_UNLOCK_REQ === 'object' && towers.length > prevTowerCountForUnlock) {
+      const newlyUnlocked = Object.entries(TOWN_UNLOCK_REQ)
+        .filter(([k, req]) => req > prevTowerCountForUnlock && req <= towers.length && k !== 'erase')
+        .map(([k]) => TOWN_TOOL_LABELS[k] || k);
+      if (newlyUnlocked.length > 0) {
+        playUnlockChime();
+        showPoem(`祝！「${newlyUnlocked.join('・')}」が建設できるようになりました。`, 'gold', 4800);
+      }
+    }
+    prevTowerCountForUnlock = towers.length;
+    if (typeof updateTownUI === 'function' && townMode) updateTownUI();
+    if (towersLocked && buildBtn) {
+      buildBtn.disabled = true;
+      buildBtn.innerHTML = '塔封鎖<small>街づくり可</small>';
+    }
     timeTagEl.textContent = getTimeLabel();
     const nextSt = nextTower ? nextTower.maxStages : currentSeason.stages;
     bpStageTitle.textContent = `次の塔（${currentSeason.name}・${nextSt}段階）`;
@@ -4018,7 +4348,18 @@
     isGameClear = false;
     inspectPickMode = false;
     inspectToolBtn.classList.remove('inspect-active');
-    currentSeason = pick(SEASONS);
+    if (townMode) setTownMode(false);
+    townRoadStart = null;
+    cityCanals = [];
+    cityPlazas = [];
+    canalBoats = [];
+    seasonIndex = 0;
+    gameYear = 1201;
+    seasonTimer = 0;
+    towersLocked = false;
+    prevTowerCountForUnlock = 2;
+    if (buildBtn) buildBtn.disabled = false;
+    currentSeason = SEASONS[0];
     dayTime = 0.26; // Start bright midday
     weatherParticles = [];
     if (currentSeason.flake) {
@@ -4124,8 +4465,7 @@
       displayHeight: 4 // animates up to 1/3 height!
     };
 
-    // Advance time-of-day smoothly each turn (Morning -> Day -> Dusk -> Night)
-    dayTime = (dayTime + 0.09) % 1.0;
+    // Keep Sun & Moon gliding smoothly in real time (no jump on tower placement!)
 
     // 2. Advance ALL previously placed under-construction towers by +1 stage!
     // Tall towers may unpredictably shift lean direction due to soft Bologna alluvial soil!
@@ -4464,6 +4804,35 @@
     }
     if (mode === 'playing') {
       dayTime = (dayTime + dt * 0.0038) % 1.0; // gentle live passage of morning/day/dusk/night
+      seasonTimer += dt;
+      if (seasonTimer >= SEASON_DURATION_SEC) {
+        seasonTimer = 0;
+        seasonIndex = (seasonIndex + 1) % SEASONS.length;
+        if (seasonIndex === 0) gameYear++;
+        currentSeason = SEASONS[seasonIndex];
+        // Refresh weather particles for the new season
+        weatherParticles = [];
+        if (currentSeason.flake) {
+          for (let wi = 0; wi < 34; wi++) {
+            weatherParticles.push({
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              s: 1.8 + Math.random() * 2.8,
+              vx: (currentSeason.flake === 'snow' ? 12 : 28) + Math.random() * 20,
+              vy: (currentSeason.flake === 'snow' ? 24 : 38) + Math.random() * 22,
+              ph: Math.random() * Math.PI * 2
+            });
+          }
+        }
+        // Recalculate next tower build stages to match the new season!
+        if (nextTower && typeof calcStagesForTower === 'function') {
+          nextTower.stages = calcStagesForTower(nextTower);
+        }
+        if (mode === 'playing') {
+          showPoem(`「${gameYear}年 ${currentSeason.name}が訪れた。工期もまた移ろう（${currentSeason.stages}段階基準）。」`, 'gold', 3800);
+        }
+        updateHUD();
+      }
       timeTagEl.textContent = getTimeLabel();
     }
     if (camChanged) updateHUD();
@@ -4537,6 +4906,102 @@
     }
     ctx.restore();
 
+    // v4.4 Medieval illuminated-manuscript landscape (engraved hillside hatching, hilltop castle, cypress flecks & Reno river!)
+    {
+      const Wv = window.innerWidth, Hv = window.innerHeight;
+      const horizonY = Math.max(185, Math.min(Hv * 0.34, 290));
+      const pShift = Math.sin(camYaw) * 52;
+      const nf = getNightFactor();
+      const sampleBgRidge = (x, base, amp, seed) => {
+        const nx = (x + pShift) / Math.max(360, Wv);
+        return base
+          - Math.sin(nx * Math.PI * 1.25 + seed) * amp * 0.52
+          - Math.sin(nx * Math.PI * 2.75 + seed * 1.6) * amp * 0.28
+          - Math.cos(nx * Math.PI * 5.4 + seed * 0.8) * amp * 0.14
+          - Math.sin(nx * Math.PI * 9.8 + seed * 2.1) * amp * 0.06;
+      };
+      ctx.save();
+      if ('filter' in ctx) ctx.filter = 'blur(2.4px)';
+
+      // Far mountain ridge (soft watercolor wash + fine sepia ink ridge line)
+      ctx.beginPath(); ctx.moveTo(0, Hv);
+      for (let x = 0; x <= Wv; x += 10) ctx.lineTo(x, sampleBgRidge(x, horizonY - 12, 42, 0.9));
+      ctx.lineTo(Wv, Hv); ctx.closePath();
+      const fGrad = ctx.createLinearGradient(0, horizonY - 58, 0, horizonY + 80);
+      fGrad.addColorStop(0, nf > 0.35 ? 'rgba(66, 78, 108, 0.30)' : 'rgba(128, 142, 146, 0.25)');
+      fGrad.addColorStop(1, nf > 0.35 ? 'rgba(48, 56, 76, 0.12)' : 'rgba(186, 174, 146, 0.10)');
+      ctx.fillStyle = fGrad; ctx.fill();
+      ctx.strokeStyle = nf > 0.35 ? 'rgba(92, 108, 138, 0.28)' : 'rgba(84, 68, 48, 0.26)';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      for (let x = 0; x <= Wv; x += 10) {
+        const ry = sampleBgRidge(x, horizonY - 12, 42, 0.9);
+        if (x === 0) ctx.moveTo(x, ry); else ctx.lineTo(x, ry);
+      }
+      ctx.stroke();
+
+      // Tiny medieval hilltop monastery / castle anchored EXACTLY to the far ridge parallax & embedded into slope
+      const castX = ((Wv * 0.28 - pShift) % (Wv + 100) + (Wv + 100)) % (Wv + 100) - 50;
+      const castY = Math.max(
+        sampleBgRidge(castX - 8, horizonY - 12, 42, 0.9),
+        sampleBgRidge(castX, horizonY - 12, 42, 0.9),
+        sampleBgRidge(castX + 8, horizonY - 12, 42, 0.9)
+      );
+      ctx.fillStyle = nf > 0.35 ? 'rgba(42, 50, 72, 0.50)' : 'rgba(96, 76, 56, 0.40)';
+      ctx.fillRect(castX - 9, castY - 6, 18, 12); // solid stone foundation rooted below ridge
+      ctx.fillRect(castX - 6, castY - 12, 4, 8);
+      ctx.fillRect(castX + 3, castY - 15, 4, 11); // tiny campanile
+
+      // Closer rolling hillside with engraved medieval pen-hatching lines
+      ctx.beginPath(); ctx.moveTo(0, Hv);
+      for (let x = 0; x <= Wv; x += 10) ctx.lineTo(x, sampleBgRidge(x, horizonY + 28, 28, 2.8));
+      ctx.lineTo(Wv, Hv); ctx.closePath();
+      const mGrad = ctx.createLinearGradient(0, horizonY, 0, horizonY + 110);
+      mGrad.addColorStop(0, nf > 0.35 ? 'rgba(52, 66, 74, 0.30)' : 'rgba(122, 134, 96, 0.26)');
+      mGrad.addColorStop(1, nf > 0.35 ? 'rgba(40, 48, 56, 0.08)' : 'rgba(196, 178, 138, 0.08)');
+      ctx.fillStyle = mGrad; ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.strokeStyle = nf > 0.35 ? 'rgba(30, 38, 52, 0.16)' : 'rgba(72, 56, 36, 0.12)';
+      ctx.lineWidth = 0.7;
+      for (let hx = -40; hx < Wv + 40; hx += 12) {
+        const hy = sampleBgRidge(hx, horizonY + 28, 28, 2.8);
+        ctx.beginPath(); ctx.moveTo(hx, hy + 2); ctx.lineTo(hx - 14, hy + 28); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Tiny distant cypress flecks along the mid hillside
+      ctx.fillStyle = nf > 0.35 ? 'rgba(34, 48, 46, 0.36)' : 'rgba(62, 84, 48, 0.30)';
+      for (let cx0 = 28; cx0 < Wv - 20; cx0 += 58) {
+        const cy0 = sampleBgRidge(cx0, horizonY + 28, 28, 2.8);
+        ctx.beginPath();
+        ctx.moveTo(cx0, cy0 - 8); ctx.lineTo(cx0 + 2.2, cy0 + 1); ctx.lineTo(cx0 - 2.2, cy0 + 1);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Soft winding distant Reno river curving behind the lower parchment
+      const rY0 = Math.min(Hv - 130, Math.max(horizonY + 120, Hv * 0.62));
+      ctx.beginPath();
+      ctx.moveTo(-20, rY0 + 38);
+      ctx.bezierCurveTo(Wv * 0.26, rY0 - 24, Wv * 0.62, rY0 + 62, Wv + 20, rY0 - 8);
+      ctx.lineWidth = 24;
+      ctx.strokeStyle = nf > 0.35 ? 'rgba(42, 68, 96, 0.24)' : 'rgba(78, 128, 138, 0.20)';
+      ctx.stroke();
+      ctx.lineWidth = 11;
+      ctx.strokeStyle = nf > 0.35 ? 'rgba(92, 132, 168, 0.18)' : 'rgba(176, 214, 222, 0.22)';
+      ctx.stroke();
+      // Faint shimmering ink ripples reversing smoothly with camera viewing direction (camYaw)
+      const flowDir = Math.cos(camYaw); // +1 facing south/front, -1 facing north/rear
+      riverFlowPhase += dt * 18 * (Math.abs(flowDir) < 0.12 ? 0.12 * (flowDir >= 0 ? 1 : -1) : flowDir);
+      ctx.setLineDash([8, 14]);
+      ctx.lineDashOffset = -riverFlowPhase;
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = nf > 0.35 ? 'rgba(182, 206, 232, 0.24)' : 'rgba(246, 250, 248, 0.34)';
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
     // Draw rotated bird's-eye medieval Bologna map!
     if (mapBuilt) {
       ctx.save();
@@ -4549,7 +5014,7 @@
 
     // Ghost evaluation
     let ghostEval = null;
-    if (mode === 'playing' && nextTower && !inspectPickMode && !demolishMode) {
+    if (mode === 'playing' && !townMode && nextTower && !inspectPickMode && !demolishMode) {
       ghostEval = evaluateGhost(nextTower, ghostPos.x, ghostPos.y);
       updateClearanceUI(ghostEval);
     }
@@ -4592,6 +5057,72 @@
           }
           ctx.fillStyle = '#cf8c2e';
           ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.9, r * 0.26), 0, Math.PI * 2); ctx.fill();
+        } else if (sp.kind === 'flower_rose') {
+          // Layered crimson/pink rose rosette cluster with deep green leaves
+          ctx.fillStyle = 'rgba(54, 92, 46, 0.82)';
+          for (let l = 0; l < 3; l++) {
+            const la = l * 2.1 + (sp.x % 1);
+            ctx.beginPath(); ctx.ellipse(p.x + Math.cos(la) * r * 0.9, p.y + Math.sin(la) * r * 0.65, r * 0.65, r * 0.34, la, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let k = 0; k < 6; k++) {
+            const a = (k * Math.PI) / 3;
+            ctx.fillStyle = k % 2 === 0 ? sp.tint : 'rgba(248, 198, 208, 0.85)';
+            ctx.beginPath(); ctx.ellipse(p.x + Math.cos(a) * r * 0.42, p.y + Math.sin(a) * r * 0.36, r * 0.46, r * 0.34, a, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#701824';
+          ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.8, r * 0.25), 0, Math.PI * 2); ctx.fill();
+        } else if (sp.kind === 'flower_sun') {
+          // Golden wildflower tuft with delicate stems & cream highlights
+          ctx.strokeStyle = 'rgba(72, 108, 48, 0.78)';
+          ctx.lineWidth = Math.max(0.7, 0.9 * viewScale);
+          for (const [ox, oy] of [[-0.6, -0.7], [0.55, -0.85], [0, -1.1]]) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y + 1); ctx.lineTo(p.x + ox * r, p.y + oy * r); ctx.stroke();
+            ctx.fillStyle = sp.tint;
+            for (let k = 0; k < 5; k++) {
+              const a = (k * Math.PI * 2) / 5;
+              ctx.beginPath(); ctx.ellipse(p.x + ox * r + Math.cos(a) * r * 0.28, p.y + oy * r + Math.sin(a) * r * 0.24, r * 0.28, r * 0.16, a, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.fillStyle = '#5c3c16';
+            ctx.beginPath(); ctx.arc(p.x + ox * r, p.y + oy * r, Math.max(0.65, r * 0.16), 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (sp.kind === 'cypress') {
+          // Tall slender Tuscan/Bolognese Italian cypress flame silhouette
+          ctx.fillStyle = 'rgba(28, 22, 12, 0.32)';
+          ctx.beginPath(); ctx.ellipse(p.x + r * 0.9, p.y + 1.2, r * 1.15, r * 0.32, 0.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#4e3520';
+          ctx.fillRect(p.x - 0.9 * viewScale, p.y - r * 0.6, 1.8 * viewScale, r * 0.7);
+          ctx.fillStyle = sp.tint;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - r * 3.1);
+          ctx.bezierCurveTo(p.x + r * 0.85, p.y - r * 1.8, p.x + r * 0.72, p.y - r * 0.6, p.x, p.y - r * 0.35);
+          ctx.bezierCurveTo(p.x - r * 0.72, p.y - r * 0.6, p.x - r * 0.85, p.y - r * 1.8, p.x, p.y - r * 3.1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = 'rgba(128, 168, 96, 0.36)';
+          ctx.beginPath(); ctx.ellipse(p.x - r * 0.22, p.y - r * 1.7, r * 0.22, r * 0.85, 0.08, 0, Math.PI * 2); ctx.fill();
+        } else if (sp.kind === 'olive') {
+          // Airy silvery-sage Mediterranean olive tree
+          ctx.fillStyle = 'rgba(34, 28, 16, 0.26)';
+          ctx.beginPath(); ctx.ellipse(p.x + r * 0.5, p.y + 1.4, r * 1.05, r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#685038';
+          ctx.lineWidth = Math.max(1.2, 1.8 * viewScale);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + r * 0.22, p.y - r * 0.6, p.x - r * 0.05, p.y - r * 1.1); ctx.stroke();
+          for (const [ox, oy, rx, ry, col] of [[-0.45, -1.25, 0.68, 0.48, sp.tint], [0.42, -1.18, 0.62, 0.45, sp.tint], [0, -1.55, 0.75, 0.5, 'rgba(178, 196, 162, 0.78)']]) {
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.ellipse(p.x + ox * r, p.y + oy * r, rx * r, ry * r, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (sp.kind === 'pine') {
+          // Iconic Italian umbrella stone pine (Pinus pinea)
+          ctx.fillStyle = 'rgba(30, 22, 12, 0.30)';
+          ctx.beginPath(); ctx.ellipse(p.x + r * 0.75, p.y + 1.4, r * 1.25, r * 0.46, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#70442a';
+          ctx.lineWidth = Math.max(1.4, 2.0 * viewScale);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x - r * 0.18, p.y - r * 1.1, p.x + r * 0.08, p.y - r * 2.0); ctx.stroke();
+          // Broad tiered flat-topped umbrella crown
+          ctx.fillStyle = sp.tint;
+          ctx.beginPath(); ctx.ellipse(p.x, p.y - r * 2.05, r * 1.32, r * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(116, 152, 82, 0.55)';
+          ctx.beginPath(); ctx.ellipse(p.x - r * 0.25, p.y - r * 2.25, r * 0.96, r * 0.36, 0, 0, Math.PI * 2); ctx.fill();
         } else if (sp.kind === 'tree') {
           // Layered Italian cypress / umbrella pine with trunk & ground shadow
           ctx.fillStyle = 'rgba(34, 28, 16, 0.28)';
@@ -4624,6 +5155,104 @@
           ctx.fillStyle = 'rgba(255, 212, 118, 0.35)';
           ctx.beginPath(); ctx.arc(p.x - r * 0.25, p.y - r * 1.28, r * 0.32, 0, Math.PI * 2); ctx.fill();
         }
+      }
+      ctx.restore();
+    }
+
+    // v4.1 Custom travertine paved plazas
+    if (cityPlazas.length > 0) {
+      ctx.save();
+      ctx.translate(sx, sy);
+      for (const pl of cityPlazas) {
+        const hw = pl.w * 0.5, hh = pl.h * 0.5;
+        const cs = Math.cos(pl.rot || 0), sn = Math.sin(pl.rot || 0);
+        const corner = (lx, ly) => worldToScreen(pl.x + lx * cs - ly * sn, pl.y + lx * sn + ly * cs, 0);
+        const Q = [corner(-hw, -hh), corner(hw, -hh), corner(hw, hh), corner(-hw, hh)];
+        ctx.beginPath();
+        Q.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(232, 220, 194, 0.90)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(84, 62, 42, 0.58)';
+        ctx.lineWidth = Math.max(0.9, 1.2 * viewScale);
+        ctx.stroke();
+        // Diagonal & grid flagstone joints
+        ctx.strokeStyle = 'rgba(130, 112, 86, 0.30)';
+        ctx.lineWidth = 0.6;
+        for (const t of [0.33, 0.66]) {
+          const a = corner(-hw + pl.w * t, -hh), b = corner(-hw + pl.w * t, hh);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const c1 = corner(-hw, -hh + pl.h * t), d1 = corner(hw, -hh + pl.h * t);
+          ctx.beginPath(); ctx.moveTo(c1.x, c1.y); ctx.lineTo(d1.x, d1.y); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // v4.1 Bologna canals (Canali di Bologna) with limestone quay banks, shimmering teal water & drifting skiff boats!
+    if (cityCanals.length > 0) {
+      const wTime = performance.now() * 0.0022;
+      ctx.save();
+      ctx.translate(sx, sy);
+      for (const cn of cityCanals) {
+        const p1 = worldToScreen(cn.x1, cn.y1, 0);
+        const p2 = worldToScreen(cn.x2, cn.y2, 0);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1) continue;
+        const ux = dx / dist, uy = dy / dist;
+        ctx.lineCap = 'round';
+        // Quay drop shadow & raised limestone walls
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.lineWidth = 11.4 * viewScale;
+        ctx.strokeStyle = 'rgba(32, 24, 16, 0.28)';
+        ctx.stroke();
+        ctx.lineWidth = 9.4 * viewScale;
+        ctx.strokeStyle = 'rgba(182, 168, 142, 0.94)';
+        ctx.stroke();
+        // Dark wet stone lip
+        ctx.lineWidth = 7.4 * viewScale;
+        ctx.strokeStyle = 'rgba(66, 78, 76, 0.85)';
+        ctx.stroke();
+        // Deep teal-emerald Bologna canal water
+        ctx.lineWidth = 5.8 * viewScale;
+        ctx.strokeStyle = 'rgba(54, 118, 128, 0.92)';
+        ctx.stroke();
+        // Animated shimmering water current streaks
+        ctx.save();
+        ctx.setLineDash([4.5 * viewScale, 7.5 * viewScale]);
+        ctx.lineDashOffset = -wTime * 14 * viewScale;
+        ctx.lineWidth = 1.6 * viewScale;
+        ctx.strokeStyle = 'rgba(196, 236, 240, 0.56)';
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      // Occasional tiny wooden canal boats drifting gracefully along canals
+      boatSpawnTimer -= dt;
+      if (boatSpawnTimer <= 0 && canalBoats.length < Math.min(8, cityCanals.length * 2)) {
+        boatSpawnTimer = 2.0 + Math.random() * 2.5;
+        const cn = pick(cityCanals);
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        canalBoats.push({ x1: cn.x1, y1: cn.y1, x2: cn.x2, y2: cn.y2, t: dir > 0 ? 0.04 : 0.96, dir, speed: 0.10 + Math.random() * 0.08 });
+      }
+      for (let i = canalBoats.length - 1; i >= 0; i--) {
+        const bt = canalBoats[i];
+        bt.t += bt.dir * bt.speed * dt;
+        if (bt.t < 0 || bt.t > 1) { canalBoats.splice(i, 1); continue; }
+        const wx = bt.x1 + (bt.x2 - bt.x1) * bt.t;
+        const wy = bt.y1 + (bt.y2 - bt.y1) * bt.t;
+        const p = worldToScreen(wx, wy, 0.4);
+        const p2 = worldToScreen(wx + (bt.x2 - bt.x1) * bt.dir * 0.05, wy + (bt.y2 - bt.y1) * bt.dir * 0.05, 0.4);
+        const ang = Math.atan2(p2.y - p.y, p2.x - p.x);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#5c3820';
+        ctx.beginPath(); ctx.ellipse(0, 0, 3.8 * viewScale, 1.45 * viewScale, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e8dcc0';
+        ctx.fillRect(-1.2 * viewScale, -0.8 * viewScale, 2.0 * viewScale, 1.6 * viewScale);
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -4786,10 +5415,18 @@
       const bannerBot = (bannerEl && !bannerEl.classList.contains('hidden'))
         ? bannerEl.getBoundingClientRect().bottom
         : 64;
-      const apexY = Math.max(bannerBot + 42, Math.min(window.innerHeight * 0.22, 168));
-      const arcDip = 32;
-      const bodyX = window.innerWidth * (0.14 + skyArcT * 0.72);
-      const bodyY = apexY + arcDip - Math.sin(skyArcT * Math.PI) * arcDip;
+      // True diurnal altitude arc: rises from east horizon -> culminates at 南中 (highest meridian apex) -> sets west!
+      const apexY = Math.max(bannerBot + 38, Math.min(window.innerHeight * 0.20, 152));
+      const horizonBaseY = Math.max(apexY + 72, Math.min(window.innerHeight * 0.38, 300));
+      const arcDip = horizonBaseY - apexY;
+      // Rotate Sun & Moon across the sky when camera yaw rotates!
+      const worldAz = (skyArcT - 0.5) * Math.PI * 1.18;
+      let relAz = worldAz - camYaw;
+      while (relAz > Math.PI) relAz -= Math.PI * 2;
+      while (relAz < -Math.PI) relAz += Math.PI * 2;
+      const bodyX = window.innerWidth * (0.5 + (relAz / Math.PI) * 0.86);
+      const elev = Math.sin(skyArcT * Math.PI); // 0 at horizon, 1 at 南中 meridian!
+      const bodyY = horizonBaseY - elev * arcDip;
       ctx.save();
       if (dayTime < 0.72) {
         // Illuminated-manuscript Medieval Sun (Sol) with flamboyant wavy rays & warm aureole
@@ -4961,10 +5598,299 @@
         ctx.fillStyle = currentSeason.tint;
         ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
       }
+
+      // v4.4 Drifting medieval watercolor clouds across the upper sky
+      ctx.save();
+      for (const cl of skyClouds) {
+        cl.x += cl.speed * dt;
+        if (cl.x > 1.2) cl.x = -0.22;
+        const cx0 = cl.x * window.innerWidth;
+        const cy0 = cl.y * window.innerHeight;
+        ctx.fillStyle = nightF > 0.35
+          ? 'rgba(116, 128, 158, 0.18)'
+          : (dayTime > 0.54 && dayTime <= 0.72 ? 'rgba(246, 198, 156, 0.28)' : 'rgba(252, 246, 232, 0.30)');
+        ctx.beginPath();
+        ctx.ellipse(cx0, cy0, cl.w * 0.5, cl.h * 0.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx0 - cl.w * 0.28, cy0 + 4, cl.w * 0.34, cl.h * 0.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx0 + cl.w * 0.30, cy0 + 3, cl.w * 0.36, cl.h * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // v4.4 Early morning mist drifting softly across the valley (dayTime < 0.19)
+      if (dayTime < 0.19) {
+        const mistA = Math.sin((dayTime / 0.19) * Math.PI) * 0.26;
+        const mShift = (performance.now() * 0.014) % window.innerWidth;
+        ctx.save();
+        for (let m = 0; m < 3; m++) {
+          const my = window.innerHeight * (0.28 + m * 0.16);
+          const mg = ctx.createLinearGradient(0, my - 28, 0, my + 34);
+          mg.addColorStop(0, 'rgba(248, 242, 228, 0)');
+          mg.addColorStop(0.5, `rgba(248, 242, 228, ${(mistA * (0.9 - m * 0.2)).toFixed(2)})`);
+          mg.addColorStop(1, 'rgba(248, 242, 228, 0)');
+          ctx.fillStyle = mg;
+          ctx.fillRect(0, my - 28, window.innerWidth, 62);
+          ctx.fillStyle = `rgba(255, 250, 238, ${(mistA * 0.35).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.ellipse(((mShift + m * 170) % (window.innerWidth + 240)) - 120, my, 130, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // v4.4 Daytime swallows / birds (stay grounded at night!) + rare silent Night Owl
+      // Dawn rooster crow once each morning
+      if (dayTime > 0.02 && dayTime < 0.16 && !roosterPlayedThisMorning) {
+        roosterPlayedThisMorning = true;
+        playRoosterCrow();
+      } else if (dayTime >= 0.35) {
+        roosterPlayedThisMorning = false;
+      }
+      if (nightF < 0.45) {
+        owlState = null;
+        birdCallTimer -= dt;
+        if (birdCallTimer <= 0 && skyBirds.length > 0) {
+          birdCallTimer = 8 + Math.random() * 10;
+          playBirdCall();
+        }
+        birdSpawnTimer -= dt;
+        if (birdSpawnTimer <= 0 && skyBirds.length < 7) {
+          birdSpawnTimer = 4.2 + Math.random() * 5.0;
+          const dir = Math.random() < 0.5 ? 1 : -1;
+          const flockN = 1 + Math.floor(Math.random() * 3);
+          const baseY = 0.14 + Math.random() * 0.16;
+          for (let k = 0; k < flockN; k++) {
+            skyBirds.push({
+              x: dir > 0 ? -0.04 - k * 0.03 : 1.04 + k * 0.03,
+              y: baseY + (Math.random() - 0.5) * 0.03,
+              dir,
+              speed: 0.042 + Math.random() * 0.022,
+              ph: Math.random() * Math.PI * 2,
+              sz: 4.5 + Math.random() * 2.2
+            });
+          }
+        }
+        ctx.save();
+        ctx.strokeStyle = 'rgba(44, 34, 24, 0.66)';
+        ctx.lineWidth = 1.25;
+        for (let i = skyBirds.length - 1; i >= 0; i--) {
+          const bd = skyBirds[i];
+          bd.x += bd.dir * bd.speed * dt;
+          bd.ph += dt * 7.8;
+          if (bd.x < -0.15 || bd.x > 1.15) { skyBirds.splice(i, 1); continue; }
+          const bx = bd.x * window.innerWidth;
+          const by = bd.y * window.innerHeight + Math.sin(bd.ph * 0.5) * 3;
+          const flap = Math.sin(bd.ph) * bd.sz * 0.65;
+          ctx.beginPath();
+          ctx.moveTo(bx - bd.sz, by - flap);
+          ctx.quadraticCurveTo(bx - bd.sz * 0.4, by - bd.sz * 0.5, bx, by);
+          ctx.quadraticCurveTo(bx + bd.sz * 0.4, by - bd.sz * 0.5, bx + bd.sz, by - flap);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        skyBirds = [];
+        // Occasional lone silent owl gliding near the moon at night!
+        if (!owlState && Math.random() < dt * 0.14) {
+          const dir = Math.random() < 0.5 ? 1 : -1;
+          owlState = { x: dir > 0 ? -0.06 : 1.06, y: 0.16 + Math.random() * 0.12, dir, speed: 0.026, ph: 0 };
+          playOwlHoot();
+        }
+        if (owlState) {
+          owlState.x += owlState.dir * owlState.speed * dt;
+          owlState.ph += dt * 3.6;
+          if (owlState.x < -0.12 || owlState.x > 1.12) owlState = null;
+          else {
+            const ox = owlState.x * window.innerWidth;
+            const oy = owlState.y * window.innerHeight + Math.sin(owlState.ph) * 4;
+            const wf = Math.sin(owlState.ph) * 6.5;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(222, 212, 190, 0.72)';
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(ox - 13, oy - wf);
+            ctx.quadraticCurveTo(ox - 5, oy - 5, ox, oy);
+            ctx.quadraticCurveTo(ox + 5, oy - 5, ox + 13, oy - wf);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(248, 224, 152, 0.85)';
+            ctx.beginPath(); ctx.arc(ox + owlState.dir * 1.5, oy - 0.5, 1.2, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      // v4.4 Occasional gentle medieval rain shower (disabled during winter snow!)
+      rainTimer -= dt;
+      if (rainTimer <= 0) {
+        if (!rainActive && currentSeason.key !== 'winter' && Math.random() < 0.42) {
+          rainActive = true;
+          rainTimer = 14 + Math.random() * 12;
+          rainDrops = Array.from({ length: 78 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            l: 10 + Math.random() * 10,
+            s: 260 + Math.random() * 120
+          }));
+        } else {
+          rainActive = false;
+          rainTimer = 24 + Math.random() * 20;
+          rainDrops = [];
+        }
+      }
+      if (rainActive && currentSeason.key !== 'winter') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(54, 72, 90, 0.11)';
+        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.strokeStyle = nightF > 0.35 ? 'rgba(186, 208, 232, 0.32)' : 'rgba(72, 92, 108, 0.30)';
+        ctx.lineWidth = 1.0;
+        for (const rd of rainDrops) {
+          rd.x -= 48 * dt;
+          rd.y += rd.s * dt;
+          if (rd.y > window.innerHeight) { rd.y = -14; rd.x = Math.random() * (window.innerWidth + 80); }
+          if (rd.x < -10) rd.x += window.innerWidth + 20;
+          ctx.beginPath(); ctx.moveTo(rd.x, rd.y); ctx.lineTo(rd.x + 2.6, rd.y - rd.l); ctx.stroke();
+        }
+        ctx.restore();
+      }
     }
 
     // Helper: draw true rotated 3D medieval civic building (Casa / Mercato / Palazzo / Chiesa)
     function drawCivic3D(c, b) {
+      // v4.1 Special courtyard/street props: octagonal fountain, roofed well & market stall
+      // v4.3 100-tower reward: Grand Bolognese Cathedral (大聖堂) with twin buttresses, golden rose window & copper dome!
+      if (b.type === 'cathedral') {
+        const hw = b.w * 0.5, hd = b.h * 0.5, h = 28;
+        const cs = Math.cos(b.rot || 0), sn = Math.sin(b.rot || 0);
+        const cr = (lx, ly, z) => worldToScreen(b.x + lx * cs - ly * sn, b.y + lx * sn + ly * cs, z);
+        const B = [cr(-hw, -hd, 0), cr(hw, -hd, 0), cr(hw, hd, 0), cr(-hw, hd, 0)];
+        const T = [cr(-hw, -hd, h), cr(hw, -hd, h), cr(hw, hd, h), cr(-hw, hd, h)];
+        const R0 = cr(-hw, 0, h + 13), R1 = cr(hw, 0, h + 13);
+        const nightF = getNightFactor();
+        c.save();
+        // Ground shadow
+        c.fillStyle = 'rgba(24, 14, 8, 0.34)';
+        c.beginPath(); B.forEach((p, i) => i === 0 ? c.moveTo(p.x + 6, p.y + 4) : c.lineTo(p.x + 6, p.y + 4)); c.closePath(); c.fill();
+        // Limestone & warm terracotta grand walls
+        const faces = [
+          { i: 0, j: 1, col: '#b07b5e', end: false },
+          { i: 1, j: 2, col: '#e2d2b2', end: true  },
+          { i: 2, j: 3, col: '#9c684d', end: false },
+          { i: 3, j: 0, col: '#d4c29e', end: true  }
+        ].map(f => ({ ...f, d: (B[f.i].depth + B[f.j].depth) * 0.5 })).sort((a, bb) => a.d - bb.d);
+        for (const f of faces) {
+          c.beginPath(); c.moveTo(B[f.i].x, B[f.i].y); c.lineTo(B[f.j].x, B[f.j].y); c.lineTo(T[f.j].x, T[f.j].y); c.lineTo(T[f.i].x, T[f.i].y); c.closePath();
+          c.fillStyle = f.col; c.fill(); c.strokeStyle = '#4f3220'; c.lineWidth = 0.9; c.stroke();
+          if (f.end) {
+            const mx = (B[f.i].x + B[f.j].x + T[f.i].x + T[f.j].x) * 0.25;
+            const my = (B[f.i].y + B[f.j].y + T[f.i].y + T[f.j].y) * 0.25;
+            // Giant glowing golden rose window
+            c.beginPath(); c.arc(mx, my - 3 * viewScale, Math.max(3.5, 5.2 * viewScale), 0, Math.PI * 2);
+            c.fillStyle = nightF > 0.15 ? `rgba(255, 224, 118, ${0.78 + nightF * 0.22})` : '#d49a36';
+            c.fill(); c.strokeStyle = '#f8ead0'; c.lineWidth = 1.1; c.stroke();
+          }
+        }
+        // Gable slopes
+        c.fillStyle = '#8e3824'; c.strokeStyle = '#4a1b10'; c.lineWidth = 0.9;
+        c.beginPath(); c.moveTo(T[0].x, T[0].y); c.lineTo(T[1].x, T[1].y); c.lineTo(R1.x, R1.y); c.lineTo(R0.x, R0.y); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#b44c32';
+        c.beginPath(); c.moveTo(T[2].x, T[2].y); c.lineTo(T[3].x, T[3].y); c.lineTo(R0.x, R0.y); c.lineTo(R1.x, R1.y); c.closePath(); c.fill(); c.stroke();
+        // Verdigris copper crossing dome & golden finial cross
+        const domeC = cr(0, 0, h + 15);
+        const dr = Math.max(6, 9.2 * viewScale);
+        c.fillStyle = '#5a8f7e'; c.strokeStyle = '#2d4e44'; c.lineWidth = 1.1;
+        c.beginPath(); c.arc(domeC.x, domeC.y, dr, Math.PI, 0); c.lineTo(domeC.x + dr, domeC.y + 3); c.lineTo(domeC.x - dr, domeC.y + 3); c.closePath(); c.fill(); c.stroke();
+        c.strokeStyle = '#f6d46b'; c.lineWidth = Math.max(1.2, 1.8 * viewScale);
+        c.beginPath();
+        c.moveTo(domeC.x, domeC.y - dr); c.lineTo(domeC.x, domeC.y - dr - 9 * viewScale);
+        c.moveTo(domeC.x - 3.6 * viewScale, domeC.y - dr - 5.5 * viewScale); c.lineTo(domeC.x + 3.6 * viewScale, domeC.y - dr - 5.5 * viewScale);
+        c.stroke();
+        c.restore();
+        return;
+      }
+      if (b.type === 'fountain') {
+        const p = worldToScreen(b.x, b.y, 0);
+        const r = 7.8 * viewScale;
+        const pul = (performance.now() * 0.003) % 1;
+        c.save();
+        c.fillStyle = 'rgba(28, 20, 12, 0.28)';
+        c.beginPath(); c.ellipse(p.x + 2, p.y + 2.2, r * 1.15, r * CAM_PITCH_Y * 1.05, 0, 0, Math.PI * 2); c.fill();
+        // Stone basin rim
+        c.fillStyle = '#cfc2a6'; c.strokeStyle = '#5a4430'; c.lineWidth = 1.1;
+        c.beginPath(); c.ellipse(p.x, p.y, r, r * CAM_PITCH_Y, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Clear teal fountain pool
+        c.fillStyle = '#3f8c9c';
+        c.beginPath(); c.ellipse(p.x, p.y - 0.5, r * 0.78, r * CAM_PITCH_Y * 0.78, 0, 0, Math.PI * 2); c.fill();
+        // Animated water ripple
+        c.strokeStyle = `rgba(220, 248, 255, ${(1 - pul) * 0.72})`;
+        c.lineWidth = 0.85;
+        c.beginPath(); c.ellipse(p.x, p.y - 0.5, r * 0.72 * pul, r * CAM_PITCH_Y * 0.72 * pul, 0, 0, Math.PI * 2); c.stroke();
+        // Central stone spout & sparkling water plume
+        c.fillStyle = '#ded4bc'; c.fillRect(p.x - 1.5 * viewScale, p.y - 5.2 * viewScale, 3.0 * viewScale, 5.2 * viewScale);
+        c.fillStyle = 'rgba(232, 250, 255, 0.9)';
+        c.beginPath(); c.arc(p.x, p.y - 6.2 * viewScale - pul * 1.8 * viewScale, Math.max(1.1, 1.5 * viewScale), 0, Math.PI * 2); c.fill();
+        c.restore();
+        return;
+      }
+      if (b.type === 'well') {
+        const p = worldToScreen(b.x, b.y, 0);
+        const r = 4.6 * viewScale;
+        c.save();
+        c.fillStyle = 'rgba(28, 20, 12, 0.28)';
+        c.beginPath(); c.ellipse(p.x + 1.5, p.y + 1.5, r * 1.15, r * CAM_PITCH_Y * 1.1, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#b8a488'; c.strokeStyle = '#4e3824'; c.lineWidth = 1;
+        c.beginPath(); c.ellipse(p.x, p.y, r, r * CAM_PITCH_Y, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#1f3b44';
+        c.beginPath(); c.ellipse(p.x, p.y - 0.6, r * 0.65, r * CAM_PITCH_Y * 0.65, 0, 0, Math.PI * 2); c.fill();
+        // Timber posts & pitched terracotta cap
+        c.strokeStyle = '#5c3c22'; c.lineWidth = Math.max(1.1, 1.3 * viewScale);
+        c.beginPath();
+        c.moveTo(p.x - r * 0.72, p.y); c.lineTo(p.x - r * 0.72, p.y - 8.5 * viewScale);
+        c.moveTo(p.x + r * 0.72, p.y); c.lineTo(p.x + r * 0.72, p.y - 8.5 * viewScale);
+        c.stroke();
+        c.fillStyle = '#a44830'; c.strokeStyle = '#4c1e12'; c.lineWidth = 0.8;
+        c.beginPath();
+        c.moveTo(p.x - r * 1.15, p.y - 7.8 * viewScale);
+        c.lineTo(p.x, p.y - 12.2 * viewScale);
+        c.lineTo(p.x + r * 1.15, p.y - 7.8 * viewScale);
+        c.closePath(); c.fill(); c.stroke();
+        c.restore();
+        return;
+      }
+      if (b.type === 'stall') {
+        const hw = b.w * 0.5, hd = b.h * 0.5;
+        const cs = Math.cos(b.rot || 0), sn = Math.sin(b.rot || 0);
+        const cr = (lx, ly, z) => worldToScreen(b.x + lx * cs - ly * sn, b.y + lx * sn + ly * cs, z);
+        const B = [cr(-hw, -hd, 0), cr(hw, -hd, 0), cr(hw, hd, 0), cr(-hw, hd, 0)];
+        const T = [cr(-hw - 0.8, -hd - 0.8, 6.2), cr(hw + 0.8, -hd - 0.8, 6.2), cr(hw + 0.8, hd + 0.8, 7.6), cr(-hw - 0.8, hd + 0.8, 7.6)];
+        c.save();
+        c.fillStyle = 'rgba(28, 18, 10, 0.25)';
+        c.beginPath(); B.forEach((p, idx) => idx === 0 ? c.moveTo(p.x + 2, p.y + 1.8) : c.lineTo(p.x + 2, p.y + 1.8)); c.closePath(); c.fill();
+        // Timber counter
+        c.fillStyle = '#7c5230'; c.strokeStyle = '#3f2614'; c.lineWidth = 0.7;
+        c.beginPath(); B.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)); c.closePath(); c.fill(); c.stroke();
+        // 4 slender wooden corner posts supporting the canopy so it never floats!
+        c.strokeStyle = '#4e311c';
+        c.lineWidth = Math.max(0.85, 1.1 * viewScale);
+        for (let pi = 0; pi < 4; pi++) {
+          const pb = B[pi], pt = T[pi];
+          c.beginPath(); c.moveTo(pb.x, pb.y); c.lineTo(pt.x, pt.y); c.stroke();
+        }
+        // Striped fabric awning
+        const colA = b.awningCol || '#c2432e';
+        const segs = 4;
+        for (let s = 0; s < segs; s++) {
+          const u0 = s / segs, u1 = (s + 1) / segs;
+          const lerpP = (p0, p1, t) => ({ x: p0.x + (p1.x - p0.x) * t, y: p0.y + (p1.y - p0.y) * t });
+          const q0 = lerpP(T[0], T[1], u0), q1 = lerpP(T[0], T[1], u1);
+          const q2 = lerpP(T[3], T[2], u1), q3 = lerpP(T[3], T[2], u0);
+          c.beginPath(); c.moveTo(q0.x, q0.y); c.lineTo(q1.x, q1.y); c.lineTo(q2.x, q2.y); c.lineTo(q3.x, q3.y); c.closePath();
+          c.fillStyle = s % 2 === 0 ? colA : '#f4e6c4'; c.fill();
+        }
+        c.strokeStyle = '#4c2c16'; c.lineWidth = 0.75;
+        c.beginPath(); T.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)); c.closePath(); c.stroke();
+        c.restore();
+        return;
+      }
       const hw = b.w * 0.5;
       const hd = b.h * 0.5;
       const h = b.type === 'church' ? 19 : (b.type === 'palace' ? 17 : (b.type === 'market' ? 11 : (b.variant === 1 ? 14 : 12)));
@@ -5310,7 +6236,7 @@
       depth: worldToScreen(t.x, t.y, 0).depth
     }));
 
-    if (mode === 'playing' && nextTower && !inspectPickMode && !demolishMode) {
+    if (mode === 'playing' && !townMode && nextTower && !inspectPickMode && !demolishMode) {
       const gState = ghostEval.hit ? 'hit' : (ghostEval.futureHit ? 'warn3' : 'normal');
       renderList.push({
         tower: { ...nextTower, x: ghostPos.x, y: ghostPos.y, stage: 1 },
@@ -5337,6 +6263,67 @@
     for (const item of renderList) {
       if (item.civic) drawCivic3D(ctx, item.civic);
       else drawTowerScreen(ctx, item.tower, { ghost: item.ghost, state: item.state });
+    }
+
+    // v4.0 Diorama Town Builder live preview ghost at townCursor!
+    if (mode === 'playing' && townMode) {
+      const pCur = worldToScreen(townCursor.x, townCursor.y, 0);
+      ctx.save();
+      if (townTool === 'road') {
+        if (townRoadStart) {
+          const pS = worldToScreen(townRoadStart.x, townRoadStart.y, 0);
+          ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pCur.x, pCur.y);
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 4.5 * viewScale;
+          ctx.strokeStyle = 'rgba(244, 214, 128, 0.88)';
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#f4d680';
+          ctx.beginPath(); ctx.arc(pS.x, pS.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = '#f4d680';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(pCur.x, pCur.y, 6.5, 0, Math.PI * 2); ctx.stroke();
+      } else if (townTool === 'erase') {
+        ctx.strokeStyle = 'rgba(224, 92, 74, 0.92)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.arc(pCur.x, pCur.y, 13, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (townTool === 'canal') {
+        if (townRoadStart) {
+          const pS = worldToScreen(townRoadStart.x, townRoadStart.y, 0);
+          ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pCur.x, pCur.y);
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 5.5 * viewScale;
+          ctx.strokeStyle = 'rgba(92, 198, 212, 0.88)';
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#7ad4e2';
+          ctx.beginPath(); ctx.arc(pS.x, pS.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = '#7ad4e2';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(pCur.x, pCur.y, 7, 0, Math.PI * 2); ctx.stroke();
+      } else if (townTool === 'plaza') {
+        ctx.strokeStyle = 'rgba(244, 224, 168, 0.92)';
+        ctx.fillStyle = 'rgba(232, 220, 194, 0.48)';
+        ctx.lineWidth = 1.6;
+        const hw = 13, hh = 13, cs = Math.cos(townRot), sn = Math.sin(townRot);
+        const cr = (lx, ly) => worldToScreen(townCursor.x + lx * cs - ly * sn, townCursor.y + lx * sn + ly * cs, 0);
+        const Q = [cr(-hw, -hh), cr(hw, -hh), cr(hw, hh), cr(-hw, hh)];
+        ctx.beginPath(); Q.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (TOWN_PLANT_TOOLS.has(townTool)) {
+        ctx.fillStyle = townTool === 'flower_rose' ? 'rgba(210, 68, 88, 0.72)' : (townTool === 'flower_sun' ? 'rgba(236, 188, 52, 0.78)' : (townTool === 'autumn' ? 'rgba(208, 92, 42, 0.72)' : 'rgba(72, 128, 68, 0.72)'));
+        ctx.strokeStyle = '#f6e8be';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(pCur.x, pCur.y - 2, 6.5 * viewScale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (TOWN_SPECS[townTool]) {
+        ctx.globalAlpha = 0.68;
+        drawCivic3D(ctx, { ...TOWN_SPECS[townTool], x: townCursor.x, y: townCursor.y, rot: townRot });
+      }
+      ctx.restore();
     }
 
     // Persistent collision highlight ring
@@ -5485,7 +6472,7 @@
       lastPinchDist = dist;
       return;
     }
-    if (!isDragging || e.pointerId !== dragPointerId || mode !== 'playing' || !nextTower) return;
+    if (!isDragging || e.pointerId !== dragPointerId || mode !== 'playing' || (!nextTower && !townMode)) return;
     const dsx = e.clientX - lastPointer.x;
     const dsy = e.clientY - lastPointer.y;
     lastPointer = { x: e.clientX, y: e.clientY };
@@ -5503,7 +6490,14 @@
     const dwx = drx * cs - dry * sn;
     const dwy = drx * sn + dry * cs;
 
-    ghostPos = clampInsideCity(ghostPos.x + dwx, ghostPos.y + dwy, nextTower.radius);
+    if (townMode) {
+      let nx = townCursor.x + dwx, ny = townCursor.y + dwy;
+      const dSub = Math.hypot(nx - CX, ny - CY);
+      if (dSub > 236) { nx = CX + ((nx - CX) / dSub) * 236; ny = CY + ((ny - CY) / dSub) * 236; }
+      townCursor = { x: nx, y: ny };
+    } else if (nextTower) {
+      ghostPos = clampInsideCity(ghostPos.x + dwx, ghostPos.y + dwy, nextTower.radius);
+    }
   });
 
   function endDrag(e) {
@@ -5648,6 +6642,466 @@
     try { document.execCommand('copy'); } catch (_) {}
     ta.remove();
   }
+
+  // === v4.0 Diorama Town Builder helpers ===
+  const TOWN_SPECS = {
+    house:    { type: 'house',    name: '町家',     w: 22, h: 16, variant: 0 },
+    rowhouse: { type: 'house',    name: '連棟家屋', w: 26, h: 15, variant: 1 },
+    market:   { type: 'market',   name: '市場',     w: 32, h: 22, variant: 0 },
+    stall:    { type: 'stall',    name: '露店',     w: 14, h: 9,  variant: 0 },
+    palace:   { type: 'palace',   name: '宮殿',     w: 38, h: 24, variant: 0 },
+    church:    { type: 'church',    name: '小聖堂', w: 30, h: 20, variant: 0 },
+    cathedral: { type: 'cathedral', name: '大聖堂', w: 46, h: 30, variant: 0 },
+    fountain: { type: 'fountain', name: '噴水',     w: 16, h: 16, variant: 0 },
+    well:     { type: 'well',     name: '井戸',     w: 11, h: 11, variant: 0 }
+  };
+  const TOWN_PLANT_TOOLS = new Set(['cypress', 'olive', 'pine', 'autumn', 'flower_rose', 'flower_sun']);
+  // Progressive unlocks by total built towers (includes the 2 historic Due Torri!)
+  const TOWN_UNLOCK_REQ = {
+    road: 0, house: 0, flower_sun: 0, erase: 0,
+    rowhouse: 3, plaza: 3, cypress: 3, flower_rose: 3,
+    stall: 5, well: 5, olive: 5,
+    market: 8, pine: 8, autumn: 8,
+    canal: 10,
+    fountain: 15,
+    church: 20,
+    palace: 30,
+    cathedral: 100
+  };
+  let prevTowerCountForUnlock = 2;
+  const TOWN_TOOL_LABELS = {
+    road: '石畳の道', canal: '運河', plaza: '広場', house: '町家', rowhouse: '連棟家屋',
+    market: '市場', stall: '露店', palace: '宮殿', church: '小聖堂', cathedral: '大聖堂',
+    fountain: '噴水', well: '井戸', cypress: '糸杉', olive: 'オリーブ', pine: '傘松',
+    autumn: '紅葉樹', flower_rose: '薔薇', flower_sun: '金花', erase: '撤去'
+  };
+  const TOWN_PALETTES = {
+    house: [
+      { l: '#e0cfa9', d: '#ae9974', r1: '#b54d32', r2: '#8e3622', trim: '#6e5234' },
+      { l: '#d7a982', d: '#a47755', r1: '#9d422d', r2: '#7a2f1e', trim: '#5f3f26' },
+      { l: '#d2c8ae', d: '#9f947a', r1: '#ae5c34', r2: '#864222', trim: '#67533b' }
+    ],
+    market: [
+      { l: '#d6c19b', d: '#a38d68', r1: '#c66832', r2: '#9a4c21', trim: '#784e2b' },
+      { l: '#d8b790', d: '#a1825e', r1: '#b95534', r2: '#8c3b20', trim: '#6a4526' }
+    ],
+    palace: [
+      { l: '#cbb796', d: '#988565', r1: '#9c432d', r2: '#772f1d', trim: '#59422c' },
+      { l: '#c7a48a', d: '#93735b', r1: '#8e3c28', r2: '#6b2919', trim: '#533927' }
+    ],
+    church: [
+      { l: '#c98866', d: '#945b3f', r1: '#98402b', r2: '#702b1c', trim: '#dfd0b0' },
+      { l: '#cfc2a8', d: '#9b8d72', r1: '#a25033', r2: '#783820', trim: '#e6dcc5' }
+    ]
+  };
+  const TOWN_QUOTES = {
+    road: ['「石畳が一本増え、靴音と荷車の軋みが響きだした。」', '「道は街の血管だ。やがて誰かが通りを歩き始める。」'],
+    house: ['「瓦屋根の町家が並んだ。夕暮れには暖炉の煙が上がるだろう。」'],
+    rowhouse: ['「職人の長屋が息を吹き込む。賑やかな笑い声が聞こえそうだ。」'],
+    market: ['「日除けの軒下に香辛料と織物の匂いが満ちていく。」'],
+    palace: ['「中庭のある宮殿が建った。街に少しだけ気品が宿ったぞ。」'],
+    church: ['「小聖堂のばら窓が街を見守る。鐘の音が塔にこだまする。」'],
+    cathedral: ['「百塔の奇跡にふさわしい大聖堂が建った。黄金の薔薇窓が永遠に街を照らす！」'],
+    canal: ['「青緑の運河が開いた。やがて小舟が静かに滑り込む。」', '「水路が街に涼を運ぶ。ボローニャのもう一つの顔だ。」'],
+    plaza: ['「石畳の広場を開いた。噴水や市を置くのにちょうどいい。」'],
+    stall: ['「縞の日除けに色とりどりの品が並んだ。声掛けが聞こえそうだ。」'],
+    fountain: ['「石の噴水から清らかな水が湧く。旅人の憩いの場になるぞ。」'],
+    well: ['「屋根付きの井戸を掘った。暮らしはいつも水から始まる。」'],
+    cypress: ['「天を指す糸杉が、斜塔とは違うまっすぐな影を落とした。」'],
+    olive: ['「銀緑のオリーブの葉が、穏やかな陽ざしに揺れている。」'],
+    pine: ['「イタリア傘松が広い木陰をつくった。夏が待ち遠しいな。」'],
+    autumn: ['「色づく紅葉樹が、煉瓦の街に深い彩りを添えた。」'],
+    flower_rose: ['「深紅の薔薇が石畳の隅で誇らしく咲いている。」'],
+    flower_sun: ['「黄金の野花が風に揺れ、小さな春の気配が満ちた。」'],
+    erase: ['「区画を整えた。また新しい景色を描くとしよう。」']
+  };
+
+  function updateTownUI() {
+    if (!townStatsEl) return;
+    const tCnt = towers.length;
+    townStatsEl.textContent = `塔 ${tCnt} · 建 ${lowBuildings.length} · 道 ${cityRoads.length} · 運河 ${cityCanals.length}`;
+    if (townToolsEl) {
+      townToolsEl.querySelectorAll('.town-tool-chip').forEach(el => {
+        const key = el.dataset.tool;
+        const req = TOWN_UNLOCK_REQ[key] || 0;
+        const locked = tCnt < req;
+        el.classList.toggle('locked', locked);
+        const baseLbl = TOWN_TOOL_LABELS[key] || key;
+        el.textContent = locked ? `${baseLbl} 🔒${req}` : baseLbl;
+      });
+    }
+    if (townTool === 'road') townPlaceBtn.textContent = townRoadStart ? '道をつなぐ' : '始点を置く';
+    else if (townTool === 'canal') townPlaceBtn.textContent = townRoadStart ? '運河を通す' : '水路の始点';
+    else if (townTool === 'plaza') townPlaceBtn.textContent = '敷く';
+    else if (townTool === 'erase') townPlaceBtn.textContent = 'ここを撤去';
+    else if (TOWN_PLANT_TOOLS.has(townTool)) townPlaceBtn.textContent = '植える';
+    else townPlaceBtn.textContent = '建てる';
+    townRotBtn.style.opacity = (townTool in TOWN_SPECS || townTool === 'plaza') ? '1' : '0.45';
+  }
+
+  function setTownMode(on) {
+    townMode = on;
+    townRoadStart = null;
+    if (on) {
+      inspectPickMode = false;
+      demolishMode = false;
+      inspectToolBtn.classList.remove('inspect-active');
+      demolishBtn.classList.remove('demolish-active');
+      townCursor = { x: ghostPos.x, y: ghostPos.y };
+      targetZoom = Math.max(targetZoom, 1.5);
+      hudBottomEl.style.display = 'none';
+      townDock.classList.add('show');
+      townModeBtn.classList.add('active');
+      townModeBtn.textContent = '塔づくりへ';
+      showPoem('「街へ降りた。なぞって位置を合わせ、道や建物を並べよう。」', 'gold', 4200);
+    } else {
+      townDock.classList.remove('show');
+      hudBottomEl.style.display = '';
+      townModeBtn.classList.remove('active');
+      townModeBtn.textContent = '街づくり';
+    }
+    updateTownUI();
+    updateHUD();
+  }
+
+  function applyTownActionAt(wx, wy) {
+    if (townTool === 'erase') {
+      let best = null, bestD = 22;
+      for (const b of lowBuildings) {
+        const d = Math.hypot(wx - b.x, wy - b.y);
+        if (d < bestD) { bestD = d; best = { kind: 'civic', obj: b }; }
+      }
+      for (const r of cityRoads) {
+        const d = distToSegment(wx, wy, r.x1, r.y1, r.x2, r.y2);
+        if (d < Math.min(bestD, 14)) { bestD = d; best = { kind: 'road', obj: r }; }
+      }
+      for (const cn of cityCanals) {
+        const d = distToSegment(wx, wy, cn.x1, cn.y1, cn.x2, cn.y2);
+        if (d < Math.min(bestD, 16)) { bestD = d; best = { kind: 'canal', obj: cn }; }
+      }
+      for (const pl of cityPlazas) {
+        const d = Math.hypot(wx - pl.x, wy - pl.y);
+        if (d < Math.min(bestD, 18)) { bestD = d; best = { kind: 'plaza', obj: pl }; }
+      }
+      for (const sp of seasonalProps) {
+        const d = Math.hypot(wx - sp.x, wy - sp.y);
+        if (d < Math.min(bestD, 14)) { bestD = d; best = { kind: 'prop', obj: sp }; }
+      }
+      if (best) {
+        if (best.kind === 'civic') lowBuildings = lowBuildings.filter(x => x !== best.obj);
+        else if (best.kind === 'road') cityRoads = cityRoads.filter(x => x !== best.obj);
+        else if (best.kind === 'canal') cityCanals = cityCanals.filter(x => x !== best.obj);
+        else if (best.kind === 'plaza') cityPlazas = cityPlazas.filter(x => x !== best.obj);
+        else if (best.kind === 'prop') seasonalProps = seasonalProps.filter(x => x !== best.obj);
+        spawnDust(wx, wy, 8, 'rgba(196, 178, 146, 0.85)', 10);
+        showPoem(pick(TOWN_QUOTES.erase), 'normal', 2600);
+        updateTownUI();
+      } else {
+        showPoem('「そこには撤去できる建物や道が見当たらない。」', 'normal', 2200);
+      }
+      return;
+    }
+    const inInnerWall = pointInPolygon(wx, wy, CITY_WALL);
+    const inSuburb = Math.hypot(wx - CX, wy - CY) <= 238;
+    if (!inInnerWall && !inSuburb) {
+      showPoem('「古地図の境界の内側に置いてみよう。」', 'warn', 2400);
+      return;
+    }
+    if (townTool === 'road') {
+      if (!townRoadStart) {
+        townRoadStart = { x: wx, y: wy };
+        spawnDust(wx, wy, 2, 'rgba(232, 222, 196, 0.9)', 6);
+        showPoem('「始点を定めた。なぞって終点を決め、『道をつなぐ』を押そう。」', 'normal', 3200);
+      } else {
+        if (Math.hypot(wx - townRoadStart.x, wy - townRoadStart.y) < 10) {
+          showPoem('「もう少し伸ばしてから道をつなごう。」', 'normal', 2200);
+          return;
+        }
+        cityRoads.push({ x1: townRoadStart.x, y1: townRoadStart.y, x2: wx, y2: wy, connected: true, custom: true });
+        spawnDust(wx, wy, 4, 'rgba(218, 210, 192, 0.9)', 10);
+        townRoadStart = null;
+        showPoem(pick(TOWN_QUOTES.road), 'gold', 3400);
+      }
+      updateTownUI();
+      return;
+    }
+    if (townTool === 'canal') {
+      if (!townRoadStart) {
+        townRoadStart = { x: wx, y: wy };
+        spawnDust(wx, wy, 2, 'rgba(120, 186, 186, 0.85)', 6);
+        showPoem('「水路の始点を定めた。なぞって終点を決め、『運河を通す』を押そう。」', 'normal', 3200);
+      } else {
+        if (Math.hypot(wx - townRoadStart.x, wy - townRoadStart.y) < 12) {
+          showPoem('「もう少し長く伸ばしてから運河を通そう。」', 'normal', 2200);
+          return;
+        }
+        cityCanals.push({ x1: townRoadStart.x, y1: townRoadStart.y, x2: wx, y2: wy });
+        spawnDust(wx, wy, 4, 'rgba(130, 198, 204, 0.85)', 12);
+        townRoadStart = null;
+        showPoem(pick(TOWN_QUOTES.canal), 'gold', 3400);
+      }
+      updateTownUI();
+      return;
+    }
+    if (townTool === 'plaza') {
+      cityPlazas.push({ x: wx, y: wy, w: 26, h: 26, rot: townRot });
+      spawnDust(wx, wy, 4, 'rgba(226, 214, 188, 0.85)', 10);
+      showPoem(pick(TOWN_QUOTES.plaza), 'gold', 3000);
+      updateTownUI();
+      return;
+    }
+    if (TOWN_PLANT_TOOLS.has(townTool)) {
+      const tintMap = {
+        cypress: pick(['#2c5234', '#38613d', '#24462b']),
+        olive: pick(['#7e9472', '#6d8462', '#8fa382']),
+        pine: pick(['#3a6136', '#4a7040', '#2e522c']),
+        autumn: pick(['#c45224', '#d98a2b', '#a83322']),
+        flower_rose: pick(['#c4384c', '#dc5a6e', '#a8283c']),
+        flower_sun: pick(['#e8b838', '#f2cf58', '#d99824'])
+      };
+      const radMap = {
+        cypress: 3.4 + Math.random() * 1.4,
+        olive: 4.2 + Math.random() * 1.6,
+        pine: 4.8 + Math.random() * 1.8,
+        autumn: 4.0 + Math.random() * 1.8,
+        flower_rose: 2.8 + Math.random() * 1.1,
+        flower_sun: 2.7 + Math.random() * 1.0
+      };
+      seasonalProps.push({ x: wx, y: wy, r: radMap[townTool] || 3.6, kind: townTool, tint: tintMap[townTool] || '#4b733e' });
+      spawnDust(wx, wy, 4, 'rgba(136, 168, 108, 0.75)', 8);
+      showPoem(pick(TOWN_QUOTES[townTool] || TOWN_QUOTES.cypress), 'normal', 2600);
+      updateTownUI();
+      return;
+    }
+    const sp = TOWN_SPECS[townTool];
+    if (sp) {
+      const pal = pick(TOWN_PALETTES[sp.type] || TOWN_PALETTES.house);
+      lowBuildings.push({
+        ...sp, x: wx, y: wy, rot: townRot, pal,
+        hasChimney: Math.random() < 0.78,
+        chimneySide: Math.random() < 0.5 ? -1 : 1,
+        awningCol: Math.random() < 0.5 ? '#c2432e' : '#2e5d4b',
+        custom: true
+      });
+      spawnDust(wx, wy, 10, 'rgba(214, 186, 146, 0.85)', 12);
+      showPoem(pick(TOWN_QUOTES[townTool] || TOWN_QUOTES.house), 'gold', 3400);
+      updateTownUI();
+    }
+  }
+
+  townModeBtn.addEventListener('click', () => {
+    ensureAudio();
+    if (mode !== 'playing') return;
+    setTownMode(!townMode);
+  });
+  townToolsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.town-tool-chip');
+    if (!btn) return;
+    ensureAudio();
+    const key = btn.dataset.tool;
+    const req = TOWN_UNLOCK_REQ[key] || 0;
+    if (towers.length < req) {
+      const rem = req - towers.length;
+      showPoem(`「${TOWN_TOOL_LABELS[key] || key}」は塔が${req}本に届くと解放されるぞ（あと${rem}本）。`, 'normal', 3200);
+      return;
+    }
+    townTool = key;
+    townRoadStart = null;
+    townToolsEl.querySelectorAll('.town-tool-chip').forEach(el => el.classList.toggle('active', el === btn));
+    updateTownUI();
+  });
+  townRotBtn.addEventListener('click', () => {
+    ensureAudio();
+    townRot += Math.PI / 12;
+    townRotBtn.blur();
+  });
+  townPlaceBtn.addEventListener('click', () => {
+    ensureAudio();
+    if (!townMode) return;
+    applyTownActionAt(townCursor.x, townCursor.y);
+  });
+
+  // v4.2 Continue town-building after tower collapse (towers locked!)
+  const continueTownBtn = document.getElementById('continueTownBtn');
+  if (continueTownBtn) {
+    continueTownBtn.addEventListener('click', () => {
+      ensureAudio();
+      gameOverOverlay.classList.remove('show');
+      mode = 'playing';
+      towersLocked = true;
+      nextTower = null;
+      collisionInfo = null;
+      setTownMode(true);
+      showPoem('「塔の時代は終わった。だが街の物語はここから続く。」', 'gold', 4600);
+    });
+  }
+
+  // v4.2 Town Evaluation Chronicle modal
+  const evalOverlay = document.getElementById('evalOverlay');
+  const evalRankTitle = document.getElementById('evalRankTitle');
+  const evalRowsEl = document.getElementById('evalRowsEl');
+  const evalCommentEl = document.getElementById('evalCommentEl');
+  const townEvalBtn = document.getElementById('townEvalBtn');
+  const evalCloseBtn = document.getElementById('evalCloseBtn');
+
+  function openTownEval() {
+    const churches = lowBuildings.filter(b => b.type === 'church').length;
+    const cathedrals = lowBuildings.filter(b => b.type === 'cathedral').length;
+    const markets = lowBuildings.filter(b => b.type === 'market' || b.type === 'stall').length;
+    const palaces = lowBuildings.filter(b => b.type === 'palace').length;
+    const fountains = lowBuildings.filter(b => b.type === 'fountain' || b.type === 'well').length;
+    const suburbCount = lowBuildings.filter(b => !pointInPolygon(b.x, b.y, CITY_WALL)).length;
+    const townScore = towers.length * 4 + lowBuildings.length * 5 + cityRoads.length * 3 + cityCanals.length * 8 + cityPlazas.length * 4 + seasonalProps.length;
+
+    let rank = '名もなき門前村';
+    if (townScore >= 240) rank = '百塔と運河の奇跡・ボローニャ';
+    else if (townScore >= 165) rank = '学芸と水路の繁栄都市';
+    else if (townScore >= 105) rank = '賑わう石畳の商業都市';
+    else if (townScore >= 55) rank = '城壁を抱く小さな町';
+
+    let comment = '「まだ静かな町だ。まずは石畳の道と小さな町家を増やしてみよう。」';
+    // Detect careless spam-building: tight overlapping piles, monotonous single-type spam, or zero roads/trees
+    let overlapPairs = 0;
+    for (let i = 0; i < lowBuildings.length; i++) {
+      for (let j = i + 1; j < lowBuildings.length; j++) {
+        if (Math.hypot(lowBuildings[i].x - lowBuildings[j].x, lowBuildings[i].y - lowBuildings[j].y) < 11) overlapPairs++;
+      }
+    }
+    const typeCounts = {};
+    for (const b of lowBuildings) typeCounts[b.type] = (typeCounts[b.type] || 0) + 1;
+    const maxSame = Math.max(0, ...Object.values(typeCounts));
+    const isSpamSame = lowBuildings.length >= 6 && maxSame / lowBuildings.length >= 0.78;
+    const isBarePile = lowBuildings.length >= 6 && cityRoads.length === 0 && cityCanals.length === 0 && seasonalProps.length === 0;
+
+    if (overlapPairs >= 2) {
+      rank = '煉瓦の塚・無秩序の迷宮';
+      comment = '「石を投げ散らしただけでは街とは呼ばぬ。屋根が屋根を喰い、住む者すら迷い子だぞ。」';
+    } else if (isSpamSame) {
+      rank = '単調なる反復の村';
+      comment = '「同じ屋根ばかり重ねた狂気よ。設計図を畳んで帰った大工の溜息が聞こえる。」';
+    } else if (isBarePile) {
+      rank = '乾いた煉瓦の吹き溜まり';
+      comment = '「道も水も緑もなき煉瓦の塚……お前の手つきは石工ではなく、ただの嵐そのものだ。」';
+    } else if (cathedrals >= 1) {
+      rank = '永遠の聖都・百塔のボローニャ';
+      comment = '「大聖堂の銅の丸屋根と黄金のばら窓が、百本の斜塔とともに永遠の伝説となった。」';
+    }
+    if (cityCanals.length >= 2 && churches >= 1 && suburbCount >= 1) {
+      comment = '「城壁の外まで水路と祈りが行き渡った。後世の旅人が息を呑む名都になるだろう。」';
+    } else if (cityCanals.length >= 2) {
+      comment = '「青緑の運河が縦横に走り、小舟の行き交う涼やかな水の都が育っている。」';
+    } else if (suburbCount >= 2) {
+      comment = '「城壁の外へ広がる新しい市街地が、この街の勢いを何より物語っているぞ。」';
+    } else if (markets >= 3 && fountains >= 1) {
+      comment = '「広場と噴水、露店の活気が満ちている。商人たちがこぞって集まるだろう。」';
+    } else if (churches >= 2) {
+      comment = '「ばら窓の鐘楼がいくつも並び、夕暮れの祈りの鐘が街を包み込んでいる。」';
+    } else if (palaces >= 2) {
+      comment = '「誇り高き貴族の宮殿が軒を連ねる。品格ある都の佇まいだ。」';
+    }
+
+    evalRankTitle.textContent = rank;
+    evalRowsEl.innerHTML = [
+      `<div><strong>年代：</strong>${gameYear}年 ${currentSeason.name}</div>`,
+      `<div><strong>築塔：</strong>${towers.length}本${towersLocked ? '（崩落後・封鎖中）' : ''}</div>`,
+      `<div><strong>建物：</strong>${lowBuildings.length}棟（聖堂${churches} / 市・露店${markets} / 宮殿${palaces} / 水場${fountains}）</div>`,
+      `<div><strong>道・水路：</strong>石畳 ${cityRoads.length}本 / 運河 ${cityCanals.length}本 / 広場 ${cityPlazas.length}面</div>`,
+      `<div><strong>緑と郊外：</strong>植物・花 ${seasonalProps.length}箇所 / 城外建築 ${suburbCount}棟</div>`
+    ].join('');
+    evalCommentEl.textContent = comment;
+    evalOverlay.classList.add('show');
+  }
+  townEvalBtn.addEventListener('click', () => { ensureAudio(); openTownEval(); });
+  evalCloseBtn.addEventListener('click', () => evalOverlay.classList.remove('show'));
+
+  // v4.2 3-Slot City Save/Load Ledger + JSON export
+  const saveOverlay = document.getElementById('saveOverlay');
+  const saveSlotsEl = document.getElementById('saveSlotsEl');
+  const townSaveBtn = document.getElementById('townSaveBtn');
+  const saveCloseBtn = document.getElementById('saveCloseBtn');
+  const exportJsonBtn = document.getElementById('exportJsonBtn');
+
+  function readSaveSlots() {
+    try { return JSON.parse(localStorage.getItem(TOWN_SAVE_KEY) || '[null,null,null]'); }
+    catch (_) { return [null, null, null]; }
+  }
+  function writeSaveSlots(slots) {
+    try { localStorage.setItem(TOWN_SAVE_KEY, JSON.stringify(slots)); } catch (_) {}
+  }
+  function buildCitySnapshot() {
+    return {
+      version: '4.2',
+      savedAt: new Date().toLocaleString('ja-JP'),
+      gameYear, seasonIndex, dayTime, score, towersLocked,
+      towers, lowBuildings, cityRoads, cityCanals, cityPlazas, seasonalProps
+    };
+  }
+  function loadCitySnapshot(snap) {
+    if (!snap) return;
+    gameYear = snap.gameYear || 1201;
+    seasonIndex = snap.seasonIndex || 0;
+    currentSeason = SEASONS[seasonIndex] || SEASONS[0];
+    dayTime = typeof snap.dayTime === 'number' ? snap.dayTime : 0.26;
+    score = snap.score || 0;
+    towersLocked = !!snap.towersLocked;
+    towers = Array.isArray(snap.towers) ? snap.towers : [];
+    lowBuildings = Array.isArray(snap.lowBuildings) ? snap.lowBuildings : [];
+    cityRoads = Array.isArray(snap.cityRoads) ? snap.cityRoads : [];
+    cityCanals = Array.isArray(snap.cityCanals) ? snap.cityCanals : [];
+    cityPlazas = Array.isArray(snap.cityPlazas) ? snap.cityPlazas : [];
+    seasonalProps = Array.isArray(snap.seasonalProps) ? snap.seasonalProps : [];
+    canalBoats = []; streetTravelers = [];
+    mode = 'playing';
+    updateTownUI();
+    updateHUD();
+    showPoem(`「${gameYear}年 ${currentSeason.name}の記録から街を呼び戻した。」`, 'gold', 3400);
+  }
+  function renderSaveSlots() {
+    const slots = readSaveSlots();
+    saveSlotsEl.innerHTML = slots.map((s, idx) => {
+      const meta = s
+        ? `${s.gameYear}年${SEASONS[s.seasonIndex || 0].name} · 塔${(s.towers||[]).length} / 建${(s.lowBuildings||[]).length} / 運河${(s.cityCanals||[]).length}`
+        : '（空の記録帳）';
+      return `<div style="border:1px solid rgba(76,52,32,0.3);border-radius:8px;padding:7px 9px;background:rgba(255,248,232,0.68);display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <div style="font-size:11px;color:#322114;min-width:0;">
+          <strong>記録 ${idx + 1}</strong><div style="font-size:10px;color:#664c34;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${meta}</div>
+        </div>
+        <div style="display:flex;gap:4px;flex-shrink:0;">
+          <button type="button" data-save-idx="${idx}" class="town-mini-btn" style="padding:4px 7px;font-size:10px;">保存</button>
+          ${s ? `<button type="button" data-load-idx="${idx}" class="town-mini-btn" style="padding:4px 7px;font-size:10px;background:#487050;color:#fff;border-color:#26402c;">復元</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  saveSlotsEl.addEventListener('click', (e) => {
+    const sb = e.target.closest('[data-save-idx]');
+    const lb = e.target.closest('[data-load-idx]');
+    const slots = readSaveSlots();
+    if (sb) {
+      const i = Number(sb.dataset.saveIdx);
+      slots[i] = buildCitySnapshot();
+      writeSaveSlots(slots);
+      renderSaveSlots();
+      showPoem(`「記録 ${i + 1} に今の街を刻んだ。」`, 'gold', 2600);
+    } else if (lb) {
+      const i = Number(lb.dataset.loadIdx);
+      loadCitySnapshot(slots[i]);
+      saveOverlay.classList.remove('show');
+    }
+  });
+  townSaveBtn.addEventListener('click', () => { ensureAudio(); renderSaveSlots(); saveOverlay.classList.add('show'); });
+  saveCloseBtn.addEventListener('click', () => saveOverlay.classList.remove('show'));
+  exportJsonBtn.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(buildCitySnapshot(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `bologna_${gameYear}_${currentSeason.key}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
 
   finishBtn.addEventListener('click', () => {
     ensureAudio();
