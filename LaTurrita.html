@@ -621,15 +621,26 @@
     color: var(--ink-soft);
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #bpStageTitle {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .bp-status {
+    flex-shrink: 0;
     font-size: 9.5px;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 999px;
+    white-space: nowrap;
   }
 
   .bp-status.ok {
@@ -1270,6 +1281,31 @@
     </div>
   </div>
 
+  <!-- Changelog Modal -->
+  <div class="overlay" id="changelogOverlay">
+    <div class="modal-card" style="max-width:390px;max-height:82vh;display:flex;flex-direction:column;text-align:left;padding:18px 16px 14px;">
+      <div class="crest-line" style="text-align:center;">Cronaca delle Versioni · 更新履歴</div>
+      <h3 class="modal-title" style="font-size:19px;text-align:center;margin-bottom:8px;">これまでの歩み</h3>
+      <div style="overflow-y:auto;padding-right:6px;margin-bottom:12px;font-size:11.5px;line-height:1.62;color:#332316;display:flex;flex-direction:column;gap:8px;">
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 4.0.1</strong>　長時間動作のフリーズを完全解消（Canvas描画スタックのリーク修正、衝突判定の高速化・間引き、観賞探索の軽量化、描画保護）。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 4.0</strong>　開始画面に「歴史モード」「自由築塔モード（制限なし）」「リラックスモード（自動観賞）」の3モードを実装。郊外エリアを大幅拡張。1257年の築塔終了、1353年のガリセンダ12m切り下げ、観賞1400年完結を追加。</div>
+        <div style="border-left:2.5px solid #a06b28;padding-left:8px;"><strong>ver 3.1.1</strong>　街づくり継続後の再崩落ループ修正、着工上限ロック上書き修正、郊外カーソル移動制限の解消、下部HUDの重なり修正。</div>
+        <div style="border-left:2.5px solid #a06b28;padding-left:8px;"><strong>ver 3.1</strong>　城外にセレナイト採石場・レンガ窯を追加（塔数で段階上限・同時着工枠拡張）。立体城壁と夜に閉じる城門、教会の鐘、ガリセンダ初期完成とアシネッリ1109年着工→1119年竣工、放射街道と昼間の馬車を実装。</div>
+        <div style="border-left:2.5px solid #3c5736;padding-left:8px;"><strong>ver 3.0</strong>　1101年開始へ変更。時間経過で塔が伸びるリアルタイム建設へ移行。高さ・季節（夏の長昼・冬の短昼）・時代技術で速度が変化。朝昼夜と季節・年を1:1で同期し、虫眼鏡に竣工年と進捗率を追加。</div>
+        <div style="border-left:2.5px solid #a06b28;padding-left:8px;"><strong>ver 2.3</strong>　太陽連動の接地影（南中・夜は消灯）。柱廊（ポルティコ）、塔下区画と聖塔の祝福コメント、廃墟塔の石材活用を追加。</div>
+        <div style="border-left:2.5px solid #a06b28;padding-left:8px;"><strong>ver 2.2.1</strong>　背景のぼかし処理、川の流れの向き連動、山頂の城の浮き修正、露店の柱追加。</div>
+        <div style="border-left:2.5px solid #a06b28;padding-left:8px;"><strong>ver 2.2</strong>　塔数に応じた街づくり開放と通知、太陽・月の南中軌道、中世画風の背景・雲・朝靄・雨、鳥・鶏・フクロウと朝夜で変化するBGMを実装。</div>
+        <div style="border-left:2.5px solid #a06b28;padding-left:8px;"><strong>ver 2.1</strong>　城外市街地エリア開放、3スロット保存／JSON書き出し、崩落後の街づくり継続、街の評価コメント、季節の自動経過と方位連動の太陽・月を追加。</div>
+        <div style="border-left:2.5px solid #3c5736;padding-left:8px;"><strong>ver 2.0</strong>　街づくり（箱庭）モードを実装。石畳の道、運河と小舟、広場、噴水・井戸・露店、植物6種、向き回転とプレビューを追加。</div>
+        <div style="border-left:2.5px solid #7d6245;padding-left:8px;"><strong>ver 1.2.1</strong>　空と丘のレイヤー分離による水彩発色修正、通知バーと下部HUDの重なり解消。</div>
+        <div style="border-left:2.5px solid #7d6245;padding-left:8px;"><strong>ver 1.2</strong>　石畳の大通りと放射街道、城壁と門楼の造形強化、植物とCivic建築拡充、中世の太陽・三日月、通行人と馬車、スマホ表示調整。</div>
+        <div style="border-left:2.5px solid #7d6245;padding-left:8px;"><strong>ver 1.1</strong>　成長段階、黄金・白銀の聖塔、廃墟化と再着工、解体（3回）、虫眼鏡台帳、完成ボタン、レンガ質感と水彩／銅版画切替を追加。</div>
+        <div style="border-left:2.5px solid #7d6245;padding-left:8px;"><strong>ver 1.0</strong>　初版。中世ボローニャの古地図、二塔、3D傾斜・湾曲塔、接触判定、銅版画出力。</div>
+      </div>
+      <button class="primary-btn" id="changelogCloseBtn" type="button" style="padding:9px 14px;font-size:14px;">閉じる</button>
+    </div>
+  </div>
+
   <!-- Rules / Help Modal -->
   <div class="overlay" id="helpOverlay">
     <div class="modal-card" style="max-width:360px;text-align:left;padding:18px 18px 16px;">
@@ -1326,8 +1362,13 @@
           銅版画と水彩画で<br>一枚の古地図へ
         </div>
       </div>
-      <button class="primary-btn" id="startBtn" type="button">都市を築き始める</button>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px;">
+        <button class="primary-btn" id="startBtn" type="button">歴史モードで始める<small style="display:block;font-size:10px;font-weight:500;opacity:0.9;margin-top:2px;">同時着工3本〜（採石場・窯で拡張）</small></button>
+        <button class="secondary-btn" id="startFreeBtn" type="button" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid #8a642e;background:linear-gradient(180deg,#5b7a52,#3c5736);color:#f7f0da;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(20,12,6,0.22);">自由築塔モード（制限なし）<small style="display:block;font-size:10px;font-weight:500;opacity:0.92;margin-top:2px;">サクッと築塔・同時着工・郊外施設の上限なし</small></button>
+        <button class="secondary-btn" id="startRelaxBtn" type="button" style="width:100%;padding:9px 14px;border-radius:12px;border:1px solid #6b7690;background:linear-gradient(180deg,#445570,#2d394d);color:#f5efe0;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(20,12,6,0.22);">リラックスモード（自動観賞）<small style="display:block;font-size:10px;font-weight:500;opacity:0.9;margin-top:2px;">衝突なしで100本と街が育ち、1400年で完結</small></button>
+      </div>
       <div class="best-tag" id="titleBest"></div>
+      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 4.0.1）</button>
     </div>
   </div>
 
@@ -1480,6 +1521,12 @@
     { key: 'winter', name: '冬', latin: 'Inverno',   buildSpeed: 0.35, color: '#3b6280', tint: 'rgba(182, 212, 240, 0.14)', flake: 'snow' }
   ];
   const MAX_ACTIVE_BUILDS = 3;
+  let unlimitedMode = false;
+  let relaxMode = false;
+  let relaxTowerTimer = 2.6;
+  let relaxTownTimer = 3.2;
+  let relaxYawTimer = 14.0;
+  let collisionCheckTimer = 0.25;
   // Season-dependent day/night proportions: summer has long sunlit days, winter has long atmospheric nights!
   function getDayPhaseBounds() {
     if (currentSeason && currentSeason.key === 'summer') {
@@ -1500,6 +1547,7 @@
     return { quarries, kilns };
   }
   function getMaxQuarries() {
+    if (unlimitedMode) return 99;
     const n = towers.length;
     if (n >= 30) return 3;
     if (n >= 15) return 2;
@@ -1507,6 +1555,7 @@
     return 0;
   }
   function getMaxKilns() {
+    if (unlimitedMode) return 99;
     const n = towers.length;
     if (n >= 45) return 3;
     if (n >= 25) return 2;
@@ -1514,6 +1563,7 @@
     return 0;
   }
   function getMaxActiveBuilds() {
+    if (unlimitedMode) return Infinity;
     const { quarries, kilns } = getSupplyCounts();
     return MAX_ACTIVE_BUILDS + Math.min(getMaxQuarries(), quarries) + Math.min(getMaxKilns(), kilns);
   }
@@ -1556,6 +1606,10 @@
   const SEASON_DURATION_SEC = 40; // 1 calm day-night cycle (40s: 朝→昼→夕→夜) = 1 season & 1 year
   let currentSeason = SEASONS[0];
   let towersLocked = false;
+    towerEraEnded = false;
+    garisendaShortened = false;
+  let towerEraEnded = false;
+  let garisendaShortened = false;
   const TOWN_SAVE_KEY = 'bologna_town_saves_v42';
   let dayTime = 0.28; // 0..1: 0.0-0.25 morning, 0.25-0.55 day, 0.55-0.72 dusk, 0.72-1.0 night
   let weatherParticles = [];
@@ -2238,6 +2292,7 @@
     }
     if (t.isHistoric && typeof t.buildProgress !== 'number') return t.height;
     if (typeof t.buildProgress === 'number') {
+      if (t.isHistoric && t.buildProgress <= 0) return 0;
       return t.height * Math.max(0.08, Math.min(1, t.buildProgress));
     }
     const total = t.maxStages || 3;
@@ -2405,8 +2460,23 @@
     const blockedByCivic = hitsLowBuilding(cx, cy, candidate.radius);
     let nowClosest = { gap: Infinity, hit: false, other: null, contactWorld: null, z: 0 };
     let futureHit = false;
+    let blockedByReserved = false;
+    let nearReserved = false;
 
     for (const t of towers) {
+      const isUnbuiltHistoric = t.isHistoric && typeof t.buildProgress === 'number' && t.buildProgress <= 0;
+      if (isUnbuiltHistoric) {
+        const dRes = Math.hypot(cx - t.x, cy - t.y);
+        if (dRes < candidate.radius + t.radius + 2.5) {
+          blockedByReserved = true;
+        }
+        const rFut = checkPairClearance(candidate, cx, cy, hFull, t, t.height);
+        if (rFut.hit || dRes < candidate.radius + t.radius + 32) {
+          futureHit = true;
+          nearReserved = true;
+        }
+        continue;
+      }
       const tNowH = stageHeight(t);
       const rNow = checkPairClearance(candidate, cx, cy, hNow, t, tNowH);
       if (rNow.gap < nowClosest.gap) nowClosest = rNow;
@@ -2414,16 +2484,26 @@
       const rFut = checkPairClearance(candidate, cx, cy, hFull, t, t.height);
       if (rFut.hit) futureHit = true;
     }
-    return { ...nowClosest, futureHit, blockedByCivic };
+    return { ...nowClosest, futureHit, blockedByCivic, blockedByReserved, nearReserved };
   }
 
-  // Check ALL tower pairs at their current stage heights (used after advancing construction!)
+  // Check ALL tower pairs at their current stage heights with fast broadphase
   function findAnyTowerCollision() {
-    for (let i = 0; i < towers.length; i++) {
-      for (let j = i + 1; j < towers.length; j++) {
-        const a = towers[i];
+    const n = towers.length;
+    for (let i = 0; i < n; i++) {
+      const a = towers[i];
+      if (a.isHistoric && a.buildProgress <= 0) continue;
+      const ha = stageHeight(a);
+      const reachA = a.radius + (a.isGolden || a.isSilver ? 0 : (ha * 0.42 + (a.shiftAmt || 0)));
+      for (let j = i + 1; j < n; j++) {
         const b = towers[j];
-        const res = checkPairClearance(a, a.x, a.y, stageHeight(a), b, stageHeight(b));
+        if (b.isHistoric && b.buildProgress <= 0) continue;
+        const hb = stageHeight(b);
+        const reachB = b.radius + (b.isGolden || b.isSilver ? 0 : (hb * 0.42 + (b.shiftAmt || 0)));
+        const dx0 = a.x - b.x, dy0 = a.y - b.y;
+        const maxR = reachA + reachB;
+        if (dx0 * dx0 + dy0 * dy0 > maxR * maxR) continue;
+        const res = checkPairClearance(a, a.x, a.y, ha, b, hb);
         if (res.hit) {
           return { a, b, contactWorld: res.contactWorld, z: res.z };
         }
@@ -2442,9 +2522,9 @@
         y: CY - 14,
         radius: 10.6,
         height: 97,
-        displayHeight: 97 * 0.22,
-        buildProgress: 0.22,
-        startYear: 1101,
+        displayHeight: 0,
+        buildProgress: 0,
+        startYear: 1109,
         completedYear: '1119年',
         stage: 3,
         maxStages: 3,
@@ -2464,10 +2544,10 @@
         y: CY - 4,
         radius: 9.8,
         height: 52,
-        displayHeight: 52 * 0.22,
-        buildProgress: 0.22,
-        startYear: 1101,
-        completedYear: '1119年',
+        displayHeight: 52,
+        buildProgress: 1,
+        startYear: 1100,
+        completedYear: '1100年頃',
         stage: 3,
         maxStages: 3,
         tiltAngle: 4.3,
@@ -3209,6 +3289,30 @@
       state = 'normal' // 'normal' | 'warn3' | 'hit' | 'dangerHighlight'
     } = opts;
 
+    if (!ghost && t.isHistoric && typeof t.buildProgress === 'number' && t.buildProgress <= 0) {
+      // Reserved future site for Asinelli (1109 start -> 1119 complete)
+      const p0 = worldToScreen(t.x, t.y, 0);
+      const rr = t.radius * viewScale;
+      const ry = rr * CAM_PITCH_Y;
+      c.save();
+      c.fillStyle = 'rgba(182, 134, 62, 0.16)';
+      c.strokeStyle = 'rgba(138, 62, 32, 0.85)';
+      c.lineWidth = 1.6;
+      c.setLineDash([4, 3]);
+      c.beginPath(); c.ellipse(p0.x, p0.y, rr * 1.15, ry * 1.15, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.setLineDash([]);
+      // 4 wooden corner survey stakes
+      c.fillStyle = '#5a3a20';
+      for (const [ox, oy] of [[-0.85,-0.85],[0.85,-0.85],[0.85,0.85],[-0.85,0.85]]) {
+        c.fillRect(p0.x + ox * rr - 1, p0.y + oy * ry - 5 * viewScale, 2, 5.5 * viewScale);
+      }
+      c.font = `bold ${Math.max(8, Math.round(9 * viewScale))}px "Hiragino Mincho ProN", serif`;
+      c.textAlign = 'center';
+      c.fillStyle = '#542014';
+      c.fillText('アシネッリ予定地 (1109)', p0.x, p0.y - ry * 1.35 - 3);
+      c.restore();
+      return;
+    }
     const hDraw = ghost ? stageHeight(t, 1) : t.displayHeight;
     const offTop = leanOffsetAt(t, hDraw);
 
@@ -3788,13 +3892,13 @@
 
     // 2. Player's actual built leaning towers in crowded antique photographic engraving
     const groundY = H - 102;
-    const sorted = [...towers].sort((a, b) => a.y - b.y);
+    const sorted = [...towers].filter(t => !(t.isHistoric && typeof t.buildProgress === 'number' && t.buildProgress <= 0)).sort((a, b) => a.y - b.y);
     const total = sorted.length;
 
     sorted.forEach((t, idx) => {
       const depthFrac = total > 1 ? idx / (total - 1) : 1;
       const px = 85 + ((t.x - 70) / 400) * (W - 170) + Math.sin(idx * 17.3) * 18;
-      const scaleH = (t.stage < 3 ? t.displayHeight : t.height);
+      const scaleH = Math.max(12, stageHeight(t));
       const towerH = Math.max(98, scaleH * 3.6 + depthFrac * 44);
       const towerW = Math.max(24, t.radius * (3.15 + depthFrac * 1.15));
       const leanPx = Math.tan(t.tiltAngle * Math.PI / 180) * towerH * 1.48 * Math.cos(t.tiltDir * Math.PI / 180);
@@ -4209,7 +4313,7 @@
     if (typeof updateTownUI === 'function' && townMode) updateTownUI();
     if (towersLocked && buildBtn) {
       buildBtn.disabled = true;
-      buildBtn.innerHTML = '塔封鎖<small>街づくり可</small>';
+      buildBtn.innerHTML = towerEraEnded ? '築塔終了<small>1257年・街可</small>' : '塔封鎖<small>街づくり可</small>';
     }
     timeTagEl.textContent = getTimeLabel();
     const activeBuilds = getActiveBuildCount();
@@ -4218,7 +4322,13 @@
     bpStageTitle.textContent = `次の塔（約${estYears}年・${eraInfo.label}）`;
     const maxBuilds = getMaxActiveBuilds();
     if (!towersLocked && mode === 'playing') {
-      if (activeBuilds >= maxBuilds) {
+      if (relaxMode) {
+        buildBtn.disabled = false;
+        buildBtn.innerHTML = `観賞中<small>自動築塔 ${towers.length}/100</small>`;
+      } else if (unlimitedMode) {
+        buildBtn.disabled = false;
+        buildBtn.innerHTML = `塔を建てる<small>自由モード（${activeBuilds}/∞）</small>`;
+      } else if (activeBuilds >= maxBuilds) {
         buildBtn.disabled = true;
         buildBtn.innerHTML = `着工上限 (${activeBuilds}/${maxBuilds})<small>竣工待ち</small>`;
       } else {
@@ -4243,11 +4353,16 @@
   function updateClearanceUI(ev) {
     if (!nextTower || mode !== 'playing') return;
     const isCapped = towersLocked || getActiveBuildCount() >= getMaxActiveBuilds();
-    if (ev.blockedByCivic) {
-      clearanceBadge.textContent = '建築不可';
+    if (ev.blockedByCivic || ev.blockedByReserved) {
+      clearanceBadge.textContent = ev.blockedByReserved ? '予定地' : '建築不可';
       clearanceBadge.className = 'bp-status hit';
       buildBtn.classList.add('danger');
       buildBtn.disabled = true;
+    } else if (ev.nearReserved) {
+      clearanceBadge.textContent = '予定地注意';
+      clearanceBadge.className = 'bp-status warn3';
+      buildBtn.classList.remove('danger');
+      buildBtn.disabled = isCapped;
     } else if (ev.hit) {
       clearanceBadge.textContent = '即接触';
       clearanceBadge.className = 'bp-status hit';
@@ -4456,10 +4571,13 @@
     const shiftDiff = Math.round((t.tiltAngle - dTilt) * 10) / 10;
     const progVal = typeof t.buildProgress === 'number' ? t.buildProgress : (t.isHistoric ? 1 : (t.stage >= (t.maxStages || 3) ? 1 : t.stage / (t.maxStages || 3)));
     const isDone = progVal >= 1;
-    const stateStr = t.abandoned ? '未完（資金難で中断）' : (isDone ? '竣工' : `建設中（${Math.round(progVal * 100)}%）`);
-    const yearStr = isDone
-      ? (t.completedYear ? `${t.completedYear}${t.completedSeason ? ' ' + t.completedSeason : ''}` : '記録不明')
-      : (t.startYear ? `${t.abandoned ? '未完（着工 ' : '建設中（着工 '}${t.startYear}年）` : (t.abandoned ? '未完' : '建設中'));
+    const isPreStart = t.isHistoric && progVal <= 0;
+    const stateStr = isPreStart ? '予定地（着工待ち）' : (t.abandoned ? '未完（資金難で中断）' : (isDone ? '竣工' : `建設中（${Math.round(progVal * 100)}%）`));
+    const yearStr = isPreStart
+      ? '1109年着工予定（1119年竣工）'
+      : (isDone
+        ? (t.completedYear ? `${t.completedYear}${t.completedSeason ? ' ' + t.completedSeason : ''}` : '記録不明')
+        : (t.startYear ? `${t.abandoned ? '未完（着工 ' : '建設中（着工 '}${t.startYear}年）` : (t.abandoned ? '未完' : '建設中')));
     specTitle.textContent = t.name;
     specRows.innerHTML = [
       `<div><strong>状態：</strong>${stateStr}</div>`,
@@ -4478,7 +4596,8 @@
       '「組合の親方が眉をひそめていたぞ。もっと美しく積めぬものか。」'
     ];
     let note = pick(standardNotes);
-    if (t.abandoned) note = '「見事な資金ショートだ。借金取りより先に雨風が崩すだろうな。」';
+    if (t.shortened1353) note = '「1353年、危険な傾きのため上部12mが切り落とされた。今や低く、なお劇的に傾くボローニャの象徴だ。」';
+    else if (t.abandoned) note = '「見事な資金ショートだ。借金取りより先に雨風が崩すだろうな。」';
     else if (t.isGolden) note = '「黄金で垂直とは、嫌味なほど完璧だ。他の貴族が夜な夜な妬むぞ。」';
     else if (t.isSilver) note = '「細すぎて鳥が止まるだけで折れそうだが、美学だけは認めよう。」';
     else if (t.isHistoric) note = '「ボローニャの顔だ。ここを壊そうなどと企めば、市民に石を投げられるぞ。」';
@@ -4590,7 +4709,7 @@
 
     resizeCanvas();
     updateHUD();
-    showPoem(`【${currentSeason.name}のボローニャ · 完成まで${currentSeason.stages}段階】${pick(POEMS.start)}`, 'normal', 5200);
+    showPoem(`【${gameYear}年 ${currentSeason.name}のボローニャ】${pick(POEMS.start)}`, 'normal', 5200);
   }
 
   function triggerCollapse(colInfo, byGrowth) {
@@ -4619,7 +4738,7 @@
 
     const pos = clampInsideCity(ghostPos.x, ghostPos.y, nextTower.radius);
     if (towersLocked) {
-      showPoem('「崩落の勅令により、これ以上の築塔は許されない。」', 'warn', 2800);
+      showPoem(towerEraEnded ? '「1257年をもって塔の時代は終わった。街づくりを楽しもう。」' : '「崩落の勅令により、これ以上の築塔は許されない。」', 'warn', 3200);
       return;
     }
     const maxBuildsNow = getMaxActiveBuilds();
@@ -4627,9 +4746,17 @@
       showPoem(`「石工が足りない。同時に着工できるのは${maxBuildsNow}本までだ（採石場・レンガ窯で拡張可）。」`, 'warn', 3200);
       return;
     }
+    const preEval = evaluateGhost(nextTower, pos.x, pos.y);
+    if (preEval.blockedByReserved) {
+      showPoem('「そこは1109年に着工するアシネッリの予定地だ。別の場所へ築け。」', 'warn', 3400);
+      return;
+    }
     if (hitsLowBuilding(pos.x, pos.y, nextTower.radius)) {
       showPoem('「そこは市民の土地だ。低い屋根を避けて築け。」', 'warn', 2800);
       return;
+    }
+    if (preEval.nearReserved) {
+      showPoem('「注意：1109年にアシネッリの塔がここに建つ。ぶつかる恐れがあるぞ！」', 'warn', 3800);
     }
 
     // 1. Place the new tower at initial foundation progress (grows smoothly in real time!)
@@ -4657,7 +4784,7 @@
 
     // 3. Check ALL pairs at their NEW current heights!
     const col = findAnyTowerCollision();
-    if (col) {
+    if (col && !relaxMode) {
       const hitNewBase = (col.a === newTower || col.b === newTower) && col.z < stageHeight(newTower, 1) * 0.9;
       triggerCollapse(col, !hitNewBase);
       return;
@@ -4690,14 +4817,19 @@
     const count = towers.length;
     saveBest(count);
 
-    // 100 TOWERS REACHED -> GAME CLEAR!
+    // 100 TOWERS REACHED -> GAME CLEAR (in relaxMode, keep watching city expand until 1400!)
     if (count >= 100) {
-      isGameClear = true;
-      mode = 'gameover';
-      buildBtn.disabled = true;
-      playPlaceSound(97, true, true);
-      showGameOver(false, true);
-      return;
+      if (relaxMode) {
+        playUnlockChime();
+        showPoem('祝！100本の斜塔が揃った。1400年まで街の広がりを眺めよう。', 'gold', 5200);
+      } else {
+        isGameClear = true;
+        mode = 'gameover';
+        buildBtn.disabled = true;
+        playPlaceSound(97, true, true);
+        showGameOver(false, true);
+        return;
+      }
     }
 
     // Pure proximity-driven scoring: building safely far away earns 0 points!
@@ -4873,7 +5005,8 @@
 
   function showGameOver(byGrowth, cleared = false, voluntary = false) {
     mode = 'gameover';
-    const builtCount = (cleared || voluntary) ? towers.length : Math.max(0, towers.length - 1);
+    const standingTowers = towers.filter(t => !(t.isHistoric && typeof t.buildProgress === 'number' && t.buildProgress <= 0));
+    const builtCount = (cleared || voluntary) ? standingTowers.length : Math.max(0, standingTowers.length - 1);
     const tallest = Math.max(...towers.map(t => t.height));
 
     goCount.textContent = String(builtCount);
@@ -4959,6 +5092,35 @@
         seasonIndex = (seasonIndex + 1) % SEASONS.length;
         gameYear++;
         currentSeason = SEASONS[seasonIndex];
+        // 1257: End of the noble tower-building era (Torre Galluzzi was the last noble tower!)
+        if (!towerEraEnded && gameYear >= 1257 && mode === 'playing') {
+          towerEraEnded = true;
+          towersLocked = true;
+          nextTower = null;
+          playUnlockChime();
+          showPoem('1257年——貴族の塔の時代が幕を閉じた。これ以上の築塔は許されぬが、街づくりは続けられる。', 'gold', 5600);
+          updateHUD();
+        }
+        // 1353: Garisenda Tower shortened by 12m due to dangerous leaning!
+        if (!garisendaShortened && gameYear >= 1353 && mode === 'playing') {
+          garisendaShortened = true;
+          const gar = towers.find(t => t.id === 'garisenda');
+          if (gar) {
+            gar.height = Math.max(32, gar.height - 12);
+            gar.shortened1353 = true;
+            spawnDust(gar.x, gar.y, gar.height, 'rgba(206, 174, 134, 0.92)', 22);
+          }
+          playUnlockChime();
+          showPoem('1353年、傾きが危険となりガリセンダの塔の上部12mが切り落とされた。', 'warn', 5600);
+        }
+        if (relaxMode && gameYear >= 1400 && mode === 'playing') {
+          isGameClear = true;
+          mode = 'gameover';
+          buildBtn.disabled = true;
+          playUnlockChime();
+          showPoem('1400年——中世ボローニャの長い観賞の旅が幕を閉じた。', 'gold', 5200);
+          showGameOver(false, true, true);
+        }
         // Refresh weather particles for the new season
         weatherParticles = [];
         if (currentSeason.flake) {
@@ -4998,6 +5160,96 @@
     }
     if (camChanged) updateHUD();
 
+    // Relax (auto-watch) mode director: slowly rotates view, safely places up to 100 towers & grows suburbs!
+    if (mode === 'playing' && relaxMode && !towersLocked) {
+      // Gentle occasional rotation sweeps so you can admire the skyline from every angle
+      relaxYawTimer -= dt;
+      if (relaxYawTimer <= 0) {
+        targetYaw += (Math.random() < 0.5 ? 1 : -1) * (Math.PI * 0.22);
+        relaxYawTimer = 11 + Math.random() * 9;
+      }
+      targetYaw += dt * 0.018;
+
+      // Auto-build safe towers up to 100
+      if (!towerEraEnded && gameYear <= 1257 && towers.length < 100 && nextTower) {
+        relaxTowerTimer -= dt;
+        if (relaxTowerTimer <= 0) {
+          relaxTowerTimer = 3.2 + Math.random() * 2.4;
+          let placedAuto = false;
+          for (let tries = 0; tries < 10; tries++) {
+            const ang = Math.random() * Math.PI * 2;
+            const dist = 28 + Math.random() * 172;
+            const tx = CX + Math.cos(ang) * dist;
+            const ty = CY + Math.sin(ang) * dist;
+            if (!pointInPolygon(tx, ty, CITY_WALL)) continue;
+            const evA = evaluateGhost(nextTower, tx, ty);
+            if (!evA.hit && !evA.futureHit && !evA.blockedByCivic && !evA.blockedByReserved) {
+              ghostPos = { x: tx, y: ty };
+              placeCurrentTower();
+              placedAuto = true;
+              break;
+            }
+          }
+          if (!placedAuto) {
+            // Relaxed fallback: still avoid reserved & civic & immediate hit
+            for (let tries = 0; tries < 8; tries++) {
+              const ang = Math.random() * Math.PI * 2;
+              const dist = 34 + Math.random() * 175;
+              const tx = CX + Math.cos(ang) * dist;
+              const ty = CY + Math.sin(ang) * dist;
+              if (!pointInPolygon(tx, ty, CITY_WALL)) continue;
+              const evA = evaluateGhost(nextTower, tx, ty);
+              if (!evA.hit && !evA.blockedByCivic && !evA.blockedByReserved) {
+                ghostPos = { x: tx, y: ty };
+                placeCurrentTower();
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      // Auto-bloom suburban & town buildings, quarries, kilns, churches & trees!
+      relaxTownTimer -= dt;
+      if (relaxTownTimer <= 0) {
+        relaxTownTimer = 3.8 + Math.random() * 2.8;
+        const wantSuburb = Math.random() < 0.72;
+        const ang = Math.random() * Math.PI * 2;
+        const dist = wantSuburb ? (248 + Math.random() * 145) : (40 + Math.random() * 150);
+        const bx = CX + Math.cos(ang) * dist;
+        const by = CY + Math.sin(ang) * dist;
+        const onGateRoad = GATES.some(g => {
+          const ga = Math.atan2(g.y - CY, g.x - CX);
+          return distToSegment(bx, by, g.x, g.y, g.x + Math.cos(ga) * 260, g.y + Math.sin(ga) * 260) < 18;
+        });
+        const tooClose = lowBuildings.some(b => Math.hypot(b.x - bx, b.y - by) < 28)
+          || towers.some(t => Math.hypot(t.x - bx, t.y - by) < t.radius + 20);
+        if (!tooClose && (!wantSuburb || !onGateRoad)) {
+          if (wantSuburb && Math.random() < 0.34) {
+            const pKind = pick(['cypress', 'olive', 'pine', 'autumn', 'flower_rose', 'flower_sun']);
+            const tMap = { cypress: '#3f6138', olive: '#7d8d65', pine: '#4a6b3e', autumn: '#b9612f', flower_rose: '#c24658', flower_sun: '#d8aa2c' };
+            seasonalProps.push({ x: bx, y: by, r: 3.4 + Math.random() * 1.6, kind: pKind, tint: tMap[pKind] });
+          } else {
+            const pool = wantSuburb
+              ? (towers.length >= 10 ? ['house', 'rowhouse', 'quarry', 'kiln', 'stall'] : ['house', 'rowhouse', 'stall'])
+              : (towers.length >= 20 ? ['house', 'market', 'palace', 'church', 'fountain'] : ['house', 'rowhouse', 'stall', 'well']);
+            const tKey = pick(pool);
+            const sp = TOWN_SPECS[tKey];
+            if (sp) {
+              const pal = pick(TOWN_PALETTES[sp.type] || TOWN_PALETTES.house);
+              lowBuildings.push({
+                ...sp, x: bx, y: by, rot: Math.atan2(by - CY, bx - CX) + (Math.random() - 0.5) * 0.4,
+                pal, hasChimney: Math.random() < 0.75, chimneySide: Math.random() < 0.5 ? -1 : 1,
+                awningCol: Math.random() < 0.5 ? '#c2432e' : '#2e5d4b', custom: true
+              });
+              if (sp.type === 'church') playChurchBell(false);
+            }
+          }
+          if (typeof updateTownUI === 'function') updateTownUI();
+        }
+      }
+    }
+
     // Hesitation poetic taunt
     if (mode === 'playing' && hasMovedOnce && !hesitationShown && Date.now() - lastActionTime > 12000) {
       hesitationShown = true;
@@ -5009,20 +5261,28 @@
       let anyGrowthTick = false;
       for (const t of towers) {
         if (t.isHistoric) {
-          if (typeof t.buildProgress === 'number' && t.buildProgress < 1) {
-            const prevHp = t.buildProgress;
-            if (gameYear >= 1119) {
-              t.buildProgress = 1;
+          if (typeof t.buildProgress === 'number' && t.buildProgress < 1 && t.id === 'asinelli') {
+            if (gameYear < 1109) {
+              // Still awaiting 1109 ground-breaking
+              t.buildProgress = 0;
             } else {
-              // Advance smoothly across 18 years (1101 -> 1119)
-              t.buildProgress = Math.min(1, t.buildProgress + ((1 - 0.22) / (18 * SEASON_DURATION_SEC)) * dt);
-            }
-            if (prevHp < 1 && t.buildProgress >= 1) {
-              t.completedYear = '1119年';
-              if (t.name === 'アシネッリの塔') {
+              const prevHp = t.buildProgress;
+              if (prevHp <= 0) {
+                t.buildProgress = 0.08;
                 playUnlockChime();
-                showPoem('祝！1119年、ボローニャの二塔（アシネッリ・ガリセンダ）が竣工した！', 'gold', 5200);
+                showPoem('1109年、アシネッリの塔が着工した！（1119年竣工予定）', 'gold', 4600);
+              } else if (gameYear >= 1119) {
+                t.buildProgress = 1;
+              } else {
+                // Advance smoothly across 10 years (1109 -> 1119)
+                t.buildProgress = Math.min(1, t.buildProgress + ((1 - 0.08) / (10 * SEASON_DURATION_SEC)) * dt);
               }
+              if (prevHp < 1 && t.buildProgress >= 1) {
+                t.completedYear = '1119年';
+                playUnlockChime();
+                showPoem('祝！1119年、アシネッリの塔が竣工した！', 'gold', 5200);
+              }
+              anyGrowthTick = true;
             }
           }
           continue;
@@ -5077,9 +5337,13 @@
         }
       }
       if (anyGrowthTick) {
-        const growthCol = findAnyTowerCollision();
-        if (growthCol) {
-          triggerCollapse(growthCol, true);
+        collisionCheckTimer -= dt;
+        if (collisionCheckTimer <= 0) {
+          collisionCheckTimer = 0.28;
+          const growthCol = findAnyTowerCollision();
+          if (growthCol && !relaxMode) {
+            triggerCollapse(growthCol, true);
+          }
         }
       }
     }
@@ -5249,6 +5513,41 @@
       ctx.translate(viewCX + sx, viewCY + sy);
       ctx.scale(viewScale, viewScale * CAM_PITCH_Y);
       ctx.rotate(camYaw);
+      // Spacious outer suburban meadow canvas beyond the city wall (buildable up to r=420!)
+      const subGrad = ctx.createRadialGradient(0, 0, 210, 0, 0, 445);
+      subGrad.addColorStop(0, 'rgba(186, 178, 132, 0.88)');
+      subGrad.addColorStop(0.55, 'rgba(176, 174, 128, 0.82)');
+      subGrad.addColorStop(0.92, 'rgba(164, 166, 124, 0.56)');
+      subGrad.addColorStop(1, 'rgba(164, 166, 124, 0)');
+      ctx.fillStyle = subGrad;
+      ctx.beginPath(); ctx.arc(0, 0, 445, 0, Math.PI * 2); ctx.fill();
+      // Subtle antique dashed ink boundary marking outer suburb limits
+      ctx.strokeStyle = 'rgba(84, 62, 38, 0.28)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath(); ctx.arc(0, 0, 420, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      // Radial country roads extending outward from all 6 gates across the expanded suburban meadow
+      for (const g of GATES) {
+        const ang = Math.atan2(g.y - CY, g.x - CX);
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const nx = -sa, ny = ca;
+        const gx = g.x - CX, gy = g.y - CY;
+        const ex = gx + ca * 225, ey = gy + sa * 225;
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, ey);
+        ctx.lineWidth = 11.5; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(92, 68, 42, 0.24)'; ctx.stroke();
+        ctx.lineWidth = 8.0;
+        ctx.strokeStyle = 'rgba(204, 186, 150, 0.72)'; ctx.stroke();
+        ctx.lineWidth = 1.0;
+        ctx.strokeStyle = 'rgba(130, 108, 76, 0.34)';
+        for (const side of [-2.2, 2.2]) {
+          ctx.beginPath();
+          ctx.moveTo(gx + nx * side, gy + ny * side);
+          ctx.lineTo(ex + nx * side, ey + ny * side);
+          ctx.stroke();
+        }
+      }
       ctx.drawImage(mapCanvas, -CX, -CY, WORLD_W, WORLD_H);
       ctx.restore();
     }
@@ -5606,19 +5905,28 @@
       const maxTravelers = Math.min(18, 6 + Math.floor(cityRoads.length * 0.45));
       if (travelerSpawnTimer <= 0 && streetTravelers.length < maxTravelers) {
         travelerSpawnTimer = 0.7 + Math.random() * 1.4;
-        const useAlley = cityRoads.length > 0 && Math.random() < 0.38;
-        const seg = useAlley ? pick(cityRoads) : MAIN_ROAD;
+        const isDayForCarts = getNightFactor() < 0.50;
+        const useGateRoad = isDayForCarts && Math.random() < 0.42;
+        const useAlley = !useGateRoad && cityRoads.length > 0 && Math.random() < 0.38;
+        let seg;
+        if (useGateRoad) {
+          const g = pick(GATES);
+          const ang = Math.atan2(g.y - CY, g.x - CX);
+          seg = { x1: g.x, y1: g.y, x2: g.x + Math.cos(ang) * 205, y2: g.y + Math.sin(ang) * 205 };
+        } else {
+          seg = useAlley ? pick(cityRoads) : MAIN_ROAD;
+        }
         const len = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
         if (len > 14) {
           const dir = Math.random() < 0.5 ? 1 : -1;
-          const isCart = !useAlley && Math.random() < 0.24;
+          const isCart = useGateRoad ? true : (!useAlley && Math.random() < 0.24);
           const cloakPalette = ['#8c2f24', '#385844', '#3b4e70', '#a87d32', '#644432', '#d2c2a2'];
           streetTravelers.push({
             x1: seg.x1, y1: seg.y1, x2: seg.x2, y2: seg.y2,
             t: dir > 0 ? 0.02 : 0.98,
             dir,
-            speed: (isCart ? 14 + Math.random() * 8 : 11 + Math.random() * 11) / len,
-            lane: (Math.random() - 0.5) * (useAlley ? 1.8 : 6.2),
+            speed: (isCart ? 18 + Math.random() * 9 : 11 + Math.random() * 11) / len,
+            lane: (Math.random() - 0.5) * (useAlley ? 1.8 : 4.6),
             isCart,
             col: isCart ? '#e8dcc0' : pick(cloakPalette),
             phase: Math.random() * Math.PI * 2
@@ -6831,10 +7139,14 @@
     ctx.save();
     ctx.translate(sx, sy);
     for (const item of renderList) {
-      if (item.civic) drawCivic3D(ctx, item.civic);
-      else if (item.wallSeg) drawWallSeg3D(ctx, item.wallSeg);
-      else if (item.gate) drawGate3D(ctx, item.gate);
-      else drawTowerScreen(ctx, item.tower, { ghost: item.ghost, state: item.state });
+      ctx.save();
+      try {
+        if (item.civic) drawCivic3D(ctx, item.civic);
+        else if (item.wallSeg) drawWallSeg3D(ctx, item.wallSeg);
+        else if (item.gate) drawGate3D(ctx, item.gate);
+        else drawTowerScreen(ctx, item.tower, { ghost: item.ghost, state: item.state });
+      } catch (_itemErr) {}
+      ctx.restore();
     }
 
     // v4.0 Diorama Town Builder live preview ghost at townCursor!
@@ -6964,7 +7276,8 @@
       ctx.restore();
     }
 
-    ctx.restore();
+    try { ctx.restore(); } catch (_) {}
+    try { ctx.restore(); } catch (_) {}
 
     rafId = requestAnimationFrame(render);
   }
@@ -7075,7 +7388,7 @@
     if (townMode) {
       let nx = townCursor.x + dwx, ny = townCursor.y + dwy;
       const dSub = Math.hypot(nx - CX, ny - CY);
-      if (dSub > 236) { nx = CX + ((nx - CX) / dSub) * 236; ny = CY + ((ny - CY) / dSub) * 236; }
+      if (dSub > 418) { nx = CX + ((nx - CX) / dSub) * 418; ny = CY + ((ny - CY) / dSub) * 418; }
       townCursor = { x: nx, y: ny };
     } else if (nextTower) {
       ghostPos = clampInsideCity(ghostPos.x + dwx, ghostPos.y + dwy, nextTower.radius);
@@ -7096,7 +7409,7 @@
 
   // Camera zoom buttons
   function setZoom(z) {
-    targetZoom = Math.max(0.85, Math.min(2.4, Math.round(z * 100) / 100));
+    targetZoom = Math.max(0.55, Math.min(2.4, Math.round(z * 100) / 100));
     updateHUD();
   }
   zoomInBtn.addEventListener('click', () => { ensureAudio(); setZoom(targetZoom + 0.25); });
@@ -7132,7 +7445,20 @@
   });
 
   buildBtn.addEventListener('click', () => placeCurrentTower());
-  startBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
+  startBtn.addEventListener('click', () => { ensureAudio(); unlimitedMode = false; relaxMode = false; resetGame(); });
+  const startFreeBtn = document.getElementById('startFreeBtn');
+  if (startFreeBtn) startFreeBtn.addEventListener('click', () => { ensureAudio(); unlimitedMode = true; relaxMode = false; resetGame(); });
+  const startRelaxBtn = document.getElementById('startRelaxBtn');
+  if (startRelaxBtn) startRelaxBtn.addEventListener('click', () => {
+    ensureAudio();
+    unlimitedMode = true;
+    relaxMode = true;
+    relaxTowerTimer = 2.4;
+    relaxTownTimer = 2.8;
+    relaxYawTimer = 12.0;
+    resetGame();
+    showPoem('「力を抜いて、ボローニャの空と街が育つのを眺めていよう。」', 'gold', 4600);
+  });
   retryBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
   inspectRestartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
   restartTopBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
@@ -7316,8 +7642,8 @@
           const { quarries, kilns } = getSupplyCounts();
           const cur = key === 'quarry' ? quarries : kilns;
           const cap = key === 'quarry' ? getMaxQuarries() : getMaxKilns();
-          el.classList.toggle('locked', cur >= cap);
-          el.textContent = `${baseLbl} ${cur}/${cap}`;
+          el.classList.toggle('locked', !unlimitedMode && cur >= cap);
+          el.textContent = unlimitedMode ? `${baseLbl} ${cur}/∞` : `${baseLbl} ${cur}/${cap}`;
         } else {
           el.classList.toggle('locked', locked);
           el.textContent = locked ? `${baseLbl} 🔒${req}` : baseLbl;
@@ -7408,7 +7734,7 @@
       return;
     }
     const inInnerWall = pointInPolygon(wx, wy, CITY_WALL);
-    const inSuburb = Math.hypot(wx - CX, wy - CY) <= 305;
+    const inSuburb = Math.hypot(wx - CX, wy - CY) <= 420;
     if (!inInnerWall && !inSuburb) {
       showPoem('「古地図の境界の内側に置いてみよう。」', 'warn', 2400);
       return;
@@ -7499,6 +7825,18 @@
     }
     const sp = TOWN_SPECS[townTool];
     if (sp) {
+      if (!inInnerWall) {
+        const onGateRoad = GATES.some(g => {
+          const ang = Math.atan2(g.y - CY, g.x - CX);
+          const ex = g.x + Math.cos(ang) * 260;
+          const ey = g.y + Math.sin(ang) * 260;
+          return distToSegment(wx, wy, g.x, g.y, ex, ey) < 15;
+        });
+        if (onGateRoad) {
+          showPoem('「門から伸びる街道の上だ。道沿いを空けて郊外へ築け。」', 'warn', 3000);
+          return;
+        }
+      }
       if (sp.type === 'quarry' || sp.type === 'kiln') {
         if (inInnerWall) {
           showPoem(`「${sp.name}は城壁の外（郊外）にだけ築けるぞ。」`, 'warn', 3000);
@@ -7666,7 +8004,7 @@
       `<div><strong>築塔：</strong>${towers.length}本${towersLocked ? '（崩落後・封鎖中）' : ''}</div>`,
       `<div><strong>建物：</strong>${lowBuildings.length}棟（聖堂${churches} / 市・露店${markets} / 宮殿${palaces} / 水場${fountains}）</div>`,
       `<div><strong>道・水路：</strong>石畳 ${cityRoads.length}本 / 柱廊 ${cityPorticos.length}本 / 運河 ${cityCanals.length}本 / 広場 ${cityPlazas.length}面</div>`,
-      `<div><strong>斜塔の懐：</strong>塔下区画 ${underTowerCount}軒 ／ 採石場 ${getSupplyCounts().quarries} / レンガ窯 ${getSupplyCounts().kilns}（同時上限${getMaxActiveBuilds()}本）</div>`,
+      `<div><strong>斜塔の懐：</strong>塔下区画 ${underTowerCount}軒 ／ 採石場 ${getSupplyCounts().quarries} / レンガ窯 ${getSupplyCounts().kilns}（同時上限${unlimitedMode ? '制限なし' : getMaxActiveBuilds() + '本'}）</div>`,
       `<div><strong>緑と郊外：</strong>植物・花 ${seasonalProps.length}箇所 / 城外建築 ${suburbCount}棟</div>`
     ].join('');
     evalCommentEl.textContent = comment;
@@ -7693,7 +8031,7 @@
     return {
       version: '4.2',
       savedAt: new Date().toLocaleString('ja-JP'),
-      gameYear, seasonIndex, dayTime, score, towersLocked,
+      gameYear, seasonIndex, dayTime, score, towersLocked, unlimitedMode,
       towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
     };
   }
@@ -7705,6 +8043,7 @@
     dayTime = typeof snap.dayTime === 'number' ? snap.dayTime : 0.26;
     score = snap.score || 0;
     towersLocked = !!snap.towersLocked;
+    unlimitedMode = !!snap.unlimitedMode;
     towers = (Array.isArray(snap.towers) ? snap.towers : []).map(t => ({
       ...t,
       height: Number.isFinite(t.height) ? t.height : 50,
@@ -7823,6 +8162,12 @@
     ensureAudio();
     helpOverlay.classList.add('show');
   });
+  const changelogOverlay = document.getElementById('changelogOverlay');
+  const changelogOpenBtn = document.getElementById('changelogOpenBtn');
+  const changelogCloseBtn = document.getElementById('changelogCloseBtn');
+  if (changelogOpenBtn && changelogOverlay) changelogOpenBtn.addEventListener('click', () => { ensureAudio(); changelogOverlay.classList.add('show'); });
+  if (changelogCloseBtn && changelogOverlay) changelogCloseBtn.addEventListener('click', () => changelogOverlay.classList.remove('show'));
+  if (changelogOverlay) changelogOverlay.addEventListener('click', (e) => { if (e.target === changelogOverlay) changelogOverlay.classList.remove('show'); });
   helpCloseBtn.addEventListener('click', () => {
     helpOverlay.classList.remove('show');
   });
