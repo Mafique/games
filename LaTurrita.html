@@ -4242,6 +4242,7 @@
 
   function updateClearanceUI(ev) {
     if (!nextTower || mode !== 'playing') return;
+    const isCapped = towersLocked || getActiveBuildCount() >= getMaxActiveBuilds();
     if (ev.blockedByCivic) {
       clearanceBadge.textContent = '建築不可';
       clearanceBadge.className = 'bp-status hit';
@@ -4251,17 +4252,17 @@
       clearanceBadge.textContent = '即接触';
       clearanceBadge.className = 'bp-status hit';
       buildBtn.classList.add('danger');
-      buildBtn.disabled = false;
+      buildBtn.disabled = isCapped;
     } else if (ev.futureHit) {
       clearanceBadge.textContent = '成長で衝突';
       clearanceBadge.className = 'bp-status warn3';
       buildBtn.classList.remove('danger');
-      buildBtn.disabled = false;
+      buildBtn.disabled = isCapped;
     } else {
       clearanceBadge.textContent = '安全';
       clearanceBadge.className = 'bp-status ok';
       buildBtn.classList.remove('danger');
-      buildBtn.disabled = false;
+      buildBtn.disabled = isCapped;
     }
   }
 
@@ -5004,7 +5005,7 @@
     }
 
     // Real-time tower construction progress driven by height, season, and era technology
-    if (mode === 'playing') {
+    if (mode === 'playing' && !towersLocked) {
       let anyGrowthTick = false;
       for (const t of towers) {
         if (t.isHistoric) {
@@ -5252,7 +5253,11 @@
       ctx.restore();
     }
 
-    // Ghost evaluation
+    // Ghost evaluation (also safely regenerate nextTower if missing while unlocked)
+    if (mode === 'playing' && !towersLocked && !nextTower) {
+      nextTower = rollNextTower();
+      updateHUD();
+    }
     let ghostEval = null;
     if (mode === 'playing' && !townMode && nextTower && !inspectPickMode && !demolishMode) {
       ghostEval = evaluateGhost(nextTower, ghostPos.x, ghostPos.y);
@@ -6833,7 +6838,7 @@
     }
 
     // v4.0 Diorama Town Builder live preview ghost at townCursor!
-    if (mode === 'playing' && townMode) {
+    if (mode === 'playing' && townMode && townCursor) {
       const pCur = worldToScreen(townCursor.x, townCursor.y, 0);
       ctx.save();
       if (townTool === 'road') {
@@ -7700,7 +7705,12 @@
     dayTime = typeof snap.dayTime === 'number' ? snap.dayTime : 0.26;
     score = snap.score || 0;
     towersLocked = !!snap.towersLocked;
-    towers = Array.isArray(snap.towers) ? snap.towers : [];
+    towers = (Array.isArray(snap.towers) ? snap.towers : []).map(t => ({
+      ...t,
+      height: Number.isFinite(t.height) ? t.height : 50,
+      displayHeight: Number.isFinite(t.displayHeight) ? t.displayHeight : (t.height || 50),
+      buildProgress: Number.isFinite(t.buildProgress) ? t.buildProgress : 1
+    }));
     lowBuildings = Array.isArray(snap.lowBuildings) ? snap.lowBuildings : [];
     cityRoads = Array.isArray(snap.cityRoads) ? snap.cityRoads : [];
     cityPorticos = Array.isArray(snap.cityPorticos) ? snap.cityPorticos : [];
