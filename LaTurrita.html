@@ -1066,7 +1066,7 @@
       </div>
       <div class="hud-divider"></div>
       <div class="stat-group">
-        <span class="stat-label" id="yearSeasonTag" style="font-weight:700;color:#6e3a1f;font-variant-numeric:tabular-nums;">1201年 春</span>
+        <span class="stat-label" id="yearSeasonTag" style="font-weight:700;color:#6e3a1f;font-variant-numeric:tabular-nums;">1101年 春</span>
         <span class="stat-sub" id="timeTag">昼</span>
       </div>
     </div>
@@ -1176,7 +1176,7 @@
       </div>
       <div class="bp-info">
         <div class="bp-title">
-          <span id="bpStageTitle">次の塔（3段階で完成）</span>
+          <span id="bpStageTitle">次の塔（約4.5年・初期組積術）</span>
           <span class="bp-status ok" id="clearanceBadge">安全</span>
         </div>
         <div class="bp-metrics">
@@ -1198,6 +1198,7 @@
   <div class="town-dock" id="townDock" aria-label="箱庭づくりツール">
     <div class="town-tools" id="townTools">
       <button class="town-tool-chip active" data-tool="road" type="button">石畳の道</button>
+      <button class="town-tool-chip" data-tool="portico" type="button">柱廊</button>
       <button class="town-tool-chip" data-tool="canal" type="button">運河</button>
       <button class="town-tool-chip" data-tool="plaza" type="button">広場</button>
       <button class="town-tool-chip" data-tool="house" type="button">町家</button>
@@ -1209,6 +1210,8 @@
       <button class="town-tool-chip" data-tool="cathedral" type="button">大聖堂</button>
       <button class="town-tool-chip" data-tool="fountain" type="button">噴水</button>
       <button class="town-tool-chip" data-tool="well" type="button">井戸</button>
+      <button class="town-tool-chip" data-tool="quarry" type="button">採石場</button>
+      <button class="town-tool-chip" data-tool="kiln" type="button">レンガ窯</button>
       <button class="town-tool-chip" data-tool="cypress" type="button">糸杉</button>
       <button class="town-tool-chip" data-tool="olive" type="button">オリーブ</button>
       <button class="town-tool-chip" data-tool="pine" type="button">傘松</button>
@@ -1274,7 +1277,7 @@
       <h3 class="modal-title" style="font-size:20px;text-align:center;margin-bottom:8px;">築塔の心得</h3>
       <ul style="margin:0 0 12px;padding-left:18px;font-size:12px;line-height:1.78;color:#332316;">
         <li><strong>移動・視点</strong>：画面の離れた場所をなぞって移動。右下のボタンで回転・拡大・チルト（ピンチ・ホイール対応）。</li>
-        <li><strong>工期（1〜6段階）</strong>：季節（夏2・春秋3・冬5）と高さ（低−1・高＋1）で伸長回数が変わります。</li>
+        <li><strong>時間経過で成長</strong>：塔は高さ・季節（夏1.35x・春秋1.0x・冬0.35x）・時代技術（1300年以降高速化）に応じて伸びます。同時着工は基本3本まで（城外の採石場・レンガ窯で増設可）。</li>
         <li><strong>得点と街道</strong>：遠くの安全な場所は<code>+0</code>。塔に近づけたり、灰色の石畳を大通りへ繋ぐと高得点。大通りの上に建てると<code>-60</code>減点。</li>
         <li><strong>災いと奇跡</strong>：高い塔は途中で別の方向へ曲がったり、資金難で廃墟（未完）になることも。稀にパトロンを得て再着工し、黄金・白銀の直立塔も現れます。</li>
         <li><strong>道具</strong>：🔍で各建築の台帳を閲覧（もう一度押して解除）。解体ボタンは3回まで（二塔は不可）。「完成」でいつでも銅版画を刻めます。</li>
@@ -1312,7 +1315,7 @@
       <div class="rules-mini">
         <div class="rule-box">
           <strong>気まぐれな大地</strong>
-          四季で変わる工期<br>高塔は途中で沈む
+          時と四季で育つ塔<br>1200年から技術向上
         </div>
         <div class="rule-box">
           <strong>奇跡と廃墟</strong>
@@ -1471,15 +1474,86 @@
   let targetPitch = 0.78;
 
   const SEASONS = [
-    { key: 'spring', name: '春', latin: 'Primavera', stages: 3, color: '#6b8042', tint: 'rgba(255, 224, 212, 0.08)', flake: 'petal' },
-    { key: 'summer', name: '夏', latin: 'Estate',    stages: 2, color: '#b87618', tint: 'rgba(255, 222, 132, 0.10)', flake: null },
-    { key: 'autumn', name: '秋', latin: 'Autunno',   stages: 3, color: '#9c4324', tint: 'rgba(220, 146, 86, 0.10)',  flake: 'leaf' },
-    { key: 'winter', name: '冬', latin: 'Inverno',   stages: 5, color: '#3b6280', tint: 'rgba(182, 212, 240, 0.14)', flake: 'snow' }
+    { key: 'spring', name: '春', latin: 'Primavera', buildSpeed: 1.00, color: '#6b8042', tint: 'rgba(255, 224, 212, 0.08)', flake: 'petal' },
+    { key: 'summer', name: '夏', latin: 'Estate',    buildSpeed: 1.35, color: '#b87618', tint: 'rgba(255, 222, 132, 0.10)', flake: null },
+    { key: 'autumn', name: '秋', latin: 'Autunno',   buildSpeed: 1.00, color: '#9c4324', tint: 'rgba(220, 146, 86, 0.10)',  flake: 'leaf' },
+    { key: 'winter', name: '冬', latin: 'Inverno',   buildSpeed: 0.35, color: '#3b6280', tint: 'rgba(182, 212, 240, 0.14)', flake: 'snow' }
   ];
+  const MAX_ACTIVE_BUILDS = 3;
+  // Season-dependent day/night proportions: summer has long sunlit days, winter has long atmospheric nights!
+  function getDayPhaseBounds() {
+    if (currentSeason && currentSeason.key === 'summer') {
+      return { morningEnd: 0.16, duskStart: 0.64, dayEnd: 0.80 };
+    }
+    if (currentSeason && currentSeason.key === 'winter') {
+      return { morningEnd: 0.16, duskStart: 0.36, dayEnd: 0.52 };
+    }
+    return { morningEnd: 0.20, duskStart: 0.50, dayEnd: 0.68 };
+  }
+  const BASE_BUILD_M_PER_YEAR = 30.0;
+  function getSupplyCounts() {
+    let quarries = 0, kilns = 0;
+    for (const b of lowBuildings) {
+      if (b.type === 'quarry') quarries++;
+      else if (b.type === 'kiln') kilns++;
+    }
+    return { quarries, kilns };
+  }
+  function getMaxQuarries() {
+    const n = towers.length;
+    if (n >= 30) return 3;
+    if (n >= 15) return 2;
+    if (n >= 6) return 1;
+    return 0;
+  }
+  function getMaxKilns() {
+    const n = towers.length;
+    if (n >= 45) return 3;
+    if (n >= 25) return 2;
+    if (n >= 10) return 1;
+    return 0;
+  }
+  function getMaxActiveBuilds() {
+    const { quarries, kilns } = getSupplyCounts();
+    return MAX_ACTIVE_BUILDS + Math.min(getMaxQuarries(), quarries) + Math.min(getMaxKilns(), kilns);
+  }
+  function getSupplySpeedMult() {
+    const { kilns } = getSupplyCounts();
+    return 1 + Math.min(3, kilns) * 0.08;
+  }
+  function getEraTechInfo(yr) {
+    if (yr >= 1400) return { mult: 1.55, label: 'ルネサンス滑車' };
+    if (yr >= 1300) return { mult: 1.38, label: 'ゴシック組積術' };
+    if (yr >= 1200) return { mult: 1.20, label: '後期ロマネスク' };
+    return { mult: 1.00, label: '初期組積術' };
+  }
+  function getTowerHeightFactor(h) {
+    return h <= 45 ? 1.0 : Math.max(0.68, 1.0 - (h - 45) * 0.0055);
+  }
+  function getTowerBuildSpeed(t) {
+    const hFactor = getTowerHeightFactor(t.height);
+    const seasonMult = currentSeason.buildSpeed || 1.0;
+    const eraMult = getEraTechInfo(gameYear).mult;
+    const supplyMult = getSupplySpeedMult();
+    return (BASE_BUILD_M_PER_YEAR / SEASON_DURATION_SEC) * hFactor * seasonMult * eraMult * supplyMult;
+  }
+  function estimateBuildYears(h) {
+    const rate = BASE_BUILD_M_PER_YEAR * getTowerHeightFactor(h) * getEraTechInfo(gameYear).mult * getSupplySpeedMult();
+    return Math.max(1.2, Math.round((h / rate) * 10) / 10);
+  }
+  function getActiveBuildCount() {
+    let n = 0;
+    for (const t of towers) {
+      if (!t.isHistoric && !t.abandoned && (t.buildProgress !== undefined ? t.buildProgress < 1 : (t.stage < (t.maxStages || 3)))) {
+        n++;
+      }
+    }
+    return n;
+  }
   let seasonIndex = 0;
-  let gameYear = 1201;
+  let gameYear = 1101;
   let seasonTimer = 0;
-  const SEASON_DURATION_SEC = 32; // Every 32s advances 春→夏→秋→冬→翌年春
+  const SEASON_DURATION_SEC = 40; // 1 calm day-night cycle (40s: 朝→昼→夕→夜) = 1 season & 1 year
   let currentSeason = SEASONS[0];
   let towersLocked = false;
   const TOWN_SAVE_KEY = 'bologna_town_saves_v42';
@@ -1512,6 +1586,7 @@
   let townCursor = { x: CX, y: CY };
   let townRoadStart = null;
   let cityCanals = [];
+  let cityPorticos = [];
   let cityPlazas = [];
   let canalBoats = [];
   let boatSpawnTimer = 0;
@@ -1842,6 +1917,33 @@
       o.start(st); o.stop(st + dur + 0.04);
     }
   }
+  let nextBellTimer = 18;
+  function playChurchBell(doubleToll = false) {
+    if (muted || !audioCtx || audioCtx.state !== 'running') return;
+    const ac = audioCtx;
+    const strike = (offset) => {
+      const t = ac.currentTime + offset;
+      // Warm medieval bronze bell partials (fundamental, minor 3rd, 5th, octave)
+      const partials = [
+        { f: 293.66, amp: 0.085, dur: 2.9 },
+        { f: 349.23, amp: 0.042, dur: 2.4 },
+        { f: 440.00, amp: 0.032, dur: 2.1 },
+        { f: 587.33, amp: 0.028, dur: 1.7 }
+      ];
+      for (const p of partials) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(p.f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(p.amp, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + p.dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + p.dur + 0.05);
+      }
+    };
+    strike(0);
+    if (doubleToll) strike(0.95);
+  }
   function playUnlockChime() {
     if (muted || !audioCtx || audioCtx.state !== 'running') return;
     const ac = audioCtx, t = ac.currentTime;
@@ -1870,7 +1972,7 @@
       const ch = MED_CHORDS[barIdx];
       const ac = audioCtx;
       const nf = typeof getNightFactor === 'function' ? getNightFactor() : 0;
-      const isMorning = dayTime < 0.24;
+      const isMorning = dayTime < getDayPhaseBounds().morningEnd;
       const isNight = nf >= 0.45;
 
       // Adapt organ pad, lute & flute mood smoothly to Morning (bright/airy) / Day (classic) / Night (hushed/eerie)!
@@ -2130,9 +2232,16 @@
   }
 
   function stageHeight(t, stageOverride) {
-    const total = t.maxStages || currentSeason.stages || 3;
-    const st = stageOverride !== undefined ? stageOverride : t.stage;
-    return t.height * (Math.min(total, Math.max(1, st)) / total);
+    if (stageOverride !== undefined) {
+      if (stageOverride <= 1) return Math.min(t.height, Math.max(8, t.height * 0.16));
+      return t.height;
+    }
+    if (t.isHistoric && typeof t.buildProgress !== 'number') return t.height;
+    if (typeof t.buildProgress === 'number') {
+      return t.height * Math.max(0.08, Math.min(1, t.buildProgress));
+    }
+    const total = t.maxStages || 3;
+    return t.height * (Math.min(total, Math.max(1, t.stage || total)) / total);
   }
 
   function degToCompassJP(deg) {
@@ -2173,6 +2282,22 @@
   }
 
   // World -> rotated screen coordinate helper
+  // True world-space ground shadow vector from current sun direction (null at 南中 & night!)
+  function getSunShadowVec() {
+    const pb = getDayPhaseBounds();
+    if (dayTime >= pb.dayEnd) return null; // No shadow at night
+    const skyArcT = dayTime / pb.dayEnd; // 0 = sunrise, 0.5 = 南中, 1 = sunset
+    const elev = Math.sin(skyArcT * Math.PI);
+    const strength = Math.max(0, 1 - elev); // shrinks to 0 at solar noon (南中)
+    if (strength < 0.05) return null;
+    const sunAz = (skyArcT - 0.5) * Math.PI * 1.18;
+    return {
+      dx: -Math.sin(sunAz) * strength * 1.05,
+      dy: -Math.cos(sunAz) * strength * 1.05,
+      alpha: Math.min(0.28, 0.05 + strength * 0.23)
+    };
+  }
+
   function worldToScreen(wx, wy, wz = 0) {
     const dx = wx - CX;
     const dy = wy - CY;
@@ -2317,7 +2442,10 @@
         y: CY - 14,
         radius: 10.6,
         height: 97,
-        displayHeight: 97,
+        displayHeight: 97 * 0.22,
+        buildProgress: 0.22,
+        startYear: 1101,
+        completedYear: '1119年',
         stage: 3,
         maxStages: 3,
         tiltAngle: 1.4,
@@ -2336,7 +2464,10 @@
         y: CY - 4,
         radius: 9.8,
         height: 52,
-        displayHeight: 52,
+        displayHeight: 52 * 0.22,
+        buildProgress: 0.22,
+        startYear: 1101,
+        completedYear: '1119年',
         stage: 3,
         maxStages: 3,
         tiltAngle: 4.3,
@@ -2395,17 +2526,20 @@
       radius = Math.round((4.8 + Math.random() * 0.9) * 10) / 10; // ultra-slender needle!
     }
 
-    const hMod = height < 46 ? -1 : (height >= 72 ? 1 : 0);
-    const maxStages = Math.max(1, Math.min(6, (currentSeason.stages || 3) + hMod));
+    const initProg = Math.min(0.24, Math.max(0.10, 8.5 / height));
 
     return {
       id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       name: isGolden ? '黄金の聖塔' : (isSilver ? '白銀の尖塔' : FAMILIES[Math.floor(Math.random() * FAMILIES.length)] + 'の塔'),
       radius,
       height,
-      displayHeight: height / maxStages,
+      displayHeight: height * initProg,
+      buildProgress: initProg,
+      startYear: gameYear,
+      checkedBend: false,
+      checkedRuin: false,
       stage: 1,
-      maxStages,
+      maxStages: 3,
       tiltAngle,
       designTiltAngle: tiltAngle,
       tiltDir,
@@ -3088,20 +3222,27 @@
 
     c.save();
 
-    // 1. Cast shadow
-    const sunWorld = rotateVec(hDraw * HEIGHT_PX * 0.62, hDraw * HEIGHT_PX * 0.36);
-    const sTop = {
-      x: basePt.x + (topPt.x - basePt.x) + sunWorld.x * viewScale * 0.72,
-      y: basePt.y + (topPt.y - basePt.y) + hDraw * HEIGHT_PX * viewScale + sunWorld.y * viewScale * CAM_PITCH_Y * 0.72
-    };
-    c.beginPath();
-    c.moveTo(basePt.x - r * 0.58, basePt.y + ry * 0.55);
-    c.lineTo(basePt.x + r * 0.58, basePt.y - ry * 0.55);
-    c.lineTo(sTop.x + topR * 0.45, sTop.y - topRy * 0.45);
-    c.lineTo(sTop.x - topR * 0.45, sTop.y + topRy * 0.45);
-    c.closePath();
-    c.fillStyle = ghost ? 'rgba(40, 26, 16, 0.12)' : 'rgba(38, 24, 14, 0.22)';
-    c.fill();
+    // 1. True ground-pinned cast shadow (follows sun direction, vanishes at 南中 & night!)
+    const sVec = getSunShadowVec();
+    if (sVec) {
+      const tipOff = leanOffsetAt(t, 1.0);
+      const sTop = worldToScreen(
+        t.x + tipOff.dx * (hDraw / Math.max(1, t.height)) + sVec.dx * hDraw * 0.78,
+        t.y + tipOff.dy * (hDraw / Math.max(1, t.height)) + sVec.dy * hDraw * 0.78,
+        0
+      );
+      const pAng = Math.atan2(sTop.y - basePt.y, sTop.x - basePt.x) + Math.PI * 0.5;
+      const px0 = Math.cos(pAng) * r * 0.62, py0 = Math.sin(pAng) * ry * 0.62;
+      const px1 = Math.cos(pAng) * topR * 0.48, py1 = Math.sin(pAng) * topRy * 0.48;
+      c.beginPath();
+      c.moveTo(basePt.x - px0, basePt.y - py0);
+      c.lineTo(basePt.x + px0, basePt.y + py0);
+      c.lineTo(sTop.x + px1, sTop.y + py1);
+      c.lineTo(sTop.x - px1, sTop.y - py1);
+      c.closePath();
+      c.fillStyle = `rgba(38, 24, 14, ${(ghost ? sVec.alpha * 0.5 : sVec.alpha).toFixed(2)})`;
+      c.fill();
+    }
 
     // 2. Ghost base footprint & CURVED future 3/3 trajectory
     if (ghost) {
@@ -3332,24 +3473,24 @@
     c.lineWidth = 0.9;
     c.stroke();
 
-    const maxSt = t.maxStages || 3;
-    if (!ghost && t.stage < maxSt) {
-      // Scaffolding & dynamic stage indicator dots (2 for Summer, 3 for Spring/Autumn, 5 for Winter!)
+    const progVal = typeof t.buildProgress === 'number' ? t.buildProgress : (t.stage / (t.maxStages || 3));
+    if (!ghost && !t.abandoned && progVal < 1) {
+      // Scaffolding & live real-time construction progress bar
       c.save();
       c.strokeStyle = '#d8b062';
-      c.lineWidth = 1.5;
+      c.lineWidth = 1.4;
       c.strokeRect(tx - topR * 0.65, ty - topRy * 0.65, topR * 1.3, topRy * 1.1);
-      const dotY = ty - topRy - 5.5;
-      const spread = maxSt >= 5 ? 4.2 : 5.2;
-      for (let d = 0; d < maxSt; d++) {
-        c.beginPath();
-        c.arc(tx + (d - (maxSt - 1) * 0.5) * spread, dotY, 2.0, 0, Math.PI * 2);
-        c.fillStyle = d < t.stage ? '#f5cf6e' : 'rgba(36, 24, 14, 0.55)';
-        c.fill();
-        c.strokeStyle = '#2d1c10';
-        c.lineWidth = 0.65;
-        c.stroke();
-      }
+      const bw = Math.max(20, topR * 2.1);
+      const bh = 3.8;
+      const bx = tx - bw * 0.5;
+      const by = ty - topRy - 8.5;
+      c.fillStyle = 'rgba(28, 18, 10, 0.72)';
+      c.fillRect(bx, by, bw, bh);
+      c.fillStyle = currentSeason.key === 'winter' ? '#8ec5ea' : '#f5cf6e';
+      c.fillRect(bx + 0.6, by + 0.6, Math.max(1.5, (bw - 1.2) * Math.min(1, progVal)), bh - 1.2);
+      c.strokeStyle = 'rgba(245, 224, 176, 0.55)';
+      c.lineWidth = 0.6;
+      c.strokeRect(bx, by, bw, bh);
       c.restore();
     } else if (!ghost) {
       const cr = t.crownStyle || 'guelf';
@@ -4071,10 +4212,20 @@
       buildBtn.innerHTML = '塔封鎖<small>街づくり可</small>';
     }
     timeTagEl.textContent = getTimeLabel();
-    const nextSt = nextTower ? nextTower.maxStages : currentSeason.stages;
-    bpStageTitle.textContent = `次の塔（${currentSeason.name}・${nextSt}段階）`;
-    const btnSmall = buildBtn.querySelector('small');
-    if (btnSmall) btnSmall.textContent = `1/${nextSt} 着工`;
+    const activeBuilds = getActiveBuildCount();
+    const eraInfo = getEraTechInfo(gameYear);
+    const estYears = nextTower ? estimateBuildYears(nextTower.height) : 4.5;
+    bpStageTitle.textContent = `次の塔（約${estYears}年・${eraInfo.label}）`;
+    const maxBuilds = getMaxActiveBuilds();
+    if (!towersLocked && mode === 'playing') {
+      if (activeBuilds >= maxBuilds) {
+        buildBtn.disabled = true;
+        buildBtn.innerHTML = `着工上限 (${activeBuilds}/${maxBuilds})<small>竣工待ち</small>`;
+      } else {
+        buildBtn.disabled = false;
+        buildBtn.innerHTML = `塔を建てる<small>建設中 ${activeBuilds}/${maxBuilds}</small>`;
+      }
+    }
     demolishCountEl.textContent = String(demolishesLeft);
     demolishBtn.disabled = demolishesLeft <= 0 || mode !== 'playing';
 
@@ -4280,17 +4431,21 @@
   }
 
   function getNightFactor() {
-    if (dayTime >= 0.72 && dayTime <= 0.94) return 1.0;
-    if (dayTime > 0.54 && dayTime < 0.72) return (dayTime - 0.54) / 0.18;
-    if (dayTime > 0.94) return 1.0 - (dayTime - 0.94) / 0.06;
-    if (dayTime < 0.08) return (0.08 - dayTime) / 0.08;
+    const pb = getDayPhaseBounds();
+    const fadeStart = 0.94;
+    const duskSpan = Math.max(0.06, pb.dayEnd - pb.duskStart);
+    if (dayTime >= pb.dayEnd && dayTime <= fadeStart) return 1.0;
+    if (dayTime > pb.duskStart && dayTime < pb.dayEnd) return (dayTime - pb.duskStart) / duskSpan;
+    if (dayTime > fadeStart) return 1.0 - (dayTime - fadeStart) / (1.0 - fadeStart);
+    if (dayTime < 0.06) return (0.06 - dayTime) / 0.06;
     return 0.0;
   }
 
   function getTimeLabel() {
-    if (dayTime < 0.22) return '朝';
-    if (dayTime < 0.54) return '昼';
-    if (dayTime < 0.72) return '夕';
+    const pb = getDayPhaseBounds();
+    if (dayTime < pb.morningEnd) return '朝';
+    if (dayTime < pb.duskStart) return '昼';
+    if (dayTime < pb.dayEnd) return '夕';
     return '夜';
   }
 
@@ -4298,10 +4453,16 @@
     const curH = Math.round(stageHeight(t));
     const dTilt = t.designTiltAngle !== undefined ? t.designTiltAngle : t.tiltAngle;
     const shiftDiff = Math.round((t.tiltAngle - dTilt) * 10) / 10;
-    const stateStr = t.abandoned ? '未完（資金難で中断）' : (t.stage >= (t.maxStages || 3) ? '竣工' : `建設中（${t.stage}/${t.maxStages || 3}段階）`);
+    const progVal = typeof t.buildProgress === 'number' ? t.buildProgress : (t.isHistoric ? 1 : (t.stage >= (t.maxStages || 3) ? 1 : t.stage / (t.maxStages || 3)));
+    const isDone = progVal >= 1;
+    const stateStr = t.abandoned ? '未完（資金難で中断）' : (isDone ? '竣工' : `建設中（${Math.round(progVal * 100)}%）`);
+    const yearStr = isDone
+      ? (t.completedYear ? `${t.completedYear}${t.completedSeason ? ' ' + t.completedSeason : ''}` : '記録不明')
+      : (t.startYear ? `${t.abandoned ? '未完（着工 ' : '建設中（着工 '}${t.startYear}年）` : (t.abandoned ? '未完' : '建設中'));
     specTitle.textContent = t.name;
     specRows.innerHTML = [
       `<div><strong>状態：</strong>${stateStr}</div>`,
+      `<div><strong>竣工年：</strong>${yearStr}</div>`,
       `<div><strong>高さ：</strong>現在 ${curH}m ／ 設計 ${t.height}m</div>`,
       `<div><strong>基礎幅：</strong>${Math.round(t.radius * 2)}m</div>`,
       `<div><strong>傾き：</strong>現在 ${t.tiltAngle.toFixed(1)}°（設計 ${dTilt.toFixed(1)}°）</div>`,
@@ -4332,7 +4493,11 @@
       `<div><strong>種別：</strong>低層建築（塔の建築不可）</div>`,
       `<div><strong>区画：</strong>${b.w}m × ${b.h}m</div>`
     ].join('');
-    specGuildNote.textContent = b.type === 'church'
+    specGuildNote.textContent = b.type === 'quarry'
+      ? '「ボローニャの塔の足元を支えるセレナイト石の切り出し場だ。1軒ごとに同時着工が+1本増えるぞ。」'
+      : b.type === 'kiln'
+        ? '「塔の上層を積む煉瓦を焼く窯だ。同時着工が+1本増え、工事の進みも8%速まるぞ。」'
+        : b.type === 'church'
       ? '「神の御家のばら窓に影を落とすな。司教様の雷は塔の崩落より怖いぞ。」'
       : b.type === 'market'
         ? '「ここが街の胃袋だ。お前の高い影で商売の邪魔をするなよ。」'
@@ -4351,10 +4516,11 @@
     if (townMode) setTownMode(false);
     townRoadStart = null;
     cityCanals = [];
+    cityPorticos = [];
     cityPlazas = [];
     canalBoats = [];
     seasonIndex = 0;
-    gameYear = 1201;
+    gameYear = 1101;
     seasonTimer = 0;
     towersLocked = false;
     prevTowerCountForUnlock = 2;
@@ -4451,56 +4617,38 @@
     ensureAudio();
 
     const pos = clampInsideCity(ghostPos.x, ghostPos.y, nextTower.radius);
+    if (towersLocked) {
+      showPoem('「崩落の勅令により、これ以上の築塔は許されない。」', 'warn', 2800);
+      return;
+    }
+    const maxBuildsNow = getMaxActiveBuilds();
+    if (getActiveBuildCount() >= maxBuildsNow) {
+      showPoem(`「石工が足りない。同時に着工できるのは${maxBuildsNow}本までだ（採石場・レンガ窯で拡張可）。」`, 'warn', 3200);
+      return;
+    }
     if (hitsLowBuilding(pos.x, pos.y, nextTower.radius)) {
       showPoem('「そこは市民の土地だ。低い屋根を避けて築け。」', 'warn', 2800);
       return;
     }
 
-    // 1. Place the new tower at Stage 1/3
+    // 1. Place the new tower at initial foundation progress (grows smoothly in real time!)
+    const initProg = typeof nextTower.buildProgress === 'number'
+      ? nextTower.buildProgress
+      : Math.min(0.24, Math.max(0.10, 8.5 / nextTower.height));
     const newTower = {
       ...nextTower,
       x: pos.x,
       y: pos.y,
+      buildProgress: initProg,
+      checkedBend: false,
+      checkedRuin: false,
       stage: 1,
-      displayHeight: 4 // animates up to 1/3 height!
+      displayHeight: 4
     };
 
-    // Keep Sun & Moon gliding smoothly in real time (no jump on tower placement!)
-
-    // 2. Advance ALL previously placed under-construction towers by +1 stage!
-    // Tall towers may unpredictably shift lean direction due to soft Bologna alluvial soil!
     let shiftedTower = null;
     let abandonedTower = null;
     let revivedTower = null;
-    for (const t of towers) {
-      const ms = t.maxStages || 3;
-      if (t.abandoned) {
-        // Rare wealthy patron rescues an abandoned ruin and restarts construction!
-        if (Math.random() < 0.055) {
-          t.abandoned = false;
-          t.stage = Math.min(ms, t.stage + 1);
-          revivedTower = t;
-        }
-        continue;
-      }
-      if (t.stage < ms) {
-        // Rare random halt (bankruptcy/feud): tower permanently freezes unfinished!
-        if (!t.isGolden && !t.isSilver && !t.isHistoric && Math.random() < 0.065) {
-          t.abandoned = true;
-          abandonedTower = t;
-          continue;
-        }
-        t.stage += 1;
-        const shiftChance = t.height >= 78 ? 0.48 : (t.height >= 64 ? 0.30 : 0.0);
-        if (!t.isGolden && !t.isSilver && shiftChance > 0 && Math.random() < shiftChance) {
-          const dAng = (Math.random() < 0.5 ? -1 : 1) * (32 + Math.random() * 58);
-          t.shiftDir = (t.tiltDir + dAng + 360) % 360;
-          t.shiftAmt = (t.shiftAmt || 0) + 7 + Math.random() * 9;
-          t.tiltAngle = Math.min(8.8, Math.round((t.tiltAngle + 0.4 + Math.random() * 0.9) * 10) / 10);
-          shiftedTower = t;
-        }
-      }
-    }
     towers.push(newTower);
 
     lastActionTime = Date.now();
@@ -4803,12 +4951,12 @@
       CAM_PITCH_Y = targetPitch;
     }
     if (mode === 'playing') {
-      dayTime = (dayTime + dt * 0.0038) % 1.0; // gentle live passage of morning/day/dusk/night
-      seasonTimer += dt;
-      if (seasonTimer >= SEASON_DURATION_SEC) {
+      dayTime += dt / SEASON_DURATION_SEC; // 1 full day-night cycle = 1 season & 1 year (dawn transition)
+      if (dayTime >= 1.0) {
+        dayTime -= 1.0;
         seasonTimer = 0;
         seasonIndex = (seasonIndex + 1) % SEASONS.length;
-        if (seasonIndex === 0) gameYear++;
+        gameYear++;
         currentSeason = SEASONS[seasonIndex];
         // Refresh weather particles for the new season
         weatherParticles = [];
@@ -4824,16 +4972,28 @@
             });
           }
         }
-        // Recalculate next tower build stages to match the new season!
-        if (nextTower && typeof calcStagesForTower === 'function') {
-          nextTower.stages = calcStagesForTower(nextTower);
-        }
         if (mode === 'playing') {
-          showPoem(`「${gameYear}年 ${currentSeason.name}が訪れた。工期もまた移ろう（${currentSeason.stages}段階基準）。」`, 'gold', 3800);
+          const eraNow = getEraTechInfo(gameYear);
+          const eraPrev = getEraTechInfo(gameYear - 1);
+          if (eraNow.label !== eraPrev.label) {
+            playUnlockChime();
+            showPoem(`祝！${gameYear}年「${eraNow.label}」が普及し、建設速度が${eraNow.mult}倍に向上しました。`, 'gold', 4800);
+          } else {
+            showPoem(`「${gameYear}年 ${currentSeason.name}が訪れた。建設速度 ${currentSeason.buildSpeed}x（${eraNow.label}）。」`, 'gold', 3600);
+          }
         }
         updateHUD();
       }
       timeTagEl.textContent = getTimeLabel();
+      // Periodic bronze church bell chime when at least one church or cathedral stands
+      const hasChurch = lowBuildings.some(b => b.type === 'church' || b.type === 'cathedral');
+      if (hasChurch) {
+        nextBellTimer -= dt;
+        if (nextBellTimer <= 0) {
+          playChurchBell(lowBuildings.some(b => b.type === 'cathedral'));
+          nextBellTimer = 26 + Math.random() * 18;
+        }
+      }
     }
     if (camChanged) updateHUD();
 
@@ -4843,12 +5003,92 @@
       showPoem(pick(POEMS.hesitate), 'normal', 4400);
     }
 
-    // Smoothly grow each tower's displayHeight toward its current construction stage!
+    // Real-time tower construction progress driven by height, season, and era technology
+    if (mode === 'playing') {
+      let anyGrowthTick = false;
+      for (const t of towers) {
+        if (t.isHistoric) {
+          if (typeof t.buildProgress === 'number' && t.buildProgress < 1) {
+            const prevHp = t.buildProgress;
+            if (gameYear >= 1119) {
+              t.buildProgress = 1;
+            } else {
+              // Advance smoothly across 18 years (1101 -> 1119)
+              t.buildProgress = Math.min(1, t.buildProgress + ((1 - 0.22) / (18 * SEASON_DURATION_SEC)) * dt);
+            }
+            if (prevHp < 1 && t.buildProgress >= 1) {
+              t.completedYear = '1119年';
+              if (t.name === 'アシネッリの塔') {
+                playUnlockChime();
+                showPoem('祝！1119年、ボローニャの二塔（アシネッリ・ガリセンダ）が竣工した！', 'gold', 5200);
+              }
+            }
+          }
+          continue;
+        }
+        if (t.abandoned) {
+          // Rare wealthy patron rescues a crumbling ruin over time
+          if (Math.random() < dt * 0.0022) {
+            t.abandoned = false;
+            showPoem(`「奇特な後援者が現れ、${t.name}の工事が再開された！」`, 'gold', 3800);
+            updateHUD();
+          }
+          continue;
+        }
+        if (typeof t.buildProgress === 'number' && t.buildProgress < 1) {
+          const prevP = t.buildProgress;
+          const speedMps = getTowerBuildSpeed(t);
+          t.buildProgress = Math.min(1, t.buildProgress + (speedMps * dt) / Math.max(12, t.height));
+          anyGrowthTick = true;
+
+          // Mid-construction soft-soil bend event (~38% progress)
+          if (!t.checkedBend && t.buildProgress >= 0.38) {
+            t.checkedBend = true;
+            const shiftChance = t.height >= 78 ? 0.48 : (t.height >= 64 ? 0.30 : 0.0);
+            if (!t.isGolden && !t.isSilver && shiftChance > 0 && Math.random() < shiftChance) {
+              const dAng = (Math.random() < 0.5 ? -1 : 1) * (32 + Math.random() * 58);
+              t.shiftDir = (t.tiltDir + dAng + 360) % 360;
+              t.shiftAmt = (t.shiftAmt || 0) + 7 + Math.random() * 9;
+              t.tiltAngle = Math.min(8.8, Math.round((t.tiltAngle + 0.4 + Math.random() * 0.9) * 10) / 10);
+              showPoem(`「地盤が軋み、${t.name}が工事途中で別の方向へ傾いだ！」`, 'warn', 3600);
+            }
+          }
+
+          // Mid-construction abandonment/ruin event (~58% progress)
+          if (!t.checkedRuin && t.buildProgress >= 0.58) {
+            t.checkedRuin = true;
+            if (!t.isGolden && !t.isSilver && Math.random() < 0.055) {
+              t.abandoned = true;
+              showPoem(`「資金難か派閥争いか、${t.name}は未完のまま止まった。」`, 'warn', 3800);
+              updateHUD();
+              continue;
+            }
+          }
+
+          // Completion!
+          if (prevP < 1 && t.buildProgress >= 1) {
+            t.stage = t.maxStages || 3;
+            t.completedYear = `${gameYear}年`;
+            t.completedSeason = currentSeason.name;
+            showPoem(`「${t.name}が${gameYear}年 ${currentSeason.name}に竣工した！」`, 'gold', 3400);
+            updateHUD();
+          }
+        }
+      }
+      if (anyGrowthTick) {
+        const growthCol = findAnyTowerCollision();
+        if (growthCol) {
+          triggerCollapse(growthCol, true);
+        }
+      }
+    }
+
+    // Smoothly animate each tower's displayHeight toward its current real-time height
     for (const t of towers) {
       const targetH = stageHeight(t);
       const diff = targetH - t.displayHeight;
-      if (Math.abs(diff) > 0.1) {
-        t.displayHeight += diff * Math.min(1, dt * 7.2);
+      if (Math.abs(diff) > 0.08) {
+        t.displayHeight += diff * Math.min(1, dt * 6.5);
       } else {
         t.displayHeight = targetH;
       }
@@ -5318,6 +5558,43 @@
       ctx.restore();
     }
 
+    // Unique Bologna feature: terracotta-roofed arched Porticos (柱廊)
+    if (cityPorticos.length > 0) {
+      ctx.save();
+      ctx.translate(sx, sy);
+      for (const pt of cityPorticos) {
+        const p1 = worldToScreen(pt.x1, pt.y1, 0);
+        const p2 = worldToScreen(pt.x2, pt.y2, 0);
+        const r1 = worldToScreen(pt.x1, pt.y1, 6.2);
+        const r2 = worldToScreen(pt.x2, pt.y2, 6.2);
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        if (dist < 1) continue;
+        // Arched colonnade pillars along the span
+        const arches = Math.max(2, Math.round(dist / (9 * viewScale)));
+        ctx.strokeStyle = '#5a3820';
+        ctx.lineWidth = Math.max(1.0, 1.3 * viewScale);
+        for (let k = 0; k <= arches; k++) {
+          const u = k / arches;
+          const bx = p1.x + (p2.x - p1.x) * u, by = p1.y + (p2.y - p1.y) * u;
+          const tx = r1.x + (r2.x - r1.x) * u, ty = r1.y + (r2.y - r1.y) * u;
+          ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tx, ty); ctx.stroke();
+        }
+        // Dark interior arcade shadow strip
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.lineWidth = 4.2 * viewScale; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(38, 22, 12, 0.36)'; ctx.stroke();
+        // Terracotta portico roof slab
+        ctx.beginPath(); ctx.moveTo(r1.x, r1.y); ctx.lineTo(r2.x, r2.y);
+        ctx.lineWidth = 6.2 * viewScale;
+        ctx.strokeStyle = '#5a2314'; ctx.stroke();
+        ctx.lineWidth = 4.6 * viewScale;
+        ctx.strokeStyle = '#b44e32'; ctx.stroke();
+        ctx.lineWidth = 1.2 * viewScale;
+        ctx.strokeStyle = '#e6aa7c'; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     // Living medieval street travelers: tiny walking townsfolk & occasional horse-drawn carts along roads!
     {
       travelerSpawnTimer -= dt;
@@ -5408,7 +5685,8 @@
     // Draw Sun or Moon arc cleanly below top HUD & poet banner with rich medieval radiance!
     {
       const nightF = getNightFactor();
-      const skyArcT = dayTime < 0.72 ? (dayTime / 0.72) : ((dayTime - 0.72) / 0.28);
+      const pbSky = getDayPhaseBounds();
+      const skyArcT = dayTime < pbSky.dayEnd ? (dayTime / pbSky.dayEnd) : ((dayTime - pbSky.dayEnd) / (1.0 - pbSky.dayEnd));
       const nowPulse = Math.sin(performance.now() * 0.0018);
       // Dynamically clear the top bar & poet banner (even when wrapped to 2 lines)
       const bannerEl = document.getElementById('poetBanner');
@@ -5428,9 +5706,9 @@
       const elev = Math.sin(skyArcT * Math.PI); // 0 at horizon, 1 at 南中 meridian!
       const bodyY = horizonBaseY - elev * arcDip;
       ctx.save();
-      if (dayTime < 0.72) {
+      if (dayTime < pbSky.dayEnd) {
         // Illuminated-manuscript Medieval Sun (Sol) with flamboyant wavy rays & warm aureole
-        const isDusk = dayTime > 0.54;
+        const isDusk = dayTime > pbSky.duskStart;
         const sunR = 17.5;
         // Soft pulsing outer aureole
         const glowR = 68 + nowPulse * 6;
@@ -5587,10 +5865,10 @@
       if (nightF > 0.02) {
         ctx.fillStyle = `rgba(16, 22, 46, ${nightF * 0.42})`;
         ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-      } else if (dayTime > 0.52 && dayTime <= 0.72) {
+      } else if (dayTime > pbSky.duskStart - 0.02 && dayTime <= pbSky.dayEnd) {
         ctx.fillStyle = 'rgba(218, 108, 42, 0.14)';
         ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-      } else if (dayTime < 0.18) {
+      } else if (dayTime < pbSky.morningEnd - 0.02) {
         ctx.fillStyle = 'rgba(248, 186, 152, 0.11)';
         ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
       }
@@ -5608,7 +5886,7 @@
         const cy0 = cl.y * window.innerHeight;
         ctx.fillStyle = nightF > 0.35
           ? 'rgba(116, 128, 158, 0.18)'
-          : (dayTime > 0.54 && dayTime <= 0.72 ? 'rgba(246, 198, 156, 0.28)' : 'rgba(252, 246, 232, 0.30)');
+          : (dayTime > pbSky.duskStart && dayTime <= pbSky.dayEnd ? 'rgba(246, 198, 156, 0.28)' : 'rgba(252, 246, 232, 0.30)');
         ctx.beginPath();
         ctx.ellipse(cx0, cy0, cl.w * 0.5, cl.h * 0.5, 0, 0, Math.PI * 2);
         ctx.ellipse(cx0 - cl.w * 0.28, cy0 + 4, cl.w * 0.34, cl.h * 0.4, 0, 0, Math.PI * 2);
@@ -5617,9 +5895,10 @@
       }
       ctx.restore();
 
-      // v4.4 Early morning mist drifting softly across the valley (dayTime < 0.19)
-      if (dayTime < 0.19) {
-        const mistA = Math.sin((dayTime / 0.19) * Math.PI) * 0.26;
+      // v4.4 Early morning mist drifting softly across the valley
+      const mistEnd = Math.max(0.14, pbSky.morningEnd - 0.02);
+      if (dayTime < mistEnd) {
+        const mistA = Math.sin((dayTime / mistEnd) * Math.PI) * 0.26;
         const mShift = (performance.now() * 0.014) % window.innerWidth;
         ctx.save();
         for (let m = 0; m < 3; m++) {
@@ -5640,7 +5919,7 @@
 
       // v4.4 Daytime swallows / birds (stay grounded at night!) + rare silent Night Owl
       // Dawn rooster crow once each morning
-      if (dayTime > 0.02 && dayTime < 0.16 && !roosterPlayedThisMorning) {
+      if (dayTime > 0.02 && dayTime < pbSky.morningEnd && !roosterPlayedThisMorning) {
         roosterPlayedThisMorning = true;
         playRoosterCrow();
       } else if (dayTime >= 0.35) {
@@ -5831,6 +6110,135 @@
         c.restore();
         return;
       }
+      if (b.type === 'quarry') {
+        const p = worldToScreen(b.x, b.y, 0);
+        const rw = 14.5 * viewScale;
+        const rh = 10.2 * viewScale * CAM_PITCH_Y;
+        const bs = 2.8 * viewScale;
+        c.save();
+        // Gravel workyard apron
+        c.fillStyle = 'rgba(132, 118, 96, 0.45)';
+        c.beginPath(); c.ellipse(p.x, p.y + 0.8 * viewScale, rw * 1.24, rh * 1.24, 0, 0, Math.PI * 2); c.fill();
+        // Stepped excavated selenite pit (3 limestone terraces)
+        c.fillStyle = '#aba190'; c.strokeStyle = '#53483b'; c.lineWidth = 0.9;
+        c.beginPath(); c.ellipse(p.x, p.y, rw, rh, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#8b8170';
+        c.beginPath(); c.ellipse(p.x + 0.8 * viewScale, p.y + 0.8 * viewScale, rw * 0.78, rh * 0.72, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#685f51';
+        c.beginPath(); c.ellipse(p.x + 1.4 * viewScale, p.y + 1.4 * viewScale, rw * 0.52, rh * 0.46, 0, 0, Math.PI * 2); c.fill();
+        // Glimmering translucent selenite crystal veins on the pit rim
+        const glint = 0.55 + 0.35 * Math.sin(performance.now() * 0.002 + b.x);
+        c.fillStyle = `rgba(236, 240, 244, ${glint.toFixed(2)})`;
+        c.beginPath();
+        c.moveTo(p.x - rw * 0.2, p.y - rh * 0.55);
+        c.lineTo(p.x + rw * 0.1, p.y - rh * 0.72);
+        c.lineTo(p.x + rw * 0.28, p.y - rh * 0.42);
+        c.closePath(); c.fill();
+        // Stacked cut selenite stone blocks (front + side shading)
+        const drawBlock = (bx, by, bw, bh) => {
+          c.fillStyle = '#e8e5dc'; c.strokeStyle = '#5e584e'; c.lineWidth = 0.65;
+          c.fillRect(bx, by, bw, bh); c.strokeRect(bx, by, bw, bh);
+          c.fillStyle = '#c8c4b8';
+          c.fillRect(bx, by + bh * 0.48, bw, bh * 0.52);
+          c.fillStyle = 'rgba(255,255,255,0.45)';
+          c.fillRect(bx + 0.5, by + 0.5, bw - 1, Math.max(0.8, bh * 0.24));
+        };
+        drawBlock(p.x - rw * 0.68, p.y - bs * 0.3, bs * 1.45, bs * 0.95);
+        drawBlock(p.x - rw * 0.58, p.y - bs * 1.2, bs * 1.25, bs * 0.9);
+        drawBlock(p.x + rw * 0.22, p.y - bs * 0.2, bs * 1.35, bs * 0.95);
+        // Sturdy timber A-frame derrick crane with hanging stone block
+        c.strokeStyle = '#4f311a'; c.lineWidth = Math.max(1.3, 1.8 * viewScale);
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(p.x - rw * 0.52, p.y + rh * 0.1);
+        c.lineTo(p.x - rw * 0.18, p.y - 14.5 * viewScale);
+        c.moveTo(p.x - rw * 0.02, p.y + rh * 0.2);
+        c.lineTo(p.x - rw * 0.18, p.y - 14.5 * viewScale);
+        c.moveTo(p.x - rw * 0.18, p.y - 14.5 * viewScale);
+        c.lineTo(p.x + rw * 0.48, p.y - 10.2 * viewScale);
+        c.stroke();
+        // Diagonal brace & guy rope
+        c.strokeStyle = '#c8b48e'; c.lineWidth = 0.7;
+        const swing = Math.sin(performance.now() * 0.0014 + b.y) * 1.2 * viewScale;
+        const hx = p.x + rw * 0.48 + swing;
+        c.beginPath();
+        c.moveTo(p.x - rw * 0.18, p.y - 14.5 * viewScale);
+        c.lineTo(p.x - rw * 0.72, p.y - 0.5 * viewScale);
+        c.moveTo(p.x + rw * 0.48, p.y - 10.2 * viewScale);
+        c.lineTo(hx, p.y - 3.6 * viewScale);
+        c.stroke();
+        drawBlock(hx - bs * 0.55, p.y - 4.0 * viewScale, bs * 1.1, bs * 0.85);
+        c.restore();
+        return;
+      }
+      if (b.type === 'kiln') {
+        const p = worldToScreen(b.x, b.y, 0);
+        const rw = 10.5 * viewScale;
+        const rh = 7.4 * viewScale * CAM_PITCH_Y;
+        const domeH = 9.5 * viewScale;
+        c.save();
+        // Sooty brickyard apron & cast shadow
+        c.fillStyle = 'rgba(46, 32, 22, 0.34)';
+        c.beginPath(); c.ellipse(p.x + 1.2 * viewScale, p.y + 1.2 * viewScale, rw * 1.38, rh * 1.3, 0, 0, Math.PI * 2); c.fill();
+        // Fuel woodpile shed on the left
+        c.fillStyle = '#6c4324'; c.strokeStyle = '#3c2412'; c.lineWidth = 0.7;
+        c.fillRect(p.x - rw * 1.26, p.y - 2.6 * viewScale, rw * 0.44, 3.0 * viewScale);
+        c.strokeRect(p.x - rw * 1.26, p.y - 2.6 * viewScale, rw * 0.44, 3.0 * viewScale);
+        c.fillStyle = '#8b5e36';
+        c.beginPath();
+        c.moveTo(p.x - rw * 1.34, p.y - 2.6 * viewScale);
+        c.lineTo(p.x - rw * 1.04, p.y - 4.8 * viewScale);
+        c.lineTo(p.x - rw * 0.74, p.y - 2.6 * viewScale);
+        c.closePath(); c.fill(); c.stroke();
+        // Domed terracotta vaulted brick kiln with masonry bands
+        const kg = c.createLinearGradient(p.x - rw, p.y - domeH, p.x + rw, p.y);
+        kg.addColorStop(0, '#c25b38'); kg.addColorStop(0.55, '#9d4126'); kg.addColorStop(1, '#6d2a17');
+        c.fillStyle = kg; c.strokeStyle = '#401b10'; c.lineWidth = 0.95;
+        c.beginPath();
+        c.ellipse(p.x, p.y, rw, rh, 0, 0, Math.PI);
+        c.quadraticCurveTo(p.x - rw * 1.04, p.y - domeH * 1.15, p.x, p.y - domeH);
+        c.quadraticCurveTo(p.x + rw * 1.04, p.y - domeH * 1.15, p.x + rw, p.y);
+        c.fill(); c.stroke();
+        // Iron tension hoops around the dome
+        c.strokeStyle = 'rgba(42, 28, 22, 0.55)'; c.lineWidth = 0.9;
+        c.beginPath(); c.ellipse(p.x, p.y - domeH * 0.34, rw * 0.86, rh * 0.46, 0, 0.1, Math.PI - 0.1); c.stroke();
+        c.beginPath(); c.ellipse(p.x, p.y - domeH * 0.68, rw * 0.62, rh * 0.34, 0, 0.1, Math.PI - 0.1); c.stroke();
+        // Tall tapered brick chimney with flared crown
+        c.fillStyle = '#7e3622'; c.strokeStyle = '#3f1a10'; c.lineWidth = 0.8;
+        c.beginPath();
+        c.moveTo(p.x + rw * 0.14, p.y - domeH * 0.78);
+        c.lineTo(p.x + rw * 0.22, p.y - domeH * 1.88);
+        c.lineTo(p.x + rw * 0.48, p.y - domeH * 1.88);
+        c.lineTo(p.x + rw * 0.56, p.y - domeH * 0.78);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#532215';
+        c.fillRect(p.x + rw * 0.18, p.y - domeH * 1.98, rw * 0.34, 1.8 * viewScale);
+        // Twin glowing arched fireboxes with warm embers
+        const flick = 0.74 + Math.sin(performance.now() * 0.009 + b.x) * 0.26;
+        for (const ox of [-rw * 0.28, rw * 0.24]) {
+          c.fillStyle = '#2d140c';
+          c.beginPath(); c.arc(p.x + ox, p.y + rh * 0.12, 2.7 * viewScale, Math.PI, 0); c.fill();
+          c.fillStyle = `rgba(255, 168, 56, ${flick.toFixed(2)})`;
+          c.beginPath(); c.arc(p.x + ox, p.y + rh * 0.12, 2.0 * viewScale, Math.PI, 0); c.fill();
+        }
+        // Neat stacked terracotta brick pile on the right
+        c.fillStyle = '#b84f30'; c.strokeStyle = '#522214'; c.lineWidth = 0.6;
+        c.fillRect(p.x + rw * 0.86, p.y - 2.4 * viewScale, 4.4 * viewScale, 2.6 * viewScale);
+        c.strokeRect(p.x + rw * 0.86, p.y - 2.4 * viewScale, 4.4 * viewScale, 2.6 * viewScale);
+        c.fillStyle = '#cf6842';
+        c.fillRect(p.x + rw * 0.90, p.y - 4.0 * viewScale, 3.6 * viewScale, 1.8 * viewScale);
+        c.strokeRect(p.x + rw * 0.90, p.y - 4.0 * viewScale, 3.6 * viewScale, 1.8 * viewScale);
+        // Multi-puff curling kiln smoke
+        for (let sm = 0; sm < 3; sm++) {
+          const st = (performance.now() * 0.00075 + b.y + sm * 0.33) % 1;
+          c.fillStyle = `rgba(222, 214, 204, ${(0.38 * (1 - st)).toFixed(2)})`;
+          c.beginPath();
+          c.arc(p.x + rw * 0.36 + st * 9 * viewScale, p.y - domeH * 2.0 - st * 18 * viewScale, (2.2 + st * 5.2) * viewScale, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+        return;
+      }
       if (b.type === 'well') {
         const p = worldToScreen(b.x, b.y, 0);
         const r = 4.6 * viewScale;
@@ -5973,14 +6381,21 @@
       }
 
       c.save();
-      // Ground cast shadow (shifted softly with sun/night)
-      const sxOff = (dayTime > 0.1 && dayTime < 0.9 ? (dayTime - 0.5) * 9 : 4) * viewScale;
-      const syOff = 3.2 * viewScale;
-      c.fillStyle = nightF > 0.45 ? 'rgba(12, 10, 18, 0.34)' : 'rgba(34, 22, 12, 0.24)';
-      c.beginPath();
-      B.forEach((p, idx) => idx === 0 ? c.moveTo(p.x + sxOff, p.y + syOff) : c.lineTo(p.x + sxOff, p.y + syOff));
-      c.closePath();
-      c.fill();
+      // Ground cast shadow projected strictly on world plane z=0 (vanishes at 南中 & night!)
+      const csVec = getSunShadowVec();
+      if (csVec) {
+        const S = [
+          worldToScreen(b.x + (-hw) * cs - (-hd) * sn + csVec.dx * h * 0.58, b.y + (-hw) * sn + (-hd) * cs + csVec.dy * h * 0.58, 0),
+          worldToScreen(b.x + (hw) * cs - (-hd) * sn + csVec.dx * h * 0.58, b.y + (hw) * sn + (-hd) * cs + csVec.dy * h * 0.58, 0),
+          worldToScreen(b.x + (hw) * cs - (hd) * sn + csVec.dx * h * 0.58, b.y + (hw) * sn + (hd) * cs + csVec.dy * h * 0.58, 0),
+          worldToScreen(b.x + (-hw) * cs - (hd) * sn + csVec.dx * h * 0.58, b.y + (-hw) * sn + (hd) * cs + csVec.dy * h * 0.58, 0)
+        ];
+        c.fillStyle = `rgba(34, 22, 12, ${csVec.alpha.toFixed(2)})`;
+        c.beginPath();
+        S.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
+        c.closePath();
+        c.fill();
+      }
 
       // Sort 4 side faces back-to-front by avg depth
       const faces = [
@@ -6255,13 +6670,165 @@
         depth: worldToScreen(b.x, b.y, 0).depth
       });
     }
+
+    // Interleave low 3D medieval city curtain wall segments (leaving gate openings!) & openable gatehouses
+    const gateRadius = 15;
+    for (let i = 0; i < CITY_WALL.length; i++) {
+      const a = CITY_WALL[i];
+      const b = CITY_WALL[(i + 1) % CITY_WALL.length];
+      const segLen = Math.hypot(b.x - a.x, b.y - a.y);
+      const ux = (b.x - a.x) / segLen;
+      const uy = (b.y - a.y) / segLen;
+      const trimA = GATES.some(g => Math.hypot(g.x - a.x, g.y - a.y) < 4) ? gateRadius : 0;
+      const trimB = GATES.some(g => Math.hypot(g.x - b.x, g.y - b.y) < 4) ? gateRadius : 0;
+      if (segLen - trimA - trimB > 6) {
+        const x1 = a.x + ux * trimA, y1 = a.y + uy * trimA;
+        const x2 = b.x - ux * trimB, y2 = b.y - uy * trimB;
+        const mx = (x1 + x2) * 0.5, my = (y1 + y2) * 0.5;
+        renderList.push({
+          wallSeg: { x1, y1, x2, y2 },
+          depth: worldToScreen(mx, my, 0).depth
+        });
+      }
+    }
+    for (const g of GATES) {
+      renderList.push({
+        gate: g,
+        depth: worldToScreen(g.x, g.y, 0).depth
+      });
+    }
     renderList.sort((a, b) => a.depth - b.depth);
 
-    // Draw all towers & 3D civic buildings in rotated/tilted bird's-eye space
+    const drawWallSeg3D = (c, seg) => {
+      const wallH = 9.5;
+      const wThick = 3.2;
+      const dx = seg.x2 - seg.x1, dy = seg.y2 - seg.y1;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      const nx = (-dy / len) * wThick, ny = (dx / len) * wThick;
+      // Optional ground-pinned sun shadow (vanishes at noon & night)
+      const wsVec = getSunShadowVec();
+      if (wsVec) {
+        const sp1 = worldToScreen(seg.x1, seg.y1, 0);
+        const sp2 = worldToScreen(seg.x2, seg.y2, 0);
+        const sp3 = worldToScreen(seg.x2 + wsVec.dx * wallH, seg.y2 + wsVec.dy * wallH, 0);
+        const sp4 = worldToScreen(seg.x1 + wsVec.dx * wallH, seg.y1 + wsVec.dy * wallH, 0);
+        c.save();
+        c.fillStyle = `rgba(38, 28, 20, ${Math.min(0.24, wsVec.alpha).toFixed(2)})`;
+        c.beginPath(); c.moveTo(sp1.x, sp1.y); c.lineTo(sp2.x, sp2.y); c.lineTo(sp3.x, sp3.y); c.lineTo(sp4.x, sp4.y); c.closePath(); c.fill();
+        c.restore();
+      }
+      const b1 = worldToScreen(seg.x1, seg.y1, 0);
+      const b2 = worldToScreen(seg.x2, seg.y2, 0);
+      const t1 = worldToScreen(seg.x1, seg.y1, wallH);
+      const t2 = worldToScreen(seg.x2, seg.y2, wallH);
+      const t1i = worldToScreen(seg.x1 + nx, seg.y1 + ny, wallH);
+      const t2i = worldToScreen(seg.x2 + nx, seg.y2 + ny, wallH);
+      c.save();
+      // Brick curtain wall face
+      const lightShade = Math.cos(Math.atan2(dy, dx) - camYaw) > 0;
+      c.fillStyle = lightShade ? '#a4573a' : '#7f3e27';
+      c.strokeStyle = '#472315';
+      c.lineWidth = 0.85;
+      c.beginPath(); c.moveTo(b1.x, b1.y); c.lineTo(b2.x, b2.y); c.lineTo(t2.x, t2.y); c.lineTo(t1.x, t1.y); c.closePath(); c.fill(); c.stroke();
+      // Subtle sandstone coping walkway on top
+      c.fillStyle = '#cdb892';
+      c.beginPath(); c.moveTo(t1.x, t1.y); c.lineTo(t2.x, t2.y); c.lineTo(t2i.x, t2i.y); c.lineTo(t1i.x, t1i.y); c.closePath(); c.fill(); c.stroke();
+      // Miniature battlements / merlons along the top edge
+      const merlons = Math.max(2, Math.floor(len / 12));
+      c.fillStyle = lightShade ? '#b46546' : '#8d482f';
+      for (let m = 0; m < merlons; m++) {
+        const u0 = (m + 0.15) / merlons;
+        const u1 = (m + 0.65) / merlons;
+        const mx0 = seg.x1 + dx * u0, my0 = seg.y1 + dy * u0;
+        const mx1 = seg.x1 + dx * u1, my1 = seg.y1 + dy * u1;
+        const pA = worldToScreen(mx0, my0, wallH);
+        const pB = worldToScreen(mx1, my1, wallH);
+        const pC = worldToScreen(mx1, my1, wallH + 2.4);
+        const pD = worldToScreen(mx0, my0, wallH + 2.4);
+        c.beginPath(); c.moveTo(pA.x, pA.y); c.lineTo(pB.x, pB.y); c.lineTo(pC.x, pC.y); c.lineTo(pD.x, pD.y); c.closePath(); c.fill();
+      }
+      c.restore();
+    };
+
+    const drawGate3D = (c, g) => {
+      const ang = Math.atan2(g.y - CY, g.x - CX);
+      const tx = -Math.sin(ang), ty = Math.cos(ang); // tangent along wall
+      const rx = Math.cos(ang), ry = Math.sin(ang);  // outward radial
+      const halfGap = 11.5;
+      const gateH = 14.5;
+      const isNight = getNightFactor() >= 0.55;
+      const pierPositions = [
+        { x: g.x - tx * (halfGap + 3.2), y: g.y - ty * (halfGap + 3.2) },
+        { x: g.x + tx * (halfGap + 3.2), y: g.y + ty * (halfGap + 3.2) }
+      ];
+      c.save();
+      // Twin flanking brick gatehouse piers
+      for (const pp of pierPositions) {
+        const pb = worldToScreen(pp.x, pp.y, 0);
+        const pt = worldToScreen(pp.x, pp.y, gateH);
+        const pw = 5.4 * viewScale;
+        c.fillStyle = '#8b462d'; c.strokeStyle = '#3f1e12'; c.lineWidth = 0.85;
+        c.fillRect(pb.x - pw * 0.5, pt.y, pw, Math.max(2, pb.y - pt.y));
+        c.strokeRect(pb.x - pw * 0.5, pt.y, pw, Math.max(2, pb.y - pt.y));
+        // Pier cap roof
+        c.fillStyle = '#c45b38';
+        c.beginPath();
+        c.moveTo(pt.x - pw * 0.65, pt.y);
+        c.lineTo(pt.x, pt.y - 4.2 * viewScale);
+        c.lineTo(pt.x + pw * 0.65, pt.y);
+        c.closePath(); c.fill(); c.stroke();
+        // Warm night torch beside the gate
+        if (isNight || getNightFactor() > 0.25) {
+          const glow = c.createRadialGradient(pb.x, pt.y + 4 * viewScale, 0.5, pb.x, pt.y + 4 * viewScale, 9 * viewScale);
+          glow.addColorStop(0, 'rgba(255, 210, 110, 0.92)');
+          glow.addColorStop(1, 'rgba(255, 140, 40, 0)');
+          c.fillStyle = glow;
+          c.beginPath(); c.arc(pb.x, pt.y + 4 * viewScale, 9 * viewScale, 0, Math.PI * 2); c.fill();
+        }
+      }
+      // Stone overhead arch lintel connecting the twin piers
+      const pL = worldToScreen(g.x - tx * halfGap, g.y - ty * halfGap, gateH - 2.6);
+      const pR = worldToScreen(g.x + tx * halfGap, g.y + ty * halfGap, gateH - 2.6);
+      const pLt = worldToScreen(g.x - tx * halfGap, g.y - ty * halfGap, gateH + 0.6);
+      const pRt = worldToScreen(g.x + tx * halfGap, g.y + ty * halfGap, gateH + 0.6);
+      c.fillStyle = '#cdb892'; c.strokeStyle = '#472315'; c.lineWidth = 0.85;
+      c.beginPath(); c.moveTo(pL.x, pL.y); c.lineTo(pR.x, pR.y); c.lineTo(pRt.x, pRt.y); c.lineTo(pLt.x, pLt.y); c.closePath(); c.fill(); c.stroke();
+
+      // Double heavy oak gate doors: CLOSED at night, swung OPEN during the day!
+      if (isNight) {
+        const d1b = worldToScreen(g.x - tx * halfGap, g.y - ty * halfGap, 0);
+        const d2b = worldToScreen(g.x + tx * halfGap, g.y + ty * halfGap, 0);
+        const d1t = worldToScreen(g.x - tx * halfGap, g.y - ty * halfGap, gateH - 3.2);
+        const d2t = worldToScreen(g.x + tx * halfGap, g.y + ty * halfGap, gateH - 3.2);
+        const dmb = worldToScreen(g.x, g.y, 0);
+        const dmt = worldToScreen(g.x, g.y, gateH - 3.2);
+        c.fillStyle = '#4b2f1c'; c.strokeStyle = '#24150c'; c.lineWidth = 0.9;
+        c.beginPath(); c.moveTo(d1b.x, d1b.y); c.lineTo(d2b.x, d2b.y); c.lineTo(d2t.x, d2t.y); c.lineTo(d1t.x, d1t.y); c.closePath(); c.fill(); c.stroke();
+        // Center seam & iron crossbar
+        c.strokeStyle = '#1e140e'; c.lineWidth = 1.1;
+        c.beginPath(); c.moveTo(dmb.x, dmb.y); c.lineTo(dmt.x, dmt.y); c.stroke();
+        c.beginPath(); c.moveTo((d1b.x + d1t.x) * 0.5, (d1b.y + d1t.y) * 0.5); c.lineTo((d2b.x + d2t.x) * 0.5, (d2b.y + d2t.y) * 0.5); c.stroke();
+      } else {
+        // Open oak door leaves tucked inward against both jambs
+        for (const sgn of [-1, 1]) {
+          const jx = g.x + tx * sgn * (halfGap - 0.8), jy = g.y + ty * sgn * (halfGap - 0.8);
+          const ix = jx - rx * 6.5, iy = jy - ry * 6.5;
+          const jb = worldToScreen(jx, jy, 0), jt = worldToScreen(jx, jy, gateH - 3.6);
+          const ib = worldToScreen(ix, iy, 0), it = worldToScreen(ix, iy, gateH - 3.6);
+          c.fillStyle = '#5a3a22'; c.strokeStyle = '#2c1a0e'; c.lineWidth = 0.7;
+          c.beginPath(); c.moveTo(jb.x, jb.y); c.lineTo(ib.x, ib.y); c.lineTo(it.x, it.y); c.lineTo(jt.x, jt.y); c.closePath(); c.fill(); c.stroke();
+        }
+      }
+      c.restore();
+    };
+
+    // Draw all towers, 3D civic buildings, low curtain wall segments & openable gatehouses
     ctx.save();
     ctx.translate(sx, sy);
     for (const item of renderList) {
       if (item.civic) drawCivic3D(ctx, item.civic);
+      else if (item.wallSeg) drawWallSeg3D(ctx, item.wallSeg);
+      else if (item.gate) drawGate3D(ctx, item.gate);
       else drawTowerScreen(ctx, item.tower, { ghost: item.ghost, state: item.state });
     }
 
@@ -6290,6 +6857,16 @@
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.arc(pCur.x, pCur.y, 13, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
+      } else if (townTool === 'portico') {
+        if (townRoadStart) {
+          const pS = worldToScreen(townRoadStart.x, townRoadStart.y, 0);
+          ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pCur.x, pCur.y);
+          ctx.setLineDash([5, 4]); ctx.lineWidth = 4.5 * viewScale;
+          ctx.strokeStyle = 'rgba(218, 122, 78, 0.9)'; ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#e29864'; ctx.beginPath(); ctx.arc(pS.x, pS.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = '#e29864'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(pCur.x, pCur.y, 6.5, 0, Math.PI * 2); ctx.stroke();
       } else if (townTool === 'canal') {
         if (townRoadStart) {
           const pS = worldToScreen(townRoadStart.x, townRoadStart.y, 0);
@@ -6653,7 +7230,9 @@
     church:    { type: 'church',    name: '小聖堂', w: 30, h: 20, variant: 0 },
     cathedral: { type: 'cathedral', name: '大聖堂', w: 46, h: 30, variant: 0 },
     fountain: { type: 'fountain', name: '噴水',     w: 16, h: 16, variant: 0 },
-    well:     { type: 'well',     name: '井戸',     w: 11, h: 11, variant: 0 }
+    well:     { type: 'well',     name: '井戸',     w: 11, h: 11, variant: 0 },
+    quarry:   { type: 'quarry',   name: '採石場',   w: 28, h: 20, variant: 0 },
+    kiln:     { type: 'kiln',     name: 'レンガ窯', w: 22, h: 18, variant: 0 }
   };
   const TOWN_PLANT_TOOLS = new Set(['cypress', 'olive', 'pine', 'autumn', 'flower_rose', 'flower_sun']);
   // Progressive unlocks by total built towers (includes the 2 historic Due Torri!)
@@ -6661,8 +7240,9 @@
     road: 0, house: 0, flower_sun: 0, erase: 0,
     rowhouse: 3, plaza: 3, cypress: 3, flower_rose: 3,
     stall: 5, well: 5, olive: 5,
-    market: 8, pine: 8, autumn: 8,
-    canal: 10,
+    quarry: 6, market: 8, pine: 8, autumn: 8,
+    canal: 10, kiln: 10,
+    portico: 12,
     fountain: 15,
     church: 20,
     palace: 30,
@@ -6670,9 +7250,9 @@
   };
   let prevTowerCountForUnlock = 2;
   const TOWN_TOOL_LABELS = {
-    road: '石畳の道', canal: '運河', plaza: '広場', house: '町家', rowhouse: '連棟家屋',
+    road: '石畳の道', portico: '柱廊', canal: '運河', plaza: '広場', house: '町家', rowhouse: '連棟家屋',
     market: '市場', stall: '露店', palace: '宮殿', church: '小聖堂', cathedral: '大聖堂',
-    fountain: '噴水', well: '井戸', cypress: '糸杉', olive: 'オリーブ', pine: '傘松',
+    fountain: '噴水', well: '井戸', quarry: '採石場', kiln: 'レンガ窯', cypress: '糸杉', olive: 'オリーブ', pine: '傘松',
     autumn: '紅葉樹', flower_rose: '薔薇', flower_sun: '金花', erase: '撤去'
   };
   const TOWN_PALETTES = {
@@ -6702,6 +7282,7 @@
     palace: ['「中庭のある宮殿が建った。街に少しだけ気品が宿ったぞ。」'],
     church: ['「小聖堂のばら窓が街を見守る。鐘の音が塔にこだまする。」'],
     cathedral: ['「百塔の奇跡にふさわしい大聖堂が建った。黄金の薔薇窓が永遠に街を照らす！」'],
+    portico: ['「屋根付きの柱廊（ポルティコ）が連なった。雨も日差しも、もう旅人の敵ではない。」'],
     canal: ['「青緑の運河が開いた。やがて小舟が静かに滑り込む。」', '「水路が街に涼を運ぶ。ボローニャのもう一つの顔だ。」'],
     plaza: ['「石畳の広場を開いた。噴水や市を置くのにちょうどいい。」'],
     stall: ['「縞の日除けに色とりどりの品が並んだ。声掛けが聞こえそうだ。」'],
@@ -6725,12 +7306,21 @@
         const key = el.dataset.tool;
         const req = TOWN_UNLOCK_REQ[key] || 0;
         const locked = tCnt < req;
-        el.classList.toggle('locked', locked);
         const baseLbl = TOWN_TOOL_LABELS[key] || key;
-        el.textContent = locked ? `${baseLbl} 🔒${req}` : baseLbl;
+        if (!locked && (key === 'quarry' || key === 'kiln')) {
+          const { quarries, kilns } = getSupplyCounts();
+          const cur = key === 'quarry' ? quarries : kilns;
+          const cap = key === 'quarry' ? getMaxQuarries() : getMaxKilns();
+          el.classList.toggle('locked', cur >= cap);
+          el.textContent = `${baseLbl} ${cur}/${cap}`;
+        } else {
+          el.classList.toggle('locked', locked);
+          el.textContent = locked ? `${baseLbl} 🔒${req}` : baseLbl;
+        }
       });
     }
     if (townTool === 'road') townPlaceBtn.textContent = townRoadStart ? '道をつなぐ' : '始点を置く';
+    else if (townTool === 'portico') townPlaceBtn.textContent = townRoadStart ? '柱廊を架ける' : '柱廊の始点';
     else if (townTool === 'canal') townPlaceBtn.textContent = townRoadStart ? '運河を通す' : '水路の始点';
     else if (townTool === 'plaza') townPlaceBtn.textContent = '敷く';
     else if (townTool === 'erase') townPlaceBtn.textContent = 'ここを撤去';
@@ -6775,6 +7365,15 @@
         const d = distToSegment(wx, wy, r.x1, r.y1, r.x2, r.y2);
         if (d < Math.min(bestD, 14)) { bestD = d; best = { kind: 'road', obj: r }; }
       }
+      for (const pt of cityPorticos) {
+        const d = distToSegment(wx, wy, pt.x1, pt.y1, pt.x2, pt.y2);
+        if (d < Math.min(bestD, 15)) { bestD = d; best = { kind: 'portico', obj: pt }; }
+      }
+      for (const t of towers) {
+        if (!t.abandoned || t.isHistoric) continue;
+        const d = Math.hypot(wx - t.x, wy - t.y);
+        if (d < Math.min(bestD, 18)) { bestD = d; best = { kind: 'ruinTower', obj: t }; }
+      }
       for (const cn of cityCanals) {
         const d = distToSegment(wx, wy, cn.x1, cn.y1, cn.x2, cn.y2);
         if (d < Math.min(bestD, 16)) { bestD = d; best = { kind: 'canal', obj: cn }; }
@@ -6790,6 +7389,8 @@
       if (best) {
         if (best.kind === 'civic') lowBuildings = lowBuildings.filter(x => x !== best.obj);
         else if (best.kind === 'road') cityRoads = cityRoads.filter(x => x !== best.obj);
+        else if (best.kind === 'portico') cityPorticos = cityPorticos.filter(x => x !== best.obj);
+        else if (best.kind === 'ruinTower') { towers = towers.filter(x => x !== best.obj); spawnDust(wx, wy, 14, 'rgba(182, 166, 138, 0.9)', 18); showPoem('「崩れかけた廃墟の石材を、新たな街の礎へと還した。」', 'gold', 3400); updateTownUI(); return; }
         else if (best.kind === 'canal') cityCanals = cityCanals.filter(x => x !== best.obj);
         else if (best.kind === 'plaza') cityPlazas = cityPlazas.filter(x => x !== best.obj);
         else if (best.kind === 'prop') seasonalProps = seasonalProps.filter(x => x !== best.obj);
@@ -6802,7 +7403,7 @@
       return;
     }
     const inInnerWall = pointInPolygon(wx, wy, CITY_WALL);
-    const inSuburb = Math.hypot(wx - CX, wy - CY) <= 238;
+    const inSuburb = Math.hypot(wx - CX, wy - CY) <= 305;
     if (!inInnerWall && !inSuburb) {
       showPoem('「古地図の境界の内側に置いてみよう。」', 'warn', 2400);
       return;
@@ -6821,6 +7422,24 @@
         spawnDust(wx, wy, 4, 'rgba(218, 210, 192, 0.9)', 10);
         townRoadStart = null;
         showPoem(pick(TOWN_QUOTES.road), 'gold', 3400);
+      }
+      updateTownUI();
+      return;
+    }
+    if (townTool === 'portico') {
+      if (!townRoadStart) {
+        townRoadStart = { x: wx, y: wy };
+        spawnDust(wx, wy, 3, 'rgba(218, 152, 112, 0.85)', 6);
+        showPoem('「柱廊の始点を定めた。なぞって終点を決め、『柱廊を架ける』を押そう。」', 'normal', 3200);
+      } else {
+        if (Math.hypot(wx - townRoadStart.x, wy - townRoadStart.y) < 12) {
+          showPoem('「もう少し伸ばしてから柱廊を架けよう。」', 'normal', 2200);
+          return;
+        }
+        cityPorticos.push({ x1: townRoadStart.x, y1: townRoadStart.y, x2: wx, y2: wy });
+        spawnDust(wx, wy, 5, 'rgba(220, 148, 108, 0.85)', 10);
+        townRoadStart = null;
+        showPoem(pick(TOWN_QUOTES.portico), 'gold', 3600);
       }
       updateTownUI();
       return;
@@ -6875,6 +7494,28 @@
     }
     const sp = TOWN_SPECS[townTool];
     if (sp) {
+      if (sp.type === 'quarry' || sp.type === 'kiln') {
+        if (inInnerWall) {
+          showPoem(`「${sp.name}は城壁の外（郊外）にだけ築けるぞ。」`, 'warn', 3000);
+          return;
+        }
+        const { quarries, kilns } = getSupplyCounts();
+        if (sp.type === 'quarry') {
+          const cap = getMaxQuarries();
+          if (quarries >= cap) {
+            const nextHint = cap === 1 ? '（2軒目は塔15本）' : (cap === 2 ? '（3軒目は塔30本）' : '（最大数に達している）');
+            showPoem(`「今の塔の数では採石場は${cap}軒までだ${nextHint}。」`, 'warn', 3200);
+            return;
+          }
+        } else {
+          const cap = getMaxKilns();
+          if (kilns >= cap) {
+            const nextHint = cap === 1 ? '（2軒目は塔25本）' : (cap === 2 ? '（3軒目は塔45本）' : '（最大数に達している）');
+            showPoem(`「今の塔の数ではレンガ窯は${cap}軒までだ${nextHint}。」`, 'warn', 3200);
+            return;
+          }
+        }
+      }
       const pal = pick(TOWN_PALETTES[sp.type] || TOWN_PALETTES.house);
       lowBuildings.push({
         ...sp, x: wx, y: wy, rot: townRot, pal,
@@ -6884,7 +7525,20 @@
         custom: true
       });
       spawnDust(wx, wy, 10, 'rgba(214, 186, 146, 0.85)', 12);
-      showPoem(pick(TOWN_QUOTES[townTool] || TOWN_QUOTES.house), 'gold', 3400);
+      if (sp.type === 'church' || sp.type === 'cathedral') {
+        playChurchBell(sp.type === 'cathedral');
+        nextBellTimer = 24 + Math.random() * 14;
+      }
+      // Unique Bologna context remarks: under leaning tower shadow OR beside Golden/Silver sacred tower!
+      const nearLeaning = towers.some(t => t.leanDeg >= 4.2 && Math.hypot(t.x - wx, t.y - wy) < 34);
+      const nearSacred = towers.some(t => (t.isGolden || t.isSilver) && Math.hypot(t.x - wx, t.y - wy) < 38);
+      if ((sp.type === 'house' || sp.type === 'stall') && nearLeaning) {
+        showPoem('「傾く斜塔の懐に、たくましい下町の暮らしが根づいた！」', 'gold', 3800);
+      } else if ((sp.type === 'palace' || sp.type === 'church' || sp.type === 'cathedral') && nearSacred) {
+        showPoem('「聖なる塔の傍らに荘厳な建築が佇む。祝福された区画だ。」', 'gold', 3800);
+      } else {
+        showPoem(pick(TOWN_QUOTES[townTool] || TOWN_QUOTES.house), 'gold', 3400);
+      }
       updateTownUI();
     }
   }
@@ -6951,6 +7605,7 @@
     const palaces = lowBuildings.filter(b => b.type === 'palace').length;
     const fountains = lowBuildings.filter(b => b.type === 'fountain' || b.type === 'well').length;
     const suburbCount = lowBuildings.filter(b => !pointInPolygon(b.x, b.y, CITY_WALL)).length;
+    const underTowerCount = lowBuildings.filter(b => (b.type === 'house' || b.type === 'stall') && towers.some(t => t.leanDeg >= 4.2 && Math.hypot(t.x - b.x, t.y - b.y) < 34)).length;
     const townScore = towers.length * 4 + lowBuildings.length * 5 + cityRoads.length * 3 + cityCanals.length * 8 + cityPlazas.length * 4 + seasonalProps.length;
 
     let rank = '名もなき門前村';
@@ -7005,7 +7660,8 @@
       `<div><strong>年代：</strong>${gameYear}年 ${currentSeason.name}</div>`,
       `<div><strong>築塔：</strong>${towers.length}本${towersLocked ? '（崩落後・封鎖中）' : ''}</div>`,
       `<div><strong>建物：</strong>${lowBuildings.length}棟（聖堂${churches} / 市・露店${markets} / 宮殿${palaces} / 水場${fountains}）</div>`,
-      `<div><strong>道・水路：</strong>石畳 ${cityRoads.length}本 / 運河 ${cityCanals.length}本 / 広場 ${cityPlazas.length}面</div>`,
+      `<div><strong>道・水路：</strong>石畳 ${cityRoads.length}本 / 柱廊 ${cityPorticos.length}本 / 運河 ${cityCanals.length}本 / 広場 ${cityPlazas.length}面</div>`,
+      `<div><strong>斜塔の懐：</strong>塔下区画 ${underTowerCount}軒 ／ 採石場 ${getSupplyCounts().quarries} / レンガ窯 ${getSupplyCounts().kilns}（同時上限${getMaxActiveBuilds()}本）</div>`,
       `<div><strong>緑と郊外：</strong>植物・花 ${seasonalProps.length}箇所 / 城外建築 ${suburbCount}棟</div>`
     ].join('');
     evalCommentEl.textContent = comment;
@@ -7033,12 +7689,12 @@
       version: '4.2',
       savedAt: new Date().toLocaleString('ja-JP'),
       gameYear, seasonIndex, dayTime, score, towersLocked,
-      towers, lowBuildings, cityRoads, cityCanals, cityPlazas, seasonalProps
+      towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
     };
   }
   function loadCitySnapshot(snap) {
     if (!snap) return;
-    gameYear = snap.gameYear || 1201;
+    gameYear = snap.gameYear || 1101;
     seasonIndex = snap.seasonIndex || 0;
     currentSeason = SEASONS[seasonIndex] || SEASONS[0];
     dayTime = typeof snap.dayTime === 'number' ? snap.dayTime : 0.26;
@@ -7047,6 +7703,7 @@
     towers = Array.isArray(snap.towers) ? snap.towers : [];
     lowBuildings = Array.isArray(snap.lowBuildings) ? snap.lowBuildings : [];
     cityRoads = Array.isArray(snap.cityRoads) ? snap.cityRoads : [];
+    cityPorticos = Array.isArray(snap.cityPorticos) ? snap.cityPorticos : [];
     cityCanals = Array.isArray(snap.cityCanals) ? snap.cityCanals : [];
     cityPlazas = Array.isArray(snap.cityPlazas) ? snap.cityPlazas : [];
     seasonalProps = Array.isArray(snap.seasonalProps) ? snap.seasonalProps : [];
