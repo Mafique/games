@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>モアイ - ラパ・ヌイの祈り v1.1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ocean-deep: #0a1922;
+      --ocean-mid: #132d3b;
+      --basalt: #2b2d30;
+      --grass-dark: #455239;
+      --grass-light: #6e7d54;
+      --amber: #d98a4e;
+      --terracotta: #b85d43;
+      --sand: #e6dcc8;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      background-color: var(--ocean-deep);
+      color: var(--sand);
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .font-serif-jp {
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    @keyframes poeticFade {
+      0% { opacity: 0; transform: translateY(3px); }
+      20% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0.95; transform: translateY(0); }
+    }
+    .poetic-animate {
+      animation: poeticFade 1.4s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .btn-tap:active { transform: scale(0.95); }
+
+    .glass-panel {
+      background: rgba(14, 27, 34, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(217, 138, 78, 0.25);
+    }
+
+    #island-canvas {
+      touch-action: none;
+      cursor: grab;
+    }
+    #island-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#08131a] via-[#102530] to-[#08131a]">
+
+  <!-- メインコンテナ -->
+  <div class="relative w-full max-w-md h-full flex flex-col bg-[#0d1f28] shadow-2xl overflow-hidden border-x border-white/5">
+
+    <!-- 上部ヘッダー＆詩的セリフエリア -->
+    <header class="flex-none px-3 pt-2.5 pb-2 bg-gradient-to-b from-[#09161d] to-[#0f242e] border-b border-amber-500/20 z-10">
+      <div class="flex items-center justify-between mb-1.5">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4.5 h-4.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 2h6l2 4v14H7V6l2-4zm1 6v2h4V8h-4zm1 4v5h2v-5h-2z"/>
+          </svg>
+          <div class="leading-none">
+            <h1 class="font-serif-jp font-semibold text-sm tracking-widest text-amber-100">モアイ</h1>
+            <p class="text-[8px] text-amber-300/80 tracking-wider">ラパ・ヌイの祈り v1.1</p>
+          </div>
+          <span id="era-badge" class="ml-1 text-[9px] px-1.5 py-0.5 rounded-full bg-amber-900/50 text-amber-200 border border-amber-500/30">
+            第1時代・1年
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button id="btn-toggle-play" class="btn-tap px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-600/50 text-[10px] font-medium text-amber-100">
+            <span id="play-icon">❚❚</span>
+          </button>
+          <button id="btn-toggle-speed" class="btn-tap px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-600/50 text-[10px] font-medium text-amber-200">
+            1x
+          </button>
+          <div class="px-2 py-1 rounded-lg bg-amber-950/60 border border-amber-500/40 text-[10px] font-bold text-amber-300 flex items-center gap-1">
+            <span>🗿</span>
+            <span id="stat-moai">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 詩的セリフ -->
+      <div class="min-h-[34px] px-2.5 py-1 rounded-xl bg-black/30 border border-amber-200/10 flex items-center justify-center text-center">
+        <p id="poetic-text" class="font-serif-jp text-[11px] leading-snug text-amber-100/95 tracking-wide poetic-animate">
+          理由は分からない。でも作るのだ。モアイを。
+        </p>
+      </div>
+
+      <!-- コンパクト資源ステータスバー -->
+      <div class="grid grid-cols-4 gap-1 mt-1.5 text-center">
+        <div class="bg-black/30 rounded-lg py-1 px-0.5 border border-white/5">
+          <div class="text-[8px] text-slate-400">人口(10人刻み)</div>
+          <div class="text-[11px] font-bold text-amber-50">
+            <span id="stat-pop">120</span><span class="text-[9px] font-normal text-slate-400">人</span>
+          </div>
+        </div>
+        <div class="bg-black/30 rounded-lg py-1 px-0.5 border border-white/5">
+          <div class="text-[8px] text-slate-400">食料</div>
+          <div class="text-[11px] font-bold text-emerald-300 flex items-center justify-center gap-0.5">
+            <span id="stat-food">200</span>
+            <span id="rate-food" class="text-[8px] font-normal text-emerald-400/80">+0</span>
+          </div>
+        </div>
+        <div class="bg-black/30 rounded-lg py-1 px-0.5 border border-white/5">
+          <div class="text-[8px] text-slate-400">木材/資材</div>
+          <div class="text-[11px] font-bold text-amber-300 flex items-center justify-center gap-0.5">
+            <span id="stat-wood">60</span>
+            <span id="rate-wood" class="text-[8px] font-normal text-amber-400/80">+0</span>
+          </div>
+        </div>
+        <div class="bg-black/30 rounded-lg py-1 px-0.5 border border-white/5">
+          <div class="text-[8px] text-slate-400">知恵</div>
+          <div class="text-[11px] font-bold text-sky-300 flex items-center justify-center gap-0.5">
+            <span id="stat-tech">10</span>
+            <span id="rate-tech" class="text-[8px] font-normal text-sky-400/80">+0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 中央：3D鳥瞰図マップ (HTML5 Canvas) -->
+    <main class="relative flex-1 w-full overflow-hidden bg-[#0b1f29]" id="canvas-container">
+      <canvas id="island-canvas" class="w-full h-full block"></canvas>
+
+      <!-- 右上：カメラ操作ボタン（ズーム・リセット） -->
+      <div class="absolute top-2 right-2 flex flex-col gap-1 z-10">
+        <button id="btn-zoom-in" class="btn-tap w-8 h-8 rounded-lg glass-panel text-amber-100 text-sm font-bold flex items-center justify-center shadow-lg">＋</button>
+        <button id="btn-zoom-out" class="btn-tap w-8 h-8 rounded-lg glass-panel text-amber-100 text-sm font-bold flex items-center justify-center shadow-lg">−</button>
+        <button id="btn-cam-reset" class="btn-tap w-8 h-8 rounded-lg glass-panel text-amber-300 text-[10px] font-bold flex items-center justify-center shadow-lg" title="視点リセット">⟳</button>
+      </div>
+
+      <!-- 左上：操作ガイド -->
+      <div class="absolute top-2 left-2 px-2 py-1 rounded-lg bg-black/45 border border-white/10 text-[9px] text-amber-100/80 pointer-events-none">
+        ドラッグで回転・傾き / ピンチで拡大
+      </div>
+
+      <!-- 進行中プロジェクトカード -->
+      <div id="active-project-card" class="hidden absolute bottom-2 left-2 right-2 glass-panel rounded-xl px-3 py-1.5 shadow-lg z-10">
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <div class="flex items-center gap-1.5 font-medium text-amber-200">
+            <span id="project-phase-badge" class="px-1.5 py-0.5 rounded bg-amber-600/40 text-amber-100 text-[9px]">切り出し</span>
+            <span id="project-site-name">アフ・トンガリキ</span>
+          </div>
+          <span id="project-percent" class="font-bold text-amber-300">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-black/50 rounded-full overflow-hidden">
+          <div id="project-progress-bar" class="h-full bg-gradient-to-r from-amber-600 to-amber-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[9px] text-slate-300 mt-1">
+          <span id="project-status-msg">採石場で石に命を刻んでいます...</span>
+          <span id="project-quarry-info" class="text-amber-300/90">採石場: ラノ・ララク</span>
+        </div>
+      </div>
+
+      <!-- 状態通知（食料不足時の休息など） -->
+      <div id="pause-notice" class="hidden absolute top-9 left-2 px-2.5 py-1 rounded-full bg-[#b85d43]/90 border border-amber-200/40 text-[9px] text-white font-medium shadow-lg z-10">
+        食料を分け合うため、建設は一休み中
+      </div>
+    </main>
+
+    <!-- 下部：4タブ操作パネル -->
+    <footer class="flex-none bg-[#0a1820] border-t border-amber-500/20 flex flex-col max-h-[43dvh]">
+      <nav class="grid grid-cols-4 border-b border-white/10 bg-[#071218]">
+        <button data-tab="people" class="tab-btn py-2 text-[10px] font-medium flex flex-col items-center gap-0.5 text-amber-300 border-b-2 border-amber-400">
+          <span>👥</span>
+          <span class="relative">人々<span id="badge-points" class="hidden absolute -top-1 -right-3 w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span></span>
+        </button>
+        <button data-tab="build" class="tab-btn py-2 text-[10px] font-medium flex flex-col items-center gap-0.5 text-slate-400 border-b-2 border-transparent">
+          <span>🗿</span><span>建設</span>
+        </button>
+        <button data-tab="tech" class="tab-btn py-2 text-[10px] font-medium flex flex-col items-center gap-0.5 text-slate-400 border-b-2 border-transparent">
+          <span>📜</span><span>知恵</span>
+        </button>
+        <button data-tab="record" class="tab-btn py-2 text-[10px] font-medium flex flex-col items-center gap-0.5 text-slate-400 border-b-2 border-transparent">
+          <span>🌅</span><span>記録</span>
+        </button>
+      </nav>
+
+      <div class="p-3 overflow-y-auto no-scrollbar flex-1 min-h-[175px]">
+
+        <!-- タブ1：人々（導きポイント振り分け） -->
+        <div id="tab-people" class="tab-panel space-y-2">
+          <div class="flex items-center justify-between bg-amber-950/35 rounded-xl px-2.5 py-1.5 border border-amber-500/30">
+            <div>
+              <div class="text-[10px] text-amber-200">導きポイント（残り）</div>
+              <div class="text-[9px] text-amber-100/60">人口の節目(+50人)で獲得し部門を強化</div>
+            </div>
+            <div id="guide-points" class="text-lg font-bold text-amber-300 px-2">2</div>
+          </div>
+
+          <div id="sectors-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- タブ2：建設（採石場選択・探索・モアイ建設） -->
+        <div id="tab-build" class="tab-panel hidden space-y-2">
+          <!-- 解放条件ロック表示 -->
+          <div id="build-lock-banner" class="hidden bg-slate-900/90 border border-amber-500/30 rounded-xl p-2.5 text-[10px]">
+            <div class="font-medium text-amber-300 mb-1">🔒 モアイ建設はまだ解禁されていません</div>
+            <div id="build-lock-reasons" class="text-slate-300 space-y-0.5"></div>
+          </div>
+
+          <!-- 採石場セクション -->
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-medium text-amber-200">⛏ 現在の採石場（選択中）</span>
+              <button id="btn-explore" class="btn-tap px-2.5 py-1 rounded-lg bg-sky-800/80 border border-sky-400/50 text-[10px] font-medium text-sky-100">
+                新採石場を探索 (知恵15)
+              </button>
+            </div>
+            <div id="quarry-list" class="space-y-1.5"></div>
+          </div>
+
+          <!-- 設置場所（アフ）リスト -->
+          <div class="text-[10px] text-slate-300 font-medium pt-0.5">設置するアフ（聖地）</div>
+          <div id="site-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- タブ3：知恵（レベル制アップデート） -->
+        <div id="tab-tech" class="tab-panel hidden space-y-2">
+          <div class="flex items-center justify-between text-[10px] text-sky-200 mb-1">
+            <span>現在の知恵：<strong id="panel-tech-count">10</strong></span>
+            <span class="text-slate-400">すべて繰り返し強化できます</span>
+          </div>
+          <div id="tech-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- タブ4：記録＆バージョン管理 -->
+        <div id="tab-record" class="tab-panel hidden space-y-2">
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-black/35 border border-white/10 text-[9px] text-slate-300">
+            <span>v1.0 保存データ: <strong class="text-emerald-400">保護済</strong></span>
+            <span>現在: <strong class="text-amber-300">v1.1 稼働中</strong></span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="bg-white/5 rounded-xl p-2 border border-white/10 text-center">
+              <div class="text-[9px] text-slate-400">累計モアイ</div>
+              <div id="record-total-moai" class="text-base font-bold text-amber-300">0 体</div>
+            </div>
+            <div class="bg-amber-950/30 rounded-xl p-2 border border-amber-500/30 text-center">
+              <div class="text-[9px] text-amber-200/80">最高記録(1時代)</div>
+              <div id="record-best-moai" class="text-base font-bold text-amber-400">0 体</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2 border border-white/10 text-center">
+              <div class="text-[9px] text-slate-400">最大人口</div>
+              <div id="record-max-pop" class="text-base font-bold text-emerald-300">120 人</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2 border border-white/10 text-center">
+              <div class="text-[9px] text-slate-400">発見した採石場</div>
+              <div id="record-quarries" class="text-base font-bold text-sky-300">1 / 5</div>
+            </div>
+          </div>
+
+          <button id="btn-next-era" class="btn-tap w-full py-2 rounded-xl bg-gradient-to-r from-[#8f4c35] to-[#b86f3e] text-amber-50 font-serif-jp text-[11px] tracking-wider shadow-lg border border-amber-300/30">
+            島に休息を与え、次の時代へ祈りを託す
+          </button>
+          <button id="btn-hard-reset" class="btn-tap w-full py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-[9px] text-slate-400">
+            v1.1の記録を最初からやり直す
+          </button>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- 穏やかなイベントモーダル -->
+    <div id="modal-overlay" class="hidden absolute inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="glass-panel rounded-2xl p-5 w-full max-w-xs text-center shadow-2xl border border-amber-400/40">
+        <div id="modal-icon" class="text-3xl mb-2">🌊</div>
+        <h2 id="modal-title" class="font-serif-jp text-sm font-semibold text-amber-200 mb-2">漂流者の到着</h2>
+        <p id="modal-body" class="font-serif-jp text-[11px] leading-relaxed text-amber-50/90 mb-3"></p>
+        <div id="modal-reward" class="text-[10px] text-emerald-300 mb-4 font-medium"></div>
+        <button id="modal-close-btn" class="btn-tap w-full py-2 rounded-xl bg-amber-600/80 text-white text-[11px] font-medium border border-amber-300/40">
+          受け入れる
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * モアイ - ラパ・ヌイの祈り v1.1
+     * 3D鳥瞰図Canvas描画 / 回転・チルト・ピンチズーム / 10人刻み人口 / 採石場枯渇・探索 / レベル制知恵
+     */
+
+    // =========================================================================
+    // 1. マスターデータ
+    // =========================================================================
+    const QUARRIES = [
+      { id: 'ranoraraku', name: 'ラノ・ララク', desc: '凝灰岩の名産地。最初に知る故郷の岩山。', x: 0.42, y: 0.14, z: 0.18, maxStone: 6, color: '#9c6e4e', unlockedDefault: true },
+      { id: 'punapau',    name: 'プナ・パウ',   desc: '赤い凝灰岩（プカオの故郷）が眠る丘。',   x: -0.35, y: 0.16, z: 0.16, maxStone: 7, color: '#a64d3a', unlockedDefault: false },
+      { id: 'ranokau',    name: 'ラノ・カウ外輪', desc: '南西のカルデラ外輪に現れた硬い玄武岩。', x: -0.62, y: 0.42, z: 0.28, maxStone: 9, color: '#5c5f63', unlockedDefault: false },
+      { id: 'terevaka',   name: 'テレバカ北麓', desc: '最高峰の北斜面に広がる深い岩脈。',       x: 0.05, y: -0.32, z: 0.34, maxStone: 11, color: '#6b6d5e', unlockedDefault: false },
+      { id: 'orongo',     name: 'オロンゴ断崖', desc: '波が削り出した、海風を浴びる秘境の石。', x: -0.78, y: 0.52, z: 0.22, maxStone: 14, color: '#4d5259', unlockedDefault: false },
+    ];
+
+    const SITES = [
+      { id: 'tongariki', name: 'アフ・トンガリキ', x: 0.65, y: 0.22, z: 0.04, elev: 1, baseWork: 55, baseWood: 12 },
+      { id: 'akivi',     name: 'アフ・アキビ',     x: -0.10, y: 0.04, z: 0.14, elev: 3, baseWork: 75, baseWood: 18 },
+      { id: 'anakena',   name: 'アナケナ海岸',     x: 0.28, y: -0.40, z: 0.03, elev: 2, baseWork: 85, baseWood: 22 },
+      { id: 'naunau',    name: 'アフ・ナウナウ',   x: 0.56, y: -0.36, z: 0.05, elev: 2, baseWork: 90, baseWood: 24 },
+      { id: 'tahai',     name: 'タハイ儀式村',     x: -0.52, y: 0.08, z: 0.04, elev: 3, baseWork: 95, baseWood: 28 },
+      { id: 'vinapu',    name: 'アフ・ビナプ',     x: -0.26, y: 0.44, z: 0.06, elev: 4, baseWork: 105, baseWood: 32 },
+    ];
+
+    const SECTORS = [
+      { id: 'farm',    name: '🌾 農業',      desc: 'タロ芋を育て食料を安定させる' },
+      { id: 'fish',    name: '🐟 漁業',      desc: '近海の恵みを得る' },
+      { id: 'wood',    name: '🌴 林業・植樹', desc: 'ソリと枕木の木材を循環生産' },
+      { id: 'build',   name: '🗿 建設隊',    desc: '石の切り出し・運搬・設置を加速' },
+      { id: 'explore', name: '✨ 探索・研究', desc: '知恵の蓄積と新採石場の発見' },
+    ];
+
+    const TECHS = [
+      { id: 'stone',   name: '石工の技術', desc: '採掘速度+20% ／ 石材の節約（枯渇を緩やかに）', baseCost: 12 },
+      { id: 'carry',   name: '運搬の知恵', desc: '距離・起伏の運搬コストを12%軽減', baseCost: 15 },
+      { id: 'food',    name: '農耕と漁法', desc: '農業と漁業の食料生産力+25%', baseCost: 14 },
+      { id: 'forest',  name: '森と土の守り', desc: '木材生産+25% ／ 建設の消費軽減', baseCost: 14 },
+      { id: 'search',  name: '島の探索',   desc: '新しい採石場の発見率を大きく上げる', baseCost: 16 },
+      { id: 'prayer',  name: '共同の祈り', desc: '人口上限+400 ／ 自然減を少し和らげる', baseCost: 12 },
+    ];
+
+    const POEMS = {
+      start: [
+        '理由は分からない。でも作るのだ。モアイを。',
+        '島はまだ静かだ。まずは知恵を育て、声を合わせよう。'
+      ],
+      carve: [
+        '石は山に眠り、風に呼ばれて海を見に行く。',
+        'ノミの音が、島の鼓動のように響いている。'
+      ],
+      transport: [
+        '一歩ずつ、像は歩くように丘を越えていく。',
+        '声を合わせれば、重い石も少しだけ軽くなる。'
+      ],
+      place: [
+        'もう一体、誰かの祈りが空を見上げた。',
+        '拡大して見つめれば、石の瞳が波を映している。'
+      ],
+      deplete: [
+        'この岩山は、十分に祈りを与えてくれた。別の山へ尋ねよう。',
+        '石の声が遠くなった。島を歩いて新しい採石場を探そう。'
+      ],
+      discover: [
+        '草の陰に、まだ誰も知らない石の眠りを見つけた。',
+        '新しい採石場が開けた。島はまだ私たちを待っている。'
+      ],
+      farewell: [
+        '老いた風が海へ還り、また新しい朝がやって来る。',
+        '嵐がいくつか通り過ぎ、静かな別れが残った。'
+      ],
+      point: [
+        '人の輪が広がった。導きポイントで島の歩みを整えよう。'
+      ],
+      eraEnd: [
+        '島は静かに眠りにつき、次の世代へ祈りを託す。'
+      ]
+    };
+
+    // =========================================================================
+    // 2. ゲーム状態管理（v1.1専用キーで保存）
+    // =========================================================================
+    const SAVE_KEY = 'moai_v1_1_save';
+
+    function createInitialState(era = 1, keepBest = 0, keepTotal = 0, keepMaxPop = 120) {
+      const quarryStone = {};
+      QUARRIES.forEach(q => { quarryStone[q.id] = q.maxStone; });
+      return {
+        era,
+        year: 1,
+        tickCount: 0,
+        isPlaying: true,
+        speed: 1,
+        pop: 120,
+        nextPointPop: 170,
+        guidePoints: 2,
+        sectors: { farm: 1, fish: 1, wood: 1, build: 0, explore: 1 },
+        food: 220,
+        wood: 65,
+        tech: 15,
+        moaiCount: 0,
+        totalMoai: keepTotal,
+        bestMoai: keepBest,
+        maxPop: Math.max(keepMaxPop, 120),
+        techLevels: { stone: 0, carry: 0, food: 0, forest: 0, search: 0, prayer: 0 },
+        unlockedQuarries: ['ranoraraku'],
+        selectedQuarryId: 'ranoraraku',
+        quarryStone,
+        builtHistory: [], // { siteId, name, x, y, z, hasPukao }
+        activeProject: null,
+        selectedTab: 'people',
+        isPausedForFood: false,
+      };
+    }
+
+    let state = loadState();
+    let gameTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const base = createInitialState();
+          return {
+            ...base,
+            ...parsed,
+            sectors: { ...base.sectors, ...(parsed.sectors || {}) },
+            techLevels: { ...base.techLevels, ...(parsed.techLevels || {}) },
+            quarryStone: { ...base.quarryStone, ...(parsed.quarryStone || {}) },
+          };
+        }
+      } catch (e) {
+        console.warn('v1.1セーブ読み込み失敗:', e);
+      }
+      return createInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('v1.1セーブ保存失敗:', e);
+      }
+    }
+
+    function showPoem(keyOrText) {
+      const el = document.getElementById('poetic-text');
+      let text = keyOrText;
+      if (POEMS[keyOrText]) {
+        const arr = POEMS[keyOrText];
+        text = arr[Math.floor(Math.random() * arr.length)];
+      }
+      el.textContent = text;
+      el.classList.remove('poetic-animate');
+      void el.offsetWidth;
+      el.classList.add('poetic-animate');
+    }
+
+    // =========================================================================
+    // 3. 3D鳥瞰図マップエンジン (Canvas 回転・チルト・ピンチ拡大・リアルモアイ)
+    // =========================================================================
+    const cam = {
+      yaw: -0.35,   // 方位角（回転）
+      tilt: 0.58,   // 俯角（傾き）
+      zoom: 1.0,    // 拡大率 (0.75 ~ 3.5)
+    };
+
+    const canvas = document.getElementById('island-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const container = document.getElementById('canvas-container');
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = container.clientWidth * dpr;
+      canvas.height = container.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawIsland();
+    }
+
+    // 3D座標 -> 2Dスクリーン投影
+    function project(x, y, z) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const baseScale = Math.min(w, h) * 0.48 * cam.zoom;
+
+      const cosY = Math.cos(cam.yaw);
+      const sinY = Math.sin(cam.yaw);
+      const rx = x * cosY - y * sinY;
+      const ry = x * sinY + y * cosY;
+
+      const sx = w / 2 + rx * baseScale;
+      const sy = h / 2 + (ry * Math.cos(cam.tilt) - z * Math.sin(cam.tilt)) * baseScale;
+      return { x: sx, y: sy, depth: ry };
+    }
+
+    // イースター島（三角形ベース）の外周ポリゴン生成
+    const ISLAND_OUTLINE = [
+      [-0.86, 0.56, 0.03], [-0.90, 0.36, 0.02], [-0.72, 0.14, 0.02],
+      [-0.45, -0.08, 0.02], [-0.15, -0.32, 0.03], [0.18, -0.52, 0.02],
+      [0.48, -0.48, 0.02], [0.76, -0.26, 0.03], [0.88, -0.02, 0.04],
+      [0.78, 0.24, 0.03], [0.46, 0.34, 0.02], [0.08, 0.44, 0.02],
+      [-0.32, 0.54, 0.02], [-0.64, 0.62, 0.03]
+    ];
+
+    const RIDGE_1 = [
+      [-0.55, 0.28, 0.10], [-0.25, -0.10, 0.13], [0.15, -0.28, 0.14],
+      [0.52, -0.10, 0.12], [0.44, 0.18, 0.10], [-0.10, 0.30, 0.09]
+    ];
+
+    const RIDGE_TEREVAKA = [
+      [-0.18, -0.20, 0.24], [0.05, -0.36, 0.29], [0.22, -0.18, 0.24], [0.04, -0.06, 0.22]
+    ];
+
+    function drawPoly(pts, fill, stroke = null, lineWidth = 1) {
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const sp = project(p[0], p[1], p[2]);
+        if (i === 0) ctx.moveTo(sp.x, sp.y);
+        else ctx.lineTo(sp.x, sp.y);
+      });
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    // 拡大時に詳細度が上がるリアルなモアイ描画
+    function drawRealMoai(px, py, zoom, hasPukao = false, isMoving = false) {
+      const s = Math.max(0.65, zoom * 0.95);
+      ctx.save();
+      ctx.translate(px, py);
+
+      // 地面の影
+      ctx.fillStyle = 'rgba(10, 18, 15, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(3 * s, 1 * s, 6 * s, 2.5 * s, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 拡大時はアフ（石の基壇）も丁寧に描画
+      if (zoom >= 1.35 && !isMoving) {
+        ctx.fillStyle = '#4e524f';
+        ctx.strokeStyle = '#2a2c2b';
+        ctx.lineWidth = 0.7;
+        ctx.fillRect(-7 * s, -2.5 * s, 14 * s, 4 * s);
+        ctx.strokeRect(-7 * s, -2.5 * s, 14 * s, 4 * s);
+        // 石積みの目地
+        ctx.beginPath();
+        ctx.moveTo(-2 * s, -2.5 * s); ctx.lineTo(-2 * s, 1.5 * s);
+        ctx.moveTo(3 * s, -2.5 * s); ctx.lineTo(3 * s, 1.5 * s);
+        ctx.stroke();
+      }
+
+      // モアイ胴体・長い頭部（左に光、右に影の立体表現）
+      const bodyTop = -17 * s;
+      // 左面（明部）
+      ctx.fillStyle = isMoving ? '#f2cfa0' : '#d6c8b0';
+      ctx.beginPath();
+      ctx.moveTo(-4 * s, -2 * s);
+      ctx.lineTo(-4.8 * s, -9 * s);
+      ctx.lineTo(-3.2 * s, bodyTop);
+      ctx.lineTo(0.2 * s, bodyTop);
+      ctx.lineTo(0.2 * s, -2 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // 右面（暗部・立体陰影）
+      ctx.fillStyle = isMoving ? '#c49664' : '#8f826f';
+      ctx.beginPath();
+      ctx.moveTo(0.2 * s, -2 * s);
+      ctx.lineTo(0.2 * s, bodyTop);
+      ctx.lineTo(3.4 * s, bodyTop + 0.5 * s);
+      ctx.lineTo(4.2 * s, -9 * s);
+      ctx.lineTo(3.8 * s, -2 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // ズーム倍率1.4倍以上で眉・鼻・耳・瞳をリアルに描き込む
+      if (zoom >= 1.35) {
+        // 突出した眉の影
+        ctx.fillStyle = '#4a4339';
+        ctx.fillRect(-2.6 * s, -14.2 * s, 5.2 * s, 1.1 * s);
+        // 長くまっすぐな鼻
+        ctx.fillStyle = '#b5a68f';
+        ctx.beginPath();
+        ctx.moveTo(-0.3 * s, -13.5 * s);
+        ctx.lineTo(1.2 * s, -9.8 * s);
+        ctx.lineTo(-0.8 * s, -9.8 * s);
+        ctx.closePath();
+        ctx.fill();
+        // 長い耳
+        ctx.strokeStyle = '#5c5346';
+        ctx.lineWidth = 0.8 * s;
+        ctx.beginPath();
+        ctx.moveTo(-3.3 * s, -12.5 * s);
+        ctx.lineTo(-3.5 * s, -8.5 * s);
+        ctx.stroke();
+        // 一文字の唇
+        ctx.fillStyle = '#5c5346';
+        ctx.fillRect(-1.5 * s, -7.8 * s, 3 * s, 0.7 * s);
+      }
+
+      // プカオ（赤い凝灰岩の帽子）
+      if (hasPukao) {
+        ctx.fillStyle = '#a84735';
+        ctx.strokeStyle = '#5e2318';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.ellipse(0.1 * s, bodyTop - 1.5 * s, 3.6 * s, 1.8 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillRect(-3.4 * s, bodyTop - 1.5 * s, 7 * s, 2.2 * s);
+      }
+
+      ctx.restore();
+    }
+
+    function drawIsland() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      // 海の背景グラデーション
+      const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.75);
+      grad.addColorStop(0, '#1c4254');
+      grad.addColorStop(0.6, '#102733');
+      grad.addColorStop(1, '#08151d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 海面の波紋リング
+      const now = Date.now() * 0.0005;
+      ctx.save();
+      ctx.strokeStyle = `rgba(120, 185, 210, ${0.14 + Math.sin(now) * 0.05})`;
+      ctx.lineWidth = 1.2;
+      drawPoly(ISLAND_OUTLINE.map(p => [p[0] * 1.12, p[1] * 1.12, 0]), null, ctx.strokeStyle, 1.2);
+      ctx.restore();
+
+      // 島の立体ベース（崖の側面を暗めに描いて厚みを出す）
+      drawPoly(ISLAND_OUTLINE.map(p => [p[0], p[1], -0.04]), '#232e26');
+      // 島の上面（草原オリーブグリーン）
+      drawPoly(ISLAND_OUTLINE, '#4d5c3e', '#c7b899', 1.4);
+
+      // 等高線レイヤー（丘陵・テレバカ山）
+      drawPoly(RIDGE_1, '#63734d', 'rgba(210,220,185,0.2)', 0.8);
+      drawPoly(RIDGE_TEREVAKA, '#77855c', 'rgba(220,230,195,0.25)', 0.8);
+
+      // ラノ・カウ火山（カルデラ湖）
+      const rc = project(-0.68, 0.44, 0.14);
+      ctx.fillStyle = '#383b3e';
+      ctx.beginPath();
+      ctx.ellipse(rc.x, rc.y, 16 * cam.zoom, 10 * cam.zoom, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1b4a5e';
+      ctx.beginPath();
+      ctx.ellipse(rc.x, rc.y, 8 * cam.zoom, 5 * cam.zoom, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 運搬ルート（建設中のみ）
+      if (state.activeProject) {
+        const q = QUARRIES.find(x => x.id === state.activeProject.quarryId);
+        const s = SITES.find(x => x.id === state.activeProject.siteId);
+        if (q && s) {
+          const p1 = project(q.x, q.y, q.z);
+          const p2 = project(s.x, s.y, s.z);
+          ctx.save();
+          ctx.strokeStyle = '#f5be7d';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 発見済み採石場マーカー
+      QUARRIES.forEach(q => {
+        if (!state.unlockedQuarries.includes(q.id)) return;
+        const p = project(q.x, q.y, q.z);
+        const isSel = state.selectedQuarryId === q.id;
+        const depleted = (state.quarryStone[q.id] || 0) <= 0;
+
+        ctx.fillStyle = depleted ? '#474a4d' : q.color;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, 9 * cam.zoom, 5.5 * cam.zoom, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = isSel ? '#ffd194' : 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = isSel ? 2 : 1;
+        ctx.stroke();
+
+        ctx.fillStyle = depleted ? '#94a3b8' : '#ffe3bd';
+        ctx.font = `${Math.max(8, 8.5 * Math.min(cam.zoom, 1.4))}px "Zen Kaku Gothic New"`;
+        ctx.textAlign = 'center';
+        ctx.fillText(q.name, p.x, p.y + 12 * Math.min(cam.zoom, 1.3));
+      });
+
+      // アフ（設置サイト）マーカー
+      SITES.forEach(s => {
+        const p = project(s.x, s.y, s.z);
+        ctx.fillStyle = 'rgba(217, 138, 78, 0.35)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5 * Math.min(cam.zoom, 1.5), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffe1ba';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2 * Math.min(cam.zoom, 1.5), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (cam.zoom >= 0.9) {
+          ctx.fillStyle = 'rgba(235, 225, 205, 0.85)';
+          ctx.font = `${Math.max(7.5, 8 * Math.min(cam.zoom, 1.3))}px "Zen Kaku Gothic New"`;
+          ctx.textAlign = 'center';
+          ctx.fillText(s.name.replace('アフ・', ''), p.x, p.y + 11 * Math.min(cam.zoom, 1.2));
+        }
+      });
+
+      // 建設済みモアイを奥行き順にソートして描画
+      const renderItems = state.builtHistory.map(m => {
+        const p = project(m.x, m.y, m.z);
+        return { ...m, sx: p.x, sy: p.y, depth: p.depth };
+      });
+      renderItems.sort((a, b) => a.depth - b.depth);
+      renderItems.forEach(m => {
+        drawRealMoai(m.sx, m.sy, cam.zoom, m.hasPukao, false);
+      });
+
+      // 運搬中のモアイ
+      if (state.activeProject) {
+        const ap = state.activeProject;
+        const q = QUARRIES.find(x => x.id === ap.quarryId);
+        const s = SITES.find(x => x.id === ap.siteId);
+        if (q && s) {
+          let ratio = 0;
+          if (ap.phase === 'transport') ratio = Math.min(1, ap.progress / ap.transportWork);
+          else if (ap.phase === 'place') ratio = 1;
+          const mx = q.x + (s.x - q.x) * ratio;
+          const my = q.y + (s.y - q.y) * ratio;
+          const mz = q.z + (s.z - q.z) * ratio;
+          const mp = project(mx, my, mz);
+          drawRealMoai(mp.x, mp.y, cam.zoom, false, true);
+        }
+      }
+    }
+
+    // タッチ・マウスによる回転／チルト／ピンチズーム
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    let lastPinchDist = null;
+
+    canvas.addEventListener('mousedown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('mouseup', () => { dragging = false; });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      cam.yaw += (e.clientX - lastX) * 0.008;
+      cam.tilt = Math.max(0.25, Math.min(1.15, cam.tilt + (e.clientY - lastY) * 0.006));
+      lastX = e.clientX; lastY = e.clientY;
+      drawIsland();
+    });
+
+    canvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        dragging = true;
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
+      } else if (e.touches.length === 2) {
+        dragging = false;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        lastPinchDist = Math.hypot(dx, dy);
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', e => {
+      if (e.touches.length === 1 && dragging) {
+        const tx = e.touches[0].clientX;
+        const ty = e.touches[0].clientY;
+        cam.yaw += (tx - lastX) * 0.009;
+        cam.tilt = Math.max(0.25, Math.min(1.15, cam.tilt + (ty - lastY) * 0.007));
+        lastX = tx; lastY = ty;
+        drawIsland();
+      } else if (e.touches.length === 2 && lastPinchDist) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        cam.zoom = Math.max(0.75, Math.min(3.5, cam.zoom * (dist / lastPinchDist)));
+        lastPinchDist = dist;
+        drawIsland();
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => { dragging = false; lastPinchDist = null; });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      cam.zoom = Math.min(3.5, cam.zoom + 0.4);
+      drawIsland();
+    });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      cam.zoom = Math.max(0.75, cam.zoom - 0.4);
+      drawIsland();
+    });
+    document.getElementById('btn-cam-reset').addEventListener('click', () => {
+      cam.yaw = -0.35; cam.tilt = 0.58; cam.zoom = 1.0;
+      drawIsland();
+    });
+
+    // =========================================================================
+    // 4. ゲームロジック（10人刻み人口・採石場探索・建設解放・レベル制知恵）
+    // =========================================================================
+    function isBuildUnlocked() {
+      return state.pop >= 200 && state.techLevels.stone >= 1 && state.techLevels.prayer >= 1;
+    }
+
+    function getRates() {
+      const foodMult = 1 + state.techLevels.food * 0.25;
+      const forestMult = 1 + state.techLevels.forest * 0.25;
+      const popScale = state.pop / 120;
+
+      const foodProd = (state.sectors.farm * 2.2 + state.sectors.fish * 2.0) * foodMult * Math.sqrt(popScale);
+      const foodCons = state.pop * 0.018;
+      const woodProd = state.sectors.wood * 1.4 * forestMult;
+      const techProd = 0.4 + state.sectors.explore * 0.75;
+
+      return { food: foodProd - foodCons, wood: woodProd, tech: techProd };
+    }
+
+    function getTechCost(techId) {
+      const t = TECHS.find(x => x.id === techId);
+      const lv = state.techLevels[techId] || 0;
+      return Math.round(t.baseCost * Math.pow(1.42, lv));
+    }
+
+    function calcDistanceCost(quarry, site) {
+      const dist = Math.hypot(site.x - quarry.x, site.y - quarry.y);
+      const carryDiscount = Math.pow(0.88, state.techLevels.carry);
+      const forestDiscount = Math.pow(0.92, state.techLevels.forest);
+      const woodCost = Math.max(8, Math.round((site.baseWood + dist * 16) * forestDiscount));
+      const transportWork = Math.round((site.baseWork * 0.9 + dist * 75 + site.elev * 12) * carryDiscount);
+      return { woodCost, transportWork };
+    }
+
+    function startProject(siteId) {
+      if (!isBuildUnlocked()) {
+        showPoem('まだ人口と知恵が足りない。まずは島の暮らしを整えよう。');
+        return;
+      }
+      if (state.activeProject) {
+        showPoem('今は別のモアイが海へ向かっている最中だ。');
+        return;
+      }
+      const quarry = QUARRIES.find(q => q.id === state.selectedQuarryId);
+      if (!quarry || (state.quarryStone[quarry.id] || 0) <= 0) {
+        showPoem('deplete');
+        return;
+      }
+      const site = SITES.find(s => s.id === siteId);
+      const { woodCost, transportWork } = calcDistanceCost(quarry, site);
+      if (state.wood < woodCost) {
+        showPoem(`木材が足りない（必要: ${woodCost}）。林業を強化しよう。`);
+        return;
+      }
+
+      state.wood -= woodCost;
+      state.activeProject = {
+        siteId: site.id,
+        quarryId: quarry.id,
+        phase: 'carve',
+        progress: 0,
+        carveWork: site.baseWork,
+        transportWork,
+        placeWork: Math.round(site.baseWork * 0.65),
+      };
+      showPoem('carve');
+      drawIsland();
+      renderBuildTab();
+      updateUI();
+      saveState();
+    }
+
+    function exploreNewQuarry() {
+      const cost = 15;
+      if (state.tech < cost) {
+        showPoem('探索には知恵が15必要だ。語り部を育てよう。');
+        return;
+      }
+      const locked = QUARRIES.filter(q => !state.unlockedQuarries.includes(q.id));
+      if (locked.length === 0) {
+        showPoem('島中のすべての採石場を知り尽くした。');
+        return;
+      }
+
+      state.tech -= cost;
+      const chance = Math.min(0.95, 0.42 + state.techLevels.search * 0.14 + state.sectors.explore * 0.06);
+      if (Math.random() <= chance) {
+        const found = locked[0];
+        state.unlockedQuarries.push(found.id);
+        state.selectedQuarryId = found.id;
+        showPoem('discover');
+        showModal('⛏️', '新しい採石場を発見！', `${found.name}の岩山を見つけた。${found.desc}`, `石材埋蔵量: ${found.maxStone} 体分`);
+      } else {
+        state.food += 25;
+        showPoem('採石場は見つからなかったが、豊かな実りを見つけて持ち帰った。');
+      }
+      renderBuildTab();
+      renderRecordTab();
+      updateUI();
+      drawIsland();
+      saveState();
+    }
+
+    function advanceProject() {
+      const p = state.activeProject;
+      if (!p) return;
+
+      if (state.food < 15) {
+        state.isPausedForFood = true;
+        return;
+      }
+      state.isPausedForFood = false;
+
+      const buildPower = 1.2 + state.sectors.build * 1.15;
+      const stoneMult = 1 + state.techLevels.stone * 0.2;
+
+      if (p.phase === 'carve') {
+        p.progress += buildPower * stoneMult;
+        if (p.progress >= p.carveWork) {
+          p.phase = 'transport';
+          p.progress = 0;
+          showPoem('transport');
+        }
+      } else if (p.phase === 'transport') {
+        p.progress += buildPower;
+        if (p.progress >= p.transportWork) {
+          p.phase = 'place';
+          p.progress = 0;
+          showPoem('聖地に着いた。空へ向けて立て起こそう。');
+        }
+      } else if (p.phase === 'place') {
+        p.progress += buildPower * stoneMult;
+        if (p.progress >= p.placeWork) {
+          completeProject();
+        }
+      }
+    }
+
+    function completeProject() {
+      const p = state.activeProject;
+      const site = SITES.find(s => s.id === p.siteId);
+      const q = QUARRIES.find(x => x.id === p.quarryId);
+
+      // 石材を消費（枯渇判定）
+      state.quarryStone[q.id] = Math.max(0, (state.quarryStone[q.id] || 0) - 1);
+      if (state.quarryStone[q.id] === 0) {
+        showPoem('deplete');
+      } else {
+        showPoem('place');
+      }
+
+      state.moaiCount += 1;
+      state.totalMoai += 1;
+      state.bestMoai = Math.max(state.bestMoai, state.moaiCount);
+
+      const sameCount = state.builtHistory.filter(h => h.siteId === site.id).length;
+      const offsetX = (sameCount % 4 - 1.5) * 0.045;
+      const offsetY = Math.floor(sameCount / 4) * -0.04;
+
+      state.builtHistory.push({
+        siteId: site.id,
+        name: site.name,
+        x: site.x + offsetX,
+        y: site.y + offsetY,
+        z: site.z,
+        hasPukao: q.id === 'punapau' || state.techLevels.stone >= 3,
+      });
+
+      state.activeProject = null;
+      drawIsland();
+      renderBuildTab();
+      renderRecordTab();
+      saveState();
+    }
+
+    function gameTick() {
+      if (!state.isPlaying) return;
+      state.tickCount += 1;
+
+      const rates = getRates();
+      state.food = Math.max(0, Math.min(9999, state.food + rates.food));
+      state.wood = Math.max(0, Math.min(9999, state.wood + rates.wood));
+      state.tech = Math.max(0, Math.min(9999, state.tech + rates.tech));
+
+      // 8ティックごとに1年経過（人口の10人刻み自然増・自然減）
+      if (state.tickCount % 8 === 0) {
+        state.year += 1;
+        const popCap = 400 + state.techLevels.prayer * 400;
+
+        // 自然増（食料が十分な時）
+        if (state.food > state.pop * 0.8 && state.pop < popCap) {
+          state.pop += 10;
+        }
+        // 自然減（老い・嵐・静かな別れ）
+        const declineChance = Math.max(0.08, 0.28 - state.techLevels.prayer * 0.03);
+        if (state.pop > 60 && Math.random() < declineChance) {
+          state.pop -= 10;
+          if (Math.random() < 0.45) showPoem('farewell');
+        }
+
+        state.maxPop = Math.max(state.maxPop, state.pop);
+
+        // 人口の節目(+50人ごと)で導きポイント付与
+        if (state.pop >= state.nextPointPop) {
+          state.guidePoints += 1;
+          state.nextPointPop += 50;
+          showPoem('point');
+        }
+      }
+
+      advanceProject();
+      updateUI();
+      drawIsland();
+
+      if (state.tickCount % 5 === 0) saveState();
+    }
+
+    function restartLoop() {
+      if (gameTimer) clearInterval(gameTimer);
+      gameTimer = setInterval(gameTick, state.speed === 2 ? 480 : 950);
+    }
+
+    // =========================================================================
+    // 5. UIレンダリング
+    // =========================================================================
+    function updateUI() {
+      document.getElementById('era-badge').textContent = `第${state.era}時代・${state.year}年`;
+      document.getElementById('stat-moai').textContent = state.moaiCount;
+      document.getElementById('stat-pop').textContent = state.pop;
+
+      const rates = getRates();
+      document.getElementById('stat-food').textContent = Math.floor(state.food);
+      const rf = document.getElementById('rate-food');
+      rf.textContent = `${rates.food >= 0 ? '+' : ''}${rates.food.toFixed(1)}`;
+      rf.className = `text-[8px] font-normal ${rates.food >= 0 ? 'text-emerald-400/80' : 'text-rose-400'}`;
+
+      document.getElementById('stat-wood').textContent = Math.floor(state.wood);
+      document.getElementById('rate-wood').textContent = `+${rates.wood.toFixed(1)}`;
+
+      document.getElementById('stat-tech').textContent = Math.floor(state.tech);
+      document.getElementById('rate-tech').textContent = `+${rates.tech.toFixed(1)}`;
+      document.getElementById('panel-tech-count').textContent = Math.floor(state.tech);
+
+      document.getElementById('guide-points').textContent = state.guidePoints;
+      document.getElementById('badge-points').classList.toggle('hidden', state.guidePoints <= 0);
+      document.getElementById('pause-notice').classList.toggle('hidden', !state.isPausedForFood);
+
+      const card = document.getElementById('active-project-card');
+      if (state.activeProject) {
+        card.classList.remove('hidden');
+        const p = state.activeProject;
+        const s = SITES.find(x => x.id === p.siteId);
+        const q = QUARRIES.find(x => x.id === p.quarryId);
+        let pct = 0, phaseLabel = '切り出し';
+        if (p.phase === 'carve') pct = Math.floor((p.progress / p.carveWork) * 100);
+        else if (p.phase === 'transport') { pct = Math.floor((p.progress / p.transportWork) * 100); phaseLabel = '運搬中'; }
+        else { pct = Math.floor((p.progress / p.placeWork) * 100); phaseLabel = '設置'; }
+        document.getElementById('project-phase-badge').textContent = phaseLabel;
+        document.getElementById('project-site-name').textContent = s.name;
+        document.getElementById('project-percent').textContent = `${Math.min(100, pct)}%`;
+        document.getElementById('project-progress-bar').style.width = `${Math.min(100, pct)}%`;
+        document.getElementById('project-quarry-info').textContent = `採石場: ${q.name}`;
+      } else {
+        card.classList.add('hidden');
+      }
+    }
+
+    function renderPeopleTab() {
+      const container = document.getElementById('sectors-list');
+      container.innerHTML = '';
+      SECTORS.forEach(sec => {
+        const lv = state.sectors[sec.id] || 0;
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between bg-white/5 rounded-xl px-2.5 py-1.5 border border-white/5';
+        div.innerHTML = `
+          <div>
+            <div class="text-[11px] font-medium text-amber-50">${sec.name} <span class="text-amber-300 text-[10px]">Lv.${lv}</span></div>
+            <div class="text-[9px] text-slate-400">${sec.desc}</div>
+          </div>
+          <button class="btn-tap px-2.5 py-1 rounded-lg text-[10px] font-bold ${
+            state.guidePoints > 0 ? 'bg-amber-600 text-white border border-amber-300/50' : 'bg-slate-800 text-slate-500 border border-slate-700'
+          }" ${state.guidePoints > 0 ? '' : 'disabled'}>強化 +1</button>
+        `;
+        if (state.guidePoints > 0) {
+          div.querySelector('button').addEventListener('click', () => {
+            state.guidePoints -= 1;
+            state.sectors[sec.id] += 1;
+            renderPeopleTab();
+            updateUI();
+            saveState();
+          });
+        }
+        container.appendChild(div);
+      });
+    }
+
+    function renderBuildTab() {
+      const unlocked = isBuildUnlocked();
+      const banner = document.getElementById('build-lock-banner');
+      banner.classList.toggle('hidden', unlocked);
+      if (!unlocked) {
+        const reasons = [];
+        if (state.pop < 200) reasons.push(`・人口200人以上（現在 ${state.pop}人）`);
+        if (state.techLevels.stone < 1) reasons.push(`・知恵「石工の技術 Lv.1」以上`);
+        if (state.techLevels.prayer < 1) reasons.push(`・知恵「共同の祈り Lv.1」以上`);
+        document.getElementById('build-lock-reasons').innerHTML = reasons.join('<br>');
+      }
+
+      // 採石場リスト
+      const qList = document.getElementById('quarry-list');
+      qList.innerHTML = '';
+      state.unlockedQuarries.forEach(qid => {
+        const q = QUARRIES.find(x => x.id === qid);
+        const rem = state.quarryStone[q.id] || 0;
+        const pct = Math.round((rem / q.maxStone) * 100);
+        const isSel = state.selectedQuarryId === q.id;
+        const div = document.createElement('div');
+        div.className = `flex items-center justify-between px-2 py-1.5 rounded-lg border cursor-pointer ${
+          isSel ? 'bg-amber-900/35 border-amber-400/60' : 'bg-black/25 border-white/5'
+        }`;
+        div.innerHTML = `
+          <div class="flex-1 pr-2">
+            <div class="text-[10px] font-medium text-amber-100">${q.name} ${rem === 0 ? '<span class="text-rose-400">(枯渇)</span>' : ''}</div>
+            <div class="w-full h-1 bg-black/50 rounded-full overflow-hidden mt-1">
+              <div class="h-full bg-amber-400" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div class="text-[9px] text-amber-200">${rem}/${q.maxStone}</div>
+        `;
+        div.addEventListener('click', () => {
+          state.selectedQuarryId = q.id;
+          renderBuildTab();
+          drawIsland();
+        });
+        qList.appendChild(div);
+      });
+
+      // アフ設置リスト
+      const sList = document.getElementById('site-list');
+      sList.innerHTML = '';
+      const activeQuarry = QUARRIES.find(q => q.id === state.selectedQuarryId);
+      const hasStone = activeQuarry && (state.quarryStone[activeQuarry.id] || 0) > 0;
+
+      SITES.forEach(s => {
+        const { woodCost } = calcDistanceCost(activeQuarry, s);
+        const canStart = unlocked && hasStone && !state.activeProject && state.wood >= woodCost;
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between bg-white/5 rounded-xl px-2.5 py-1.5 border border-white/10';
+        div.innerHTML = `
+          <div>
+            <div class="text-[11px] font-medium text-amber-100">${s.name}</div>
+            <div class="text-[9px] text-amber-300/80">木材: ${woodCost} ／ 起伏: ${'▲'.repeat(s.elev)}</div>
+          </div>
+          <button class="btn-tap px-3 py-1 rounded-lg text-[10px] font-medium ${
+            canStart ? 'bg-amber-700 text-white border border-amber-400/50' : 'bg-slate-800 text-slate-500 border border-slate-700'
+          }" ${canStart ? '' : 'disabled'}>
+            ${state.activeProject?.siteId === s.id ? '建設中' : '開始'}
+          </button>
+        `;
+        if (canStart) div.querySelector('button').addEventListener('click', () => startProject(s.id));
+        sList.appendChild(div);
+      });
+    }
+
+    function renderTechTab() {
+      const container = document.getElementById('tech-list');
+      container.innerHTML = '';
+      TECHS.forEach(t => {
+        const lv = state.techLevels[t.id] || 0;
+        const cost = getTechCost(t.id);
+        const canBuy = state.tech >= cost;
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between bg-white/5 rounded-xl px-2.5 py-1.5 border border-white/10';
+        div.innerHTML = `
+          <div class="pr-2">
+            <div class="text-[11px] font-medium text-sky-100">${t.name} <span class="text-sky-300 text-[10px]">Lv.${lv}</span></div>
+            <div class="text-[9px] text-slate-400">${t.desc}</div>
+          </div>
+          <button class="btn-tap shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium ${
+            canBuy ? 'bg-sky-700 text-white border border-sky-400/50' : 'bg-slate-800 text-slate-500 border border-slate-700'
+          }" ${canBuy ? '' : 'disabled'}>知恵 ${cost}</button>
+        `;
+        if (canBuy) {
+          div.querySelector('button').addEventListener('click', () => {
+            state.tech -= cost;
+            state.techLevels[t.id] = lv + 1;
+            showPoem(`「${t.name}」が Lv.${lv + 1} へと深まった。`);
+            renderTechTab();
+            renderBuildTab();
+            updateUI();
+            saveState();
+          });
+        }
+        container.appendChild(div);
+      });
+    }
+
+    function renderRecordTab() {
+      document.getElementById('record-total-moai').textContent = `${state.totalMoai} 体`;
+      document.getElementById('record-best-moai').textContent = `${state.bestMoai} 体`;
+      document.getElementById('record-max-pop').textContent = `${state.maxPop} 人`;
+      document.getElementById('record-quarries').textContent = `${state.unlockedQuarries.length} / ${QUARRIES.length}`;
+    }
+
+    function switchTab(name) {
+      state.selectedTab = name;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle('text-amber-300', active);
+        btn.classList.toggle('border-amber-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${name}`));
+      if (name === 'people') renderPeopleTab();
+      if (name === 'build') renderBuildTab();
+      if (name === 'tech') renderTechTab();
+      if (name === 'record') renderRecordTab();
+    }
+
+    function showModal(icon, title, body, reward = '') {
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('modal-reward').textContent = reward;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    // イベント登録
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('btn-explore').addEventListener('click', exploreNewQuarry);
+    document.getElementById('modal-close-btn').addEventListener('click', () => document.getElementById('modal-overlay').classList.add('hidden'));
+
+    document.getElementById('btn-toggle-play').addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      document.getElementById('play-icon').textContent = state.isPlaying ? '❚❚' : '▶';
+    });
+    document.getElementById('btn-toggle-speed').addEventListener('click', () => {
+      state.speed = state.speed === 1 ? 2 : 1;
+      document.getElementById('btn-toggle-speed').textContent = `${state.speed}x`;
+      restartLoop();
+    });
+
+    document.getElementById('btn-next-era').addEventListener('click', () => {
+      const finishedMoai = state.moaiCount;
+      state = createInitialState(state.era + 1, state.bestMoai, state.totalMoai, state.maxPop);
+      saveState();
+      renderPeopleTab(); renderBuildTab(); renderTechTab(); renderRecordTab(); updateUI(); drawIsland();
+      showModal('🌅', `第${state.era - 1}時代の終わり`, '島は静かに眠りにつき、次の世代へ祈りを託す。', `この時代のモアイ: ${finishedMoai}体 ／ 最高記録: ${state.bestMoai}体`);
+      showPoem('eraEnd');
+    });
+
+    document.getElementById('btn-hard-reset').addEventListener('click', () => {
+      localStorage.removeItem(SAVE_KEY);
+      state = createInitialState();
+      renderPeopleTab(); renderBuildTab(); renderTechTab(); renderRecordTab(); updateUI(); drawIsland();
+      showPoem('start');
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      renderPeopleTab();
+      renderBuildTab();
+      renderTechTab();
+      renderRecordTab();
+      updateUI();
+      restartLoop();
+      showPoem('start');
+    });
+  </script>
+</body>
+</html>
