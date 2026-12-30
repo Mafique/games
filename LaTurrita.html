@@ -1606,8 +1606,6 @@
   const SEASON_DURATION_SEC = 40; // 1 calm day-night cycle (40s: 朝→昼→夕→夜) = 1 season & 1 year
   let currentSeason = SEASONS[0];
   let towersLocked = false;
-    towerEraEnded = false;
-    garisendaShortened = false;
   let towerEraEnded = false;
   let garisendaShortened = false;
   const TOWN_SAVE_KEY = 'bologna_town_saves_v42';
@@ -2543,8 +2541,8 @@
         x: CX + 61,
         y: CY - 4,
         radius: 9.8,
-        height: 52,
-        displayHeight: 52,
+        height: 60,
+        displayHeight: 60,
         buildProgress: 1,
         startYear: 1100,
         completedYear: '1100年頃',
@@ -4596,7 +4594,7 @@
       '「組合の親方が眉をひそめていたぞ。もっと美しく積めぬものか。」'
     ];
     let note = pick(standardNotes);
-    if (t.shortened1353) note = '「1353年、危険な傾きのため上部12mが切り落とされた。今や低く、なお劇的に傾くボローニャの象徴だ。」';
+    if (t.shortened1353) note = '「1353年、危険な傾きのため上部12mが切り落とされた（60m→48m）。今や低く、なお劇的に傾くボローニャの象徴だ。」';
     else if (t.abandoned) note = '「見事な資金ショートだ。借金取りより先に雨風が崩すだろうな。」';
     else if (t.isGolden) note = '「黄金で垂直とは、嫌味なほど完璧だ。他の貴族が夜な夜な妬むぞ。」';
     else if (t.isSilver) note = '「細すぎて鳥が止まるだけで折れそうだが、美学だけは認めよう。」';
@@ -4643,6 +4641,8 @@
     gameYear = 1101;
     seasonTimer = 0;
     towersLocked = false;
+    towerEraEnded = false;
+    garisendaShortened = false;
     prevTowerCountForUnlock = 2;
     if (buildBtn) buildBtn.disabled = false;
     currentSeason = SEASONS[0];
@@ -5106,12 +5106,12 @@
           garisendaShortened = true;
           const gar = towers.find(t => t.id === 'garisenda');
           if (gar) {
-            gar.height = Math.max(32, gar.height - 12);
+            gar.height = 48;
             gar.shortened1353 = true;
             spawnDust(gar.x, gar.y, gar.height, 'rgba(206, 174, 134, 0.92)', 22);
           }
           playUnlockChime();
-          showPoem('1353年、傾きが危険となりガリセンダの塔の上部12mが切り落とされた。', 'warn', 5600);
+          showPoem('1353年、傾きが危険となりガリセンダの塔の上部12mが切り落とされた（60m→48m）。', 'warn', 5600);
         }
         if (relaxMode && gameYear >= 1400 && mode === 'playing') {
           isGameClear = true;
