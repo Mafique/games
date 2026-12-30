@@ -72,11 +72,28 @@
     position: relative;
     z-index: 10;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 4px;
+    gap: 5px;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 8px 4px;
     pointer-events: none;
+  }
+  @media (max-width: 460px) {
+    .hud-pill {
+      gap: 5px !important;
+      padding: 4px 7px !important;
+    }
+    .stat-label { font-size: 9.5px !important; }
+    .stat-val { font-size: 14px !important; }
+    .stat-sub { font-size: 9px !important; }
+    .hud-divider { height: 12px !important; }
+    .icon-actions { gap: 3px !important; flex-shrink: 0; }
+    .icon-btn { width: 27px !important; height: 27px !important; border-radius: 7px !important; }
+    .icon-btn svg { width: 14px !important; height: 14px !important; }
+    #demolishBtn { width: auto !important; padding: 0 5px !important; gap: 2px !important; font-size: 10px !important; }
+    #demolishBtn svg { width: 13px !important; height: 13px !important; }
+    #helpBtn { font-size: 12.5px !important; }
   }
 
   .hud-pill {
@@ -132,8 +149,8 @@
   }
 
   .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 9px;
     border: 1px solid rgba(76, 52, 32, 0.45);
     background: linear-gradient(180deg, rgba(244, 234, 211, 0.93), rgba(224, 205, 168, 0.93));
@@ -263,65 +280,145 @@
     letter-spacing: 0.02em;
   }
 
-  /* Antique map scale bar */
+  /* Heavy medieval brass & dark-iron Finish button (positioned well above scale plaque) */
+  .finish-btn {
+    position: absolute;
+    z-index: 10;
+    left: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 158px);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px 6px 11px;
+    border-radius: 4px;
+    border: 1.5px solid #c69a4b;
+    background:
+      linear-gradient(180deg, rgba(164, 58, 38, 0.96) 0%, rgba(110, 30, 18, 0.97) 58%, rgba(76, 18, 10, 0.98) 100%);
+    color: #f6e4b6;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-shadow: 0 1px 2px rgba(20, 8, 2, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 224, 152, 0.42),
+      inset 0 -2px 3px rgba(24, 6, 2, 0.65),
+      0 0 0 1px #2a180a,
+      0 4px 10px rgba(20, 10, 4, 0.46);
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.12s ease;
+  }
+  .finish-btn::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #fbe29a, #b8832c);
+    border: 1px solid #4a2d08;
+    box-shadow: 0 0 2px rgba(255, 214, 120, 0.6);
+    flex-shrink: 0;
+  }
+  .finish-btn:hover {
+    filter: brightness(1.08);
+  }
+  .finish-btn:active {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  /* Heavy medieval engraved brass & dark-walnut scale plaque */
   .map-scale-bar {
     position: absolute;
     z-index: 9;
     left: 12px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
-    padding: 4px 8px 3px;
-    background: rgba(243, 230, 200, 0.82);
-    border: 1px solid rgba(72, 48, 28, 0.42);
-    border-radius: 6px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 90px);
+    padding: 6px 10px 5px;
+    min-width: 100px;
+    background:
+      linear-gradient(160deg, #4b3421 0%, #301f12 52%, #1d130a 100%);
+    border: 2px solid #b48a40;
+    border-radius: 4px;
     pointer-events: none;
-    box-shadow: 0 2px 6px rgba(40, 24, 10, 0.18);
+    box-shadow:
+      inset 0 0 0 1px rgba(248, 218, 146, 0.34),
+      inset 0 2px 4px rgba(0, 0, 0, 0.42),
+      0 0 0 1px #1b1108,
+      0 4px 12px rgba(16, 9, 3, 0.52);
   }
+  .map-scale-bar .scale-rivet {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f6df9d, #8d6424 72%, #3a2409 100%);
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.7);
+  }
+  .map-scale-bar .scale-rivet.tl { top: 3px; left: 3px; }
+  .map-scale-bar .scale-rivet.tr { top: 3px; right: 3px; }
+  .map-scale-bar .scale-rivet.bl { bottom: 3px; left: 3px; }
+  .map-scale-bar .scale-rivet.br { bottom: 3px; right: 3px; }
   .scale-label {
-    font-size: 8.5px;
-    color: #46311f;
-    letter-spacing: 0.06em;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: #f0d79c;
+    letter-spacing: 0.07em;
     display: flex;
     justify-content: space-between;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
     font-variant-numeric: tabular-nums;
   }
   .scale-track {
-    height: 5px;
-    width: 72px;
+    height: 7px;
+    width: 82px;
     display: flex;
-    border: 1px solid #3c2817;
-    background: #efe2c4;
+    border: 1px solid #c9a156;
+    background: #d8c295;
+    box-shadow: inset 0 1px 2px rgba(24, 14, 6, 0.55);
+    position: relative;
   }
   .scale-track span {
     flex: 1;
     height: 100%;
+    border-right: 1px solid rgba(58, 36, 16, 0.65);
+  }
+  .scale-track span:last-child {
+    border-right: none;
   }
   .scale-track span:nth-child(odd) {
-    background: #3c2817;
+    background: linear-gradient(180deg, #3c2614, #221409);
+  }
+  .scale-track span:nth-child(even) {
+    background: linear-gradient(180deg, #eedcb2, #c8a86b);
   }
   .scale-sub {
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 7.5px;
-    color: #6b4e34;
+    color: #d6ba80;
     text-align: center;
-    margin-top: 1px;
+    margin-top: 3px;
+    letter-spacing: 0.08em;
     font-style: italic;
+    border-top: 1px solid rgba(188, 146, 74, 0.32);
+    padding-top: 2px;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
   }
 
-  /* Hint pill */
+  /* Hint pill (stacked cleanly beneath poet banner so it never collides with scale plaque) */
   .toast-hint {
-    position: absolute;
+    position: relative;
     z-index: 8;
-    left: 50%;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
-    transform: translateX(-50%);
+    align-self: center;
+    margin: 5px 10px 0;
     font-size: 11px;
-    color: rgba(44, 32, 23, 0.88);
-    background: rgba(244, 234, 211, 0.86);
-    border: 1px solid rgba(76, 52, 32, 0.25);
-    padding: 3px 11px;
+    color: rgba(44, 32, 23, 0.9);
+    background: rgba(244, 234, 211, 0.88);
+    border: 1px solid rgba(76, 52, 32, 0.28);
+    padding: 3px 12px;
     border-radius: 999px;
     pointer-events: none;
     white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(40, 24, 10, 0.14);
     transition: opacity 0.4s ease;
   }
 
@@ -637,19 +734,32 @@
     color: var(--ink-soft);
   }
 
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .rule-box {
-    padding: 7px 5px;
-    background: rgba(255, 250, 236, 0.55);
-    border: 1px solid rgba(90, 60, 34, 0.22);
+    padding: 8px 4px;
+    background: rgba(255, 250, 236, 0.62);
+    border: 1px solid rgba(90, 60, 34, 0.24);
     border-radius: 9px;
     line-height: 1.42;
+    font-size: clamp(9.5px, 2.5vw, 10.5px);
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .rule-box strong {
     display: block;
     color: var(--terracotta-dark);
-    font-size: 11.5px;
-    margin-bottom: 2px;
+    font-size: clamp(10.5px, 2.8vw, 11.5px);
+    margin-bottom: 3px;
+    white-space: nowrap;
   }
 
   .etch-frame {
@@ -832,9 +942,7 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </button>
-      <button class="icon-btn" id="finishBtn" type="button" title="街を完成させて銅版画を刻む" aria-label="街を完成させる" style="width:auto;padding:0 8px;font-size:11px;font-weight:700;background:linear-gradient(180deg,#e9cf84,#c8a24b);color:#2d1f0e;border-color:#6b4e16;">
-        完成
-      </button>
+
       <button class="icon-btn" id="demolishBtn" type="button" title="塔を解体して再開発（3回まで）" aria-label="塔を解体" style="width:auto;padding:0 8px;gap:4px;font-size:11px;font-weight:700;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;">
           <polyline points="3 6 5 6 21 6"></polyline>
@@ -862,11 +970,17 @@
 
   <!-- Poetic Provocation Ribbon -->
   <div class="poet-banner hidden" id="poetBanner" role="status" aria-live="polite"></div>
+  <div class="toast-hint hidden" id="dragHint">離れた場所をなぞって塔を移動（指で隠れません）</div>
 
   <div class="spacer"></div>
 
-  <!-- Antique Scale Bar (updates dynamically with zoom) -->
+  <!-- Heavy medieval Finish button cleanly separated above scale plaque -->
+  <button id="finishBtn" class="finish-btn" type="button" title="街を完成させて銅版画を刻む" aria-label="街を完成させる">完成</button>
+
+  <!-- Heavy Medieval Brass & Iron Scale Plaque (updates dynamically with zoom) -->
   <div class="map-scale-bar" id="mapScaleBar" aria-hidden="true">
+    <span class="scale-rivet tl"></span><span class="scale-rivet tr"></span>
+    <span class="scale-rivet bl"></span><span class="scale-rivet br"></span>
     <div class="scale-label"><span>0</span><span id="scaleMid">100</span><span id="scaleMax">200m</span></div>
     <div class="scale-track" id="scaleTrack"><span></span><span></span><span></span><span></span></div>
     <div class="scale-sub">Passus Bononienses</div>
@@ -905,7 +1019,6 @@
     <div class="cam-angle-tag" id="camAngleTag">0° · 1.0x</div>
   </div>
 
-  <div class="toast-hint hidden" id="dragHint">離れた場所をなぞって塔を移動（指で隠れません）</div>
 
   <!-- Bottom Control Dock -->
   <div class="hud-bottom" id="hudBottom">
@@ -1003,16 +1116,16 @@
       </p>
       <div class="rules-mini">
         <div class="rule-box">
-          <strong>どこでも操作</strong>
-          <span style="white-space:nowrap;">離れた所で移動</span><br><span style="white-space:nowrap;">視点の回転・拡大</span>
+          <strong>気まぐれな大地</strong>
+          四季で変わる工期<br>高塔は途中で沈む
         </div>
         <div class="rule-box">
-          <strong>2〜5段階で成長</strong>
-          <span style="white-space:nowrap;">季節で工期が変動</span><br><span style="white-space:nowrap;">傾きながら迫る</span>
+          <strong>奇跡と廃墟</strong>
+          黄金・白銀の塔や<br>時折蘇る崩れ塔
         </div>
         <div class="rule-box">
-          <strong>道と低層建築</strong>
-          <span style="white-space:nowrap;">隙間を道で繋ぎ</span><br><span style="white-space:nowrap;">誉れを高めよ</span>
+          <strong>残るあなたの街</strong>
+          銅版画と水彩画で<br>一枚の古地図へ
         </div>
       </div>
       <button class="primary-btn" id="startBtn" type="button">都市を築き始める</button>
@@ -1170,6 +1283,8 @@
   let currentSeason = SEASONS[0];
   let dayTime = 0.28; // 0..1: 0.0-0.25 morning, 0.25-0.55 day, 0.55-0.72 dusk, 0.72-1.0 night
   let weatherParticles = [];
+  let streetTravelers = [];
+  let travelerSpawnTimer = 0;
   let seasonalProps = []; // { x, y, r, kind: 'flower'|'tree'|'autumn'|'snow', tint }
   let demolishesLeft = 3;
   let demolishMode = false;
@@ -1217,13 +1332,17 @@
     { front: '#c48367', side: '#945a42', top: '#e2a78c', rim: '#633827' }, // Rose terracotta
     { front: '#8d8571', side: '#635d4e', top: '#b1a994', rim: '#423d33' }, // Aged gray sandstone
     { front: '#a4643f', side: '#764326', top: '#c68760', rim: '#4f2b16' }, // Chestnut clay
-    { front: '#bc6d49', side: '#8c492d', top: '#da926e', rim: '#5d2e1b' }  // Copper tile
+    { front: '#bc6d49', side: '#8c492d', top: '#da926e', rim: '#5d2e1b' }, // Copper tile
+    { front: '#9e8b6f', side: '#72624c', top: '#bfb096', rim: '#4b3f30' }, // Aged sandstone
+    { front: '#b38d4c', side: '#826431', top: '#d4b270', rim: '#543e1b' }, // Venetian ochre
+    { front: '#6c5a52', side: '#4c3e38', top: '#8e7c73', rim: '#2f2521' }, // Dark basalt brick
+    { front: '#c2a788', side: '#91785c', top: '#e0cab0', rim: '#5d4a35' }  // Moss-tinted plaster
   ];
 
   const GOLD_PALETTE = { front: '#e2b642', side: '#ad831c', top: '#fae07e', rim: '#6c4f08' };
   const SILVER_PALETTE = { front: '#cfd7e2', side: '#919ba8', top: '#eef2f7', rim: '#4f5763' };
-  const WINDOW_STYLES = ['slit', 'arched', 'round', 'loggia', 'none'];
-  const CROWN_STYLES = ['guelf', 'gibel', 'pyramidal', 'belfry', 'flat'];
+  const WINDOW_STYLES = ['slit', 'arched', 'round', 'loggia', 'lancet', 'triple', 'none'];
+  const CROWN_STYLES = ['guelf', 'gibel', 'pyramidal', 'belfry', 'machicolation', 'dome', 'flat'];
 
   const FAMILIES = [
     'ランベルティーニ', 'スカッピ', 'プレンディパルテ', 'アッツォグイディ',
@@ -1246,17 +1365,25 @@
       '「隣の家の影を盗み、今宵も貴族が酒を飲む。」',
       '「善き石工は垂直を愛し、愚かな貴族は高さを愛す。」',
       '「また一つ、伸びゆく火種が増えたな。」',
-      '「壁を厚くしても、傾く心までは支えられまい。」'
+      '「壁を厚くしても、傾く心までは支えられまい。」',
+      '「ボローニャの空が、また一枚ずつ切り売りされていく。」',
+      '「石工の汗が乾く前に、その塔はもう西へ溜め息をついている。」',
+      '「見上げた市民の首が折れるほどに、高く、そして愚かしく。」',
+      '「どの家も隣より高く建てたがる。まるで人間の虚栄の縮図だな。」'
     ],
     tall: [
       '「神の視界を遮るほどに。三段階目で誰を殴るつもりだ。」',
       '「高さは名誉ではない。落ちる距離の長さだ。」',
-      '「雲に挨拶するつもりか？ 隣の塔が怯えているぞ。」'
+      '「雲に挨拶するつもりか？ 隣の塔が怯えているぞ。」',
+      '「その頂から落ちれば、遺言を三行は唱えられるぞ。」',
+      '「天の門を叩くつもりか？ だが鍵は重力の手にある。」'
     ],
     steep: [
       '「土台をケチった一族の名が、もうすぐ石畳に刻まれる。」',
       '「斜めに生きるのがボローニャの流儀だ——伸びて当たるまではな。」',
-      '「おお、なんと勇敢なお辞儀だ。大地に恋でもしたのか。」'
+      '「おお、なんと勇敢なお辞儀だ。大地に恋でもしたのか。」',
+      '「これほど傾いていては、階段を登るのに酔い止めが要るな。」',
+      '「設計士は酔っていたのか、それとも大地が酔っていたのか。」'
     ],
     shiftLean: [
       '「あっ……柔らかい土が動いた。塔は設計図を裏切ったぞ。」',
@@ -1270,6 +1397,8 @@
       '「黄金の塔は傾かぬ。だが周りの斜塔どもが、今にも寄りかかりそうだぞ。」'
     ],
     civicSpawn: [
+      '「ばら窓の輝く小聖堂が建った。神の視線に恥じぬ塔を築け。」',
+      '「職人たちの連棟家屋から、焼きたてのパンと炭火の香りが漂う。」',
       '「市民どもが勝手に市場を広げたぞ。お前の土地がまた狭くなったな。」',
       '「評議会が宮殿を建てた。さあ、迂回してみせよ。」',
       '「低い屋根が増えた。塔ばかりが空を占領するわけにはいかぬらしい。」'
@@ -1303,7 +1432,9 @@
     nearMiss: [
       '「指一本ぶんの慈悲。風ひとつで、百年分の誇りが砕ける。」',
       '「キスをするほど近づけて、お前はこれを『都市』と呼ぶのか。」',
-      '「見事な綱渡りだ。石同士が息をひそめているのが聞こえるか。」'
+      '「見事な綱渡りだ。石同士が息をひそめているのが聞こえるか。」',
+      '「窓から手を伸ばせば、隣の貴族の顎に触れられるぞ。」',
+      '「よくもまあ、そんな隙間へねじ込んだものだ。悪魔も拍手している。」'
     ],
     hesitate: [
       '「手が震えているぞ、石工よ。石は待ってはくれぬ。」',
@@ -2099,14 +2230,33 @@
       c.lineWidth = 0.7;
       c.fillRect(-fw / 2, -fh / 2, fw, fh);
       c.strokeRect(-fw / 2, -fh / 2, fw, fh);
-      // Delicate ploughed furrow lines
-      c.strokeStyle = 'rgba(84, 76, 48, 0.16)';
-      c.lineWidth = 0.5;
-      for (let ly = -fh / 2 + 4; ly < fh / 2; ly += 4.5) {
+      // Realistic ploughed furrows & tiny olive/vineyard hedgerow dots
+      c.strokeStyle = 'rgba(72, 62, 38, 0.22)';
+      c.lineWidth = 0.55;
+      for (let ly = -fh / 2 + 4; ly < fh / 2; ly += 4.2) {
         c.beginPath(); c.moveTo(-fw / 2 + 2, ly); c.lineTo(fw / 2 - 2, ly); c.stroke();
+        if (i % 3 === 0) {
+          c.fillStyle = 'rgba(74, 94, 48, 0.45)';
+          for (let lx = -fw / 2 + 4; lx < fw / 2 - 3; lx += 7) {
+            c.fillRect(lx, ly - 1.1, 1.8, 1.8);
+          }
+        }
       }
       c.restore();
     }
+
+    // Subtle topographic hill contour lines in outer parchment corners
+    c.save();
+    c.strokeStyle = 'rgba(98, 72, 42, 0.16)';
+    c.lineWidth = 0.8;
+    const contours = [
+      { x: 46, y: 120, r: 44 }, { x: 46, y: 120, r: 62 },
+      { x: 492, y: 405, r: 48 }, { x: 492, y: 405, r: 68 }
+    ];
+    for (const ct of contours) {
+      c.beginPath(); c.arc(ct.x, ct.y, ct.r, 0, Math.PI * 2); c.stroke();
+    }
+    c.restore();
 
     // Winding antique teal-blue river outside southwest edge
     c.save();
@@ -2125,29 +2275,73 @@
     c.stroke();
     c.restore();
 
-    // Country roads radiating out from every fortified gate, lined with olive trees!
+    // Country roads radiating out from every fortified gate: gravel verge, cart ruts & stone cobbles
     for (const g of GATES) {
       const ang = Math.atan2(g.y - CY, g.x - CX);
-      const ex = g.x + Math.cos(ang) * 140;
-      const ey = g.y + Math.sin(ang) * 140;
-      c.beginPath();
-      c.moveTo(g.x, g.y);
-      c.lineTo(ex, ey);
-      c.lineWidth = 9;
-      c.strokeStyle = 'rgba(86, 62, 38, 0.25)';
-      c.stroke();
-      c.lineWidth = 6;
-      c.strokeStyle = 'rgba(236, 224, 194, 0.8)';
-      c.stroke();
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      const nx = -sa, ny = ca;
+      const len = 140;
+      const ex = g.x + ca * len;
+      const ey = g.y + sa * len;
+      // Soft earthen embankment verge
+      c.beginPath(); c.moveTo(g.x, g.y); c.lineTo(ex, ey);
+      c.lineWidth = 11.5; c.lineCap = 'round';
+      c.strokeStyle = 'rgba(92, 68, 42, 0.22)'; c.stroke();
+      // Compacted warm limestone-gravel bed
+      c.lineWidth = 8.2;
+      c.strokeStyle = 'rgba(196, 178, 142, 0.82)'; c.stroke();
+      c.lineWidth = 5.6;
+      c.strokeStyle = 'rgba(232, 218, 186, 0.86)'; c.stroke();
+      // Subtle parallel cart wheel ruts
+      for (const side of [-1.7, 1.7]) {
+        c.beginPath();
+        c.moveTo(g.x + nx * side, g.y + ny * side);
+        c.lineTo(ex + nx * side, ey + ny * side);
+        c.lineWidth = 0.9;
+        c.strokeStyle = 'rgba(116, 92, 62, 0.32)';
+        c.stroke();
+      }
+      // Hand-laid fieldstone cobbles & gravel stipple fading outward from gate
+      for (let d = 5; d < len - 12; d += 5.2) {
+        const rx = g.x + ca * d;
+        const ry = g.y + sa * d;
+        const fade = Math.max(0.18, 1 - d / len);
+        for (const side of [-2.4, 0, 2.4]) {
+          const sx0 = rx + nx * (side + (fr() - 0.5) * 0.8);
+          const sy0 = ry + ny * (side + (fr() - 0.5) * 0.8);
+          c.save();
+          c.translate(sx0, sy0);
+          c.rotate(ang);
+          c.fillStyle = fr() > 0.45
+            ? `rgba(148, 132, 108, ${(0.38 * fade).toFixed(2)})`
+            : `rgba(246, 238, 214, ${(0.42 * fade).toFixed(2)})`;
+          c.fillRect(-1.4, -0.85, 2.6 + fr() * 0.8, 1.6);
+          c.restore();
+        }
+      }
+      // Small arched stone moat-apron abutment right outside each gate
+      c.save();
+      c.translate(g.x + ca * 4.5, g.y + sa * 4.5);
+      c.rotate(ang);
+      c.fillStyle = 'rgba(164, 152, 132, 0.85)';
+      c.strokeStyle = 'rgba(72, 54, 38, 0.55)';
+      c.lineWidth = 0.7;
+      c.fillRect(-3.5, -5.2, 7.2, 10.4);
+      c.strokeRect(-3.5, -5.2, 7.2, 10.4);
+      c.restore();
 
       // Tiny hedgerow trees flanking the road
-      const nx = -Math.sin(ang), ny = Math.cos(ang);
       for (let d = 14; d < 120; d += 14) {
         for (const side of [-1, 1]) {
           const tx = g.x + Math.cos(ang) * d + nx * side * 7.5;
           const ty = g.y + Math.sin(ang) * d + ny * side * 7.5;
-          c.fillStyle = 'rgba(78, 96, 56, 0.62)';
-          c.beginPath(); c.arc(tx, ty, 2.3 + fr() * 1.4, 0, Math.PI * 2); c.fill();
+          // Realistic tiny shadowed cypress/olive cluster along country road
+          c.fillStyle = 'rgba(42, 34, 20, 0.25)';
+          c.beginPath(); c.ellipse(tx + 1.5, ty + 1.2, 2.8, 1.8, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = 'rgba(62, 86, 44, 0.78)';
+          c.beginPath(); c.ellipse(tx, ty - 1.0, 2.1 + fr() * 0.9, 3.0 + fr() * 1.2, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = 'rgba(116, 142, 76, 0.45)';
+          c.beginPath(); c.arc(tx - 0.6, ty - 2.0, 1.1, 0, Math.PI * 2); c.fill();
         }
       }
     }
@@ -2236,36 +2430,98 @@
     c.stroke();
     c.restore();
 
-    // Main Street (Via Emilia) — aged gray medieval cobblestone
+    // Main Street (Via Emilia) — richly textured medieval staggered sampietrini cobblestones & stone curbs
     for (const s of majorStreets) {
-      c.beginPath();
-      c.moveTo(s.x1, s.y1);
-      c.lineTo(s.x2, s.y2);
-      c.lineCap = 'round';
-      c.lineWidth = s.w + 2;
-      c.strokeStyle = 'rgba(66, 63, 58, 0.45)';
-      c.stroke();
+      const dx = s.x2 - s.x1, dy = s.y2 - s.y1;
+      const len = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+      const ux = dx / len, uy = dy / len;
+      const nx = -uy, ny = ux;
+      // Soft outer shadow verge
+      c.beginPath(); c.moveTo(s.x1, s.y1); c.lineTo(s.x2, s.y2);
+      c.lineCap = 'round'; c.lineWidth = s.w + 4.4;
+      c.strokeStyle = 'rgba(48, 38, 28, 0.24)'; c.stroke();
+      // Dark stone kerb foundation
+      c.lineWidth = s.w + 1.8;
+      c.strokeStyle = 'rgba(68, 62, 54, 0.68)'; c.stroke();
+      // Mortar bed
       c.lineWidth = s.w - 0.8;
-      c.strokeStyle = 'rgba(166, 162, 154, 0.92)';
+      c.strokeStyle = 'rgba(122, 116, 106, 0.94)'; c.stroke();
+      // Individually laid staggered cobblestones across the road width
+      const stoneShades = ['#c6bfb0', '#b2aba0', '#9f998f', '#d2cab8', '#a89f92'];
+      let row = 0;
+      for (let d = 2; d < len - 2; d += 3.6) {
+        const stag = (row % 2) * 1.5;
+        const rowsAcross = Math.max(2, Math.floor((s.w - 3.2) / 3.0));
+        for (let ri = 0; ri < rowsAcross; ri++) {
+          const lat = -((rowsAcross - 1) * 1.5) + ri * 3.0 + (rand() - 0.5) * 0.4;
+          const sx0 = s.x1 + ux * (d + stag * 0.35) + nx * lat;
+          const sy0 = s.y1 + uy * (d + stag * 0.35) + ny * lat;
+          c.save();
+          c.translate(sx0, sy0);
+          c.rotate(ang);
+          c.fillStyle = stoneShades[Math.floor(rand() * stoneShades.length)];
+          c.fillRect(-1.45, -1.15, 2.9, 2.25);
+          // Subtle top-edge highlight on each stone
+          c.fillStyle = 'rgba(255, 250, 238, 0.22)';
+          c.fillRect(-1.4, -1.1, 2.75, 0.55);
+          c.restore();
+        }
+        row++;
+      }
+      // Crisp beveled light kerb strips & faint drainage gutters flanking Via Emilia
+      for (const side of [-1, 1]) {
+        const ko = side * (s.w * 0.5 - 0.2);
+        c.beginPath();
+        c.moveTo(s.x1 + nx * ko, s.y1 + ny * ko);
+        c.lineTo(s.x2 + nx * ko, s.y2 + ny * ko);
+        c.lineWidth = 1.4;
+        c.strokeStyle = side === -1 ? 'rgba(232, 224, 206, 0.65)' : 'rgba(62, 54, 46, 0.45)';
+        c.stroke();
+      }
+      // Central crown gleam line
+      c.beginPath(); c.moveTo(s.x1, s.y1); c.lineTo(s.x2, s.y2);
+      c.lineWidth = 1.2;
+      c.strokeStyle = 'rgba(244, 236, 218, 0.24)';
       c.stroke();
-      c.setLineDash([4, 5]);
-      c.lineWidth = s.w - 4.5;
-      c.strokeStyle = 'rgba(128, 124, 117, 0.45)';
-      c.stroke();
-      c.setLineDash([]);
     }
 
-    // Piazza Maggiore & Porta Ravegnana
-    c.fillStyle = 'rgba(247, 238, 214, 0.85)';
-    c.strokeStyle = 'rgba(92, 66, 40, 0.3)';
-    c.lineWidth = 1;
+    // Piazza Maggiore & Porta Ravegnana with fine flagstone grid texture
+    c.save();
+    c.fillStyle = 'rgba(232, 222, 198, 0.92)';
+    c.strokeStyle = 'rgba(76, 56, 38, 0.42)';
+    c.lineWidth = 1.1;
     c.fillRect(CX - 58, CY - 10, 42, 38);
     c.strokeRect(CX - 58, CY - 10, 42, 38);
+    c.strokeStyle = 'rgba(122, 108, 86, 0.24)';
+    c.lineWidth = 0.55;
+    for (let px = CX - 52; px < CX - 16; px += 6) {
+      c.beginPath(); c.moveTo(px, CY - 10); c.lineTo(px, CY + 28); c.stroke();
+    }
+    for (let py = CY - 4; py < CY + 28; py += 6) {
+      c.beginPath(); c.moveTo(CX - 58, py); c.lineTo(CX - 16, py); c.stroke();
+    }
+    c.restore();
 
-    c.beginPath();
-    c.ellipse(CX + 42, CY - 8, 30, 19, 0.14, 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
+    c.save();
+    c.translate(CX + 42, CY - 8);
+    c.rotate(0.14);
+    c.beginPath(); c.ellipse(0, 0, 30, 19, 0, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(222, 212, 188, 0.92)'; c.fill();
+    c.strokeStyle = 'rgba(72, 54, 36, 0.46)'; c.lineWidth = 1.1; c.stroke();
+    // Concentric medieval paving rings & radial stone spokes
+    c.strokeStyle = 'rgba(116, 102, 82, 0.26)'; c.lineWidth = 0.65;
+    for (const sc of [0.76, 0.52, 0.28]) {
+      c.beginPath(); c.ellipse(0, 0, 30 * sc, 19 * sc, 0, 0, Math.PI * 2); c.stroke();
+    }
+    for (let a = 0; a < 12; a++) {
+      const ra = (a * Math.PI) / 6;
+      c.beginPath();
+      c.moveTo(Math.cos(ra) * 8.4, Math.sin(ra) * 5.3);
+      c.lineTo(Math.cos(ra) * 29.5, Math.sin(ra) * 18.5);
+      c.stroke();
+    }
+    c.restore();
 
     // Olive / cypress dots
     for (let i = 0; i < 65; i++) {
@@ -2281,29 +2537,61 @@
 
     c.restore(); // clip
 
-    // Walls
+    // Walls — beveled terracotta curtain wall, inner patrol walk & merlon crenellations
     c.save();
     tracePoly(c, CITY_WALL);
-    c.lineWidth = 7;
-    c.strokeStyle = '#6c422c';
+    c.lineJoin = 'round';
+    // Outer wall drop shadow
+    c.lineWidth = 11.5;
+    c.strokeStyle = 'rgba(38, 24, 14, 0.28)';
     c.stroke();
-    c.lineWidth = 3.5;
-    c.strokeStyle = '#a25c3c';
+    // Base masonry plinth
+    c.lineWidth = 8.4;
+    c.strokeStyle = '#5a3622';
     c.stroke();
-    c.setLineDash([5, 6]);
-    c.lineWidth = 1.5;
-    c.strokeStyle = '#ead9b8';
+    // Terracotta brick curtain body
+    c.lineWidth = 5.4;
+    c.strokeStyle = '#9e5637';
+    c.stroke();
+    // Pale stone patrol walkway
+    c.lineWidth = 2.4;
+    c.strokeStyle = '#d4bf98';
+    c.stroke();
+    // Alternating crenellated merlons along top edge
+    c.setLineDash([3.6, 3.8]);
+    c.lineWidth = 1.9;
+    c.strokeStyle = '#f0e1c2';
     c.stroke();
     c.setLineDash([]);
     c.restore();
 
-    // Gates
+    // Fortified gatehouses (Torresotti) with pitched terracotta roofs & dark arch hints
     for (const g of GATES) {
-      c.fillStyle = '#733e28';
-      c.strokeStyle = '#3b2416';
-      c.lineWidth = 1;
-      c.fillRect(g.x - 5.5, g.y - 5.5, 11, 11);
-      c.strokeRect(g.x - 5.5, g.y - 5.5, 11, 11);
+      const ang = Math.atan2(g.y - CY, g.x - CX);
+      c.save();
+      c.translate(g.x, g.y);
+      c.rotate(ang);
+      // Gatehouse shadow
+      c.fillStyle = 'rgba(28, 16, 8, 0.34)';
+      c.fillRect(-5.0, -5.0, 12.2, 12.2);
+      // Stone-trimmed masonry base
+      c.fillStyle = '#7c442c';
+      c.strokeStyle = '#3b2214';
+      c.lineWidth = 1.0;
+      c.fillRect(-6.0, -6.2, 12.0, 12.4);
+      c.strokeRect(-6.0, -6.2, 12.0, 12.4);
+      // Pitched terracotta cap highlight
+      c.fillStyle = '#b45a3a';
+      c.fillRect(-4.6, -4.8, 4.6, 9.6);
+      c.fillStyle = '#904028';
+      c.fillRect(0.0, -4.8, 4.6, 9.6);
+      // Stone ridge line & dark arched portcullis opening
+      c.strokeStyle = '#e5cba0';
+      c.lineWidth = 0.8;
+      c.beginPath(); c.moveTo(0, -4.8); c.lineTo(0, 4.8); c.stroke();
+      c.fillStyle = '#24150c';
+      c.fillRect(3.2, -2.0, 3.0, 4.0);
+      c.restore();
     }
 
     // Ornate antique compass rose & cardinal letters
@@ -2684,6 +2972,22 @@
           for (let k = -1; k <= 1; k += 2) {
             c.fillRect(mx + k * 2.2 * viewScale - 1 * viewScale, my - 2 * viewScale, 2 * viewScale, 4.2 * viewScale);
           }
+        } else if (t.windowStyle === 'lancet') {
+          const lw = 2.0 * viewScale;
+          c.beginPath();
+          c.moveTo(mx - lw * 0.5, my + 2.8 * viewScale);
+          c.lineTo(mx - lw * 0.5, my - 1.2 * viewScale);
+          c.lineTo(mx, my - 3.6 * viewScale);
+          c.lineTo(mx + lw * 0.5, my - 1.2 * viewScale);
+          c.lineTo(mx + lw * 0.5, my + 2.8 * viewScale);
+          c.closePath();
+          c.fill();
+        } else if (t.windowStyle === 'triple') {
+          for (let k = -1; k <= 1; k++) {
+            const ox = mx + k * 2.2 * viewScale;
+            c.fillRect(ox - 0.75 * viewScale, my - 1.5 * viewScale, 1.5 * viewScale, 3.5 * viewScale);
+            c.beginPath(); c.arc(ox, my - 1.5 * viewScale, 0.75 * viewScale, Math.PI, 0); c.fill();
+          }
         }
       }
     }
@@ -2759,6 +3063,27 @@
         c.strokeRect(tx - topR * 0.55, ty - topR * 0.7, topR * 1.1, topR * 0.65);
         c.fillStyle = 'rgba(28, 16, 10, 0.7)';
         c.fillRect(tx - topR * 0.2, ty - topR * 0.52, topR * 0.4, topR * 0.4);
+      } else if (cr === 'machicolation') {
+        // Projecting medieval corbeled stone overhang parapet
+        c.fillStyle = frontColor;
+        c.strokeStyle = rimColor;
+        c.fillRect(tx - topR * 1.04, ty - topR * 0.42, topR * 2.08, topR * 0.46);
+        c.strokeRect(tx - topR * 1.04, ty - topR * 0.42, topR * 2.08, topR * 0.46);
+        c.fillStyle = sideColor;
+        for (let m = -2; m <= 2; m++) {
+          c.fillRect(tx + m * topR * 0.4 - 1, ty, 2, topR * 0.28);
+        }
+      } else if (cr === 'dome') {
+        // Small Renaissance/Tuscan domed cap
+        c.fillStyle = sideColor;
+        c.strokeStyle = rimColor;
+        c.beginPath();
+        c.arc(tx, ty - topRy * 0.1, topR * 0.72, Math.PI, 0);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#e8c468';
+        c.beginPath(); c.arc(tx, ty - topR * 0.85, 1.8 * viewScale, 0, Math.PI * 2); c.fill();
       } else if (cr === 'goldenSpire' || cr === 'silverSpire') {
         const isSil = cr === 'silverSpire';
         c.beginPath();
@@ -2859,49 +3184,152 @@
       c.restore();
     }
 
-    // 1. Aged silver-gelatin / antique paper overcast sky
-    const sky = c.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#ebe7de');
-    sky.addColorStop(0.45, '#d1ccc1');
-    sky.addColorStop(0.78, '#a6a197');
-    sky.addColorStop(1, '#5d5952');
-    c.fillStyle = sky;
-    c.fillRect(0, 0, W, H);
+    // Helper: draw realistic layered Apennine hillside ridges (never semicircular blobs)
+    function drawRealisticHills(bc, colorMode) {
+      const sampleRidge = (x, base, amp, seed) => {
+        const nx = x / W;
+        return base
+          - Math.sin(nx * Math.PI * 1.15 + seed) * amp * 0.52
+          - Math.sin(nx * Math.PI * 2.85 + seed * 1.7) * amp * 0.28
+          - Math.cos(nx * Math.PI * 5.70 + seed * 0.9) * amp * 0.13
+          - Math.sin(nx * Math.PI * 11.4 + seed * 2.3) * amp * 0.05
+          - Math.cos(nx * Math.PI * 19.2 + seed * 3.1) * amp * 0.025;
+      };
+      const layers = colorMode
+        ? [
+            // Far pale blue-grey atmospheric ridge (high subtlety, won't compete with towers)
+            { base: 392, amp: 56, seed: 0.7, fillTop: 'rgba(138, 146, 162, 0.42)', fillBot: 'rgba(168, 166, 158, 0.28)', line: 'rgba(104, 112, 128, 0.20)' },
+            // Mid muted sage-slate Apennine ridge
+            { base: 428, amp: 44, seed: 2.4, fillTop: 'rgba(116, 126, 118, 0.46)', fillBot: 'rgba(138, 134, 118, 0.34)', line: 'rgba(78, 86, 78, 0.22)' },
+            // Near low soft foothill shoulder
+            { base: 468, amp: 28, seed: 4.1, fillTop: 'rgba(108, 106, 92, 0.40)', fillBot: 'rgba(92, 82, 68, 0.36)', line: 'rgba(66, 60, 48, 0.20)' }
+          ]
+        : [
+            { base: 392, amp: 56, seed: 0.7, fillTop: 'rgba(128, 124, 118, 0.28)', fillBot: 'rgba(148, 144, 136, 0.20)', line: 'rgba(72, 68, 62, 0.20)' },
+            { base: 428, amp: 44, seed: 2.4, fillTop: 'rgba(104, 100, 94, 0.34)', fillBot: 'rgba(124, 120, 112, 0.26)', line: 'rgba(58, 54, 48, 0.22)' },
+            { base: 468, amp: 28, seed: 4.1, fillTop: 'rgba(84, 80, 74, 0.36)', fillBot: 'rgba(92, 88, 80, 0.28)', line: 'rgba(46, 42, 38, 0.22)' }
+          ];
 
-    // Cloudy dark lithograph smudges across sky
-    for (let i = 0; i < 16; i++) {
-      const cx2 = Math.random() * W;
-      const cy2 = Math.random() * H * 0.65;
-      const r2 = 80 + Math.random() * 190;
-      const g2 = c.createRadialGradient(cx2, cy2, 10, cx2, cy2, r2);
-      g2.addColorStop(0, i % 2 === 0 ? 'rgba(65, 61, 55, 0.12)' : 'rgba(248, 244, 236, 0.14)');
-      g2.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = g2;
-      c.beginPath();
-      c.arc(cx2, cy2, r2, 0, Math.PI * 2);
-      c.fill();
+      for (const lyr of layers) {
+        const grad = bc.createLinearGradient(0, lyr.base - lyr.amp, 0, H - 70);
+        grad.addColorStop(0, lyr.fillTop);
+        grad.addColorStop(1, lyr.fillBot);
+        bc.beginPath();
+        bc.moveTo(0, H);
+        for (let x = 0; x <= W; x += 6) {
+          bc.lineTo(x, sampleRidge(x, lyr.base, lyr.amp, lyr.seed));
+        }
+        bc.lineTo(W, H);
+        bc.closePath();
+        bc.fillStyle = grad;
+        bc.fill();
+        // Delicate engraved crest contour line
+        bc.strokeStyle = lyr.line;
+        bc.lineWidth = 0.85;
+        bc.beginPath();
+        for (let x = 0; x <= W; x += 6) {
+          const ry = sampleRidge(x, lyr.base, lyr.amp, lyr.seed);
+          if (x === 0) bc.moveTo(x, ry); else bc.lineTo(x, ry);
+        }
+        bc.stroke();
+      }
+
+      // Soft aerial-perspective mist veil separating distant hills from towers
+      const mist = bc.createLinearGradient(0, 345, 0, H - 80);
+      if (colorMode) {
+        mist.addColorStop(0, 'rgba(232, 224, 206, 0)');
+        mist.addColorStop(0.55, 'rgba(232, 224, 206, 0.28)');
+        mist.addColorStop(1, 'rgba(218, 204, 178, 0.38)');
+      } else {
+        mist.addColorStop(0, 'rgba(222, 218, 208, 0)');
+        mist.addColorStop(0.6, 'rgba(222, 218, 208, 0.22)');
+        mist.addColorStop(1, 'rgba(196, 192, 182, 0.26)');
+      }
+      bc.fillStyle = mist;
+      bc.fillRect(0, 345, W, H - 345);
     }
 
-    // Distant eerie hazy Apennine hills
-    c.fillStyle = 'rgba(102, 98, 91, 0.42)';
-    c.beginPath();
-    c.moveTo(0, 390);
-    c.quadraticCurveTo(210, 200, 460, 335);
-    c.quadraticCurveTo(720, 210, 960, 345);
-    c.quadraticCurveTo(1110, 265, W, 365);
-    c.lineTo(W, H);
-    c.lineTo(0, H);
-    c.closePath();
-    c.fill();
+    // 1. Background layer (drawn onto separate offscreen canvas in watercolor mode so towers & hills NEVER bleed into each other!)
+    let colorBgCanvas = null;
+    if (fullColor) {
+      colorBgCanvas = document.createElement('canvas');
+      colorBgCanvas.width = W;
+      colorBgCanvas.height = H;
+      const bc = colorBgCanvas.getContext('2d');
+      // Soft golden-rose dusk left -> dusty twilight indigo right sky
+      const skyH = bc.createLinearGradient(0, 0, W, 0);
+      skyH.addColorStop(0, '#ead4ac');
+      skyH.addColorStop(0.42, '#d8c4a4');
+      skyH.addColorStop(0.75, '#7c849f');
+      skyH.addColorStop(1, '#4c5b7c');
+      bc.fillStyle = skyH;
+      bc.fillRect(0, 0, W, H);
+      // Warm horizon glow fading upward & soft paper base below
+      const skyV = bc.createLinearGradient(0, 0, 0, H);
+      skyV.addColorStop(0, 'rgba(34, 42, 62, 0.18)');
+      skyV.addColorStop(0.52, 'rgba(244, 228, 196, 0.24)');
+      skyV.addColorStop(0.78, 'rgba(214, 194, 160, 0.36)');
+      skyV.addColorStop(1, 'rgba(84, 66, 48, 0.42)');
+      bc.fillStyle = skyV;
+      bc.fillRect(0, 0, W, H);
+      // Soft parchment cloud washes
+      for (let i = 0; i < 14; i++) {
+        const cx2 = Math.random() * W;
+        const cy2 = Math.random() * H * 0.56;
+        const r2 = 85 + Math.random() * 190;
+        const g2 = bc.createRadialGradient(cx2, cy2, 10, cx2, cy2, r2);
+        g2.addColorStop(0, i % 2 === 0 ? 'rgba(255, 244, 222, 0.14)' : 'rgba(64, 72, 92, 0.10)');
+        g2.addColorStop(1, 'rgba(0,0,0,0)');
+        bc.fillStyle = g2;
+        bc.beginPath(); bc.arc(cx2, cy2, r2, 0, Math.PI * 2); bc.fill();
+      }
+      drawRealisticHills(bc, true);
+      // Delicate antique engraving sky lines
+      for (let y = 10; y < H * 0.62; y += 7) {
+        bc.strokeStyle = `rgba(48,40,34,${0.03 + Math.random() * 0.035})`;
+        bc.lineWidth = 0.7;
+        bc.beginPath();
+        bc.moveTo(0, y + (Math.random() - 0.5) * 2.5);
+        bc.lineTo(W, y + (Math.random() - 0.5) * 3);
+        bc.stroke();
+      }
+      // Keep main canvas transparent while drawing foreground towers & houses
+      c.clearRect(0, 0, W, H);
+    } else {
+      // Aged silver-gelatin / antique paper overcast sky
+      const sky = c.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#ebe7de');
+      sky.addColorStop(0.45, '#d1ccc1');
+      sky.addColorStop(0.78, '#a6a197');
+      sky.addColorStop(1, '#5d5952');
+      c.fillStyle = sky;
+      c.fillRect(0, 0, W, H);
 
-    // Fine hand-scratched sky lines
-    for (let y = 10; y < H * 0.7; y += 6) {
-      c.strokeStyle = `rgba(38,36,32,${0.04 + Math.random() * 0.05})`;
-      c.lineWidth = 0.8 + Math.random() * 0.6;
-      c.beginPath();
-      c.moveTo(0, y + (Math.random() - 0.5) * 3);
-      c.lineTo(W, y + (Math.random() - 0.5) * 4);
-      c.stroke();
+      // Cloudy dark lithograph smudges across sky
+      for (let i = 0; i < 16; i++) {
+        const cx2 = Math.random() * W;
+        const cy2 = Math.random() * H * 0.65;
+        const r2 = 80 + Math.random() * 190;
+        const g2 = c.createRadialGradient(cx2, cy2, 10, cx2, cy2, r2);
+        g2.addColorStop(0, i % 2 === 0 ? 'rgba(65, 61, 55, 0.12)' : 'rgba(248, 244, 236, 0.14)');
+        g2.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g2;
+        c.beginPath();
+        c.arc(cx2, cy2, r2, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      drawRealisticHills(c, false);
+
+      // Fine hand-scratched sky lines
+      for (let y = 10; y < H * 0.7; y += 6) {
+        c.strokeStyle = `rgba(38,36,32,${0.04 + Math.random() * 0.05})`;
+        c.lineWidth = 0.8 + Math.random() * 0.6;
+        c.beginPath();
+        c.moveTo(0, y + (Math.random() - 0.5) * 3);
+        c.lineTo(W, y + (Math.random() - 0.5) * 4);
+        c.stroke();
+      }
     }
 
     // 2. Player's actual built leaning towers in crowded antique photographic engraving
@@ -3180,31 +3608,25 @@
         d[i+2] = Math.max(0, Math.min(255, cLum + grain - 6));
       }
     } else {
-      // Hand-tinted watercolor Bologna illustration: golden dusk left -> indigo twilight right!
+      // Tint ONLY foreground tower & house pixels (alpha > 0); sky & hills stay completely uncontaminated!
       for (let i = 0; i < d.length; i += 4) {
-        const pIdx = i / 4;
-        const px = pIdx % W;
-        const py = Math.floor(pIdx / W);
-        const fx = px / W;
-        const grain = (Math.random() - 0.5) * 22;
+        if (d[i + 3] === 0) continue;
+        const grain = (Math.random() - 0.5) * 18;
         const lum = (d[i] * 0.3 + d[i+1] * 0.59 + d[i+2] * 0.11) / 255;
-        if (py < H * 0.56 && lum > 0.62) {
-          // Golden-rose sunrise/sunset fading into dusty indigo twilight
-          const rSky = (248 * (1 - fx) + 86 * fx) * (0.55 + lum * 0.45);
-          const gSky = (212 * (1 - fx) + 104 * fx) * (0.55 + lum * 0.45);
-          const bSky = (158 * (1 - fx) + 148 * fx) * (0.55 + lum * 0.45);
-          d[i]   = Math.min(255, Math.max(0, rSky + grain));
-          d[i+1] = Math.min(255, Math.max(0, gSky + grain));
-          d[i+2] = Math.min(255, Math.max(0, bSky + grain));
-        } else {
-          // Rich Bologna terracotta, burnt sienna & olive ochre watercolor
-          d[i]   = Math.min(255, Math.max(0, lum * 224 + 34 + grain));
-          d[i+1] = Math.min(255, Math.max(0, lum * 150 + 18 + grain * 0.8));
-          d[i+2] = Math.min(255, Math.max(0, lum * 108 + 6 + grain * 0.7));
-        }
+        // Clean Bologna terracotta, burnt sienna & warm ochre watercolor
+        d[i]   = Math.min(255, Math.max(0, lum * 218 + 38 + grain));
+        d[i+1] = Math.min(255, Math.max(0, lum * 144 + 20 + grain * 0.8));
+        d[i+2] = Math.min(255, Math.max(0, lum * 96 + 10 + grain * 0.7));
       }
     }
     c.putImageData(imgData, 0, 0);
+    if (fullColor && colorBgCanvas) {
+      // Composite crisp atmospheric sky & realistic hills strictly behind the tinted towers
+      c.save();
+      c.globalCompositeOperation = 'destination-over';
+      c.drawImage(colorBgCanvas, 0, 0);
+      c.restore();
+    }
 
     // Subtle vertical antique plate scratches & dust specks
     for (let s2 = 0; s2 < 14; s2++) {
@@ -3364,14 +3786,17 @@
 
   // ==================== GAME FLOW ====================
   function maybeSpawnCivicBuilding() {
-    if (towers.length < 4 || lowBuildings.length >= 9) return null;
+    if (towers.length < 4 || lowBuildings.length >= 11) return null;
     turnsSinceCivic++;
-    if (turnsSinceCivic < 5 && Math.random() > 0.22) return null;
+    if (turnsSinceCivic < 4 && Math.random() > 0.26) return null;
 
     const specs = [
-      { type: 'house', name: '町家', w: 22, h: 16 },
-      { type: 'market', name: '市場', w: 32, h: 22 },
-      { type: 'palace', name: '宮殿', w: 38, h: 24 }
+      { type: 'house',  name: '町家',   w: 22, h: 16, variant: 0 },
+      { type: 'house',  name: '連棟家屋', w: 26, h: 15, variant: 1 },
+      { type: 'market', name: '市場',   w: 32, h: 22, variant: 0 },
+      { type: 'palace', name: '宮殿',   w: 38, h: 24, variant: 0 },
+      { type: 'church', name: '小聖堂', w: 30, h: 20, variant: 0 },
+      { type: 'church', name: '礼拝堂', w: 26, h: 18, variant: 1 }
     ];
     const sp = pick(specs);
     for (let attempt = 0; attempt < 35; attempt++) {
@@ -3393,7 +3818,36 @@
         }
       }
       if (!bad) {
-        const b = { ...sp, x: bx, y: by, rot: (Math.random() - 0.5) * 0.5 };
+        const wallPalettes = {
+          house: [
+            { l: '#e0cfa9', d: '#ae9974', r1: '#b54d32', r2: '#8e3622', trim: '#6e5234' },
+            { l: '#d7a982', d: '#a47755', r1: '#9d422d', r2: '#7a2f1e', trim: '#5f3f26' },
+            { l: '#d2c8ae', d: '#9f947a', r1: '#ae5c34', r2: '#864222', trim: '#67533b' }
+          ],
+          market: [
+            { l: '#d6c19b', d: '#a38d68', r1: '#c66832', r2: '#9a4c21', trim: '#784e2b' },
+            { l: '#d8b790', d: '#a1825e', r1: '#b95534', r2: '#8c3b20', trim: '#6a4526' }
+          ],
+          palace: [
+            { l: '#cbb796', d: '#988565', r1: '#9c432d', r2: '#772f1d', trim: '#59422c' },
+            { l: '#c7a48a', d: '#93735b', r1: '#8e3c28', r2: '#6b2919', trim: '#533927' }
+          ],
+          church: [
+            { l: '#c98866', d: '#945b3f', r1: '#98402b', r2: '#702b1c', trim: '#dfd0b0' },
+            { l: '#cfc2a8', d: '#9b8d72', r1: '#a25033', r2: '#783820', trim: '#e6dcc5' }
+          ]
+        };
+        const pal = pick(wallPalettes[sp.type] || wallPalettes.house);
+        const b = {
+          ...sp,
+          x: bx,
+          y: by,
+          rot: (Math.random() - 0.5) * 0.5,
+          pal,
+          hasChimney: Math.random() < 0.72,
+          chimneySide: Math.random() < 0.5 ? -1 : 1,
+          awningCol: Math.random() < 0.5 ? '#c2432e' : '#2e5d4b'
+        };
         lowBuildings.push(b);
         turnsSinceCivic = 0;
         return b;
@@ -3524,7 +3978,14 @@
       shiftDiff > 0.1 || t.shiftAmt > 0 ? `<div style="color:#9a241b;"><strong>地盤変動：</strong>設計より +${Math.max(0.4, shiftDiff).toFixed(1)}° ズレあり</div>` : ''
     ].join('');
 
-    let note = '「まあ、及第点だ。地震が来なければ百年くらいは立つだろう。」';
+    const standardNotes = [
+      '「まあ、及第点だ。地震が来なければ百年くらいは立つだろう。」',
+      '「煉瓦の積み方は悪くない。施主の気が変わらないうちは安泰だな。」',
+      '「少しばかり不格好だが、ボローニャの空ならこれも風景のうちだ。」',
+      '「土台は十分だ。あとは運と、風の機嫌次第といったところだな。」',
+      '「組合の親方が眉をひそめていたぞ。もっと美しく積めぬものか。」'
+    ];
+    let note = pick(standardNotes);
     if (t.abandoned) note = '「見事な資金ショートだ。借金取りより先に雨風が崩すだろうな。」';
     else if (t.isGolden) note = '「黄金で垂直とは、嫌味なほど完璧だ。他の貴族が夜な夜な妬むぞ。」';
     else if (t.isSilver) note = '「細すぎて鳥が止まるだけで折れそうだが、美学だけは認めよう。」';
@@ -3541,11 +4002,15 @@
       `<div><strong>種別：</strong>低層建築（塔の建築不可）</div>`,
       `<div><strong>区画：</strong>${b.w}m × ${b.h}m</div>`
     ].join('');
-    specGuildNote.textContent = b.type === 'market'
-      ? '「ここが街の胃袋だ。お前の高い影で商売の邪魔をするなよ。」'
-      : b.type === 'palace'
-        ? '「お偉方の宮殿だ。上に塔を乗せたら翌朝には追放されるぞ。」'
-        : '「平民の暮らしもある。空だけ見て歩く石工には分からんだろうが。」';
+    specGuildNote.textContent = b.type === 'church'
+      ? '「神の御家のばら窓に影を落とすな。司教様の雷は塔の崩落より怖いぞ。」'
+      : b.type === 'market'
+        ? '「ここが街の胃袋だ。お前の高い影で商売の邪魔をするなよ。」'
+        : b.type === 'palace'
+          ? '「お偉方の宮殿だ。回廊と二連窓を傷つけたら翌朝には追放されるぞ。」'
+          : (b.variant === 1
+            ? '「職人一家が連なって暮らす長屋だ。煙突の煙が塔を燻すのはお互い様さ。」'
+            : '「平民の暮らしもある。空だけ見て歩く石工には分からんだろうが。」');
     specOverlay.classList.add('show');
   }
 
@@ -4090,142 +4555,393 @@
     }
     canvas.style.cursor = inspectPickMode ? 'help' : (demolishMode ? 'crosshair' : 'grab');
 
-    // Draw seasonal decorative props inside Bologna (flowers / trees / autumn foliage / snowdrifts)
+    // Draw realistic seasonal botanical flora & snow inside Bologna (not simple circles!)
     if (seasonalProps.length > 0) {
       ctx.save();
       ctx.translate(sx, sy);
       for (const sp of seasonalProps) {
         const p = worldToScreen(sp.x, sp.y, 0);
         const r = sp.r * viewScale;
-        ctx.fillStyle = sp.tint;
         if (sp.kind === 'snow') {
+          // Organic layered snowdrift with cool shadow rim & frost sparkle
+          ctx.fillStyle = 'rgba(176, 194, 218, 0.42)';
           ctx.beginPath();
-          ctx.ellipse(p.x, p.y, r * 1.15, r * CAM_PITCH_Y * 0.65, 0, 0, Math.PI * 2);
+          ctx.ellipse(p.x + 1.4, p.y + 1.2, r * 1.18, r * CAM_PITCH_Y * 0.62, 0.12, 0, Math.PI * 2);
           ctx.fill();
-        } else {
+          ctx.fillStyle = 'rgba(248, 251, 255, 0.72)';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.ellipse(p.x, p.y, r * 1.08, r * CAM_PITCH_Y * 0.56, -0.08, 0, Math.PI * 2);
           ctx.fill();
-          if (sp.kind === 'flower') {
-            ctx.fillStyle = '#d49438';
-            ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.beginPath();
+          ctx.arc(p.x - r * 0.28, p.y - r * 0.1, Math.max(0.8, 0.9 * viewScale), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (sp.kind === 'flower') {
+          // Delicate 5-petal almond/cherry blossom cluster with tiny green leaves
+          ctx.fillStyle = 'rgba(84, 118, 62, 0.65)';
+          ctx.beginPath();
+          ctx.ellipse(p.x - r * 0.75, p.y + r * 0.35, r * 0.55, r * 0.28, -0.6, 0, Math.PI * 2);
+          ctx.ellipse(p.x + r * 0.75, p.y + r * 0.35, r * 0.55, r * 0.28, 0.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = sp.tint;
+          for (let k = 0; k < 5; k++) {
+            const ang = (k * Math.PI * 2) / 5 + (sp.x % 1);
+            ctx.beginPath();
+            ctx.ellipse(p.x + Math.cos(ang) * r * 0.52, p.y + Math.sin(ang) * r * 0.42, r * 0.48, r * 0.34, ang, 0, Math.PI * 2);
+            ctx.fill();
           }
+          ctx.fillStyle = '#cf8c2e';
+          ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.9, r * 0.26), 0, Math.PI * 2); ctx.fill();
+        } else if (sp.kind === 'tree') {
+          // Layered Italian cypress / umbrella pine with trunk & ground shadow
+          ctx.fillStyle = 'rgba(34, 28, 16, 0.28)';
+          ctx.beginPath(); ctx.ellipse(p.x + r * 0.55, p.y + 1.5, r * 0.9, r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#5a3d24';
+          ctx.fillRect(p.x - 0.9 * viewScale, p.y - r * 0.85, 1.8 * viewScale, r * 0.95);
+          // Tiered deep & sunlit foliage tufts
+          ctx.fillStyle = sp.tint;
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y - r * 1.15, r * 0.82, r * 1.05, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(138, 168, 86, 0.52)';
+          ctx.beginPath();
+          ctx.ellipse(p.x - r * 0.22, p.y - r * 1.38, r * 0.44, r * 0.56, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (sp.kind === 'autumn') {
+          // Lobed crimson/amber autumn tree canopy with trunk & shadow
+          ctx.fillStyle = 'rgba(38, 24, 14, 0.24)';
+          ctx.beginPath(); ctx.ellipse(p.x + r * 0.45, p.y + 1.2, r * 0.95, r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#4e331e';
+          ctx.fillRect(p.x - 0.9 * viewScale, p.y - r * 0.72, 1.8 * viewScale, r * 0.8);
+          ctx.fillStyle = sp.tint;
+          for (let k = 0; k < 3; k++) {
+            const ox = (k - 1) * r * 0.45;
+            const oy = k === 1 ? -r * 1.22 : -r * 0.95;
+            ctx.beginPath();
+            ctx.ellipse(p.x + ox, p.y + oy, r * 0.56, r * 0.46, (k - 1) * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = 'rgba(255, 212, 118, 0.35)';
+          ctx.beginPath(); ctx.arc(p.x - r * 0.25, p.y - r * 1.28, r * 0.32, 0, Math.PI * 2); ctx.fill();
         }
       }
       ctx.restore();
     }
 
-    // Draw dynamically opened GRAY cobblestone city roads (clean non-crossing street tree)
+    // Draw dynamically opened medieval cobblestone city alleys (individual oriented stones, curbs & crown)
     if (cityRoads.length > 0) {
       ctx.save();
       ctx.translate(sx, sy);
       for (const r of cityRoads) {
         const p1 = worldToScreen(r.x1, r.y1, 0);
         const p2 = worldToScreen(r.x2, r.y2, 0);
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1) continue;
+        const ang = Math.atan2(dy, dx);
+        const ux = dx / dist, uy = dy / dist;
+        const nx = -uy, ny = ux;
+
         ctx.lineCap = 'round';
-        // Subtle stone curb
-        ctx.lineWidth = 7.4 * viewScale;
-        ctx.strokeStyle = r.connected ? 'rgba(68, 65, 60, 0.58)' : 'rgba(92, 88, 82, 0.38)';
+        // Soft ambient verge shadow
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.lineWidth = 9.2 * viewScale;
+        ctx.strokeStyle = r.connected ? 'rgba(42, 34, 24, 0.24)' : 'rgba(54, 46, 36, 0.16)';
         ctx.stroke();
-        // Gray cobblestone fill
-        ctx.lineWidth = 4.8 * viewScale;
-        ctx.strokeStyle = r.connected ? 'rgba(170, 166, 158, 0.94)' : 'rgba(154, 150, 142, 0.78)';
+        // Dark beveled stone kerb border
+        ctx.lineWidth = 7.2 * viewScale;
+        ctx.strokeStyle = r.connected ? 'rgba(64, 58, 50, 0.70)' : 'rgba(84, 78, 70, 0.48)';
         ctx.stroke();
-        // Faint stone joints
-        ctx.setLineDash([2.5 * viewScale, 3.5 * viewScale]);
-        ctx.lineWidth = 2.6 * viewScale;
-        ctx.strokeStyle = 'rgba(112, 108, 102, 0.45)';
+        // Mortar bed fill
+        ctx.lineWidth = 5.0 * viewScale;
+        ctx.strokeStyle = r.connected ? 'rgba(128, 122, 112, 0.94)' : 'rgba(118, 112, 104, 0.80)';
         ctx.stroke();
-        ctx.setLineDash([]);
+
+        // Individual oriented staggered cobblestones along the alley
+        const step = Math.max(3.2, 4.0 * viewScale);
+        let row = 0;
+        for (let d = step * 0.5; d < dist - step * 0.4; d += step) {
+          const latBase = (row % 2 === 0 ? -0.95 : 0.95) * viewScale;
+          for (const side of [-1.25 * viewScale, 1.25 * viewScale]) {
+            const cx0 = p1.x + ux * d + nx * (side * 0.65 + latBase * 0.28);
+            const cy0 = p1.y + uy * d + ny * (side * 0.65 + latBase * 0.28);
+            ctx.save();
+            ctx.translate(cx0, cy0);
+            ctx.rotate(ang);
+            const isLight = (row + (side > 0 ? 1 : 0)) % 2 === 0;
+            ctx.fillStyle = r.connected
+              ? (isLight ? 'rgba(208, 200, 186, 0.92)' : 'rgba(176, 168, 156, 0.90)')
+              : (isLight ? 'rgba(182, 176, 166, 0.78)' : 'rgba(154, 148, 140, 0.76)');
+            ctx.fillRect(-1.45 * viewScale, -0.95 * viewScale, 2.9 * viewScale, 1.9 * viewScale);
+            ctx.restore();
+          }
+          row++;
+        }
+
+        // Subtle warm crown sheen on alleys connected to Via Emilia
+        if (r.connected) {
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = 1.0 * viewScale;
+          ctx.strokeStyle = 'rgba(246, 238, 218, 0.28)';
+          ctx.stroke();
+        }
       }
       ctx.restore();
     }
 
-    // Draw Sun or Moon arc across top sky edge + seasonal/time atmosphere wash!
+    // Living medieval street travelers: tiny walking townsfolk & occasional horse-drawn carts along roads!
+    {
+      travelerSpawnTimer -= dt;
+      const maxTravelers = Math.min(18, 6 + Math.floor(cityRoads.length * 0.45));
+      if (travelerSpawnTimer <= 0 && streetTravelers.length < maxTravelers) {
+        travelerSpawnTimer = 0.7 + Math.random() * 1.4;
+        const useAlley = cityRoads.length > 0 && Math.random() < 0.38;
+        const seg = useAlley ? pick(cityRoads) : MAIN_ROAD;
+        const len = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
+        if (len > 14) {
+          const dir = Math.random() < 0.5 ? 1 : -1;
+          const isCart = !useAlley && Math.random() < 0.24;
+          const cloakPalette = ['#8c2f24', '#385844', '#3b4e70', '#a87d32', '#644432', '#d2c2a2'];
+          streetTravelers.push({
+            x1: seg.x1, y1: seg.y1, x2: seg.x2, y2: seg.y2,
+            t: dir > 0 ? 0.02 : 0.98,
+            dir,
+            speed: (isCart ? 14 + Math.random() * 8 : 11 + Math.random() * 11) / len,
+            lane: (Math.random() - 0.5) * (useAlley ? 1.8 : 6.2),
+            isCart,
+            col: isCart ? '#e8dcc0' : pick(cloakPalette),
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      const nightF = getNightFactor();
+      ctx.save();
+      ctx.translate(sx, sy);
+      for (let i = streetTravelers.length - 1; i >= 0; i--) {
+        const tr = streetTravelers[i];
+        tr.t += tr.dir * tr.speed * dt;
+        tr.phase += dt * (tr.isCart ? 5.5 : 8.5);
+        if (tr.t < 0 || tr.t > 1) {
+          streetTravelers.splice(i, 1);
+          continue;
+        }
+        const dx = tr.x2 - tr.x1, dy = tr.y2 - tr.y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = (dx / len) * tr.dir, uy = (dy / len) * tr.dir;
+        const nx = -dy / len, ny = dx / len;
+        const wx = tr.x1 + dx * tr.t + nx * tr.lane;
+        const wy = tr.y1 + dy * tr.t + ny * tr.lane;
+        const bob = tr.isCart ? 0 : Math.abs(Math.sin(tr.phase)) * 0.9;
+        const p = worldToScreen(wx, wy, bob);
+
+        if (tr.isCart) {
+          const pHorse = worldToScreen(wx + ux * 5.2, wy + uy * 5.2, 0.3);
+          const ang = Math.atan2(pHorse.y - p.y, pHorse.x - p.x);
+          // Ground shadows
+          ctx.fillStyle = 'rgba(28, 18, 10, 0.32)';
+          ctx.beginPath(); ctx.ellipse(p.x + 1, p.y + 1.2, 3.6 * viewScale, 2.0 * viewScale, ang, 0, Math.PI * 2); ctx.fill();
+          // Tiny bay horse ahead of wagon
+          ctx.fillStyle = '#4e3320';
+          ctx.beginPath(); ctx.arc(pHorse.x, pHorse.y, Math.max(1.2, 1.55 * viewScale), 0, Math.PI * 2); ctx.fill();
+          // Covered medieval wooden cart
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(ang);
+          ctx.fillStyle = '#6e4526';
+          ctx.fillRect(-3.0 * viewScale, -1.7 * viewScale, 6.0 * viewScale, 3.4 * viewScale);
+          ctx.fillStyle = tr.col;
+          ctx.fillRect(-2.5 * viewScale, -1.3 * viewScale, 4.4 * viewScale, 2.6 * viewScale);
+          ctx.restore();
+          // Warm lantern speck at dusk/night
+          if (nightF > 0.22) {
+            ctx.fillStyle = `rgba(255, 224, 122, ${(0.55 + nightF * 0.45).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(pHorse.x, pHorse.y - 1.2 * viewScale, Math.max(1.5, 2.2 * viewScale), 0, Math.PI * 2); ctx.fill();
+          }
+        } else {
+          // Tiny pedestrian shadow & cloak dot
+          ctx.fillStyle = 'rgba(28, 18, 10, 0.28)';
+          ctx.beginPath(); ctx.arc(p.x + 0.6, p.y + 0.8, Math.max(1.0, 1.3 * viewScale), 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = tr.col;
+          ctx.beginPath(); ctx.arc(p.x, p.y - 0.6 * viewScale, Math.max(1.15, 1.45 * viewScale), 0, Math.PI * 2); ctx.fill();
+          // Tiny head speck
+          ctx.fillStyle = '#f2d9b8';
+          ctx.beginPath(); ctx.arc(p.x, p.y - 1.8 * viewScale, Math.max(0.65, 0.8 * viewScale), 0, Math.PI * 2); ctx.fill();
+          if (nightF > 0.3 && tr.phase % 6 < 2.2) {
+            ctx.fillStyle = `rgba(255, 214, 110, ${(0.45 + nightF * 0.45).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x + ux * 1.4, p.y - 1.0 * viewScale, Math.max(1.0, 1.3 * viewScale), 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    // Draw Sun or Moon arc cleanly below top HUD & poet banner with rich medieval radiance!
     {
       const nightF = getNightFactor();
       const skyArcT = dayTime < 0.72 ? (dayTime / 0.72) : ((dayTime - 0.72) / 0.28);
+      const nowPulse = Math.sin(performance.now() * 0.0018);
+      // Dynamically clear the top bar & poet banner (even when wrapped to 2 lines)
+      const bannerEl = document.getElementById('poetBanner');
+      const bannerBot = (bannerEl && !bannerEl.classList.contains('hidden'))
+        ? bannerEl.getBoundingClientRect().bottom
+        : 64;
+      const apexY = Math.max(bannerBot + 42, Math.min(window.innerHeight * 0.22, 168));
+      const arcDip = 32;
       const bodyX = window.innerWidth * (0.14 + skyArcT * 0.72);
-      const bodyY = 82 - Math.sin(skyArcT * Math.PI) * 34;
+      const bodyY = apexY + arcDip - Math.sin(skyArcT * Math.PI) * arcDip;
       ctx.save();
       if (dayTime < 0.72) {
-        // Medieval illuminated-manuscript Sun (Sol) with alternating rays & antique ink rings
+        // Illuminated-manuscript Medieval Sun (Sol) with flamboyant wavy rays & warm aureole
         const isDusk = dayTime > 0.54;
-        const sunR = 20;
-        const sunGlow = ctx.createRadialGradient(bodyX, bodyY, 8, bodyX, bodyY, 64);
-        sunGlow.addColorStop(0, isDusk ? 'rgba(224, 118, 52, 0.52)' : 'rgba(232, 186, 78, 0.48)');
-        sunGlow.addColorStop(1, 'rgba(232, 186, 78, 0)');
+        const sunR = 17.5;
+        // Soft pulsing outer aureole
+        const glowR = 68 + nowPulse * 6;
+        const sunGlow = ctx.createRadialGradient(bodyX, bodyY, 6, bodyX, bodyY, glowR);
+        sunGlow.addColorStop(0, isDusk ? 'rgba(255, 214, 146, 0.72)' : 'rgba(255, 238, 168, 0.68)');
+        sunGlow.addColorStop(0.32, isDusk ? 'rgba(226, 118, 48, 0.36)' : 'rgba(232, 186, 74, 0.34)');
+        sunGlow.addColorStop(1, 'rgba(232, 186, 74, 0)');
         ctx.fillStyle = sunGlow;
-        ctx.beginPath(); ctx.arc(bodyX, bodyY, 64, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bodyX, bodyY, glowR, 0, Math.PI * 2); ctx.fill();
 
         ctx.save();
         ctx.translate(bodyX, bodyY);
-        ctx.rotate(dayTime * 0.8);
-        // 16 alternating medieval woodcut rays
+        ctx.rotate(dayTime * 0.55);
+
+        // Delicate outer celestial astrolabe ring
+        ctx.strokeStyle = isDusk ? 'rgba(182, 92, 40, 0.42)' : 'rgba(164, 116, 36, 0.42)';
+        ctx.lineWidth = 0.85;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.arc(0, 0, sunR + 14.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 16 alternating medieval woodcut wavy flame rays & straight gilded needle rays
         for (let i = 0; i < 16; i++) {
           ctx.save();
           ctx.rotate((i * Math.PI) / 8);
-          const isLong = i % 2 === 0;
-          ctx.beginPath();
-          ctx.moveTo(0, -sunR - 1);
-          ctx.lineTo(isLong ? 3.8 : 2.6, -sunR - (isLong ? 14 : 9));
-          ctx.lineTo(0, -sunR - (isLong ? 18 : 11));
-          ctx.lineTo(isLong ? -3.8 : -2.6, -sunR - (isLong ? 14 : 9));
-          ctx.closePath();
-          ctx.fillStyle = isDusk ? '#c85c2c' : '#c9932e';
-          ctx.strokeStyle = 'rgba(64, 36, 14, 0.7)';
-          ctx.lineWidth = 0.8;
-          ctx.fill();
-          ctx.stroke();
+          if (i % 2 === 0) {
+            // Flamboyant undulating flame ray
+            const rLen = sunR + 19 + nowPulse * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-2.6, -sunR + 1);
+            ctx.bezierCurveTo(-5.2, -sunR - 6, 3.8, -sunR - 11, 0, -rLen);
+            ctx.bezierCurveTo(6.2, -sunR - 10, 1.8, -sunR - 5, 2.6, -sunR + 1);
+            ctx.closePath();
+            const rg = ctx.createLinearGradient(0, -sunR, 0, -rLen);
+            rg.addColorStop(0, isDusk ? '#d6682c' : '#e0a938');
+            rg.addColorStop(1, isDusk ? '#f8cf86' : '#fff0b2');
+            ctx.fillStyle = rg;
+            ctx.strokeStyle = 'rgba(72, 38, 14, 0.68)';
+            ctx.lineWidth = 0.7;
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            // Straight tapered lancet needle ray
+            const rLen = sunR + 13.5;
+            ctx.beginPath();
+            ctx.moveTo(-1.8, -sunR + 1);
+            ctx.lineTo(0, -rLen);
+            ctx.lineTo(1.8, -sunR + 1);
+            ctx.closePath();
+            ctx.fillStyle = isDusk ? '#c25224' : '#c98f2a';
+            ctx.strokeStyle = 'rgba(64, 34, 12, 0.65)';
+            ctx.lineWidth = 0.65;
+            ctx.fill();
+            ctx.stroke();
+          }
           ctx.restore();
         }
-        // Central gilded parchment disc
-        ctx.fillStyle = isDusk ? '#e28846' : '#f0c862';
-        ctx.strokeStyle = '#5c3412';
-        ctx.lineWidth = 1.6;
+
+        // Embossed gilded solar disc with radial specular depth
+        const dg = ctx.createRadialGradient(-4.5, -4.5, 2, 0, 0, sunR);
+        if (isDusk) {
+          dg.addColorStop(0, '#fff0c4');
+          dg.addColorStop(0.55, '#eb9d4c');
+          dg.addColorStop(1, '#ba5a26');
+        } else {
+          dg.addColorStop(0, '#fff8d4');
+          dg.addColorStop(0.55, '#f2ca5c');
+          dg.addColorStop(1, '#c48926');
+        }
+        ctx.fillStyle = dg;
+        ctx.strokeStyle = '#5a3210';
+        ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(0, 0, sunR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = 'rgba(92, 52, 18, 0.45)';
-        ctx.lineWidth = 0.9;
-        ctx.beginPath(); ctx.arc(0, 0, sunR - 4.5, 0, Math.PI * 2); ctx.stroke();
+
+        // Inner engraved solar ring & gentle medieval eye/brow engraving hint
+        ctx.strokeStyle = 'rgba(92, 50, 16, 0.42)';
+        ctx.lineWidth = 0.75;
+        ctx.beginPath(); ctx.arc(0, 0, sunR - 3.6, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(92, 50, 16, 0.36)';
+        ctx.beginPath();
+        ctx.arc(-4.5, -2, 2.2, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.moveTo(6.7, -2);
+        ctx.arc(4.5, -2, 2.2, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
         ctx.restore();
       } else {
-        // Medieval parchment Moon (Luna) inside celestial ink ring with hand-drawn stars
-        const mGlow = ctx.createRadialGradient(bodyX, bodyY, 8, bodyX, bodyY, 56);
-        mGlow.addColorStop(0, 'rgba(232, 224, 198, 0.48)');
-        mGlow.addColorStop(1, 'rgba(140, 152, 184, 0)');
+        // Illuminated-manuscript Medieval Moon (Luna) with TRUE crescent cutout & twinkling stars
+        const glowR = 62 + nowPulse * 5;
+        const mGlow = ctx.createRadialGradient(bodyX, bodyY, 4, bodyX, bodyY, glowR);
+        mGlow.addColorStop(0, 'rgba(242, 236, 214, 0.62)');
+        mGlow.addColorStop(0.35, 'rgba(182, 196, 224, 0.28)');
+        mGlow.addColorStop(1, 'rgba(130, 148, 188, 0)');
         ctx.fillStyle = mGlow;
-        ctx.beginPath(); ctx.arc(bodyX, bodyY, 56, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bodyX, bodyY, glowR, 0, Math.PI * 2); ctx.fill();
 
-        // Scattered tiny antique 4-point manuscript stars
-        ctx.fillStyle = 'rgba(248, 238, 206, 0.82)';
-        const stars = [[-52, 8], [-34, -22], [38, -16], [56, 12], [-22, 28], [26, 26]];
-        for (const [ox, oy] of stars) {
+        // Twinkling antique 4-point & 8-point manuscript stars around the moon
+        const stars = [
+          [-54, 10, 4.8, 0.0], [-36, -20, 3.8, 1.3], [38, -16, 4.6, 2.1],
+          [58, 14, 3.6, 3.0], [-20, 28, 3.2, 4.2], [28, 25, 4.0, 5.1], [68, -6, 2.6, 0.7]
+        ];
+        for (const [ox, oy, sr, ph] of stars) {
           const sx = bodyX + ox, sy = bodyY + oy;
+          const tw = 0.52 + 0.48 * Math.sin(performance.now() * 0.0026 + ph);
+          ctx.fillStyle = `rgba(255, 246, 216, ${tw.toFixed(2)})`;
+          const s2 = sr * (0.85 + 0.2 * tw);
           ctx.beginPath();
-          ctx.moveTo(sx, sy - 4.5); ctx.lineTo(sx + 1.4, sy - 1.4); ctx.lineTo(sx + 4.5, sy);
-          ctx.lineTo(sx + 1.4, sy + 1.4); ctx.lineTo(sx, sy + 4.5); ctx.lineTo(sx - 1.4, sy + 1.4);
-          ctx.lineTo(sx - 4.5, sy); ctx.lineTo(sx - 1.4, sy - 1.4); ctx.closePath();
+          ctx.moveTo(sx, sy - s2); ctx.lineTo(sx + s2 * 0.26, sy - s2 * 0.26); ctx.lineTo(sx + s2, sy);
+          ctx.lineTo(sx + s2 * 0.26, sy + s2 * 0.26); ctx.lineTo(sx, sy + s2); ctx.lineTo(sx - s2 * 0.26, sy + s2 * 0.26);
+          ctx.lineTo(sx - s2, sy); ctx.lineTo(sx - s2 * 0.26, sy - s2 * 0.26); ctx.closePath();
           ctx.fill();
         }
 
-        // Celestial outer halo ring
+        // Celestial double astrolabe ring
         ctx.save();
         ctx.translate(bodyX, bodyY);
-        ctx.strokeStyle = 'rgba(222, 206, 168, 0.65)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(232, 220, 186, 0.55)';
+        ctx.lineWidth = 1.0;
         ctx.setLineDash([4, 3]);
-        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 24.5, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
-        // Moon crescent disc (warm silver-ivory parchment)
-        ctx.fillStyle = '#efe8d5';
-        ctx.strokeStyle = '#3c342b';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(22, 26, 48, 0.92)';
-        ctx.beginPath(); ctx.arc(8, -3.5, 15.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(202, 212, 232, 0.28)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke();
+
+        // Offscreen true crescent moon cutout so the sky shines naturally through!
+        const mCan = document.createElement('canvas');
+        mCan.width = 48; mCan.height = 48;
+        const mc = mCan.getContext('2d');
+        const mg = mc.createRadialGradient(18, 17, 2, 24, 24, 18);
+        mg.addColorStop(0, '#fffdf5');
+        mg.addColorStop(0.55, '#ede4cc');
+        mg.addColorStop(1, '#b8ae96');
+        mc.fillStyle = mg;
+        mc.beginPath(); mc.arc(24, 24, 17, 0, Math.PI * 2); mc.fill();
+        mc.globalCompositeOperation = 'destination-out';
+        mc.beginPath(); mc.arc(31.5, 20.5, 13.8, 0, Math.PI * 2); mc.fill();
+        mc.globalCompositeOperation = 'source-atop';
+        // Subtle antique crater shading along the inner ivory limb
+        mc.fillStyle = 'rgba(130, 118, 96, 0.24)';
+        mc.beginPath(); mc.arc(14, 21, 2.2, 0, Math.PI * 2); mc.fill();
+        mc.beginPath(); mc.arc(16, 30, 1.8, 0, Math.PI * 2); mc.fill();
+        mc.beginPath(); mc.arc(19, 34, 1.4, 0, Math.PI * 2); mc.fill();
+        ctx.drawImage(mCan, -24, -24);
+
+        // Crisp dark ink outline around the outer crescent edge
+        ctx.strokeStyle = 'rgba(48, 42, 34, 0.65)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.arc(0, 0, 17, Math.PI * 0.22, Math.PI * 1.48); ctx.stroke();
         ctx.restore();
       }
       ctx.restore();
@@ -4247,98 +4963,340 @@
       }
     }
 
-    // Helper: draw true rotated 3D civic building (Casa / Mercato / Palazzo) using worldToScreen!
+    // Helper: draw true rotated 3D medieval civic building (Casa / Mercato / Palazzo / Chiesa)
     function drawCivic3D(c, b) {
       const hw = b.w * 0.5;
       const hd = b.h * 0.5;
-      const h = b.type === 'palace' ? 16 : (b.type === 'market' ? 10 : 12);
+      const h = b.type === 'church' ? 19 : (b.type === 'palace' ? 17 : (b.type === 'market' ? 11 : (b.variant === 1 ? 14 : 12)));
       const cs = Math.cos(b.rot || 0), sn = Math.sin(b.rot || 0);
       const corner = (lx, ly, z) => worldToScreen(
         b.x + lx * cs - ly * sn,
         b.y + lx * sn + ly * cs,
         z
       );
+      const lerpP = (p0, p1, t) => ({ x: p0.x + (p1.x - p0.x) * t, y: p0.y + (p1.y - p0.y) * t });
+      const bilerp = (p00, p10, p11, p01, u, v) => lerpP(lerpP(p00, p10, u), lerpP(p01, p11, u), v);
 
       const B = [corner(-hw, -hd, 0), corner(hw, -hd, 0), corner(hw, hd, 0), corner(-hw, hd, 0)];
       const T = [corner(-hw, -hd, h), corner(hw, -hd, h), corner(hw, hd, h), corner(-hw, hd, h)];
 
       const nightF = getNightFactor();
-      const wallLight = b.type === 'palace' ? '#cdbda2' : (b.type === 'market' ? '#c8b698' : '#dfd2b8');
-      const wallDark  = b.type === 'palace' ? '#9e8d74' : (b.type === 'market' ? '#98866c' : '#b2a386');
-      const roofCol   = b.type === 'palace' ? '#9e4530' : (b.type === 'market' ? '#c96b34' : '#b14b31');
+      const pal = b.pal || {
+        l: b.type === 'palace' ? '#cbb796' : (b.type === 'market' ? '#d6c19b' : '#e0cfa9'),
+        d: b.type === 'palace' ? '#988565' : (b.type === 'market' ? '#a38d68' : '#ae9974'),
+        r1: b.type === 'palace' ? '#9c432d' : (b.type === 'market' ? '#c66832' : '#b54d32'),
+        r2: b.type === 'palace' ? '#772f1d' : (b.type === 'market' ? '#9a4c21' : '#8e3622'),
+        trim: '#59422c'
+      };
+      const winFill = nightF > 0.25 ? `rgba(255, 224, 126, ${0.52 + nightF * 0.48})` : 'rgba(34, 22, 14, 0.72)';
+
+      // Draw a tiled roof slope quad with perspective terracotta courses
+      function drawTiledSlope(p0, p1, p2, p3, baseCol, darkCol, courses) {
+        c.beginPath();
+        c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y);
+        c.closePath();
+        c.fillStyle = baseCol;
+        c.fill();
+        c.save();
+        c.clip();
+        c.strokeStyle = 'rgba(54, 22, 12, 0.34)';
+        c.lineWidth = Math.max(0.45, 0.55 * viewScale);
+        for (let k = 1; k < courses; k++) {
+          const t = k / courses;
+          const a = lerpP(p0, p3, t);
+          const d = lerpP(p1, p2, t);
+          c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(d.x, d.y); c.stroke();
+        }
+        // Subtle vertical ridge tile seams
+        c.strokeStyle = 'rgba(42, 16, 8, 0.18)';
+        for (let m = 1; m < 6; m++) {
+          const u = m / 6;
+          const a = lerpP(p0, p1, u);
+          const d = lerpP(p3, p2, u);
+          c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(d.x, d.y); c.stroke();
+        }
+        c.restore();
+        c.strokeStyle = darkCol;
+        c.lineWidth = 0.85;
+        c.beginPath();
+        c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y);
+        c.closePath();
+        c.stroke();
+      }
+
+      // Draw arched window/door on a face quad (b0,b1 = bottom, t0,t1 = top)
+      function drawFaceArch(b0, b1, t0, t1, u, v0, v1, uw, fillCol, outlineCol) {
+        const pBL = bilerp(b0, b1, t1, t0, u - uw, v0);
+        const pBR = bilerp(b0, b1, t1, t0, u + uw, v0);
+        const pTL = bilerp(b0, b1, t1, t0, u - uw, v1 - 0.08);
+        const pTR = bilerp(b0, b1, t1, t0, u + uw, v1 - 0.08);
+        const pTop = bilerp(b0, b1, t1, t0, u, v1);
+        c.beginPath();
+        c.moveTo(pBL.x, pBL.y);
+        c.lineTo(pTL.x, pTL.y);
+        c.quadraticCurveTo(pTop.x, pTop.y, pTR.x, pTR.y);
+        c.lineTo(pBR.x, pBR.y);
+        c.closePath();
+        c.fillStyle = fillCol;
+        c.fill();
+        if (outlineCol) {
+          c.strokeStyle = outlineCol;
+          c.lineWidth = Math.max(0.4, 0.55 * viewScale);
+          c.stroke();
+        }
+      }
 
       c.save();
-      // Draw shadow base
-      c.fillStyle = 'rgba(28, 18, 10, 0.25)';
+      // Ground cast shadow (shifted softly with sun/night)
+      const sxOff = (dayTime > 0.1 && dayTime < 0.9 ? (dayTime - 0.5) * 9 : 4) * viewScale;
+      const syOff = 3.2 * viewScale;
+      c.fillStyle = nightF > 0.45 ? 'rgba(12, 10, 18, 0.34)' : 'rgba(34, 22, 12, 0.24)';
       c.beginPath();
-      B.forEach((p, idx) => idx === 0 ? c.moveTo(p.x + 4, p.y + 3) : c.lineTo(p.x + 4, p.y + 3));
+      B.forEach((p, idx) => idx === 0 ? c.moveTo(p.x + sxOff, p.y + syOff) : c.lineTo(p.x + sxOff, p.y + syOff));
       c.closePath();
       c.fill();
 
       // Sort 4 side faces back-to-front by avg depth
       const faces = [
-        { i: 0, j: 1, col: wallDark },
-        { i: 1, j: 2, col: wallLight },
-        { i: 2, j: 3, col: wallDark },
-        { i: 3, j: 0, col: wallLight }
-      ].map(f => ({ ...f, d: (B[f.i].depth + B[f.j].depth) * 0.5 })).sort((a, b) => a.d - b.d);
+        { i: 0, j: 1, col: pal.d, isFront: false, isEnd: false },
+        { i: 1, j: 2, col: pal.l, isFront: true,  isEnd: true  },
+        { i: 2, j: 3, col: pal.d, isFront: true,  isEnd: false },
+        { i: 3, j: 0, col: pal.l, isFront: false, isEnd: true  }
+      ].map(f => ({ ...f, d: (B[f.i].depth + B[f.j].depth) * 0.5 })).sort((a, bb) => a.d - bb.d);
 
       for (const f of faces) {
+        const b0 = B[f.i], b1 = B[f.j], t0 = T[f.i], t1 = T[f.j];
         c.beginPath();
-        c.moveTo(B[f.i].x, B[f.i].y);
-        c.lineTo(B[f.j].x, B[f.j].y);
-        c.lineTo(T[f.j].x, T[f.j].y);
-        c.lineTo(T[f.i].x, T[f.i].y);
+        c.moveTo(b0.x, b0.y); c.lineTo(b1.x, b1.y); c.lineTo(t1.x, t1.y); c.lineTo(t0.x, t0.y);
         c.closePath();
         c.fillStyle = f.col;
         c.fill();
-        c.strokeStyle = 'rgba(64, 42, 24, 0.55)';
+
+        // Subtle brickwork / masonry texture overlay clipped to face
+        if (brickPattern) {
+          c.save();
+          c.clip();
+          c.globalAlpha = b.type === 'church' ? 0.24 : (b.type === 'palace' ? 0.16 : 0.12);
+          c.fillStyle = brickPattern;
+          c.fill();
+          c.restore();
+        }
+
+        // Darker stone plinth course along the ground line
+        const pL = lerpP(b0, t0, 0.18), pR = lerpP(b1, t1, 0.18);
+        c.beginPath();
+        c.moveTo(b0.x, b0.y); c.lineTo(b1.x, b1.y); c.lineTo(pR.x, pR.y); c.lineTo(pL.x, pL.y);
+        c.closePath();
+        c.fillStyle = 'rgba(54, 40, 28, 0.24)';
+        c.fill();
+
+        // Face outline
+        c.strokeStyle = 'rgba(58, 36, 20, 0.62)';
         c.lineWidth = 0.75;
+        c.beginPath();
+        c.moveTo(b0.x, b0.y); c.lineTo(b1.x, b1.y); c.lineTo(t1.x, t1.y); c.lineTo(t0.x, t0.y);
+        c.closePath();
         c.stroke();
 
-        // Tiny glowing window at night on visible faces
-        const wx = (B[f.i].x + B[f.j].x + T[f.i].x + T[f.j].x) * 0.25;
-        const wy = (B[f.i].y + B[f.j].y + T[f.i].y + T[f.j].y) * 0.25;
-        c.fillStyle = nightF > 0.3 ? `rgba(255, 224, 122, ${0.55 + nightF * 0.45})` : 'rgba(34, 22, 14, 0.6)';
-        c.fillRect(wx - 1.8 * viewScale, wy - 2.2 * viewScale, 3.6 * viewScale, 4.4 * viewScale);
+        // Architectural face details per building type
+        if (b.type === 'house') {
+          if (!f.isEnd) {
+            // Ground portico arch / wooden doorway
+            drawFaceArch(b0, b1, t0, t1, 0.28, 0.0, 0.42, 0.11, 'rgba(34, 22, 14, 0.74)', 'rgba(84, 58, 36, 0.6)');
+            if (b.variant === 1) {
+              drawFaceArch(b0, b1, t0, t1, 0.72, 0.0, 0.42, 0.11, 'rgba(34, 22, 14, 0.74)', 'rgba(84, 58, 36, 0.6)');
+            }
+            // Upper shuttered windows
+            const winCount = b.variant === 1 ? 3 : 2;
+            for (let wi = 0; wi < winCount; wi++) {
+              const wu = (wi + 0.5) / winCount;
+              drawFaceArch(b0, b1, t0, t1, wu, 0.55, 0.84, 0.08, winFill, pal.trim);
+            }
+          } else {
+            drawFaceArch(b0, b1, t0, t1, 0.5, 0.54, 0.82, 0.11, winFill, pal.trim);
+          }
+        } else if (b.type === 'market') {
+          // Ground loggia arcade arches across long walls
+          const arches = f.isEnd ? 2 : 4;
+          for (let ai = 0; ai < arches; ai++) {
+            const au = (ai + 0.5) / arches;
+            drawFaceArch(b0, b1, t0, t1, au, 0.0, 0.56, 0.34 / arches, 'rgba(30, 18, 10, 0.78)', 'rgba(110, 76, 44, 0.55)');
+          }
+          // Striped market awning valance along mid-height
+          const avL = lerpP(b0, t0, 0.62), avR = lerpP(b1, t1, 0.62);
+          const avBL = lerpP(b0, t0, 0.46), avBR = lerpP(b1, t1, 0.46);
+          const segs = f.isEnd ? 4 : 7;
+          for (let si = 0; si < segs; si++) {
+            const u0 = si / segs, u1 = (si + 1) / segs;
+            c.beginPath();
+            const q0 = lerpP(avL, avR, u0), q1 = lerpP(avL, avR, u1);
+            const q2 = lerpP(avBR, avBL, 1 - u1), q3 = lerpP(avBR, avBL, 1 - u0);
+            c.moveTo(q0.x, q0.y); c.lineTo(q1.x, q1.y); c.lineTo(q2.x, q2.y); c.lineTo(q3.x, q3.y);
+            c.closePath();
+            c.fillStyle = si % 2 === 0 ? (b.awningCol || '#c2432e') : '#efe2bc';
+            c.fill();
+          }
+        } else if (b.type === 'palace') {
+          // Stone cornice stringcourse dividing stories
+          const scL = lerpP(b0, t0, 0.48), scR = lerpP(b1, t1, 0.48);
+          c.strokeStyle = 'rgba(244, 232, 204, 0.55)';
+          c.lineWidth = Math.max(0.7, 1.0 * viewScale);
+          c.beginPath(); c.moveTo(scL.x, scL.y); c.lineTo(scR.x, scR.y); c.stroke();
+          // Ground portico arches
+          const gN = f.isEnd ? 2 : 4;
+          for (let gi = 0; gi < gN; gi++) {
+            const gu = (gi + 0.5) / gN;
+            drawFaceArch(b0, b1, t0, t1, gu, 0.0, 0.40, 0.30 / gN, 'rgba(32, 20, 12, 0.72)', pal.trim);
+          }
+          // Upper noble mullioned windows (bifora)
+          for (let ui = 0; ui < gN; ui++) {
+            const uu = (ui + 0.5) / gN;
+            drawFaceArch(b0, b1, t0, t1, uu - 0.04, 0.56, 0.85, 0.045, winFill, pal.trim);
+            drawFaceArch(b0, b1, t0, t1, uu + 0.04, 0.56, 0.85, 0.045, winFill, pal.trim);
+          }
+        } else if (b.type === 'church') {
+          if (f.isEnd) {
+            // Romanesque-Gothic facade: arched portal & glowing rose window
+            drawFaceArch(b0, b1, t0, t1, 0.5, 0.0, 0.38, 0.16, 'rgba(30, 18, 12, 0.82)', pal.trim);
+            const roseC = bilerp(b0, b1, t1, t0, 0.5, 0.66);
+            const rRad = Math.max(2.2, 3.3 * viewScale);
+            c.beginPath();
+            c.arc(roseC.x, roseC.y, rRad, 0, Math.PI * 2);
+            c.fillStyle = nightF > 0.22 ? `rgba(255, 204, 108, ${0.65 + nightF * 0.35})` : 'rgba(130, 62, 54, 0.88)';
+            c.fill();
+            c.strokeStyle = pal.trim;
+            c.lineWidth = Math.max(0.6, 0.85 * viewScale);
+            c.stroke();
+            // Inner rose window tracery spokes
+            c.strokeStyle = 'rgba(240, 224, 190, 0.75)';
+            c.lineWidth = 0.5;
+            for (let k = 0; k < 4; k++) {
+              const a = k * Math.PI / 4;
+              c.beginPath();
+              c.moveTo(roseC.x - Math.cos(a) * rRad * 0.85, roseC.y - Math.sin(a) * rRad * 0.85);
+              c.lineTo(roseC.x + Math.cos(a) * rRad * 0.85, roseC.y + Math.sin(a) * rRad * 0.85);
+              c.stroke();
+            }
+          } else {
+            // Side nave buttresses & tall lancet windows
+            for (let bi = 1; bi <= 2; bi++) {
+              const bu = bi / 3;
+              const pBb = lerpP(b0, b1, bu), pTb = lerpP(t0, t1, bu);
+              c.strokeStyle = pal.trim;
+              c.lineWidth = Math.max(0.9, 1.3 * viewScale);
+              c.beginPath(); c.moveTo(pBb.x, pBb.y); c.lineTo(pTb.x, pTb.y); c.stroke();
+            }
+            for (let li = 0; li < 3; li++) {
+              const lu = (li + 0.5) / 3;
+              drawFaceArch(b0, b1, t0, t1, lu, 0.32, 0.78, 0.055, nightF > 0.25 ? winFill : 'rgba(116, 68, 52, 0.75)', pal.trim);
+            }
+          }
+        }
       }
 
-      // Roof / Canopy
-      if (b.type === 'house') {
-        const ridge0 = corner(-hw, 0, h + 7);
-        const ridge1 = corner(hw, 0, h + 7);
-        // Slope 1
-        c.beginPath(); c.moveTo(T[0].x, T[0].y); c.lineTo(T[1].x, T[1].y); c.lineTo(ridge1.x, ridge1.y); c.lineTo(ridge0.x, ridge0.y); c.closePath();
-        c.fillStyle = '#9b3e28'; c.fill(); c.strokeStyle = '#522014'; c.stroke();
-        // Slope 2
-        c.beginPath(); c.moveTo(T[2].x, T[2].y); c.lineTo(T[3].x, T[3].y); c.lineTo(ridge0.x, ridge0.y); c.lineTo(ridge1.x, ridge1.y); c.closePath();
-        c.fillStyle = '#bf5638'; c.fill(); c.stroke();
-      } else {
+      // Roof / Canopy geometry
+      if (b.type === 'house' || b.type === 'church') {
+        const ridgeH = b.type === 'church' ? h + 9.5 : h + 7.2;
+        const ov = b.type === 'church' ? 0.6 : 1.0; // slight roof overhang eaves
+        const R0 = corner(-hw - ov, -hd - ov, h);
+        const R1 = corner(hw + ov, -hd - ov, h);
+        const R2 = corner(hw + ov, hd + ov, h);
+        const R3 = corner(-hw - ov, hd + ov, h);
+        const ridge0 = corner(-hw - ov * 0.4, 0, ridgeH);
+        const ridge1 = corner(hw + ov * 0.4, 0, ridgeH);
+
+        // Draw gable triangles cleanly
+        c.fillStyle = pal.l;
+        c.strokeStyle = 'rgba(58, 36, 20, 0.6)';
+        c.lineWidth = 0.7;
+        c.beginPath(); c.moveTo(T[1].x, T[1].y); c.lineTo(T[2].x, T[2].y); c.lineTo(ridge1.x, ridge1.y); c.closePath(); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(T[3].x, T[3].y); c.lineTo(T[0].x, T[0].y); c.lineTo(ridge0.x, ridge0.y); c.closePath(); c.fill(); c.stroke();
+
+        // Tiled terracotta roof slopes
+        drawTiledSlope(R0, R1, ridge1, ridge0, pal.r2, '#4d1e12', b.type === 'church' ? 6 : 4);
+        drawTiledSlope(R2, R3, ridge0, ridge1, pal.r1, '#4d1e12', b.type === 'church' ? 6 : 4);
+
+        // Crisp terracotta ridge beam cap
+        c.strokeStyle = '#e09a72';
+        c.lineWidth = Math.max(0.9, 1.2 * viewScale);
+        c.beginPath(); c.moveTo(ridge0.x, ridge0.y); c.lineTo(ridge1.x, ridge1.y); c.stroke();
+
+        if (b.type === 'house' && b.hasChimney) {
+          // Small medieval brick chimney
+          const cx0 = (b.chimneySide || 1) * hw * 0.45;
+          const cy0 = hd * 0.36;
+          const cb = corner(cx0, cy0, h + 3);
+          const ct = corner(cx0, cy0, h + 11.5);
+          c.strokeStyle = '#7c4530';
+          c.lineWidth = Math.max(2.2, 3.0 * viewScale);
+          c.beginPath(); c.moveTo(cb.x, cb.y); c.lineTo(ct.x, ct.y); c.stroke();
+          c.fillStyle = '#3a2216';
+          c.fillRect(ct.x - 1.8 * viewScale, ct.y - 0.8 * viewScale, 3.6 * viewScale, 1.4 * viewScale);
+        } else if (b.type === 'church') {
+          // Bell gable / gilded finial cross perched atop the facade ridge
+          const crossBase = corner(hw, 0, ridgeH);
+          const crossTop = corner(hw, 0, ridgeH + 7.5);
+          const crossL = corner(hw, -2.4, ridgeH + 5.2);
+          const crossR = corner(hw, 2.4, ridgeH + 5.2);
+          c.strokeStyle = '#e8c468';
+          c.lineWidth = Math.max(1.0, 1.3 * viewScale);
+          c.beginPath();
+          c.moveTo(crossBase.x, crossBase.y); c.lineTo(crossTop.x, crossTop.y);
+          c.moveTo(crossL.x, crossL.y); c.lineTo(crossR.x, crossR.y);
+          c.stroke();
+          // Tiny rear apse dome hint on variant 0
+          if (b.variant === 0) {
+            const apse = corner(-hw - 3.5, 0, h - 2);
+            c.beginPath();
+            c.arc(apse.x, apse.y, Math.max(2.6, 3.8 * viewScale), 0, Math.PI * 2);
+            c.fillStyle = pal.r1;
+            c.fill();
+            c.strokeStyle = '#4d1e12';
+            c.lineWidth = 0.7;
+            c.stroke();
+          }
+        }
+      } else if (b.type === 'market') {
+        // Hipped tiled roof over market hall
+        const rL = corner(-hw * 0.45, 0, h + 5.5);
+        const rR = corner(hw * 0.45, 0, h + 5.5);
+        drawTiledSlope(T[0], T[1], rR, rL, pal.r2, '#4f2816', 3);
+        drawTiledSlope(T[2], T[3], rL, rR, pal.r1, '#4f2816', 3);
+        drawTiledSlope(T[1], T[2], rR, rR, pal.r1, '#4f2816', 2);
+        drawTiledSlope(T[3], T[0], rL, rL, pal.r2, '#4f2816', 2);
+        c.strokeStyle = '#eab87d';
+        c.lineWidth = Math.max(0.8, 1.1 * viewScale);
+        c.beginPath(); c.moveTo(rL.x, rL.y); c.lineTo(rR.x, rR.y); c.stroke();
+      } else if (b.type === 'palace') {
+        // Terracotta tiled roof framing an inner cloister courtyard
         c.beginPath();
         T.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
         c.closePath();
-        c.fillStyle = roofCol;
+        c.fillStyle = pal.r1;
         c.fill();
         c.strokeStyle = '#4f2816';
-        c.lineWidth = 0.85;
+        c.lineWidth = 0.9;
         c.stroke();
-        if (b.type === 'palace') {
-          // Recessed inner courtyard shadow
-          const C = [corner(-hw*0.42, -hd*0.42, h+0.5), corner(hw*0.42, -hd*0.42, h+0.5), corner(hw*0.42, hd*0.42, h+0.5), corner(-hw*0.42, hd*0.42, h+0.5)];
-          c.beginPath();
-          C.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
-          c.closePath();
-          c.fillStyle = '#3b2b1e';
-          c.fill();
-        } else if (b.type === 'market') {
-          // Striped ochre awning highlight
-          const M = [corner(-hw*0.9, -hd*0.2, h+0.6), corner(hw*0.9, -hd*0.2, h+0.6), corner(hw*0.9, hd*0.2, h+0.6), corner(-hw*0.9, hd*0.2, h+0.6)];
-          c.beginPath();
-          M.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
-          c.closePath();
-          c.fillStyle = '#ead08e';
-          c.fill();
+        // Parapet battlement ticks along the outer roofline
+        c.strokeStyle = pal.l;
+        c.lineWidth = Math.max(0.8, 1.1 * viewScale);
+        for (let k = 0; k < 4; k++) {
+          const p0 = T[k], p1 = T[(k + 1) % 4];
+          for (let m = 1; m < 5; m += 2) {
+            const q0 = lerpP(p0, p1, m / 5), q1 = lerpP(p0, p1, (m + 0.55) / 5);
+            c.beginPath(); c.moveTo(q0.x, q0.y); c.lineTo(q1.x, q1.y); c.stroke();
+          }
         }
+        // Recessed inner courtyard with subtle sunlit stone floor edge
+        const C = [corner(-hw*0.44, -hd*0.44, h+0.5), corner(hw*0.44, -hd*0.44, h+0.5), corner(hw*0.44, hd*0.44, h+0.5), corner(-hw*0.44, hd*0.44, h+0.5)];
+        c.beginPath();
+        C.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
+        c.closePath();
+        c.fillStyle = '#332419';
+        c.fill();
+        c.strokeStyle = 'rgba(218, 198, 162, 0.55)';
+        c.lineWidth = 0.7;
+        c.stroke();
       }
 
       c.restore();
