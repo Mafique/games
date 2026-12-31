@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STICK RUNNER: 20 LAWS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;0,8..60,900;1,8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fafaf8;
+      --ink: #141413;
+      --crimson: #c1121f;
+      --crimson-soft: rgba(193, 18, 31, 0.14);
+      --muted: #6b6b68;
+      --line: #d4d4cf;
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #ecece6; color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .serif-title { font-family: 'Source Serif 4', Georgia, serif; }
+    #game-shell {
+      position: relative;
+      width: 100%; max-width: 1040px; height: 100%; max-height: 700px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    #canvas-wrap {
+      position: relative; flex: 1; width: 100%; min-height: 260px; overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    /* Custom tactile buttons inspired by clean academic diagrams */
+    .ink-btn {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ink-btn:active, .ink-btn.active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+      background: #f0f0eb;
+    }
+    .ink-btn.crimson {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .ink-btn.crimson:active, .ink-btn.crimson.active {
+      background: #9e0e19;
+    }
+    .ink-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: translateY(2px);
+    }
+
+    @media (max-width: 640px) {
+      #game-shell { max-height: 100%; border-radius: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Top Academic Header Strip -->
+    <header class="flex items-center justify-between px-4 py-2 border-b-2 border-[#141413] bg-[#fafaf8] z-10 shrink-0">
+      <div class="flex items-baseline gap-2 sm:gap-3 min-w-0">
+        <span class="serif-title font-black text-base sm:text-xl tracking-tight text-[#141413] truncate">STICK RUNNER</span>
+        <span class="hidden sm:inline text-xs font-semibold italic text-[#6b6b68]">20 Laws of Game Feel</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold shrink-0">
+        <div class="flex items-center gap-1" title="Safe Total Score">
+          <span class="text-[#6b6b68] text-[10px] sm:text-xs uppercase">Banked</span>
+          <span id="hud-total" class="tabular-nums text-[#141413] font-extrabold">0</span>
+        </div>
+        <div class="flex items-center gap-1" title="Unbanked Score (Lost on hit!)">
+          <span class="text-[#c1121f] text-[10px] sm:text-xs uppercase">Pot</span>
+          <span id="hud-pot" class="tabular-nums text-[#c1121f] font-extrabold">0</span>
+        </div>
+        <div class="flex items-center gap-1" title="Best Score">
+          <span class="text-[#6b6b68] text-[10px] sm:text-xs uppercase">Best</span>
+          <span id="hud-best" class="tabular-nums text-[#141413]">0</span>
+        </div>
+        <button id="btn-mute" class="ink-btn px-2 py-1 text-[11px] leading-none" title="Toggle Sound">SFX ON</button>
+      </div>
+    </header>
+
+    <!-- Main Game Canvas Area -->
+    <div id="canvas-wrap">
+      <canvas id="game"></canvas>
+
+      <!-- Minimal Start Overlay (Click / Space to start) -->
+      <div id="overlay-start" class="absolute inset-0 flex flex-col items-center justify-center bg-[#fafaf8]/90 backdrop-blur-[2px] z-20 p-4 text-center">
+        <div class="text-xs font-bold tracking-widest uppercase text-[#c1121f] mb-1">Figure 1–20 Interactive Prototype</div>
+        <h1 class="serif-title font-black text-4xl sm:text-5xl text-[#141413] leading-tight mb-2">STICK RUNNER</h1>
+        <p class="text-xs sm:text-sm text-[#4a4a47] max-w-md mb-5">
+          <strong>Upper dashed lane:</strong> Safe, 1× coin.<br />
+          <strong>Lower crimson lane:</strong> Spikes, telegraphed enemies, <strong>3× coins</strong>.<br />
+          Bank your pot before you get hit. Parry on the crimson <strong>!</strong> strike for <strong>3× PERFECT</strong>.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 text-[11px] text-[#4a4a47] mb-6 max-w-lg">
+          <span class="px-2 py-1 border border-[#141413] rounded bg-white"><strong>W / ↑ / Space</strong> Jump</span>
+          <span class="px-2 py-1 border border-[#141413] rounded bg-white"><strong>S / ↓</strong> Drop</span>
+          <span class="px-2 py-1 border border-[#141413] rounded bg-white"><strong>Shift / K</strong> Dash / Parry</span>
+          <span class="px-2 py-1 border border-[#c1121f] rounded bg-white text-[#c1121f]"><strong>E</strong> Bank Pot</span>
+          <span class="px-2 py-1 border border-[#141413] rounded bg-white"><strong>H / Q</strong> Heal</span>
+          <span class="px-2 py-1 border border-[#141413] rounded bg-white"><strong>R</strong> Instant Retry</span>
+        </div>
+        <button id="btn-start" class="ink-btn crimson px-8 py-3 text-base sm:text-lg tracking-wide">START RUN</button>
+      </div>
+
+      <!-- So Close / Instant Retry Lose Overlay -->
+      <div id="overlay-lose" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#fafaf8]/95 z-20 p-5 text-center">
+        <div class="text-xs font-bold tracking-widest uppercase text-[#c1121f] mb-1">So Close</div>
+        <h2 class="serif-title font-black text-3xl sm:text-4xl text-[#141413] mb-1" id="lose-title">Run Ended</h2>
+        <p class="text-xs sm:text-sm text-[#555552] mb-5" id="lose-sub">"I nearly had it. One more go."</p>
+
+        <!-- Clean Single Progress Bar with Death Marker & Best Marker -->
+        <div class="w-full max-w-md mb-6 px-2">
+          <div class="flex justify-between text-[11px] font-bold text-[#6b6b68] mb-1.5">
+            <span>START</span>
+            <span id="lose-pct-label" class="text-[#c1121f] font-extrabold">0%</span>
+            <span>GOAL</span>
+          </div>
+          <div class="relative w-full h-7 bg-white border-2 border-[#141413] rounded-md overflow-visible">
+            <div id="lose-bar-fill" class="h-full bg-[#c1121f] rounded-l-sm transition-none" style="width: 0%"></div>
+            <!-- Best Marker -->
+            <div id="lose-best-marker" class="hidden absolute -top-2.5 -bottom-2.5 w-0.5 bg-[#141413]" style="left: 0%">
+              <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-extrabold bg-[#141413] text-white px-1 rounded whitespace-nowrap">BEST</span>
+            </div>
+            <!-- Death Marker -->
+            <div id="lose-die-marker" class="absolute -top-1.5 -bottom-1.5 w-1 bg-[#141413]" style="left: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-semibold text-[#555552] mt-3">
+            <span>Banked Score: <strong id="lose-score" class="text-[#141413]">0</strong></span>
+            <span>Lost Pot: <strong id="lose-lost" class="text-[#c1121f]">0</strong></span>
+          </div>
+        </div>
+
+        <button id="btn-retry" class="ink-btn crimson px-9 py-3 text-base sm:text-lg">RETRY (R)</button>
+        <p class="text-[11px] text-[#6b6b68] mt-3">Instant reset in memory &middot; Ghost updated if new best</p>
+      </div>
+
+      <!-- Goal / Victory Overlay -->
+      <div id="overlay-win" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#fafaf8]/95 z-20 p-5 text-center">
+        <div class="text-xs font-bold tracking-widest uppercase text-[#141413] mb-1">Stage Clear</div>
+        <h2 class="serif-title font-black text-3xl sm:text-5xl text-[#c1121f] mb-2">GOAL!</h2>
+        <p class="text-sm text-[#4a4a47] mb-5" id="win-sub">Time: 0.0s &middot; Score: 0</p>
+        <div class="flex gap-3">
+          <button id="btn-win-retry" class="ink-btn crimson px-7 py-3 text-base">RUN AGAIN (R)</button>
+        </div>
+      </div>
+
+      <!-- Chest Surprise Reveal Toast -->
+      <div id="chest-toast" class="hidden pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-20 px-5 py-2.5 bg-white border-2 border-[#141413] rounded-xl shadow-[0_6px_0_#141413] text-center">
+        <div id="chest-toast-title" class="text-[10px] font-extrabold tracking-widest uppercase text-[#c1121f]">Surprise Chest</div>
+        <div id="chest-toast-body" class="serif-title font-black text-xl text-[#141413]">+25 Coins</div>
+      </div>
+    </div>
+
+    <!-- Bottom Control Deck (Works great for both Mobile Touch & Desktop Click) -->
+    <footer class="border-t-2 border-[#141413] bg-[#fafaf8] px-2 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 z-10">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="ctrl-jump" class="ink-btn px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm min-w-[64px]">JUMP <span class="hidden sm:inline opacity-50">(W)</span></button>
+        <button id="ctrl-drop" class="ink-btn px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm min-w-[64px]">DROP <span class="hidden sm:inline opacity-50">(S)</span></button>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="ctrl-parry" class="ink-btn crimson px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm min-w-[74px]">PARRY <span class="hidden sm:inline opacity-70">(Shift)</span></button>
+        <button id="ctrl-bank" class="ink-btn px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm border-[#c1121f] text-[#c1121f] min-w-[70px]">BANK <span class="hidden sm:inline opacity-60">(E)</span></button>
+        <button id="ctrl-heal" class="ink-btn px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm min-w-[68px]">HEAL <span class="hidden sm:inline opacity-50">(H)</span></button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. WEB AUDIO SYNTH (No external audio files)
+      // ============================================================
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+        }
+        unlock() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+        toggle() {
+          this.muted = !this.muted;
+          return !this.muted;
+        }
+        tone(freq, dur, type = 'triangle', vol = 0.12, slideTo = null) {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+        coin(combo) {
+          const base = 520 * Math.pow(1.06, Math.min(combo, 18));
+          this.tone(base, 0.09, 'sine', 0.11, base * 1.25);
+        }
+        jump() { this.tone(240, 0.11, 'triangle', 0.08, 420); }
+        drop() { this.tone(280, 0.09, 'triangle', 0.07, 130); }
+        dash() { this.tone(360, 0.1, 'sawtooth', 0.07, 160); }
+        windup() { this.tone(580, 0.12, 'square', 0.06, 760); }
+        perfect() {
+          this.tone(880, 0.16, 'sine', 0.16, 1320);
+          setTimeout(() => this.tone(1174.66, 0.22, 'triangle', 0.14), 55);
+        }
+        bank() {
+          this.tone(523.25, 0.09, 'triangle', 0.12);
+          setTimeout(() => this.tone(659.25, 0.09, 'triangle', 0.12), 70);
+          setTimeout(() => this.tone(783.99, 0.18, 'triangle', 0.13), 140);
+        }
+        heal() {
+          this.tone(392, 0.14, 'sine', 0.12, 587.33);
+          setTimeout(() => this.tone(587.33, 0.2, 'sine', 0.12, 784), 90);
+        }
+        hit() { this.tone(130, 0.22, 'sawtooth', 0.18, 48); }
+        powerSpike() {
+          [440, 554.37, 659.25, 880].forEach((f, i) => {
+            setTimeout(() => this.tone(f, 0.14, 'triangle', 0.13), i * 65);
+          });
+        }
+        chestOpen(jackpot) {
+          if (jackpot) {
+            [523, 659, 784, 1046, 1318].forEach((f, i) => {
+              setTimeout(() => this.tone(f, 0.22, 'triangle', 0.15), i * 80);
+            });
+          } else {
+            this.tone(440, 0.12, 'sine', 0.1);
+            setTimeout(() => this.tone(554, 0.15, 'sine', 0.1), 80);
+          }
+        }
+      }
+      const sfx = new SoundEngine();
+
+      // ============================================================
+      // 2. CANVAS & CONSTANTS
+      // ============================================================
+      const canvas = document.getElementById('game');
+      const ctx = canvas.getContext('2d');
+      const wrap = document.getElementById('canvas-wrap');
+
+      let W = 900, H = 420;
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        W = Math.max(320, rect.width);
+        H = Math.max(240, rect.height);
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Lane geometry helpers (responsive to canvas height)
+      const getLowerY = () => Math.round(H * 0.79);
+      const getUpperY = () => Math.round(H * 0.44);
+      const getPlayerX = () => Math.round(Math.min(180, W * 0.22));
+
+      // Game constants tuned to the 20 Laws
+      const GOAL_DIST = 4800;          // Clear finish line
+      const BASE_SPEED = 310;          // Lower lane fast & risky
+      const SAFE_SPEED = 235;          // Upper lane slow & safe
+      const COMBO_WINDOW = 2.0;        // Law 3: 2s timer
+      const PERFECT_WINDOW = 0.11;     // Law 4: ~100ms window (110ms forgiving feel)
+      const WINDUP_DUR = 0.6;          // Law 9: 0.6s wind-up
+      const STRIKE_DUR = 0.1;          // Law 9: 0.1s strike
+      const RECOVER_DUR = 0.8;         // Law 9: 0.8s recovery
+      const ENERGY_MAX = 100;
+      const COST_DASH = 34;            // Law 8: choose Dash/Parry OR Heal
+      const COST_HEAL = 55;
+      const SPIKE_DUR = 10.0;          // Law 10: 10s of glory
+      const GHOST_HZ = 20;             // Law 16: 20Hz recording
+      const STORAGE_BEST_SCORE = 'sr20_best_score';
+      const STORAGE_BEST_PCT = 'sr20_best_pct';
+      const STORAGE_GHOST = 'sr20_best_ghost';
+      const STORAGE_PITY = 'sr20_chest_pity';
+
+      // ============================================================
+      // 3. STATE MANAGEMENT
+      // ============================================================
+      let state = 'start'; // 'start' | 'playing' | 'dead' | 'win'
+      let lastTs = 0;
+      let hitstop = 0;
+      let screenShake = 0;
+      let flashAlpha = 0;
+      let flashColor = '#ffffff';
+
+      let bestScore = parseInt(localStorage.getItem(STORAGE_BEST_SCORE) || '0', 10) || 0;
+      let bestPct = parseFloat(localStorage.getItem(STORAGE_BEST_PCT) || '0') || 0;
+      let chestPity = parseInt(localStorage.getItem(STORAGE_PITY) || '0', 10) || 0;
+      let savedGhost = null;
+      try {
+        savedGhost = JSON.parse(localStorage.getItem(STORAGE_GHOST) || 'null');
+      } catch { savedGhost = null; }
+
+      // Dynamic run variables (reset cleanly in memory on retry)
+      let dist = 0;
+      let elapsed = 0;
+      let totalScore = 0;
+      let potScore = 0;
+      let combo = 0;
+      let comboTimer = 0;
+      let energy = 50;
+      let powerSpikeTimer = 0;
+      let ghostTimer = 0;
+      let currentRunSamples = []; // [ [time, dist, laneYRatio], ... ]
+      let chestRevealTimer = 0;
+      let chestToastTimer = 0;
+
+      const player = {
+        lane: 'lower',       // 'lower' | 'upper'
+        y: 0,
+        vy: 0,
+        hp: 3,
+        maxHp: 3,
+        invuln: 0,
+        dashTimer: 0,
+        parryActive: 0,
+        runPhase: 0,
+        scarf: [],
+      };
+
+      let entities = [];
+      let particles = [];
+      let popups = [];
+
+      // ============================================================
+      // 4. PROCEDURAL LEVEL GENERATOR (Deterministic rhythm + Rests)
+      // ============================================================
+      function buildLevel() {
+        entities = [];
+        // Place safe upper platforms with 1x coins
+        let x = 360;
+        while (x < GOAL_DIST - 250) {
+          // Law 18: Tension and Release - breathe every ~1200 units
+          const inRest = (x % 1400 > 1080);
+
+          // Upper safe lane segment (dashed platform)
+          const platLen = inRest ? 340 : 230;
+          entities.push({ kind: 'platform', x, w: platLen, yType: 'upper' });
+          // 1x coin on safe route
+          for (let c = 0; c < (inRest ? 2 : 1); c++) {
+            entities.push({
+              kind: 'coin',
+              x: x + 70 + c * 90,
+              yType: 'upper',
+              value: 10,
+              multTag: 1,
+              collected: false
+            });
+          }
+
+          if (!inRest) {
+            // Lower risky lane: 3x coins placed right beside danger (Law 1b)
+            const r = Math.random();
+            if (r < 0.42) {
+              // Spike cluster + floating 3x coin
+              entities.push({ kind: 'spike', x: x + 60, w: 42, h: 28, hit: false });
+              entities.push({ kind: 'coin', x: x + 81, yType: 'lowerLow', value: 30, multTag: 3, collected: false });
+              entities.push({ kind: 'coin', x: x + 150, yType: 'lower', value: 30, multTag: 3, collected: false });
+            } else {
+              // Telegraphed Enemy + 3x coins (Law 9)
+              entities.push({
+                kind: 'enemy',
+                x: x + 115,
+                w: 30,
+                h: 56,
+                phase: 'idle', // 'idle' | 'windup' | 'strike' | 'recover' | 'flee'
+                phaseTimer: 0,
+                alive: true,
+                struck: false,
+                windupSounded: false
+              });
+              entities.push({ kind: 'coin', x: x + 45, yType: 'lower', value: 30, multTag: 3, collected: false });
+              entities.push({ kind: 'coin', x: x + 185, yType: 'lower', value: 30, multTag: 3, collected: false });
+            }
+
+            // Rare Power Spike star (Law 10)
+            if (x > 1100 && Math.random() < 0.17) {
+              entities.push({ kind: 'star', x: x + 210, yType: 'upper', collected: false });
+            }
+            // Occasional Surprise Chest (Law 15)
+            if (Math.random() < 0.22) {
+              entities.push({ kind: 'chest', x: x + 245, yType: 'lower', opened: false });
+            }
+          } else {
+            // Calm rest section: a few safe coins + occasional chest
+            entities.push({ kind: 'coin', x: x + 120, yType: 'lower', value: 20, multTag: 2, collected: false });
+            if (Math.random() < 0.45) {
+              entities.push({ kind: 'chest', x: x + 220, yType: 'lower', opened: false });
+            }
+          }
+
+          x += platLen + (inRest ? 140 : 125);
+        }
+      }
+
+      // ============================================================
+      // 5. RESET / INSTANT RETRY (Law 14: < 1 second, zero reload)
+      // ============================================================
+      function resetRun() {
+        dist = 0;
+        elapsed = 0;
+        totalScore = 0;
+        potScore = 0;
+        combo = 0;
+        comboTimer = 0;
+        energy = 55;
+        powerSpikeTimer = 0;
+        ghostTimer = 0;
+        currentRunSamples = [];
+        hitstop = 0;
+        screenShake = 0;
+        flashAlpha = 0;
+        chestToastTimer = 0;
+        particles = [];
+        popups = [];
+
+        player.lane = 'lower';
+        player.y = getLowerY();
+        player.vy = 0;
+        player.hp = player.maxHp;
+        player.invuln = 0;
+        player.dashTimer = 0;
+        player.parryActive = 0;
+        player.runPhase = 0;
+        player.scarf = Array.from({ length: 7 }, () => ({ x: getPlayerX(), y: getLowerY() - 36 }));
+
+        buildLevel();
+        hideOverlays();
+        state = 'playing';
+        updateHUD();
+      }
+
+      function hideOverlays() {
+        document.getElementById('overlay-start').classList.add('hidden');
+        document.getElementById('overlay-lose').classList.add('hidden');
+        document.getElementById('overlay-win').classList.add('hidden');
+        document.getElementById('chest-toast').classList.add('hidden');
+      }
+
+      // ============================================================
+      // 6. PLAYER ACTIONS
+      // ============================================================
+      function doJump() {
+        sfx.unlock();
+        if (state === 'start') { resetRun(); return; }
+        if (state !== 'playing') return;
+
+        const lowerY = getLowerY();
+        const upperY = getUpperY();
+
+        if (player.lane === 'lower' && Math.abs(player.y - lowerY) < 10) {
+          player.vy = -590;
+          player.lane = 'upper';
+          sfx.jump();
+          spawnBurst(getPlayerX(), player.y, '#141413', 6);
+        } else if (player.lane === 'upper' && Math.abs(player.y - upperY) < 12) {
+          player.vy = -440;
+          sfx.jump();
+        }
+      }
+
+      function doDrop() {
+        sfx.unlock();
+        if (state !== 'playing') return;
+        if (player.lane === 'upper') {
+          player.lane = 'lower';
+          player.vy = Math.max(player.vy, 380);
+          sfx.drop();
+        }
+      }
+
+      function doParryDash() {
+        sfx.unlock();
+        if (state !== 'playing') return;
+        if (player.dashTimer > 0) return;
+        if (energy < COST_DASH) {
+          addPopup(getPlayerX(), player.y - 68, 'NO ENERGY', '#6b6b68');
+          return;
+        }
+        energy = Math.max(0, energy - COST_DASH);
+        player.dashTimer = 0.24;
+        player.parryActive = 0.16; // Includes the crisp 100ms Perfect window
+        sfx.dash();
+        spawnBurst(getPlayerX() + 10, player.y - 28, '#c1121f', 8);
+
+        // Immediate parry check against nearby telegraphed enemies
+        const px = getPlayerX();
+        for (const e of entities) {
+          if (e.kind !== 'enemy' || !e.alive) continue;
+          const sx = e.x - dist + px;
+          const dx = sx - px;
+          if (dx > -30 && dx < 125) {
+            if (e.phase === 'strike' || (e.phase === 'windup' && e.phaseTimer <= PERFECT_WINDOW)) {
+              // Law 4: PERFECT TIMING (3x!)
+              e.alive = false;
+              const gain = 150 * Math.max(1, combo + 1);
+              potScore += gain;
+              bumpCombo();
+              energy = Math.min(ENERGY_MAX, energy + 45);
+              hitstop = 0.085;
+              flashAlpha = 0.45;
+              flashColor = '#c1121f';
+              screenShake = 9;
+              sfx.perfect();
+              addPopup(sx, getLowerY() - 80, `PERFECT 3× +${gain}`, '#c1121f', true);
+              spawnBurst(sx, getLowerY() - 32, '#c1121f', 20);
+              return;
+            } else if (e.phase === 'windup' || e.phase === 'recover' || e.phase === 'idle') {
+              // Normal timing still works (1x)
+              e.alive = false;
+              const gain = 50 * Math.max(1, combo + 1);
+              potScore += gain;
+              bumpCombo();
+              energy = Math.min(ENERGY_MAX, energy + 28);
+              hitstop = 0.035;
+              screenShake = 4;
+              addPopup(sx, getLowerY() - 68, `GOOD +${gain}`, '#141413');
+              spawnBurst(sx, getLowerY() - 30, '#141413', 10);
+              return;
+            }
+          }
+        }
+      }
+
+      function doBank() {
+        sfx.unlock();
+        if (state !== 'playing') return;
+        if (potScore <= 0) return;
+        totalScore += potScore;
+        addPopup(getPlayerX(), player.y - 78, `BANKED +${potScore}`, '#141413', true);
+        potScore = 0;
+        combo = 0;
+        comboTimer = 0;
+        sfx.bank();
+        flashAlpha = 0.14;
+        flashColor = '#141413';
+        spawnBurst(getPlayerX(), player.y - 30, '#141413', 12);
+        updateHUD();
+      }
+
+      function doHeal() {
+        sfx.unlock();
+        if (state !== 'playing') return;
+        if (player.hp >= player.maxHp) return;
+        if (energy < COST_HEAL) {
+          addPopup(getPlayerX(), player.y - 68, 'NEED ENERGY', '#6b6b68');
+          return;
+        }
+        energy -= COST_HEAL;
+        player.hp = Math.min(player.maxHp, player.hp + 1);
+        sfx.heal();
+        addPopup(getPlayerX(), player.y - 72, '+1 HP', '#c1121f', true);
+        spawnBurst(getPlayerX(), player.y - 30, '#c1121f', 12);
+      }
+
+      function bumpCombo() {
+        combo += 1;
+        comboTimer = COMBO_WINDOW;
+      }
+
+      function takeDamage(reason) {
+        if (player.invuln > 0 || powerSpikeTimer > 0) return;
+        sfx.hit();
+        screenShake = 11;
+        flashAlpha = 0.5;
+        flashColor = '#c1121f';
+        player.invuln = 1.05;
+        player.hp -= 1;
+
+        // Law 2: Slip wipes ALL unbanked pot!
+        const lost = potScore;
+        potScore = 0;
+        combo = 0;
+        comboTimer = 0;
+        if (lost > 0) {
+          addPopup(getPlayerX(), player.y - 84, `LOST POT -${lost}`, '#c1121f', true);
+        } else {
+          addPopup(getPlayerX(), player.y - 74, reason || 'HIT!', '#c1121f');
+        }
+        spawnBurst(getPlayerX(), player.y - 28, '#c1121f', 18);
+
+        if (player.hp <= 0) {
+          triggerLose(lost);
+        }
+        updateHUD();
+      }
+
+      function triggerLose(lastLostPot) {
+        state = 'dead';
+        const pct = Math.min(100, Math.max(1, (dist / GOAL_DIST) * 100));
+        if (pct > bestPct) {
+          bestPct = pct;
+          localStorage.setItem(STORAGE_BEST_PCT, String(bestPct.toFixed(1)));
+        }
+        if (totalScore > bestScore) {
+          bestScore = totalScore;
+          localStorage.setItem(STORAGE_BEST_SCORE, String(bestScore));
+        }
+
+        // Update So Close overlay (Law 13)
+        document.getElementById('lose-pct-label').textContent = `${Math.floor(pct)}%`;
+        document.getElementById('lose-bar-fill').style.width = `${pct}%`;
+        document.getElementById('lose-die-marker').style.left = `${pct}%`;
+        const bestMarker = document.getElementById('lose-best-marker');
+        if (bestPct > 0) {
+          bestMarker.classList.remove('hidden');
+          bestMarker.style.left = `${Math.min(100, bestPct)}%`;
+        }
+        document.getElementById('lose-score').textContent = totalScore;
+        document.getElementById('lose-lost').textContent = lastLostPot;
+        document.getElementById('lose-title').textContent = pct >= 85 ? 'So Close!' : 'Run Ended';
+        document.getElementById('overlay-lose').classList.remove('hidden');
+      }
+
+      function triggerWin() {
+        state = 'win';
+        // Auto bank remaining pot at the Goal flag
+        totalScore += potScore;
+        potScore = 0;
+        const pct = 100;
+        if (pct >= bestPct) {
+          bestPct = 100;
+          localStorage.setItem(STORAGE_BEST_PCT, '100');
+        }
+        const isNewBestScore = totalScore > bestScore;
+        if (isNewBestScore || !savedGhost) {
+          if (isNewBestScore) {
+            bestScore = totalScore;
+            localStorage.setItem(STORAGE_BEST_SCORE, String(bestScore));
+          }
+          savedGhost = { time: elapsed, samples: currentRunSamples };
+          try {
+            localStorage.setItem(STORAGE_GHOST, JSON.stringify(savedGhost));
+          } catch {}
+        }
+        sfx.bank();
+        document.getElementById('win-sub').textContent = `Time: ${elapsed.toFixed(2)}s  ·  Final Score: ${totalScore}`;
+        document.getElementById('overlay-win').classList.remove('hidden');
+        updateHUD();
+      }
+
+      function openChest(chest) {
+        chest.opened = true;
+        chestPity += 1;
+        const isJackpot = chestPity >= 30 || Math.random() < 0.05;
+        if (isJackpot) chestPity = 0;
+        localStorage.setItem(STORAGE_PITY, String(chestPity));
+
+        const reward = isJackpot ? 300 : 40;
+        potScore += reward;
+        bumpCombo();
+        energy = Math.min(ENERGY_MAX, energy + (isJackpot ? 60 : 20));
+        sfx.chestOpen(isJackpot);
+
+        const toast = document.getElementById('chest-toast');
+        document.getElementById('chest-toast-title').textContent = isJackpot ? 'JACKPOT! (5% / Pity)' : 'SURPRISE CHEST';
+        document.getElementById('chest-toast-body').textContent = `+${reward} Pot Score`;
+        toast.classList.remove('hidden');
+        chestToastTimer = isJackpot ? 1.8 : 1.1;
+        spawnBurst(getPlayerX() + 10, getLowerY() - 32, isJackpot ? '#c1121f' : '#141413', isJackpot ? 24 : 10);
+      }
+
+      // ============================================================
+      // 7. PARTICLES & POPUPS
+      // ============================================================
+      function spawnBurst(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 60 + Math.random() * 210;
+          particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 60,
+            life: 0.25 + Math.random() * 0.28,
+            maxLife: 0.5,
+            size: 2 + Math.random() * 3.5,
+            color
+          });
+        }
+      }
+
+      function addPopup(x, y, text, color, big = false) {
+        popups.push({ x, y, text, color, big, life: 0.85, maxLife: 0.85 });
+      }
+
+      function updateHUD() {
+        document.getElementById('hud-total').textContent = totalScore;
+        document.getElementById('hud-pot').textContent = potScore;
+        document.getElementById('hud-best').textContent = Math.max(bestScore, totalScore);
+        const bankBtn = document.getElementById('ctrl-bank');
+        bankBtn.disabled = potScore <= 0 || state !== 'playing';
+        const healBtn = document.getElementById('ctrl-heal');
+        healBtn.disabled = energy < COST_HEAL || player.hp >= player.maxHp || state !== 'playing';
+      }
+
+      // ============================================================
+      // 8. UPDATE LOOP
+      // ============================================================
+      function update(dt) {
+        if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.8);
+        if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 32);
+        if (chestToastTimer > 0) {
+          chestToastTimer -= dt;
+          if (chestToastTimer <= 0) document.getElementById('chest-toast').classList.add('hidden');
+        }
+
+        if (state !== 'playing') return;
+
+        if (hitstop > 0) {
+          hitstop = Math.max(0, hitstop - dt);
+          return;
+        }
+
+        elapsed += dt;
+        const speedMult = powerSpikeTimer > 0 ? 1.38 : (player.dashTimer > 0 ? 1.55 : 1.0);
+        const curSpeed = (player.lane === 'upper' ? SAFE_SPEED : BASE_SPEED) * speedMult;
+        dist += curSpeed * dt;
+
+        // Combo decay
+        if (combo > 0) {
+          comboTimer -= dt;
+          if (comboTimer <= 0) {
+            combo = 0;
+            comboTimer = 0;
+          }
+        }
+
+        if (powerSpikeTimer > 0) powerSpikeTimer = Math.max(0, powerSpikeTimer - dt);
+        if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+        if (player.dashTimer > 0) player.dashTimer = Math.max(0, player.dashTimer - dt);
+        if (player.parryActive > 0) player.parryActive = Math.max(0, player.parryActive - dt);
+
+        // Physics for player Y
+        const lowerY = getLowerY();
+        const upperY = getUpperY();
+        const targetFloor = player.lane === 'upper' ? upperY : lowerY;
+
+        player.vy += 1550 * dt;
+        player.y += player.vy * dt;
+        if (player.y >= targetFloor) {
+          player.y = targetFloor;
+          player.vy = 0;
+        }
+        player.runPhase += dt * (player.lane === 'upper' ? 11 : 15) * speedMult;
+
+        // Flowing scarf trail
+        const px = getPlayerX();
+        if (player.scarf.length > 0) {
+          player.scarf[0].x = px - 4;
+          player.scarf[0].y = player.y - 36;
+          for (let i = 1; i < player.scarf.length; i++) {
+            const prev = player.scarf[i - 1];
+            const cur = player.scarf[i];
+            cur.x += (prev.x - 10 - cur.x) * 0.45;
+            cur.y += (prev.y + Math.sin(elapsed * 18 + i) * 2.5 - cur.y) * 0.45;
+          }
+        }
+
+        // Record ghost at 20Hz (Law 16)
+        ghostTimer += dt;
+        if (ghostTimer >= 1 / GHOST_HZ) {
+          ghostTimer -= 1 / GHOST_HZ;
+          currentRunSamples.push([
+            Number(elapsed.toFixed(2)),
+            Math.round(dist),
+            Number((player.y / H).toFixed(3))
+          ]);
+        }
+
+        // Entities update & collision
+        for (const e of entities) {
+          const sx = e.x - dist + px;
+          if (sx < -220 || sx > W + 240) continue;
+
+          if (e.kind === 'coin' && !e.collected) {
+            const cy = e.yType === 'upper' ? upperY - 28 : (e.yType === 'lowerLow' ? lowerY - 58 : lowerY - 30);
+            if (Math.hypot(px - sx, (player.y - 28) - cy) < 34) {
+              e.collected = true;
+              bumpCombo();
+              const gain = e.value * Math.min(combo, 6);
+              potScore += gain;
+              energy = Math.min(ENERGY_MAX, energy + (e.multTag === 3 ? 12 : 6));
+              sfx.coin(combo);
+              addPopup(sx, cy - 18, `+${gain}`, e.multTag === 3 ? '#c1121f' : '#141413');
+              spawnBurst(sx, cy, e.multTag === 3 ? '#c1121f' : '#141413', 6);
+            }
+          } else if (e.kind === 'star' && !e.collected) {
+            const sy = upperY - 34;
+            if (Math.hypot(px - sx, (player.y - 28) - sy) < 36) {
+              e.collected = true;
+              powerSpikeTimer = SPIKE_DUR;
+              sfx.powerSpike();
+              flashAlpha = 0.4;
+              flashColor = '#c1121f';
+              addPopup(sx, sy - 20, 'HUNTER MODE! 10s', '#c1121f', true);
+            }
+          } else if (e.kind === 'chest' && !e.opened) {
+            if (Math.abs(px - sx) < 34 && Math.abs(player.y - lowerY) < 42) {
+              openChest(e);
+            }
+          } else if (e.kind === 'spike' && !e.hit) {
+            if (Math.abs(px - sx) < e.w * 0.42 && player.y > lowerY - 24) {
+              if (powerSpikeTimer > 0) {
+                e.hit = true;
+                spawnBurst(sx, lowerY - 12, '#c1121f', 10);
+              } else {
+                e.hit = true;
+                takeDamage('SPIKE!');
+              }
+            }
+          } else if (e.kind === 'enemy' && e.alive) {
+            const dx = sx - px;
+            if (powerSpikeTimer > 0) {
+              e.phase = 'flee';
+              e.x += 170 * dt;
+              if (Math.abs(dx) < 36 && player.y > lowerY - 52) {
+                e.alive = false;
+                potScore += 120;
+                bumpCombo();
+                sfx.perfect();
+                addPopup(sx, lowerY - 68, 'SMASH +120', '#c1121f', true);
+                spawnBurst(sx, lowerY - 30, '#c1121f', 14);
+              }
+              continue;
+            }
+
+            // Law 9: 3-phase telegraphed danger
+            if (e.phase === 'idle' && dx < 280 && dx > 40) {
+              e.phase = 'windup';
+              e.phaseTimer = WINDUP_DUR;
+              if (!e.windupSounded) {
+                e.windupSounded = true;
+                sfx.windup();
+              }
+            } else if (e.phase === 'windup') {
+              e.phaseTimer -= dt;
+              if (e.phaseTimer <= 0) {
+                e.phase = 'strike';
+                e.phaseTimer = STRIKE_DUR;
+                e.struck = false;
+              }
+            } else if (e.phase === 'strike') {
+              e.phaseTimer -= dt;
+              if (!e.struck && Math.abs(dx) < 58 && player.y > lowerY - 54) {
+                e.struck = true;
+                if (player.parryActive > 0) {
+                  e.alive = false;
+                  const gain = 150 * Math.max(1, combo + 1);
+                  potScore += gain;
+                  bumpCombo();
+                  energy = Math.min(ENERGY_MAX, energy + 45);
+                  hitstop = 0.08;
+                  flashAlpha = 0.4;
+                  flashColor = '#c1121f';
+                  sfx.perfect();
+                  addPopup(sx, lowerY - 78, `PERFECT 3× +${gain}`, '#c1121f', true);
+                  spawnBurst(sx, lowerY - 30, '#c1121f', 18);
+                } else {
+                  takeDamage('STRUCK!');
+                }
+              }
+              if (e.phaseTimer <= 0) {
+                e.phase = 'recover';
+                e.phaseTimer = RECOVER_DUR;
+              }
+            } else if (e.phase === 'recover') {
+              e.phaseTimer -= dt;
+              if (e.phaseTimer <= 0) e.phase = 'idle';
+            }
+
+            // Direct collision during dash destroys enemy
+            if (e.alive && player.dashTimer > 0 && Math.abs(dx) < 38 && player.y > lowerY - 54) {
+              e.alive = false;
+              const gain = 60 * Math.max(1, combo + 1);
+              potScore += gain;
+              bumpCombo();
+              energy = Math.min(ENERGY_MAX, energy + 24);
+              addPopup(sx, lowerY - 68, `SLASH +${gain}`, '#141413');
+              spawnBurst(sx, lowerY - 30, '#141413', 10);
+            }
+          }
+        }
+
+        // Particles & Popups
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 450 * dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const p = popups[i];
+          p.life -= dt;
+          p.y -= 36 * dt;
+          if (p.life <= 0) popups.splice(i, 1);
+        }
+
+        // Goal check
+        if (dist >= GOAL_DIST) {
+          dist = GOAL_DIST;
+          triggerWin();
+        }
+
+        updateHUD();
+      }
+
+      // ============================================================
+      // 9. RENDERING (Crisp paper-and-ink diagram aesthetic)
+      // ============================================================
+      function drawStickFigure(x, y, phase, opts = {}) {
+        const {
+          color = '#141413',
+          alpha = 1,
+          scale = 1,
+          dashing = false,
+          pose = 'run', // 'run' | 'windup' | 'strike' | 'recover' | 'flee'
+          scarfColor = null,
+          scarfPts = null
+        } = opts;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+
+        // Scarf trail (drawn in world coordinates converted to local)
+        if (scarfColor && scarfPts && scarfPts.length > 1) {
+          ctx.beginPath();
+          ctx.strokeStyle = scarfColor;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.moveTo(scarfPts[0].x - x, scarfPts[0].y - y);
+          for (let i = 1; i < scarfPts.length; i++) {
+            ctx.lineTo(scarfPts[i].x - x, scarfPts[i].y - y);
+          }
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const lean = dashing ? 0.34 : (pose === 'windup' ? -0.18 : (pose === 'strike' ? 0.32 : 0.14));
+        ctx.rotate(lean);
+
+        // Head
+        ctx.beginPath();
+        ctx.arc(0, -48, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Torso
+        ctx.beginPath();
+        ctx.moveTo(0, -40);
+        ctx.lineTo(0, -20);
+        ctx.stroke();
+
+        const swing = Math.sin(phase);
+        const opp = Math.sin(phase + Math.PI);
+
+        // Legs
+        ctx.beginPath();
+        ctx.moveTo(0, -20);
+        ctx.lineTo(swing * 12, -8);
+        ctx.lineTo(swing * 16 - 3, 0);
+        ctx.moveTo(0, -20);
+        ctx.lineTo(opp * 12, -8);
+        ctx.lineTo(opp * 16 - 3, 0);
+        ctx.stroke();
+
+        // Arms & optional weapon for enemies
+        if (pose === 'windup') {
+          ctx.beginPath();
+          ctx.moveTo(0, -35);
+          ctx.lineTo(-14, -52);
+          ctx.stroke();
+          ctx.strokeStyle = '#c1121f';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-14, -52);
+          ctx.lineTo(-22, -74);
+          ctx.stroke();
+        } else if (pose === 'strike') {
+          ctx.beginPath();
+          ctx.moveTo(0, -35);
+          ctx.lineTo(-28, -32);
+          ctx.stroke();
+          ctx.strokeStyle = '#c1121f';
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(-12, -32);
+          ctx.lineTo(-42, -32);
+          ctx.stroke();
+        } else if (pose === 'recover') {
+          ctx.beginPath();
+          ctx.moveTo(0, -35);
+          ctx.lineTo(10, -16);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -35);
+          ctx.lineTo(opp * 11, -24);
+          ctx.moveTo(0, -35);
+          ctx.lineTo(swing * 13, -24);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function render() {
+        const lowerY = getLowerY();
+        const upperY = getUpperY();
+        const px = getPlayerX();
+
+        ctx.save();
+        if (screenShake > 0) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        }
+
+        // Paper background
+        ctx.fillStyle = '#fafaf8';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle diagram grid lines
+        ctx.strokeStyle = 'rgba(20, 20, 19, 0.045)';
+        ctx.lineWidth = 1;
+        const gridStep = 40;
+        const ox = -(dist % gridStep);
+        for (let gx = ox; gx < W; gx += gridStep) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += gridStep) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Power Spike subtle border warning
+        if (powerSpikeTimer > 0) {
+          const warn = powerSpikeTimer < 3 && Math.floor(powerSpikeTimer * 8) % 2 === 0;
+          ctx.strokeStyle = warn ? '#141413' : '#c1121f';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(4, 4, W - 8, H - 8);
+        }
+
+        // Upper Safe Lane label
+        ctx.fillStyle = '#6b6b68';
+        ctx.font = 'italic 600 12px "Source Serif 4", Georgia, serif';
+        ctx.fillText('Safe: slow, 1× coin', 16, upperY - 14);
+
+        // Lower Risky Ground (solid crimson line - Law 1)
+        ctx.strokeStyle = '#c1121f';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, lowerY);
+        ctx.lineTo(W, lowerY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#c1121f';
+        ctx.font = '700 12px Inter, sans-serif';
+        ctx.fillText('RISKY: fast, 3× coins', 16, lowerY + 22);
+
+        // Draw entities
+        for (const e of entities) {
+          const sx = e.x - dist + px;
+          if (sx < -280 || sx > W + 240) continue;
+
+          if (e.kind === 'platform') {
+            ctx.save();
+            ctx.strokeStyle = '#6b6b68';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([7, 6]);
+            ctx.beginPath();
+            ctx.moveTo(sx, upperY);
+            ctx.lineTo(sx + e.w, upperY);
+            ctx.stroke();
+            ctx.restore();
+          } else if (e.kind === 'coin' && !e.collected) {
+            const cy = e.yType === 'upper' ? upperY - 28 : (e.yType === 'lowerLow' ? lowerY - 58 : lowerY - 30);
+            ctx.beginPath();
+            ctx.arc(sx, cy, e.multTag === 3 ? 10 : 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#fafaf8';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = e.multTag === 3 ? '#c1121f' : '#141413';
+            ctx.stroke();
+            if (e.multTag === 3) {
+              ctx.fillStyle = '#c1121f';
+              ctx.font = '800 9px Inter, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('3×', sx, cy + 3);
+              ctx.textAlign = 'left';
+            }
+          } else if (e.kind === 'star' && !e.collected) {
+            const sy = upperY - 34 + Math.sin(elapsed * 6) * 4;
+            ctx.fillStyle = '#c1121f';
+            ctx.font = '700 24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('★', sx, sy + 8);
+            ctx.textAlign = 'left';
+          } else if (e.kind === 'chest' && !e.opened) {
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#141413';
+            ctx.lineWidth = 2.5;
+            ctx.fillRect(sx - 15, lowerY - 24, 30, 24);
+            ctx.strokeRect(sx - 15, lowerY - 24, 30, 24);
+            ctx.beginPath();
+            ctx.moveTo(sx - 15, lowerY - 13);
+            ctx.lineTo(sx + 15, lowerY - 13);
+            ctx.stroke();
+            ctx.fillStyle = '#c1121f';
+            ctx.fillRect(sx - 3, lowerY - 16, 6, 6);
+          } else if (e.kind === 'spike' && !e.hit) {
+            ctx.fillStyle = '#141413';
+            for (let s = -1; s <= 1; s++) {
+              const tx = sx + s * 13;
+              ctx.beginPath();
+              ctx.moveTo(tx - 8, lowerY);
+              ctx.lineTo(tx, lowerY - 22);
+              ctx.lineTo(tx + 8, lowerY);
+              ctx.closePath();
+              ctx.fill();
+            }
+          } else if (e.kind === 'enemy' && e.alive) {
+            drawStickFigure(sx, lowerY, elapsed * 10, {
+              color: e.phase === 'flee' ? '#6b6b68' : '#141413',
+              pose: e.phase === 'flee' ? 'run' : e.phase
+            });
+            // Telegraphed Danger "!" mark (Law 9)
+            if (e.phase === 'windup') {
+              ctx.fillStyle = '#c1121f';
+              ctx.font = '900 26px "Source Serif 4", serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('!', sx, lowerY - 76);
+              ctx.textAlign = 'left';
+            } else if (e.phase === 'strike') {
+              ctx.strokeStyle = 'rgba(193,18,31,0.35)';
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.arc(sx - 14, lowerY - 32, 34, Math.PI * 0.7, Math.PI * 1.3);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Goal Flag
+        const goalSX = GOAL_DIST - dist + px;
+        if (goalSX > -60 && goalSX < W + 120) {
+          ctx.strokeStyle = '#141413';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(goalSX, lowerY);
+          ctx.lineTo(goalSX, lowerY - 130);
+          ctx.stroke();
+          ctx.fillStyle = '#c1121f';
+          ctx.beginPath();
+          ctx.moveTo(goalSX, lowerY - 130);
+          ctx.lineTo(goalSX + 54, lowerY - 108);
+          ctx.lineTo(goalSX, lowerY - 86);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#141413';
+          ctx.font = '800 13px Inter, sans-serif';
+          ctx.fillText('GOAL', goalSX + 4, lowerY + 20);
+        }
+
+        // Ghost Playback (Law 16: Race Your Ghost)
+        let ghostDeltaText = null;
+        if (savedGhost && savedGhost.samples && savedGhost.samples.length > 1 && state === 'playing') {
+          const gSample = savedGhost.samples.find(s => s[0] >= elapsed) || savedGhost.samples[savedGhost.samples.length - 1];
+          if (gSample) {
+            const gx = gSample[1] - dist + px;
+            const gy = gSample[2] * H;
+            drawStickFigure(gx, gy, elapsed * 12, { color: '#8e8e8a', alpha: 0.36 });
+            const deltaDist = dist - gSample[1];
+            const deltaSec = (deltaDist / BASE_SPEED);
+            ghostDeltaText = `${deltaSec >= 0 ? '+' : ''}${deltaSec.toFixed(1)}s vs ghost`;
+          }
+        }
+
+        // Player Stick Figure
+        const blink = player.invuln > 0 && Math.floor(elapsed * 18) % 2 === 0;
+        if (!blink) {
+          drawStickFigure(px, player.y, player.runPhase, {
+            color: powerSpikeTimer > 0 ? '#c1121f' : '#141413',
+            dashing: player.dashTimer > 0,
+            scarfColor: '#c1121f',
+            scarfPts: player.scarf
+          });
+        }
+
+        // In-Canvas Minimal HUD (HP, Shared Energy Bar, Combo Timer, Progress)
+        const hudTop = 16;
+        // HP Hearts
+        ctx.font = '700 16px sans-serif';
+        let hpStr = '';
+        for (let i = 0; i < player.maxHp; i++) hpStr += i < player.hp ? '♥ ' : '♡ ';
+        ctx.fillStyle = '#c1121f';
+        ctx.fillText(hpStr, 16, hudTop + 14);
+
+        // Shared Energy Bar (Law 8: One Resource, Two Uses)
+        const eW = Math.min(180, W * 0.28);
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 2;
+        ctx.fillRect(16, hudTop + 24, eW, 11);
+        ctx.fillStyle = '#c1121f';
+        ctx.fillRect(16, hudTop + 24, eW * (energy / ENERGY_MAX), 11);
+        ctx.strokeRect(16, hudTop + 24, eW, 11);
+        ctx.fillStyle = '#4a4a47';
+        ctx.font = '700 9px Inter, sans-serif';
+        ctx.fillText(`ENERGY  (PARRY ${COST_DASH} / HEAL ${COST_HEAL})`, 16, hudTop + 47);
+
+        // Right side: Combo Meter (Law 3) & Ghost Delta
+        if (combo > 0) {
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#c1121f';
+          ctx.font = '900 22px "Source Serif 4", serif';
+          ctx.fillText(`×${combo}`, W - 16, hudTop + 18);
+          const cw = 90;
+          ctx.fillStyle = '#e5e5df';
+          ctx.fillRect(W - 16 - cw, hudTop + 24, cw, 6);
+          ctx.fillStyle = '#c1121f';
+          ctx.fillRect(W - 16 - cw, hudTop + 24, cw * (comboTimer / COMBO_WINDOW), 6);
+          ctx.textAlign = 'left';
+        }
+        if (ghostDeltaText) {
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#6b6b68';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.fillText(ghostDeltaText, W - 16, hudTop + 46);
+          ctx.textAlign = 'left';
+        }
+
+        // Top-center mini progress bar
+        const pW = Math.min(240, W * 0.34);
+        const pX = (W - pW) / 2;
+        const pct = Math.min(1, dist / GOAL_DIST);
+        ctx.fillStyle = '#e5e5df';
+        ctx.fillRect(pX, hudTop + 6, pW, 6);
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(pX, hudTop + 6, pW * pct, 6);
+        ctx.fillStyle = '#c1121f';
+        ctx.fillRect(pX + pW * pct - 2, hudTop + 3, 4, 12);
+
+        // Power Spike Countdown Label
+        if (powerSpikeTimer > 0) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#c1121f';
+          ctx.font = '900 14px Inter, sans-serif';
+          ctx.fillText(`HUNTER MODE: ${powerSpikeTimer.toFixed(1)}s`, W / 2, hudTop + 34);
+          ctx.textAlign = 'left';
+        }
+
+        // Particles
+        for (const p of particles) {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+
+        // Floating Popups
+        ctx.textAlign = 'center';
+        for (const p of popups) {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.font = p.big ? '900 16px "Source Serif 4", serif' : '800 12px Inter, sans-serif';
+          ctx.fillText(p.text, p.x, p.y);
+        }
+        ctx.globalAlpha = 1;
+        ctx.textAlign = 'left';
+
+        // Screen Flash
+        if (flashAlpha > 0) {
+          ctx.fillStyle = flashColor;
+          ctx.globalAlpha = flashAlpha;
+          ctx.fillRect(0, 0, W, H);
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.restore();
+      }
+
+      function loop(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      // ============================================================
+      // 10. INPUT BINDINGS (Keyboard + Touch / Mouse)
+      // ============================================================
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'Space', ' '].includes(e.key)) e.preventDefault();
+        const k = e.key.toLowerCase();
+        if (k === 'w' || k === 'arrowup' || e.code === 'Space') doJump();
+        else if (k === 's' || k === 'arrowdown') doDrop();
+        else if (k === 'shift' || k === 'k') doParryDash();
+        else if (k === 'e') doBank();
+        else if (k === 'h' || k === 'q') doHeal();
+        else if (k === 'r') { sfx.unlock(); resetRun(); }
+      });
+
+      document.getElementById('btn-start').addEventListener('click', () => { sfx.unlock(); resetRun(); });
+      document.getElementById('btn-retry').addEventListener('click', () => { sfx.unlock(); resetRun(); });
+      document.getElementById('btn-win-retry').addEventListener('click', () => { sfx.unlock(); resetRun(); });
+      document.getElementById('btn-mute').addEventListener('click', (e) => {
+        sfx.unlock();
+        const on = sfx.toggle();
+        e.target.textContent = on ? 'SFX ON' : 'SFX OFF';
+      });
+
+      const bindBtn = (id, fn) => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', fn);
+      };
+      bindBtn('ctrl-jump', doJump);
+      bindBtn('ctrl-drop', doDrop);
+      bindBtn('ctrl-parry', doParryDash);
+      bindBtn('ctrl-bank', doBank);
+      bindBtn('ctrl-heal', doHeal);
+
+      // Start the animation loop on window load
+      window.onload = () => {
+        resize();
+        player.y = getLowerY();
+        buildLevel();
+        updateHUD();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
