@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ボローニャの斜塔 — La Turrita ver 5.7</title>
+<title>ボローニャの斜塔 — La Turrita ver 7.1</title>
 <meta property="og:title" content="ボローニャの斜塔 — La Turrita">
 <meta property="og:description" content="中世ボローニャの羊皮紙地図に、傾き曲がる百の塔を築くモバイル都市建設パズル。">
 <meta property="og:type" content="website">
@@ -1199,6 +1199,17 @@
   #changelogOverlay .modal-card { padding: 4px !important; }
   #speedBtn, #eventJumpBtn { color: #4a2f16; }
   #speedBtn { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' %3E%3Cdefs%3E%3CradialGradient id='g' cx='.38' cy='.3' r='.85'%3E%3Cstop offset='0' stop-color='%23fbefd2'/%3E%3Cstop offset='1' stop-color='%23c9a66c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='%236e4d22'%3E%3Ccircle cx='34.0' cy='20.0' r='5.6'/%3E%3Ccircle cx='29.9' cy='29.9' r='5.6'/%3E%3Ccircle cx='20.0' cy='34.0' r='5.6'/%3E%3Ccircle cx='10.1' cy='29.9' r='5.6'/%3E%3Ccircle cx='6.0' cy='20.0' r='5.6'/%3E%3Ccircle cx='10.1' cy='10.1' r='5.6'/%3E%3Ccircle cx='20.0' cy='6.0' r='5.6'/%3E%3Ccircle cx='29.9' cy='10.1' r='5.6'/%3E%3Ccircle cx='20' cy='20' r='16'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='16' fill='url(%23g)'/%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%238a6430' stroke-width='1' stroke-dasharray='.3 3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
+  #lineOverlay, #creditOverlay { z-index:40; } #specOverlay { z-index:41; }
+  .side-pill { position:absolute; z-index:10; bottom:calc(env(safe-area-inset-bottom, 0px) + 256px); width:52px; padding:6px 0; border-radius:16px; border:1.5px solid #8a642e; background:linear-gradient(180deg,#f4e6c2,#d9bf88); color:#3a2314; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 8px rgba(20,12,4,.35); }
+  .side-pill.active { background:linear-gradient(180deg,#8a3a22,#5e2414); color:#fff3d6; }
+  .soil-legend { display:none; position:absolute; z-index:10; left:12px; bottom:calc(env(safe-area-inset-bottom, 0px) + 290px); padding:5px 8px; border-radius:6px; background:rgba(244,232,204,.94); border:1px solid #8a642e; color:#3a2314; font-size:10.5px; line-height:1.7; pointer-events:none; }
+  .soil-legend span { display:inline-block; width:9px; height:9px; margin-right:2px; }
+  .quest-pill { display:none; position:absolute; z-index:9; left:12px; right:12px; top:calc(env(safe-area-inset-top, 0px) + 158px); padding:5px 9px; border-radius:6px; background:rgba(60,34,18,.88); border:1px solid #c69a4b; color:#f8ecce; font-size:11px; line-height:1.45; text-align:center; pointer-events:none; }
+  #lineTabs button { flex:1; padding:6px 0; border:1px solid #8a642e; border-radius:6px; background:#f4e6c2; color:#3a2314; font-family:inherit; font-size:12px; font-weight:700; }
+  #lineTabs button.active { background:#8a3a22; color:#fff3d6; }
+  .rank-tag { display:none; position:absolute; z-index:9; right:6px; top:calc(env(safe-area-inset-top, 0px) + 8px); max-width:124px; padding:3px 7px; border-radius:3px 10px 3px 10px; background:linear-gradient(180deg,rgba(58,30,20,.94),rgba(30,14,10,.96)); border:1px solid #d0a752; color:#f7e2a8; text-align:center; line-height:1.3; pointer-events:none; box-shadow:0 2px 8px rgba(20,8,4,.4); }
+  .rank-tag b { display:block; font-size:10.5px; letter-spacing:.06em; }
+  .rank-tag span { display:block; font-size:8.5px; opacity:.75; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap">
 <style>
@@ -1282,6 +1293,11 @@
   <button id="townModeBtn" class="town-mode-btn" type="button" title="街へ降りて道や住宅を並べる" aria-label="街づくりモード切替">街づくり</button>
 
   <!-- Heavy medieval Finish button cleanly separated above scale plaque -->
+  <button id="soilBtn" class="side-pill" type="button" style="left:12px;" aria-pressed="false">地盤</button>
+  <button id="lineBtn" class="side-pill" type="button" style="left:70px;">系譜</button>
+  <div id="soilLegend" class="soil-legend"><span style="background:#b03a22"></span>軟弱 <span style="background:#e2cc8c"></span>普通 <span style="background:#345c7a"></span>堅固 <span style="background:#6c6054"></span>未調査<br>予定地：<b></b></div>
+  <div id="questPill" class="quest-pill"></div>
+  <div id="rankTag" class="rank-tag"></div>
   <button id="finishBtn" class="finish-btn" type="button" title="街を完成させて銅版画を刻む" aria-label="街を完成させる">完成</button>
 
   <!-- Heavy Medieval Brass & Iron Scale Plaque (updates dynamically with zoom) -->
@@ -1410,6 +1426,7 @@
     <div class="modal-card" style="max-width:340px;text-align:left;padding:18px 18px 16px;">
       <div class="crest-line" style="text-align:center;">Arte dei Maestri di Pietra · 建築組合台帳</div>
       <h3 class="modal-title" id="specTitle" style="font-size:21px;text-align:center;margin-bottom:8px;">—</h3>
+      <canvas id="specArt" style="display:none;width:100%;max-width:280px;height:auto;margin:0 auto 10px;border:2px solid #8a6c34;border-radius:3px;"></canvas>
       <div id="specRows" style="font-size:12.5px;line-height:1.85;color:#2f2116;border-top:1px solid rgba(76,52,32,0.25);border-bottom:1px solid rgba(76,52,32,0.25);padding:8px 2px;margin-bottom:10px;font-variant-numeric:tabular-nums;"></div>
       <p class="poem-quote" id="specGuildNote" style="font-size:12px;margin:0 0 12px;text-align:center;"></p>
       <button class="primary-btn" id="specCloseBtn" type="button" style="padding:9px 14px;font-size:14px;">閉じる</button>
@@ -1444,6 +1461,10 @@
       <div class="crest-line" style="text-align:center;">Cronaca delle Versioni · 更新履歴</div>
       <h3 class="modal-title" style="font-size:19px;text-align:center;margin-bottom:8px;">これまでの歩み</h3>
       <div style="overflow-y:auto;padding-right:6px;margin-bottom:12px;font-size:11.5px;line-height:1.62;color:#332316;display:flex;flex-direction:column;gap:8px;">
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.1</strong>　塔の系譜を銅版画に。下図と外周を城壁の形に。地盤は竣工した塔の周りから判明。依頼は果たした時点で報酬。街の発展で称号。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.0</strong>　城壁を史実に寄せた形にし、12の城門を配置。毎回変わる地盤と地盤マップ。貴族の依頼。塔の系譜（AIプロンプトは廃止）。奥書を追加。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 6.0.1</strong>　AIイラスト用プロンプトを修正。塔が横一列に並ばないよう、街の地区ごとの配置を伝える。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 6.0</strong>　街の組み合わせボーナス。糸杉が4段階で成長し、街一番の一本に星。露店4種・噴水3種。虫眼鏡で地物の絵と物語。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 5.7</strong>　モード名を通常版・自由建築版・年代記に変更。右上のやり直しボタンは確認してからタイトルへ。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 5.6</strong>　移動の案内表示を削除。タイトルを11〜14世紀に。虫眼鏡に傾斜の角度と方位を表示。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 5.5</strong>　地面の古地図を淡く。門と柱に石積み・煉瓦・迫石の質感。夜のフクロウの声、竣工の歓声。銅版画をより粗い刷りに。「地図を眺める」に改称。</div>
@@ -1484,6 +1505,10 @@
         <li><strong>移動・視点</strong>：画面の離れた場所をなぞって移動。右下のボタンで回転・拡大・チルト（ピンチ・ホイール対応）。</li>
         <li><strong>時間経過で成長</strong>：塔は高さ・季節（夏1.35x・春秋1.0x・冬0.35x）・時代技術（1300年以降高速化）に応じて伸びます。同時着工は基本3本まで（城外の採石場・レンガ窯で増設可）。</li>
         <li><strong>得点と街道</strong>：遠くの安全な場所は<code>+0</code>。塔に近づけたり、灰色の石畳を大通りへ繋ぐと高得点。大通りの上に建てると<code>-60</code>減点。</li>
+        <li><strong>組み合わせと虫眼鏡</strong>：広場・柱廊・聖堂などの近くに決まった地物を置くと、誉れや効果が得られます（通常版・自由建築版。一覧は街づくりの評価に）。糸杉は年とともに育ちます。虫眼鏡で建物や木をタップすると、絵と物語が読めます。</li>
+        <li><strong>地盤</strong>：毎回変わります。「地盤」で地図を表示。軟らかい土地ほど大きく傾き、固い土地は傾きにくくなります。</li>
+        <li><strong>貴族の依頼</strong>：上の帯に一件ずつ届きます（通常版・自由建築版）。期限内に果たすと誉れ。失敗しても罰はありません。</li>
+        <li><strong>系譜と門</strong>：「系譜」で塔を建設順・高さ・傾き・所有者に並べられます。虫眼鏡で12の城門の名も読めます。</li>
         <li><strong>災いと奇跡</strong>：高い塔は途中で別の方向へ曲がったり、資金難で廃墟（未完）になることも。稀にパトロンを得て再着工します。塔は鉛直に設計されますが、傾くかどうかは大地しだい。後から傾くこともあります。黄金・白銀の塔は自由建築版と年代記だけに各1本。</li>
         <li><strong>道具</strong>：🔍で各建築の台帳を閲覧（もう一度押して解除）。解体は最初0回で、5年ごとに1回ふえます（最大3回・二塔は不可）。「完成」でいつでも銅版画を刻めます。</li>
       </ul>
@@ -1514,6 +1539,27 @@
         <button class="secondary-btn" id="confirmNoBtn" type="button">いいえ（このまま続ける）</button>
         <button class="primary-btn" id="confirmYesBtn" type="button" style="padding:9px 14px;font-size:14px;">はい、もどる</button>
       </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="lineOverlay" role="dialog" aria-modal="true" aria-label="塔の系譜">
+    <div class="modal-card" style="width:96%;max-width:520px;padding:14px 10px;">
+      <h3 class="modal-title" style="font-size:19px;margin-bottom:8px;">塔の系譜</h3>
+      <div id="lineTabs" style="display:flex;gap:5px;margin-bottom:8px;">
+        <button type="button" data-sort="order">建設順</button><button type="button" data-sort="height">高さ</button><button type="button" data-sort="lean">傾き</button><button type="button" data-sort="owner">所有者</button>
+      </div>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border:2px solid #8a6c34;border-radius:4px;"><canvas id="lineCanvas" style="display:block;"></canvas></div>
+      <div id="lineNote" style="font-size:11px;text-align:center;margin:6px 0 8px;color:#5a3c24;"></div>
+      <button class="secondary-btn" id="lineCloseBtn" type="button" style="width:100%;">閉じる</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="creditOverlay" role="dialog" aria-modal="true" aria-label="奥書">
+    <div class="modal-card" style="max-width:340px;text-align:center;padding:20px 18px 14px;">
+      <h3 class="modal-title" style="font-size:19px;margin-bottom:10px;">奥書</h3>
+      <p style="font-size:12.5px;line-height:2;margin:0 0 10px;color:#3a2314;">ボローニャに縁もゆかりもない<br>東の国の者が、<br>書物と地図と写真の切れ端を頼りに、<br>この街を夢に見ました。<br><br>塔の背丈も、門の影も、土の固さも、<br>ところどころ史実とは違います。<br>これは本物の写しではなく、<br>仮想の街の、仮想の年代記です。<br><br>ほんとうのボローニャは、<br>もっと深く、もっと赤いはず。<br>まちがいを見つけたら、<br>斜塔の傾きのように、<br>どうか笑ってお許しください。</p>
+      <p style="font-size:13px;margin:0 0 12px;font-style:italic;color:#8a3a22;">作者　Mafique</p>
+      <button class="secondary-btn" id="creditCloseBtn" type="button" style="width:100%;">閉じる</button>
     </div>
   </div>
 
@@ -1549,7 +1595,8 @@
         <button class="secondary-btn" id="startRelaxBtn" type="button" style="width:100%;padding:9px 14px;border-radius:12px;border:1px solid #6b7690;background:linear-gradient(180deg,#445570,#2d394d);color:#f5efe0;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(20,12,6,0.22);">年代記（自動鑑賞）<small style="display:block;font-size:10px;font-weight:500;opacity:0.9;margin-top:2px;">衝突なしで100本と街が育ち、早送りで現代まで</small></button>
       </div>
       <div class="best-tag" id="titleBest"></div>
-      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 5.7）</button>
+      <button id="creditOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer;">奥書（作者 Mafique ・ 仮想の物語です）</button>
+      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 7.1）</button>
     </div>
   </div>
 
@@ -1597,7 +1644,8 @@
           Xに投稿
         </button>
       </div>
-      <button class="secondary-btn" id="copyPromptBtn" type="button" style="margin:0 0 7px;padding:7px 12px;font-size:11.5px;font-weight:700;">AIイラスト化プロンプトをコピー</button>
+      <div id="resultRank" style="margin:0 0 7px;font-size:13px;font-weight:700;text-align:center;color:#8a3a22;"></div>
+      <button class="secondary-btn" id="goLineBtn" type="button" style="margin:0 0 7px;padding:7px 12px;font-size:12px;font-weight:700;">塔の系譜を見る</button>
       <div class="share-note" id="shareNoteEl">※画像を保存してXの投稿画面で添付してください（iOSは長押しでも保存できます）。</div>
 
       <button class="primary-btn" id="retryBtn" type="button">再び築く</button>
@@ -1630,7 +1678,6 @@
   const finishNoBtn = document.getElementById('finishNoBtn');
   const styleMonoBtn = document.getElementById('styleMonoBtn');
   const styleColorBtn = document.getElementById('styleColorBtn');
-  const copyPromptBtn = document.getElementById('copyPromptBtn');
   const shareNoteEl = document.getElementById('shareNoteEl');
   const demolishBtn = document.getElementById('demolishBtn');
   const demolishCountEl = document.getElementById('demolishCount');
@@ -1770,7 +1817,7 @@
     const seasonMult = currentSeason.buildSpeed || 1.0;
     const eraMult = getEraTechInfo(gameYear).mult;
     const supplyMult = getSupplySpeedMult();
-    return (BASE_BUILD_M_PER_YEAR / SEASON_DURATION_SEC) * hFactor * seasonMult * eraMult * supplyMult;
+    return (BASE_BUILD_M_PER_YEAR / SEASON_DURATION_SEC) * hFactor * seasonMult * eraMult * supplyMult * comboBuildBonus();
   }
   function estimateBuildYears(h) {
     const rate = BASE_BUILD_M_PER_YEAR * getTowerHeightFactor(h) * getEraTechInfo(gameYear).mult * getSupplySpeedMult();
@@ -1896,28 +1943,39 @@
 
   // Cerchia dei Torresotti (12th century defensive ring)
   const CITY_WALL = [
-    { x: 253, y: 36 },
-    { x: 350, y: 54 },
-    { x: 443, y: 112 },
-    { x: 495, y: 214 },
-    { x: 497, y: 325 },
-    { x: 441, y: 434 },
-    { x: 342, y: 495 },
-    { x: 216, y: 499 },
-    { x: 117, y: 451 },
-    { x: 52,  y: 358 },
-    { x: 45,  y: 240 },
-    { x: 90,  y: 131 },
-    { x: 166, y: 62 }
+    { x: 292, y: 52 },
+    { x: 395, y: 87 },
+    { x: 463, y: 147 },
+    { x: 474, y: 249 },
+    { x: 493, y: 350 },
+    { x: 488, y: 424 },
+    { x: 455, y: 482 },
+    { x: 366, y: 500 },
+    { x: 251, y: 482 },
+    { x: 170, y: 450 },
+    { x: 108, y: 402 },
+    { x: 71, y: 352 },
+    { x: 47, y: 260 },
+    { x: 60, y: 167 },
+    { x: 92, y: 122 },
+    { x: 138, y: 85 },
+    { x: 212, y: 60 },
   ];
 
+  // 第三の城壁の12の門 (北から時計回り。二つは今は失われた)
   const GATES = [
-    { x: 253, y: 36 },
-    { x: 443, y: 112 },
-    { x: 497, y: 325 },
-    { x: 342, y: 495 },
-    { x: 117, y: 451 },
-    { x: 45,  y: 240 }
+    { x: 292, y: 52, name: "Porta Galliera", dir: '北', to: 'フェラーラへ', lost: false, note: '「近くには教皇の要塞があったが、市民は何度もそれを打ち壊した。」' },
+    { x: 395, y: 87, name: "Porta Mascarella", dir: '北北東', to: '塩を運ぶ道', lost: false, note: '「最も古い門のひとつ。塩の荷車の轍が、敷石に二本の溝を刻んだ。」' },
+    { x: 463, y: 147, name: "Porta San Donato", dir: '北東', to: '大学の街区とアルジェンタの谷', lost: false, note: '「学生たちはこの門をくぐり、戻るときは少しだけ訛りが変わる。」' },
+    { x: 474, y: 249, name: "Porta San Vitale", dir: '東', to: 'ラヴェンナへ', lost: false, note: '「守備隊長の住まいと塔と跳ね橋。ラヴェンナの風はここから入る。」' },
+    { x: 493, y: 350, name: "Porta Maggiore", dir: '東南東', to: 'エミリア街道でロマーニャへ', lost: false, note: '「王も教皇もこの門を通った。だから門番は、ちょっとやそっとでは驚かない。」' },
+    { x: 455, y: 482, name: "Porta Santo Stefano", dir: '南東', to: 'フータ峠を越えてトスカーナへ', lost: false, note: '「1512年の包囲で大砲に撃たれ、塔を失っても、道は閉じなかった。」' },
+    { x: 366, y: 500, name: "Porta Castiglione", dir: '南南東', to: 'アペニンの山々へ', lost: false, note: '「そばを流れるサヴェーナの水路が、水車を回し、街の喉を潤した。」' },
+    { x: 251, y: 482, name: "Porta San Mamolo", dir: '南', to: '南の丘へ', lost: true, note: '「今はもう門はない。それでも人は、そのあたりを門の名で呼ぶ。」' },
+    { x: 71, y: 352, name: "Porta Saragozza", dir: '南西', to: 'サン・ルーカの丘へ', lost: false, note: '「ここから丘の聖堂まで、世界一長い柱廊が巡礼者を雨から守る。」' },
+    { x: 47, y: 260, name: "Porta Sant'Isaia", dir: '西', to: '西の野へ', lost: true, note: '「失われた門。夕陽だけが、今も同じ場所を通り抜けていく。」' },
+    { x: 60, y: 167, name: "Porta San Felice", dir: '西北西', to: 'エミリア街道でモデナへ', lost: false, note: '「『戦の門』と呼ばれた。出て行く足音は大きく、帰る足音は静かだった。」' },
+    { x: 138, y: 85, name: "Porta delle Lame", dir: '北西', to: '舟着き場と沼の地へ', lost: false, note: '「名は沼を意味する。霧の朝、門は舟のように浮かんで見える。」' },
   ];
 
   // Single initial arterial road (Via Emilia)
@@ -2758,6 +2816,7 @@
   let nextTower = null;
   let ghostPos = { x: CX - 56, y: CY + 36 };
   let score = 0;
+  let comboTimer = 1;
   let bestCount = loadBest();
   let lastActionTime = Date.now();
   let hesitationShown = false;
@@ -3377,6 +3436,7 @@
     if (t.isHistoric || t.isGolden || t.isSilver || t.fate === undefined || t.fate >= 0.5 || t.lateTarget !== undefined) return;
     if (t.buildProgress < 1 || Math.random() > 0.004 * years) return;
     t.lateTarget = 1.6 + Math.random() * (Math.random() < 0.18 ? 5.4 : 2.8);
+    t.lateTarget = Math.min(13, t.lateTarget * soilFactor(soilAt(t.x, t.y)));
     leanPoem('lateLean', t);
   }
 
@@ -3775,25 +3835,32 @@
     let seed = 1088;
     const r = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const hub = { x: 300, y: roadY(300) };
-    const gateStreets = [[0, 'Via Galliera'], [1, 'Strada S. Donato'], [3, 'Strada S. Stefano'], [4, 'Borgo S. Mamolo']].map(([i, name]) => {
+    const gateStreets = ['Via Galliera', 'Via Mascarella', 'Strada S. Donato', 'Strada S. Vitale', 'Strada Maggiore', 'Strada S. Stefano', 'Via Castiglione', 'Borgo S. Mamolo', 'Via Saragozza', "Via S. Isaia", 'Via S. Felice', 'Via delle Lame'].map((name, i) => {
       const g = GATES[i];
       const mx = (hub.x + g.x) / 2 + (g.y - hub.y) * 0.07, my = (hub.y + g.y) / 2 - (g.x - hub.x) * 0.07;
       const pts = [];
       for (let k = 0; k <= 24; k++) { const t = k / 24, m = 1 - t; pts.push([m * m * hub.x + 2 * m * t * mx + t * t * g.x, m * m * hub.y + 2 * m * t * my + t * t * g.y]); }
       return { name, pts, w: 6.5 };
     });
-    const ringStreet = (rad, w) => {
+    const ringStreet = (k, w) => {
       const pts = [];
-      for (let k = 0; k <= 72; k++) { const a = k * Math.PI / 36, q = rad * (1 + Math.sin(a * 3 + rad) * 0.05 + Math.sin(a * 7) * 0.025); pts.push([CX + Math.cos(a) * q, CY + Math.sin(a) * q]); }
+      CITY_WALL.forEach((v, n) => {
+        const u = CITY_WALL[(n + 1) % CITY_WALL.length];
+        for (let s = 0; s < 5; s++) {
+          const q = k * (1 + Math.sin((n + s / 5) * 2.3 + k * 9) * 0.035);
+          pts.push([CX + (v.x + (u.x - v.x) * s / 5 - CX) * q, CY + (v.y + (u.y - v.y) * s / 5 - CY) * q]);
+        }
+      });
+      pts.push(pts[0]);
       return { pts, w };
     };
     const lanes = [];
     for (let k = 0; k < 14; k++) {
       const a = k * Math.PI / 7 + 0.22, pts = [];
-      for (let d = 55; d <= 232; d += 16) pts.push([CX + Math.cos(a + Math.sin(d * 0.04 + k) * 0.05) * d, CY + Math.sin(a + Math.sin(d * 0.04 + k) * 0.05) * d]);
+      for (let d = 55; d <= 264; d += 16) pts.push([CX + Math.cos(a + Math.sin(d * 0.04 + k) * 0.05) * d, CY + Math.sin(a + Math.sin(d * 0.04 + k) * 0.05) * d]);
       lanes.push({ pts, w: 2.6 });
     }
-    const streets = [...lanes, ringStreet(82, 3.6), ringStreet(148, 4.2), ringStreet(205, 3), ...gateStreets];
+    const streets = [...lanes, ringStreet(0.36, 3.6), ringStreet(0.64, 4.2), ringStreet(0.88, 3), ...gateStreets];
     const near = (x, y) => streets.some(s => s.pts.some((p, i) => i && distToSegment(x, y, s.pts[i - 1][0], s.pts[i - 1][1], p[0], p[1]) < s.w / 2 + 3.4));
 
     // 羊皮紙のしみ
@@ -3813,7 +3880,7 @@
       for (let gx = 38; gx < 506; gx += 10.4) {
         const x = gx + (r() - 0.5) * 3 + (Math.round(gy / 8.6) % 2) * 5, y = gy + (r() - 0.5) * 2.4;
         const kind = r(), w = 5.4 + r() * 3.6, h = 2.6 + r() * 1.8, tone = r();
-        if (!pointInPolygon(x, y, CITY_WALL) || Math.hypot(x - CX, y - CY) > 224) continue;
+        if (!pointInPolygon(x, y, CITY_WALL) || !pointInPolygon(CX + (x - CX) * 1.04, CY + (y - CY) * 1.04, CITY_WALL)) continue;
         if (near(x, y) || inPiazza(x, y, 6) || distToSegment(x, y, MAIN_ROAD.x1, MAIN_ROAD.y1, MAIN_ROAD.x2, MAIN_ROAD.y2) < 13) continue;
         c.lineWidth = 0.55; c.strokeStyle = 'rgba(70,42,20,0.62)';
         const patch = Math.sin(x * 0.047 + 2) + Math.sin(y * 0.061 + x * 0.019);
@@ -4183,6 +4250,534 @@
     sketch(0, ground, W, ground, ink, 2, 1.5);
   }
 
+  // ==================== 6.0 街の住人: 種類・糸杉の成長・組み合わせ・虫眼鏡 ====================
+  const STALL_KINDS = [
+    { name: '魚売りの露店', col: '#2e5d7a', goods: ['#b9c6cc', '#8fa6b4', '#d8e0e2'] },
+    { name: '青果の露店', col: '#2e5d4b', goods: ['#d8462c', '#e8a832', '#6f8f3a', '#8a3a62'] },
+    { name: '布地の露店', col: '#8a3a62', goods: ['#7a2f6a', '#2f4f8a', '#c9a227', '#b8323a'] },
+    { name: 'パン売りの露店', col: '#c2432e', goods: ['#d9a45a', '#b77c36', '#ecc987'] }
+  ];
+  const FOUNTAIN_KINDS = ['八角の泉', '獅子の泉', '三段の泉'];
+  let stallSeq = 0, fountainSeq = 0;
+  function subKind(b, n) { return b.sub !== undefined ? b.sub % n : Math.floor(hash01(b.x * 3 + b.y) * n) % n; }
+  function civicName(b) {
+    if (b.type === 'stall') return STALL_KINDS[subKind(b, 4)].name;
+    if (b.type === 'fountain') return FOUNTAIN_KINDS[subKind(b, 3)];
+    if (b.shop) return '回廊の商店';
+    return b.name;
+  }
+
+  const CYPRESS_STAGES = [
+    { age: 0, name: '若木', k: 0.6 }, { age: 3, name: '成木', k: 0.95 },
+    { age: 10, name: '大樹', k: 1.3 }, { age: 25, name: '古木', k: 1.65 }
+  ];
+  let championCypress = null;
+  function cypressInfo(sp) {
+    if (sp.born === undefined || sp.born > gameYear) sp.born = gameYear;
+    const age = gameYear - sp.born;
+    let i = 0;
+    while (i < 3 && age >= CYPRESS_STAGES[i + 1].age) i++;
+    const vigor = 0.85 + hash01(sp.x * 1.7 + sp.y * 0.9) * 0.3;
+    const k = CYPRESS_STAGES[i].k * vigor;
+    return { age, stage: i, name: CYPRESS_STAGES[i].name, k, meters: Math.round(sp.r * k * 3.1) };
+  }
+
+  const COMBOS = [
+    { id: 'market', name: '市場のにぎわい', hint: '広場のまわりに露店3と井戸か噴水', pts: 150 },
+    { id: 'portico', name: '回廊の商店街', hint: '柱廊ぞいに町家か連棟家屋を3', pts: 150 },
+    { id: 'garden', name: '祈りの庭', hint: '聖堂のそばに糸杉2と薔薇1（近くで建つ塔が傾きにくい）', pts: 200 },
+    { id: 'craft', name: '職人町', hint: 'レンガ窯のそばに採石場と家2（建設が1割速い）', pts: 200 },
+    { id: 'noble', name: '貴族の庭', hint: '宮殿のそばに噴水と薔薇', pts: 250 },
+    { id: 'poet', name: '詩人の窓辺', hint: '塔の足もとに、水と花と……', pts: 300, secret: true }
+  ];
+  let activeCombos = {};
+  function findCombos() {
+    const near = (a, b, r) => Math.hypot(a.x - b.x, a.y - b.y) < r;
+    const of = (...types) => lowBuildings.filter(b => types.includes(b.type));
+    const plants = (kind) => seasonalProps.filter(p => p.kind === kind);
+    const homes = of('house'), water = of('well', 'fountain'), roses = plants('flower_rose'), cypress = plants('cypress');
+    return {
+      market: cityPlazas.filter(p => of('stall', 'market').filter(b => near(p, b, 52)).length >= 3 && water.some(b => near(p, b, 52))),
+      portico: cityPorticos.filter(p => homes.filter(h => distToSegment(h.x, h.y, p.x1, p.y1, p.x2, p.y2) < 34).length >= 3),
+      garden: of('church', 'cathedral').filter(c => cypress.filter(p => near(c, p, 48)).length >= 2 && roses.some(p => near(c, p, 48))),
+      craft: of('kiln').filter(k => of('quarry').some(q => near(k, q, 80)) && homes.filter(h => near(k, h, 80)).length >= 2),
+      noble: of('palace').filter(a => of('fountain').some(f => near(a, f, 50)) && roses.some(p => near(a, p, 50))),
+      poet: towers.filter(t => !t.isHistoric && t.buildProgress >= 1 && of('well', 'fountain').some(b => near(t, b, 30)) && roses.filter(p => near(t, p, 30)).length >= 3)
+    };
+  }
+  function updateCombos() {
+    championCypress = null;
+    let top = 0;
+    for (const sp of seasonalProps) {
+      if (sp.kind !== 'cypress') continue;
+      const c = cypressInfo(sp);
+      if (c.stage >= 2 && sp.r * c.k > top) { top = sp.r * c.k; championCypress = sp; }
+    }
+    if (relaxMode || mode !== 'playing') { activeCombos = {}; return; }
+    activeCombos = findCombos();
+    const portico = activeCombos.portico;
+    for (const h of lowBuildings) {
+      if (h.type !== 'house') continue;
+      h.shop = portico.some(p => distToSegment(h.x, h.y, p.x1, p.y1, p.x2, p.y2) < 34);
+    }
+    for (const c of activeCombos.garden) {
+      for (const t of towers) {
+        if (t.isHistoric || t.blessed || !(t.buildProgress < 1) || !t.fate) continue;
+        if (Math.hypot(t.x - c.x, t.y - c.y) < 75) { t.blessed = true; t.fate = Math.round(t.fate * 6) / 10; }
+      }
+    }
+    for (const def of COMBOS) {
+      for (const a of activeCombos[def.id]) {
+        const key = 'done_' + def.id;
+        if (a[key]) continue;
+        a[key] = true;
+        score += def.pts;
+        showPoem(`${def.secret ? '隠れた物語' : '組み合わせ'}「${def.name}」！ 誉れ +${def.pts}`, 'gold', 4600);
+        playCheer();
+        updateHUD();
+      }
+    }
+  }
+  function combosOf(obj) { return COMBOS.filter(d => (activeCombos[d.id] || []).includes(obj)); }
+  function comboBuildBonus() { return (activeCombos.craft || []).length ? 1.1 : 1; }
+
+  const STORIES = {
+    house: ['「二階の窓から娘が塔を数える。昨日は九つ、今日は十。」', '「この家の暖炉は祖母の代から火を絶やしたことがない。」', '「屋根裏に住む学生は、家賃の代わりにラテン語の手紙を書く。」', '「猫が一匹、どの家の猫でもある顔で眠っている。」'],
+    rowhouse: ['「壁一枚の向こうの喧嘩も祝い事も、長屋じゅうの持ち物だ。」', '「織工の三兄弟は、機の音で互いの機嫌がわかる。」', '「夕餉どきには五軒分の豆の匂いがひとつになる。」'],
+    shop: ['「柱廊の下の靴屋は、雨の日ほどよく喋る。」', '「代書屋の机には、出されなかった恋文が三通ある。」', '「蝋燭屋の娘は、塔の窓に灯る火をどれも自分の品だと言う。」'],
+    market: ['「秤の重りを削る商人がいる。皆が知っていて、値切る口実にする。」', '「胡椒ひと袋は、ここでは一頭の驢馬より重い。」', '「塔の影が日時計になる。影が井戸に届けば店じまいだ。」'],
+    stall0: ['「魚売りのベルタは、ポー川の鰻を『昨日まで詩人だった』と言って売る。」', '「猫が行列のいちばん前にいる。常連である。」'],
+    stall1: ['「青果売りは熟れすぎた無花果を子どもにくれる。母親には内緒で。」', '「葡萄の出来で、その年の喧嘩の数が決まるという。」'],
+    stall2: ['「東方の藍だと布屋は言う。指が青くなるので、藍ではあるらしい。」', '「花嫁の母が三日通って、まだ赤の濃さを決められない。」'],
+    stall3: ['「夜明け前の竈の匂いが、夜警の交代の合図。」', '「パン屋は塔のかたちの焼き菓子を売る。少し傾けて焼くのが評判だ。」'],
+    palace: ['「中庭の井戸端で、次に誰の塔を越すかが決められる。」', '「当主は高い塔を欲しがり、奥方は広い台所を欲しがる。」', '「客間の地図には、敵の塔だけ描かれていない。」'],
+    church: ['「司祭は塔より鐘を愛している。声が届くからだと言う。」', '「ばら窓の赤い硝子は、石工の未亡人の寄進である。」', '「懺悔室でいちばん多い罪は、隣の塔の倒壊を祈ったこと。」'],
+    cathedral: ['「未完の正面を、街は五百年かけて眺めることになる。」'],
+    fountain0: ['「八つの角には八つの噂。北の角がいちばん口が軽い。」', '「水面に映る塔は、本物よりまっすぐだ。」'],
+    fountain1: ['「獅子の口から水が出る。子どもは一度は手を噛ませる。」', '「旅の学生は獅子に試験の答えを尋ねる。獅子は水しか吐かない。」'],
+    fountain2: ['「いちばん上の皿は鳩のもの、中は空、下は人のもの。」', '「硬貨を投げると塔が傾かないという。底は硬貨でいっぱいだ。」'],
+    well: ['「井戸の底から昼の星が見えると、老婆は言い張る。」', '「水汲みの順番で知り合い、三組が夫婦になった。」'],
+    quarry: ['「セレナイトは月の石と呼ばれる。切り口が夜に淡く光る。」', '「石切りの親方は、塔の土台を叩いた音で年を当てる。」'],
+    kiln: ['「焼き損じの煉瓦に、職人が恋人の名を刻んだ。どこかの塔の中にある。」', '「火の色で時刻を読む。教会の鐘より正確だそうだ。」'],
+    plaza: ['「触れ役の声がいちばんよく響く石がある。」', '「昼は市、夕は決闘の相談、夜は恋人たち。」'],
+    portico: ['「部屋を道に張り出して、下を皆に貸した。これがボローニャの知恵。」', '「雨に濡れずに街を横切れるのが、この街の自慢だ。」'],
+    cypress: ['「植えた者はもういない。糸杉だけが背丈を覚えている。」', '「風の日も、傾かずに撓（しな）って戻る。塔守がうらやむ。」'],
+    olive: ['「一本の実で灯せる夜は短い。だから皆、大事に灯す。」'],
+    pine: ['「傘松の下は、石工の昼寝の特等席。」'],
+    autumn: ['「散った葉を拾い、写本の栞にする修道士がいる。」'],
+    flower_rose: ['「誰が植えたか分からぬ薔薇が、毎年同じ日に咲く。」'],
+    flower_sun: ['「野の花は許しを得ずに咲く。税もかからない。」'],
+    flower: ['「花びらが一枚、塔の窓まで舞い上がった。」'],
+    tree: ['「子どもたちはこの木を『低い塔』と呼んで登る。」']
+  };
+  const LATE_STORIES = ['「大学の学生が通りすがりに、ここを詩に詠んだ。韻は踏めていない。」', '「古老は言う。昔はここから、もっと多くの塔が見えたと。」'];
+  const PROP_NAMES = { cypress: '糸杉', olive: 'オリーブ', pine: '傘松', autumn: '紅葉樹', tree: '木立', flower: '花の茂み', flower_rose: '薔薇', flower_sun: '金花' };
+  function storyFor(key, o) {
+    const x = o.x !== undefined ? o.x : o.x1, y = o.y !== undefined ? o.y : o.y1;
+    const pool = (STORIES[key] || STORIES.house).concat(gameYear >= 1300 ? LATE_STORIES : []);
+    return pool[Math.floor(hash01(x * 0.31 + y * 0.77) * pool.length) % pool.length];
+  }
+  let civicPainter = null, propPainter = null;
+  // 虫眼鏡の絵: その地物だけを斜め上から大きく描く
+  function paintPortrait(kind, o) {
+    const cv = document.getElementById('specArt');
+    if (!cv) return;
+    const W = 280, H = 160;
+    cv.width = W * 2; cv.height = H * 2; cv.style.display = 'block';
+    const c = cv.getContext('2d');
+    c.setTransform(2, 0, 0, 2, 0, 0);
+    const bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#f3e6c6'); bg.addColorStop(1, '#dcc79a');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const keep = [viewCX, viewCY, viewScale, camYaw, CAM_PITCH_Y];
+    try {
+      camYaw = kind === 'gate' ? Math.PI / 2 - Math.atan2(o.y - CY, o.x - CX) + 0.3 : 0.45; CAM_PITCH_Y = 0.66;
+      const cx = o.x !== undefined ? o.x : (o.x1 + o.x2) / 2, cy = o.y !== undefined ? o.y : (o.y1 + o.y2) / 2;
+      viewScale = kind === 'civic' ? Math.min(3.8, 106 / (Math.max(o.w, o.h) + 14)) : kind === 'prop' ? 78 / Math.max(14, o.r * 4.6) : kind === 'plaza' ? 5 : Math.min(4, 190 / Math.max(30, Math.hypot(o.x2 - o.x1, o.y2 - o.y1)));
+      if (kind === 'civic' && (o.type === 'well' || o.type === 'fountain')) viewScale = 3.9;
+      if (kind === 'gate') viewScale = 3;
+      viewCX = 0; viewCY = 0;
+      const a = worldToScreen(cx, cy, 0);
+      viewCX = W / 2 - a.x; viewCY = H * (kind === 'prop' ? 0.88 : 0.76) - a.y;
+      const P = (wx, wy, wz = 0) => worldToScreen(wx, wy, wz);
+      const poly = (pts, fill) => { c.fillStyle = fill; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.fill(); c.strokeStyle = '#7a5c38'; c.lineWidth = 0.9; c.stroke(); };
+      if (kind === 'civic' && civicPainter) civicPainter(c, o);
+      else if (kind === 'prop' && propPainter) propPainter(c, o);
+      else if (kind === 'gate' && gatePainter) gatePainter(c, o);
+      else if (kind === 'plaza') {
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+          const s = o.w / 6, x0 = o.x - o.w / 2 + i * s, y0 = o.y - o.h / 2 + j * s;
+          poly([P(x0, y0), P(x0 + s, y0), P(x0 + s, y0 + s), P(x0, y0 + s)], (i + j) % 2 ? '#e9dcbd' : '#cdb48c');
+        }
+      } else if (kind === 'portico') {
+        const n = 6, dx = (o.x2 - o.x1) / n, dy = (o.y2 - o.y1) / n;
+        for (let i = 0; i < n; i++) {
+          const x0 = o.x1 + dx * i, y0 = o.y1 + dy * i, x1 = x0 + dx, y1 = y0 + dy;
+          poly([P(x0, y0, 9), P(x1, y1, 9), P(x1, y1, 14), P(x0, y0, 14)], '#b9603f');
+          poly([P(x0, y0, 14), P(x1, y1, 14), P(x1, y1 - 5, 17), P(x0, y0 - 5, 17)], '#8e3a26');
+          const a0 = P(x0, y0, 0), a1 = P(x0, y0, 9), m = P((x0 + x1) / 2, (y0 + y1) / 2, 11), b1 = P(x1, y1, 9), b0 = P(x1, y1, 0);
+          c.strokeStyle = '#8a5a3a'; c.lineWidth = 2.2; c.beginPath();
+          c.moveTo(a0.x, a0.y); c.lineTo(a1.x, a1.y); c.quadraticCurveTo(m.x, m.y - 6, b1.x, b1.y); c.lineTo(b0.x, b0.y); c.stroke();
+        }
+      }
+    } catch (e) {
+      console.warn(e);
+    } finally {
+      [viewCX, viewCY, viewScale, camYaw, CAM_PITCH_Y] = keep;
+    }
+  }
+  function openSpecForThing(kind, o) {
+    const rows = [];
+    let title, key;
+    if (kind === 'civic') {
+      title = civicName(o);
+      key = o.shop ? 'shop' : o.type === 'stall' ? 'stall' + subKind(o, 4) : o.type === 'fountain' ? 'fountain' + subKind(o, 3) : (o.type === 'house' && o.variant === 1) ? 'rowhouse' : o.type;
+      rows.push(`<div><strong>大きさ：</strong>${o.w}m × ${o.h}m</div>`);
+    } else if (kind === 'prop') {
+      title = PROP_NAMES[o.kind] || '草花'; key = o.kind;
+      if (o.kind === 'cypress') {
+        const c = cypressInfo(o);
+        if (o === championCypress) title = '街一番の糸杉';
+        rows.push(`<div><strong>育ち：</strong>${c.name}（樹齢 ${c.age}年）</div>`, `<div><strong>高さ：</strong>約${c.meters}m</div>`);
+      } else rows.push(`<div><strong>枝張り：</strong>約${Math.round(o.r * 2)}m</div>`);
+    } else if (kind === 'plaza') {
+      title = '石畳の広場'; key = 'plaza';
+      rows.push(`<div><strong>大きさ：</strong>${o.w}m × ${o.h}m</div>`);
+    } else {
+      title = '柱廊（ポルティコ）'; key = 'portico';
+      rows.push(`<div><strong>長さ：</strong>${Math.round(Math.hypot(o.x2 - o.x1, o.y2 - o.y1))}m</div>`);
+    }
+    const got = combosOf(o);
+    if (got.length) rows.push(`<div style="color:#8a3a22;"><strong>組み合わせ：</strong>${got.map(d => d.name).join('、')}</div>`);
+    specTitle.textContent = title;
+    specRows.innerHTML = rows.join('');
+    specGuildNote.textContent = storyFor(key, o);
+    paintPortrait(kind, o);
+    specOverlay.classList.add('show');
+  }
+
+  // ==================== 7.0 地盤・門・貴族の依頼・塔の系譜・奥書 ====================
+  // --- 地盤の強さ (毎ゲーム変わる。0=軟弱, 1=堅固)
+  let soilSeed = 1 + Math.floor(Math.random() * 1e6), soilShow = false, soilCanvas = null, soilBlobs = null;
+  function newSoil(seed) {
+    soilSeed = seed || 1 + Math.floor(Math.random() * 1e6);
+    let n = soilSeed % 2147483646 + 1;
+    const r = () => { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; };
+    soilBlobs = [];
+    for (let i = 0; i < 12; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 215;
+      soilBlobs.push({ x: CX + Math.cos(a) * d, y: CY + Math.sin(a) * d, rad: 45 + r() * 65, v: (i % 2 ? 1 : -1) * (0.3 + r() * 0.3) });
+    }
+    soilCanvas = null;
+  }
+  function soilAt(x, y) {
+    if (!soilBlobs) newSoil(soilSeed);
+    let s = 0.5;
+    for (const b of soilBlobs) {
+      const q = ((x - b.x) ** 2 + (y - b.y) ** 2) / (b.rad * b.rad);
+      if (q < 4) s += b.v * Math.exp(-q * 1.4);
+    }
+    return Math.max(0, Math.min(1, s));
+  }
+  function soilFactor(s) { return 1.55 - 1.1 * s; }
+  function soilName(s) { return s < 0.25 ? '軟弱' : s < 0.42 ? 'やや軟らか' : s < 0.6 ? '普通' : s < 0.77 ? 'やや固い' : '堅固'; }
+  function applySoil(t) {
+    if (t.isHistoric || t.isGolden || t.isSilver) return;
+    const s = soilAt(t.x, t.y);
+    t.soil = s;
+    // 軟らかい土地では、まっすぐのはずの塔も傾くことがある
+    if (!t.fate && s < 0.3 && Math.random() < 0.6) t.fate = 2 + Math.random() * 3;
+    if (t.fate) t.fate = Math.round(Math.min(13, t.fate * soilFactor(s)) * 10) / 10;
+  }
+  function drawSoilMap(ctx) {
+    if (!soilShow) return;
+    if (!soilCanvas) {
+      soilCanvas = document.createElement('canvas');
+      soilCanvas.width = soilCanvas.height = 135;
+      const g = soilCanvas.getContext('2d'), img = g.createImageData(135, 135);
+      const stops = [[176, 58, 34], [214, 126, 52], [226, 204, 140], [120, 150, 110], [52, 92, 122]];
+      for (let j = 0; j < 135; j++) for (let i = 0; i < 135; i++) {
+        const s = soilAt(i * 4 + 2, j * 4 + 2), k = Math.min(4, Math.floor(s < 0.25 ? 0 : s < 0.42 ? 1 : s < 0.6 ? 2 : s < 0.77 ? 3 : 4)), p = (j * 135 + i) * 4;
+        let see = 0;
+        for (const q of surveyed) see = Math.max(see, Math.min(1, (SURVEY_R - Math.hypot(q.x - i * 4 - 2, q.y - j * 4 - 2)) / 14));
+        see = Math.max(0, see);
+        const hatch = (i + j) % 4 === 0 ? 150 : 112;
+        img.data[p] = stops[k][0] * see + 104 * (1 - see); img.data[p + 1] = stops[k][1] * see + 96 * (1 - see); img.data[p + 2] = stops[k][2] * see + 84 * (1 - see);
+        img.data[p + 3] = (k === 2 ? 80 : 150) * see + hatch * (1 - see);
+      }
+      g.putImageData(img, 0, 0);
+    }
+    const o = worldToScreen(0, 0, 0), ex = worldToScreen(100, 0, 0), ey = worldToScreen(0, 100, 0);
+    ctx.save();
+    ctx.beginPath();
+    CITY_WALL.forEach((v, i) => { const p = worldToScreen(v.x, v.y, 0); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+    ctx.closePath(); ctx.clip();
+    ctx.transform((ex.x - o.x) / 100, (ex.y - o.y) / 100, (ey.x - o.x) / 100, (ey.y - o.y) / 100, o.x, o.y);
+    ctx.drawImage(soilCanvas, 0, 0, 540, 540);
+    ctx.restore();
+  }
+  function updateSoilLegend() {
+    const el = document.getElementById('soilLegend');
+    el.style.display = soilShow && mode === 'playing' ? 'block' : 'none';
+    if (soilShow && mode === 'playing') el.querySelector('b').textContent = soilLabel(ghostPos.x, ghostPos.y);
+  }
+
+  // --- 城門
+  function openSpecForGate(g) {
+    specTitle.textContent = g.name;
+    specRows.innerHTML = [
+      `<div><strong>方角：</strong>街の${g.dir}</div>`,
+      `<div><strong>道の先：</strong>${g.to}</div>`,
+      `<div><strong>現在：</strong>${g.lost ? '失われた（今は地名に名残る）' : '今も残る'}</div>`
+    ].join('');
+    specGuildNote.textContent = g.note;
+    paintPortrait('gate', g);
+    specOverlay.classList.add('show');
+  }
+  let gatePainter = null;
+
+  // --- 貴族の依頼 (一度に一件。失敗しても罰はない)
+  let quest = null, questWait = 3;
+  function resetQuest() { quest = null; questWait = 3; }
+  function ownTowers() { return towers.filter(t => !t.isHistoric && !t.abandoned); }
+  function roadSide(t) {
+    const y = MAIN_ROAD.y1 + (t.x - MAIN_ROAD.x1) * (MAIN_ROAD.y2 - MAIN_ROAD.y1) / (MAIN_ROAD.x2 - MAIN_ROAD.x1);
+    return t.y < y ? '北' : '南';
+  }
+  function makeQuest() {
+    const house = pick(FAMILIES) + '家';
+    const mine = towers.filter(t => t.buildProgress >= 1 && !t.abandoned);
+    const civicFree = (type) => townUnlocked(type);
+    const kinds = ['side', 'solid'];
+    if (mine.length) kinds.push('near', 'taller', 'near');
+    const kind = pick(kinds);
+    const q = { house, kind, due: gameYear + 12, start: gameYear, known: new Set(towers.filter(t => t.buildProgress >= 1).map(t => t.id)) };
+    if (kind === 'side') {
+      q.side = Math.random() < 0.5 ? '北' : '南'; q.min = pick([55, 60, 70]); q.pts = 200 + (q.min - 55) * 8;
+      q.text = `大通りの${q.side}に、${q.min}m以上の塔を`;
+      q.match = (t) => roadSide(t) === q.side && t.height >= q.min;
+    } else if (kind === 'solid') {
+      q.pts = 250;
+      q.text = '固い地盤に、傾き2度以下の塔を';
+      q.match = (t) => (t.soil || 0) >= 0.6 && (t.buildProgress >= 1 ? t.tiltAngle : t.fate) <= 2;
+    } else if (kind === 'near') {
+      const target = pick(mine);
+      const wants = [['stall', '露店', 150], ['fountain', '噴水', 220], ['market', '市場', 200], ['church', '小聖堂', 280]].filter(w => civicFree(w[0]));
+      const want = wants.length ? pick(wants) : ['house', '町家', 120];
+      q.pts = want[2]; q.target = target;
+      q.text = `${target.name}のそばに、新しい${want[1]}を`;
+      const before = new Set(lowBuildings);
+      q.ok = () => lowBuildings.some(b => !before.has(b) && b.type === want[0] && Math.hypot(b.x - target.x, b.y - target.y) < 55);
+    } else {
+      const target = pick(mine);
+      q.pts = 260; q.target = target;
+      const need = Math.min(92, Math.round(target.height) + 5);
+      q.text = `${target.name}の近くに、${need}m以上の塔を`;
+      q.match = (t) => t !== target && t.height >= need && Math.hypot(t.x - target.x, t.y - target.y) < 90;
+    }
+    if (q.match) q.ok = () => towers.some(t => !t.isHistoric && !q.known.has(t.id) && t.buildProgress >= 1 && !t.abandoned && q.match(t));
+    return q;
+  }
+  function townUnlocked(type) { return towers.length >= (TOWN_UNLOCK_REQ[type] || 0); }
+  const QUEST_FAIL = ['「返事がないのも返事だ。当家は別の石工を探す。」', '「待つうちに、当主の髭が白くなった。」', '「依頼は取り下げる。夢を見たのはこちらだ。」'];
+  function checkQuest() {
+    if (!quest || mode !== 'playing' || relaxMode || !quest.ok()) return false;
+    const pts = Math.round(quest.pts * ((activeCombos.noble || []).length ? 1.5 : 1));
+    score += pts; questsDone++;
+    showPoem(`${quest.house}の依頼を果たした！ 誉れ +${pts}`, 'gold', 4600);
+    playCheer(); updateHUD();
+    quest = null; questWait = 14;
+    document.getElementById('questPill').style.display = 'none';
+    return true;
+  }
+  function updateQuest() {
+    const el = document.getElementById('questPill');
+    const active = mode === 'playing' && !relaxMode && !towersLocked;
+    if (!active) { el.style.display = 'none'; return; }
+    if (!quest) {
+      if (ownTowers().length >= 2 && (questWait -= 0.7) <= 0) {
+        quest = makeQuest();
+        showPoem(`${quest.house}からの依頼「${quest.text}」`, 'gold', 4800);
+        playUnlockChime();
+      }
+    } else if (checkQuest()) {
+      // 果たした
+    } else if (gameYear >= quest.due) {
+      showPoem(pick(QUEST_FAIL), 'warn', 4200);
+      quest = null; questWait = 14;
+    }
+    el.style.display = quest ? 'block' : 'none';
+    if (quest) {
+      const rising = quest.match && towers.some(t => !t.isHistoric && !quest.known.has(t.id) && t.buildProgress < 1 && !t.abandoned && quest.match(t));
+      el.textContent = `依頼｜${quest.house}：${quest.text}（${rising ? '建設中・竣工で達成' : 'あと' + Math.max(0, quest.due - gameYear) + '年'}）`;
+    }
+  }
+
+  // --- 塔の系譜 (並べて眺める)
+  let lineSort = 'order', lineHits = [];
+  function lineList() {
+    const list = towers.filter(t => !(t.isHistoric && t.buildProgress <= 0));
+    const owner = (t) => t.name.replace(/の塔$/, '');
+    if (lineSort === 'height') list.sort((a, b) => stageHeight(a) - stageHeight(b));
+    else if (lineSort === 'lean') list.sort((a, b) => a.tiltAngle - b.tiltAngle);
+    else if (lineSort === 'owner') list.sort((a, b) => owner(a).localeCompare(owner(b), 'ja') || stageHeight(a) - stageHeight(b));
+    else list.sort((a, b) => (a.startYear || 0) - (b.startYear || 0));
+    return list;
+  }
+  function engraveLineup(c, list, W, H, COL, base) {
+    let n = 20270101;
+    const r = () => { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; };
+    const INK = '#24190f', PAPER = '#e9dfc6';
+    const line = (x1, y1, x2, y2, lw, col = INK) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+    const path = (pts) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+    const hatch = (pts, gap, slope, lw, alpha) => {
+      c.save(); path(pts); c.clip();
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), run = (y1 - y0) * slope;
+      c.strokeStyle = `rgba(36,25,15,${alpha})`; c.lineWidth = lw; c.beginPath();
+      for (let x = x0 - Math.abs(run); x < x1 + Math.abs(run); x += gap) { c.moveTo(x, y1); c.lineTo(x + run, y0); }
+      c.stroke(); c.restore();
+    };
+    c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+    c.lineCap = 'round';
+    // 空は横の彫り線。上ほど濃い
+    for (let y = 4; y < base; y += 3.2) {
+      c.strokeStyle = `rgba(36,25,15,${0.26 * (1 - y / base) + 0.03})`; c.lineWidth = 0.6; c.beginPath();
+      for (let x = 0; x <= W; x += 16) { const yy = y + Math.sin(x * 0.021 + y) * 0.8; if (x) c.lineTo(x, yy); else c.moveTo(x, yy); }
+      c.stroke();
+    }
+    const top = Math.max(100, ...list.map(t => stageHeight(t)));
+    c.textAlign = 'center'; c.font = 'italic 10px Georgia, serif';
+    for (let m = 20; m <= top; m += 20) {
+      const y = base - m / top * 235;
+      c.setLineDash([1, 4]); line(0, y, W, y, 0.8); c.setLineDash([]);
+      c.fillStyle = PAPER; c.fillRect(2, y - 11, 27, 10); c.fillStyle = INK; c.fillText(m + 'm', 15, y - 3);
+    }
+    // 地面
+    c.fillStyle = PAPER; c.fillRect(0, base, W, H - base);
+    for (let i = 0; i < W / 2; i++) { const x = r() * W, y = base + 1 + r() * 5; line(x, y, x + 3 + r() * 6, y + 0.6, 0.6); }
+    lineHits = [];
+    list.forEach((t, i) => {
+      const x = 38 + i * COL, h = stageHeight(t) / top * 235, w = Math.max(11, Math.min(20, (t.radius || 7) * 2));
+      const dir = Math.cos((t.tiltDir || 0) * Math.PI / 180) >= 0 ? 1 : -1;
+      const off = Math.tan((t.tiltAngle || 0) * Math.PI / 180) * h * dir, ty = base - h;
+      const at = (u, v) => [x + off * v + (u - 0.5) * w * (1 - 0.2 * v), base - h * v];
+      const face = [at(0, 0), at(0.62, 0), at(0.62, 1), at(0, 1)], side = [at(0.62, 0), at(1, 0), at(1, 1), at(0.62, 1)];
+      const light = t.isGolden || t.isSilver;
+      // 地に落ちる影
+      hatch([[x + w * 0.4, base], [x + w * 1.5, base], [x + w * 1.1, base + 6], [x + w * 0.2, base + 6]], 2, 1.4, 0.7, 0.8);
+      for (const q of [face, side]) { path(q); c.fillStyle = PAPER; c.fill(); }
+      // 煉瓦の目地と不揃いな刻み
+      for (let y = 4.2, row = 0; y < h; y += 4.2, row++) {
+        const v = y / h, a = at(0, v), b = at(1, v);
+        line(a[0], a[1], b[0], b[1], 0.55, 'rgba(36,25,15,.72)');
+        for (let u = (row % 2) * 0.14 + 0.1; u < 0.6; u += 0.28) { const p = at(u, v), q = at(u, Math.min(1, v + 4.2 / h)); if (!light || row % 2) line(p[0], p[1], q[0], q[1], 0.5, 'rgba(36,25,15,.6)'); }
+        for (let d = 0; d < 2; d++) if (r() < 0.6) { const p = at(r() * 0.55, v); line(p[0], p[1] - 1.6, p[0] + 2, p[1] - 1.6, 0.9); }
+      }
+      // 右面は交差線で陰にする
+      hatch(side, 1.8, 0.75, 0.75, light ? 0.5 : 0.9);
+      if (!light) hatch(side, 2.4, -0.75, 0.6, 0.75);
+      hatch([at(0, 0), at(0.14, 0), at(0.14, 1), at(0, 1)], 2.2, 1, 0.55, 0.6);
+      for (let v = 0.2; v < 0.92; v += 0.21) { const p = at(0.3, v); c.fillStyle = INK; c.fillRect(p[0] - 1.1, p[1] - 3.5, 2.2, 5); }
+      for (const q of [face, side]) { path(q); c.strokeStyle = INK; c.lineWidth = 1.1; c.stroke(); }
+      // 頂き
+      const tx = x + off, tw = w * 0.8, cs = t.crownStyle;
+      if (t.buildProgress < 1) {
+        for (const s of [-1, 1]) line(tx + s * tw * 0.75, ty + 20, tx + s * tw * 0.75, ty - 9, 1);
+        line(tx - tw * 0.85, ty - 2, tx + tw * 0.85, ty - 2, 1.2); line(tx - tw * 0.75, ty + 16, tx + tw * 0.75, ty - 2, 0.6);
+      } else if (cs === 'pyramidal' || cs === 'dome' || cs === 'goldenSpire' || cs === 'silverSpire' || cs === 'belfry') {
+        const hh = cs.endsWith('Spire') ? 25 : 13, roof = [[tx - tw * 0.68, ty], [tx, ty - hh], [tx + tw * 0.68, ty]];
+        path(roof); c.fillStyle = PAPER; c.fill();
+        hatch([roof[1], [tx + tw * 0.68, ty], [tx, ty]], 1.7, 0.5, 0.8, 0.9); hatch(roof, 3, -0.4, 0.5, 0.6);
+        path(roof); c.strokeStyle = INK; c.lineWidth = 1; c.stroke(); line(tx, ty - hh, tx, ty - hh - 5, 0.8);
+      } else {
+        const cap = [[tx - tw * 0.66, ty], [tx + tw * 0.66, ty], [tx + tw * 0.66, ty - 4], [tx - tw * 0.66, ty - 4]];
+        path(cap); c.fillStyle = PAPER; c.fill(); hatch(cap, 1.8, 0.6, 0.6, 0.6); path(cap); c.strokeStyle = INK; c.lineWidth = 1; c.stroke();
+        if (cs !== 'flat') for (const s of [-1, 0, 1]) { c.fillStyle = INK; c.fillRect(tx + s * tw * 0.46 - 1.7, ty - 9, 3.4, 5); }
+      }
+      c.fillStyle = INK; c.font = 'bold 10px serif';
+      c.fillText(Math.round(stageHeight(t)) + 'm', x, base + 18);
+      c.font = 'italic 10px Georgia, serif';
+      c.fillText(t.tiltAngle >= 0.05 ? t.tiltAngle.toFixed(1) + '°' : '鉛直', x, base + 30);
+      c.fillText(t.startYear ? String(t.startYear) : '—', x, base + 42);
+      c.font = '10px "Hiragino Mincho ProN", "Yu Mincho", serif';
+      [...t.name.replace(/の塔$/, '')].slice(0, 9).forEach((ch, j) => c.fillText(ch === 'ー' ? '｜' : ch, x, base + 57 + j * 9.6));
+      lineHits.push({ x0: x - COL / 2, x1: x + COL / 2, t });
+    });
+    line(0, base, W, base, 1.6);
+    // 版の汚れと二重の枠
+    for (let i = 0; i < W * H / 38; i++) { c.fillStyle = r() < 0.7 ? 'rgba(36,25,15,.28)' : 'rgba(255,250,236,.5)'; c.fillRect(r() * W, r() * H, 0.9, 0.9); }
+    c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(1, 1, W - 2, H - 2); c.lineWidth = 0.7; c.strokeRect(4.5, 4.5, W - 9, H - 9);
+  }
+
+  function drawLineup() {
+    const cv = document.getElementById('lineCanvas'), list = lineList();
+    const COL = 50, W = Math.max(300, list.length * COL + 30), H = 410, base = 265, k = Math.min(2, 16000 / W);
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const c = cv.getContext('2d');
+    c.setTransform(k, 0, 0, k, 0, 0);
+    engraveLineup(c, list, W, H, COL, base);
+    document.getElementById('lineNote').textContent = `${list.length}本 ・ ${{ order: '左から古い順', height: '左から低い順', lean: '左からまっすぐな順', owner: '所有者の家ごと' }[lineSort]} ・ 塔を押すと台帳`;
+    document.querySelectorAll('#lineTabs button').forEach(b => b.classList.toggle('active', b.dataset.sort === lineSort));
+  }
+  function openLineup() {
+    document.getElementById('lineOverlay').classList.add('show');
+    drawLineup();
+  }
+
+  // ==================== 7.1 城壁の形の外周・地盤調査・称号 ====================
+  // 城壁の輪郭を中心から k 倍に広げた道筋
+  function ringPath(c, k, ox = CX, oy = CY) {
+    c.beginPath();
+    CITY_WALL.forEach((v, i) => { const x = ox + (v.x - CX) * k, y = oy + (v.y - CY) * k; if (i) c.lineTo(x, y); else c.moveTo(x, y); });
+    c.closePath();
+  }
+  // --- 地盤は、塔が竣工した周りから分かる
+  const SURVEY_R = 64;
+  let surveyed = [];
+  function soilKnown(x, y) { return surveyed.some(p => Math.hypot(p.x - x, p.y - y) < SURVEY_R - 6); }
+  function soilLabel(x, y) { return soilKnown(x, y) ? soilName(soilAt(x, y)) : '未調査'; }
+  function updateSurvey() {
+    if (mode !== 'playing') return;
+    for (const t of towers) {
+      if (t.isHistoric || t.surveyed || !(t.buildProgress >= 1)) continue;
+      t.surveyed = true;
+      surveyed.push({ x: t.x, y: t.y });
+      soilCanvas = null;
+      if (soilShow) spawnFloatText(t.x, t.y, stageHeight(t), '地盤が判明', '#f4e6c2');
+    }
+  }
+
+  // --- 称号 (街の発展度で上がる)
+  const RANKS = [
+    [0, '名もなき石積み'], [3, '黎明の築塔者'], [8, '紅煉瓦の契約者'], [15, '影を測りし者'], [25, '天穿つ紋章卿'],
+    [40, '百塔の預言者'], [60, '斜塔の支配者'], [85, '大地と盟約せし者'], [115, '蒼穹の覇王 ラ・トゥッリータ']
+  ];
+  let rankIndex = 0, questsDone = 0;
+  function cityGrowth() {
+    const built = towers.filter(t => !t.isHistoric && !t.abandoned && t.buildProgress >= 1).length;
+    const civic = lowBuildings.filter(b => b.custom).length + cityPlazas.length + cityPorticos.length;
+    const combos = [...lowBuildings, ...cityPlazas, ...cityPorticos, ...towers].reduce((n, o) => n + COMBOS.filter(d => o['done_' + d.id]).length, 0);
+    return built + Math.floor(civic / 3) + combos * 3 + questsDone * 3;
+  }
+  function updateRank() {
+    const el = document.getElementById('rankTag');
+    if (mode !== 'playing' || relaxMode) { el.style.display = 'none'; if (relaxMode) document.getElementById('resultRank').textContent = ''; return; }
+    const g = cityGrowth();
+    let i = rankIndex;
+    while (i + 1 < RANKS.length && g >= RANKS[i + 1][0]) i++;
+    if (i > rankIndex) {
+      rankIndex = i;
+      showPoem(`称号を授かった――『${RANKS[i][1]}』`, 'gold', 4600);
+      playCheer();
+    }
+    el.style.display = 'block';
+    document.getElementById('resultRank').textContent = `称号：${RANKS[rankIndex][1]}`;
+    const next = RANKS[rankIndex + 1];
+    el.innerHTML = `<b>${RANKS[rankIndex][1]}</b><span>${next ? '次の位まで ' + Math.max(0, next[0] - g) : '極位'}</span>`;
+  }
+
   // ==================== STATIC MEDIEVAL MAP ====================
   function buildStaticMap() {
     const scale = 2;
@@ -4198,10 +4793,10 @@
     outerBg.addColorStop(0.75, 'rgba(216, 189, 142, 0.94)');
     outerBg.addColorStop(0.95, 'rgba(176, 142, 92, 0.65)');
     outerBg.addColorStop(1, 'rgba(148, 114, 68, 0)');
-    c.fillStyle = outerBg;
-    c.beginPath();
-    c.arc(CX, CY, 270, 0, Math.PI * 2);
-    c.fill();
+    for (const [k, al] of [[1.17, 0.28], [1.145, 0.55], [1.12, 1]]) {
+      c.globalAlpha = al; c.fillStyle = outerBg; ringPath(c, k); c.fill();
+    }
+    c.globalAlpha = 1;
 
     // Subtle tea/age blotches on vellum
     const stains = [
@@ -4221,31 +4816,23 @@
       c.fill();
     }
 
-    // Antique circular cartographic degree ring
+    // 城壁の形に沿う二重の縁と目盛り
     c.save();
     c.strokeStyle = 'rgba(72, 48, 26, 0.42)';
-    c.lineWidth = 1.4;
-    c.beginPath();
-    c.arc(CX, CY, 248, 0, Math.PI * 2);
-    c.stroke();
-    c.lineWidth = 0.7;
-    c.beginPath();
-    c.arc(CX, CY, 242, 0, Math.PI * 2);
-    c.stroke();
-    for (let deg = 0; deg < 360; deg += 15) {
-      const rad = deg * Math.PI / 180;
-      const rIn = deg % 45 === 0 ? 236 : 242;
-      c.beginPath();
-      c.moveTo(CX + Math.cos(rad) * rIn, CY + Math.sin(rad) * rIn);
-      c.lineTo(CX + Math.cos(rad) * 248, CY + Math.sin(rad) * 248);
-      c.stroke();
-    }
+    c.lineWidth = 1.4; ringPath(c, 1.095); c.stroke();
+    c.lineWidth = 0.7; ringPath(c, 1.072); c.stroke();
+    CITY_WALL.forEach((v, i) => {
+      const w = CITY_WALL[(i + 1) % CITY_WALL.length];
+      for (let s = 0; s < 4; s++) {
+        const x = v.x + (w.x - v.x) * s / 4 - CX, y = v.y + (w.y - v.y) * s / 4 - CY, k = s === 0 ? 1.05 : 1.072;
+        c.beginPath(); c.moveTo(CX + x * k, CY + y * k); c.lineTo(CX + x * 1.095, CY + y * 1.095); c.stroke();
+      }
+    });
     c.restore();
 
     // Faint rhumb lines radiating from compass
     c.save();
-    c.beginPath();
-    c.arc(CX, CY, 250, 0, Math.PI * 2);
+    ringPath(c, 1.1);
     c.clip();
     c.strokeStyle = 'rgba(90, 62, 36, 0.08)';
     c.lineWidth = 0.8;
@@ -4260,8 +4847,7 @@
 
     // === Antique outer countryside (fields, tree-lined gate roads, winding river, heraldry) ===
     c.save();
-    c.beginPath();
-    c.arc(CX, CY, 250, 0, Math.PI * 2);
+    ringPath(c, 1.1);
     c.clip();
 
     // Soft patchwork agricultural fields (sage green & warm ochre like antique Bologna map)
@@ -4327,7 +4913,7 @@
     c.restore();
 
     // Winding river outside the southwest walls
-    paintRiver(c, riverSamples([[4, 318, 9], [34, 372, 14], [50, 432, 19], [96, 478, 17], [172, 506, 21], [262, 516, 16], [352, 512, 21], [432, 494, 17], [500, 456, 13], [540, 420, 10]], 14), { night: false, ripples: 150, trees: 0.2 });
+    paintRiver(c, riverSamples([[4, 318, 9], [34, 372, 14], [50, 432, 19], [96, 480, 17], [172, 512, 21], [262, 528, 16], [352, 526, 21], [432, 510, 17], [500, 468, 13], [540, 420, 10]], 14), { night: false, ripples: 150, trees: 0.2 });
 
     // Country roads radiating out from every fortified gate: gravel verge, cart ruts & stone cobbles
     for (const g of GATES) {
@@ -4420,7 +5006,9 @@
     }
 
     const majorStreets = [
-      MAIN_ROAD
+      MAIN_ROAD,
+      { x1: GATES[9].x, y1: GATES[9].y, x2: MAIN_ROAD.x1, y2: MAIN_ROAD.y1, w: MAIN_ROAD.w },
+      { x1: MAIN_ROAD.x2, y1: MAIN_ROAD.y2, x2: GATES[4].x, y2: GATES[4].y, w: MAIN_ROAD.w }
     ];
 
     const seed = { v: 1337 };
@@ -6111,6 +6699,7 @@
   }
 
   function openSpecForTower(t) {
+    document.getElementById('specArt').style.display = 'none';
     const curH = Math.round(stageHeight(t));
     const dTilt = t.designTiltAngle !== undefined ? t.designTiltAngle : t.tiltAngle;
     const shiftDiff = Math.round((t.tiltAngle - dTilt) * 10) / 10;
@@ -6130,6 +6719,7 @@
       `<div><strong>高さ：</strong>現在 ${curH}m ／ 設計 ${t.height}m${t.estimated ? '（推定）' : ''}</div>`,
       `<div><strong>基礎幅：</strong>${Math.round(t.radius * 2)}m</div>`,
       leanRow(t, isDone),
+      t.isHistoric ? '' : `<div><strong>地盤：</strong>${soilLabel(t.x, t.y)}</div>`,
       t.shiftAmt > 0 ? `<div style="color:#9a241b;"><strong>地盤変動：</strong>途中で向きが変わった</div>` : ''
     ].join('');
 
@@ -6149,28 +6739,6 @@
     else if (t.tiltAngle >= 8.5) note = '「もはや塔ではなく滑り台だ。我ら組合の名を彫る気にはなれぬ。」';
     else if (t.shiftAmt > 0) note = '「ほら言わんこっちゃない。地下水のせいで設計図が紙屑になったぞ。」';
     specGuildNote.textContent = note;
-    specOverlay.classList.add('show');
-  }
-
-  function openSpecForCivic(b) {
-    specTitle.textContent = b.name;
-    specRows.innerHTML = [
-      `<div><strong>種別：</strong>低層建築（塔の建築不可）</div>`,
-      `<div><strong>区画：</strong>${b.w}m × ${b.h}m</div>`
-    ].join('');
-    specGuildNote.textContent = b.type === 'quarry'
-      ? '「ボローニャの塔の足元を支えるセレナイト石の切り出し場だ。1軒ごとに同時着工が+1本増えるぞ。」'
-      : b.type === 'kiln'
-        ? '「塔の上層を積む煉瓦を焼く窯だ。同時着工が+1本増え、工事の進みも8%速まるぞ。」'
-        : b.type === 'church'
-      ? '「神の御家のばら窓に影を落とすな。司教様の雷は塔の崩落より怖いぞ。」'
-      : b.type === 'market'
-        ? '「ここが街の胃袋だ。お前の高い影で商売の邪魔をするなよ。」'
-        : b.type === 'palace'
-          ? '「お偉方の宮殿だ。回廊と二連窓を傷つけたら翌朝には追放されるぞ。」'
-          : (b.variant === 1
-            ? '「職人一家が連なって暮らす長屋だ。煙突の煙が塔を燻すのはお互い様さ。」'
-            : '「平民の暮らしもある。空だけ見て歩く石工には分からんだろうが。」');
     specOverlay.classList.add('show');
   }
 
@@ -6224,6 +6792,9 @@
 
     // Generate seasonal decorative flora / snow inside city walls!
     seasonalProps = [];
+    newSoil(); resetQuest();
+    surveyed = []; rankIndex = 0; questsDone = 0;
+    activeCombos = {}; championCypress = null; stallSeq = 0; fountainSeq = 0;
     const propCount = 58;
     for (let i = 0; i < propCount; i++) {
       const px = 82 + Math.random() * 378;
@@ -6330,6 +6901,7 @@
       stage: 1,
       displayHeight: 4
     };
+    applySoil(newTower);
 
     let shiftedTower = null;
     let abandonedTower = null;
@@ -6812,12 +7384,12 @@
       subGrad.addColorStop(0.92, 'rgba(164, 166, 124, 0.56)');
       subGrad.addColorStop(1, 'rgba(164, 166, 124, 0)');
       ctx.fillStyle = subGrad;
-      ctx.beginPath(); ctx.arc(0, 0, 445, 0, Math.PI * 2); ctx.fill();
+      ringPath(ctx, 1.86, 0, 0); ctx.fill();
       // Subtle antique dashed ink boundary marking outer suburb limits
       ctx.strokeStyle = 'rgba(84, 62, 38, 0.28)';
       ctx.lineWidth = 1.6;
       ctx.setLineDash([8, 6]);
-      ctx.beginPath(); ctx.arc(0, 0, 420, 0, Math.PI * 2); ctx.stroke();
+      ringPath(ctx, 1.74, 0, 0); ctx.stroke();
       ctx.setLineDash([]);
       // Winding country roads from all 6 gates, then the Reno with its bridges
       ctx.lineCap = 'round';
@@ -6867,6 +7439,8 @@
     const dt = asking ? 0 : Math.min(0.05, (ts - lastFrame) / 1000 || 0.016);
     const simDt = dt * timeSpeed;
     lastFrame = ts;
+    comboTimer -= dt;
+    if (comboTimer <= 0) { comboTimer = 0.7; updateCombos(); updateSurvey(); updateQuest(); updateRank(); updateSoilLegend(); }
 
     // Smooth camera rotation & zoom interpolation
     const yawDiff = targetYaw - camYaw;
@@ -7171,6 +7745,7 @@
             t.completedSeason = currentSeason.name;
             showPoem(`「${t.name}が${gameYear}年 ${currentSeason.name}に竣工した！」`, 'gold', 3400);
             playCheer();
+            updateSurvey(); checkQuest();
             updateHUD();
           }
         }
@@ -7246,6 +7821,7 @@
     }
     ctx.drawImage(groundCanvas, 0, 0, window.innerWidth, window.innerHeight);
     if (sx || sy) ctx.drawImage(groundCanvas, sx, sy, window.innerWidth, window.innerHeight);
+    drawSoilMap(ctx);
 
     // Flowing glints on the Reno
     ctx.save();
@@ -7278,9 +7854,10 @@
     if (seasonalProps.length > 0) {
       ctx.save();
       ctx.translate(sx, sy);
-      for (const sp of seasonalProps) {
+      const drawProp = (ctx, sp) => {
         const p = worldToScreen(sp.x, sp.y, 0);
-        const r = sp.r * viewScale;
+        const grow = sp.kind === 'cypress' ? cypressInfo(sp).k : 1;
+        const r = sp.r * viewScale * grow;
         if (sp.kind === 'snow') {
           // Organic layered snowdrift with cool shadow rim & frost sparkle
           ctx.fillStyle = 'rgba(176, 194, 218, 0.42)';
@@ -7398,7 +7975,15 @@
             ctx.beginPath(); ctx.arc(p.x + Math.cos(a) * d * r * 1.2, p.y - r * 2.1 + Math.sin(a) * d * r * 0.46, r * 0.17, 0, Math.PI * 2); ctx.fill();
           }
         }
-      }
+              if (sp.kind === 'cypress' && sp === championCypress) {
+          const y = p.y - r * 3.1 - 5 * viewScale, R = 3.4 * viewScale;
+          ctx.fillStyle = '#f3c74a'; ctx.strokeStyle = '#6a4312'; ctx.lineWidth = 0.8; ctx.beginPath();
+          for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 - Math.PI / 2, q = k % 2 ? R * 0.4 : R; ctx.lineTo(p.x + Math.cos(a) * q, y + Math.sin(a) * q); }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+      };
+      propPainter = drawProp;
+      for (const sp of seasonalProps) drawProp(ctx, sp);
       ctx.restore();
     }
 
@@ -8267,9 +8852,25 @@
           const q = (t * 0.6 + k * 0.5) % 1;
           poly(ring(2.4 + q * 4.2, 4.8), null, `rgba(232,250,255,${(0.7 * (1 - q)).toFixed(2)})`, 0.7);
         }
-        drum8(1.5, 4.6, 10, '#e4d8ba', '#f4ead0');
-        drum8(3.8, 10, 11.6, '#d6c8a8', '#6aaab6');
-        drum8(0.9, 11.6, 15.5, '#e4d8ba', '#f4ead0');
+        const fk = subKind(b, 3);
+        if (fk === 1) {
+          drum8(2.6, 4.6, 13, '#d8cbac', '#efe4c8');
+          drum8(3.3, 13, 16, '#c9a45e', '#e6c77e');
+          const head = corner(0, 0, 18);
+          c.fillStyle = '#b9863a'; c.strokeStyle = '#5c3c16'; c.lineWidth = lw(0.7);
+          c.beginPath(); c.arc(head.x, head.y, lw(3.2), 0, Math.PI * 2); c.fill(); c.stroke();
+          c.fillStyle = '#e2bd70'; c.beginPath(); c.arc(head.x, head.y, lw(1.7), 0, Math.PI * 2); c.fill();
+        } else if (fk === 2) {
+          drum8(1.4, 4.6, 9, '#e4d8ba', '#f4ead0');
+          drum8(5.2, 9, 10.4, '#d6c8a8', '#6aaab6');
+          drum8(1.1, 10.4, 14, '#e4d8ba', '#f4ead0');
+          drum8(3, 14, 15.2, '#d6c8a8', '#6aaab6');
+          drum8(0.8, 15.2, 17, '#e4d8ba', '#f4ead0');
+        } else {
+          drum8(1.5, 4.6, 10, '#e4d8ba', '#f4ead0');
+          drum8(3.8, 10, 11.6, '#d6c8a8', '#6aaab6');
+          drum8(0.9, 11.6, 15.5, '#e4d8ba', '#f4ead0');
+        }
         const tip = corner(0, 0, 17);
         c.strokeStyle = 'rgba(226,248,255,0.9)'; c.lineWidth = lw(0.8);
         for (let k = 0; k < 4; k++) {
@@ -8300,17 +8901,24 @@
         gableRoof(5.4, 3.6, 14, 4, '#b04c32', '#8c3420');
       } else if (type === 'stall') {
         const hw = b.w * 0.5, hd = b.h * 0.5;
-        const colA = b.awningCol || '#c2432e';
+        const kindS = STALL_KINDS[subKind(b, 4)];
+        const colA = kindS.col;
         poly([corner(-hw, -hd, 0), corner(hw, -hd, 0), corner(hw, hd, 0), corner(-hw, hd, 0)], 'rgba(28,18,10,0.24)');
         for (const [x, y] of [[-hw, -hd], [hw, -hd]]) line(corner(x, y, 0), corner(x, y, 11), '#4e311c', lw(1.3));
         box(hw * 0.92, hd * 0.6, 0, 4.4, 0, 0, { wall: '#8c6038', detail: (F, at) => {
           for (let k = 1; k < 5; k++) line(at(k / 5, 0), at(k / 5, 1), 'rgba(40,22,10,0.55)', 0.6);
         } });
-        const goods = ['#d8462c', '#e8a832', '#6f8f3a', '#e8d9a8', '#8a3a62'];
+        const goods = kindS.goods;
         for (let i = 0; i < 16; i++) {
           const p = corner(-hw * 0.8 + (i % 8) * hw * 0.23, (i < 8 ? -1 : 1) * hd * 0.26, 5.4);
           c.fillStyle = goods[(i + Math.floor(b.x)) % goods.length];
-          c.beginPath(); c.arc(p.x, p.y, lw(1.25), 0, Math.PI * 2); c.fill();
+          c.beginPath();
+          const sk = subKind(b, 4);
+          if (sk === 0) c.ellipse(p.x, p.y, lw(2), lw(0.75), 0.5, 0, Math.PI * 2);
+          else if (sk === 2) c.rect(p.x - lw(1.5), p.y - lw(1), lw(3), lw(2));
+          else if (sk === 3) c.ellipse(p.x, p.y, lw(1.8), lw(1.2), 0, 0, Math.PI * 2);
+          else c.arc(p.x, p.y, lw(1.25), 0, Math.PI * 2);
+          c.fill();
         }
         for (const [x, y] of [[-hw, hd], [hw, hd]]) line(corner(x, y, 0), corner(x, y, 9.4), '#5c3a22', lw(1.3));
         for (let s = 0; s < 6; s++) {
@@ -8443,6 +9051,15 @@
         if (type === 'house') {
           gableRoof(hw, hd, h, rise, pal.r1, pal.r2);
           if (b.hasChimney !== false) chimney((b.chimneySide || 1) * hw * 0.46, hd * 0.4, h + 1, h + rise + 4);
+          if (b.shop) {
+            for (let s = 0; s < 4; s++) {
+              const x0 = -hw * 0.85 + hw * 1.7 * s / 4, x1 = x0 + hw * 0.425;
+              for (const side of [1, -1]) {
+                if (!facing(0, side).front) continue;
+                poly([corner(x0, hd * side, 8), corner(x1, hd * side, 8), corner(x1, (hd + 4.5) * side, 5.6), corner(x0, (hd + 4.5) * side, 5.6)], s % 2 ? '#f4e6c4' : (b.awningCol || '#c2432e'), 'rgba(76,44,22,0.5)', 0.5);
+              }
+            }
+          }
         } else if (type === 'church' || cathedral) {
           gableRoof(hw, hd, h, rise, pal.r1, pal.r2);
           cross(hw + 0.8, 0, h + rise);
@@ -8562,7 +9179,7 @@
         push({ car: { x: a.x, y: a.y, dx: b.x - a.x, dy: b.y - a.y, side: c % 2 ? 2.6 : -2.6, col: ['#c8402c', '#e9e4d6', '#3d6fa8', '#e0a72e'][c % 4] } }, a.x, a.y);
       }
     }
-    for (const g of GATES) push({ gate: g }, g.x, g.y);
+    for (const g of GATES) if (!(mapEra === 4 && g.lost)) push({ gate: g }, g.x, g.y);
     renderList.sort((a, b) => a.depth - b.depth);
 
     const drawWallSeg3D = (c, seg) => {
@@ -8681,6 +9298,8 @@
 
     // 建物は一度描いた絵を使い回し、少しずつ描き直す
     civicBudget = 4;
+    civicPainter = drawCivic3D;
+    gatePainter = (c, g) => drawGate3D(c, g);
     const drawCivicCached = (c, b) => {
       const a = worldToScreen(b.x, b.y, 0);
       const big = b.type === 'cathedral' ? 2 : 1;
@@ -9115,9 +9734,18 @@
         const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
         if (d < bestD) { bestD = d; bestItem = { type: 'civic', obj: b }; }
       }
+      const offer = (type, obj, wx, wy, wz, limit) => {
+        const p = worldToScreen(wx, wy, wz), d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+        if (d < Math.min(bestD, limit)) { bestD = d; bestItem = { type, obj }; }
+      };
+      for (const sp of seasonalProps) if (sp.kind !== 'snow') offer('prop', sp, sp.x, sp.y, sp.r, 22);
+      for (const pl of cityPlazas) offer('plaza', pl, pl.x, pl.y, 0, 26);
+      for (const g of GATES) offer('gate', g, g.x, g.y, 9, 30);
+      for (const pt of cityPorticos) for (const u of [0.15, 0.5, 0.85]) offer('portico', pt, pt.x1 + (pt.x2 - pt.x1) * u, pt.y1 + (pt.y2 - pt.y1) * u, 6, 24);
       if (bestItem) {
         if (bestItem.type === 'tower') openSpecForTower(bestItem.obj);
-        else openSpecForCivic(bestItem.obj);
+        else if (bestItem.type === 'gate') openSpecForGate(bestItem.obj);
+        else openSpecForThing(bestItem.type, bestItem.obj);
       }
       return;
     }
@@ -9327,60 +9955,24 @@
   styleMonoBtn.addEventListener('click', () => { activeArtStyle = 'mono'; updateArtStyleView(); });
   styleColorBtn.addEventListener('click', () => { activeArtStyle = 'color'; updateArtStyleView(); });
 
-  function buildAIPrompt() {
-    const list = towers.filter(t => !(t.isHistoric && typeof t.buildProgress === 'number' && t.buildProgress <= 0));
-    const xOf = (t) => worldToScreen(t.x, t.y, 0).x;
-    const byX = [...list].sort((a, b) => xOf(a) - xOf(b));
-    const crown = { guelf: 'square merlons', gibel: 'swallowtail merlons', machicolation: 'overhanging corbelled gallery', pyramidal: 'low tiled pyramid roof', belfry: 'arched belfry', flat: 'flat top', dome: 'tiled pyramid roof', asinelli: 'crenellated gallery with small turret', goldenSpire: 'golden spire', silverSpire: 'silver spire' };
-    const desc = (t, i) => {
-      const lean = t.tiltAngle >= 0.3 ? `leaning ${t.tiltAngle.toFixed(1)} degrees to the ${Math.cos(t.tiltDir * Math.PI / 180) >= 0 ? 'right' : 'left'}` : 'perfectly upright';
-      const extra = [t.id === 'asinelli' ? 'Asinelli tower' : t.id === 'garisenda' ? 'Garisenda tower' : '', t.isGolden ? 'entirely golden' : '', t.isSilver ? 'silver' : '', t.abandoned ? 'unfinished, with wooden scaffolding' : (t.buildProgress < 1 ? 'under construction with scaffolding' : ''), t.mozzata ? 'truncated top' : ''].filter(Boolean).join(', ');
-      return `${i + 1}) ${Math.round(stageHeight(t))}m, ${lean}, ${crown[t.crownStyle] || 'square merlons'}${extra ? ', ' + extra : ''}`;
-    };
-    const civic = {};
-    lowBuildings.forEach(b => { civic[b.type] = (civic[b.type] || 0) + 1; });
-    const names = { house: 'timber-and-brick houses', market: 'market halls', palace: 'palaces', church: 'churches', cathedral: 'cathedral', fountain: 'fountain', well: 'well', stall: 'market stalls', kiln: 'brick kiln', quarry: 'quarry yard' };
-    const town = Object.entries(civic).map(([k, v]) => `${v} ${names[k] || k}`).join(', ');
-    const walls = ['pale stone city walls with square towers', 'earthen rampart with wooden palisade', 'red brick city walls with round turrets', 'tall red brick walls with swallowtail merlons and banners', 'no city walls: only old stone gates and a tree-lined ring road with small modern cars'][mapEra];
-    const tall = list.length ? Math.round(Math.max(...list.map(t => stageHeight(t)))) : 0;
-    const leaning = list.filter(t => t.tiltAngle >= 0.3).length;
-    return [
-      `A panoramic elevated view of ${modernized ? 'present-day' : 'medieval'} Bologna in the year ${gameYear} (${currentSeason.latin}).`,
-      `There must be EXACTLY ${list.length} tall square brick towers, no more and no fewer. ${leaning} of them lean, ${list.length - leaning} stand straight. The tallest is ${tall}m; keep the relative heights exactly.`,
-      `Towers from left to right: ${byX.map(desc).join('; ')}.`,
-      `City: ${walls}${town ? '; low buildings: ' + town : ''}; dense terracotta roofs, pointed-arch porticoes in the foreground.`,
-      `Background: hazy blue rocky mountains, a lake and a stone bridge in the manner of Leonardo da Vinci.`,
-      `Style: antique copperplate engraving with warm watercolor tint on aged parchment. No text, no watermark. If a reference image is attached, follow its composition and tower count.`
-    ].join(' ');
-  }
-
-  copyPromptBtn.addEventListener('click', () => {
-    const promptTxt = buildAIPrompt();
-    const done = () => {
-      shareNoteEl.textContent = 'コピーしました。保存した画像も一緒に添付すると、自分の街により近くなります（本数はAIがずれることがあります）。';
-      setTimeout(() => {
-        shareNoteEl.textContent = '※画像を保存してXの投稿画面で添付してください（iOSは長押しでも保存できます）。';
-      }, 3600);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(promptTxt).then(done).catch(() => {
-        fallbackCopy(promptTxt); done();
-      });
-    } else {
-      fallbackCopy(promptTxt); done();
-    }
+  const soilBtn = document.getElementById('soilBtn');
+  soilBtn.addEventListener('click', () => {
+    soilShow = !soilShow;
+    soilBtn.classList.toggle('active', soilShow);
+    soilBtn.setAttribute('aria-pressed', String(soilShow));
+    updateSoilLegend();
   });
-
-  function fallbackCopy(txt) {
-    const ta = document.createElement('textarea');
-    ta.value = txt;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    ta.remove();
-  }
+  document.getElementById('lineBtn').addEventListener('click', openLineup);
+  document.getElementById('goLineBtn').addEventListener('click', openLineup);
+  document.getElementById('lineCloseBtn').addEventListener('click', () => document.getElementById('lineOverlay').classList.remove('show'));
+  document.getElementById('lineTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { lineSort = b.dataset.sort; drawLineup(); } });
+  document.getElementById('lineCanvas').addEventListener('click', (e) => {
+    const r = e.target.getBoundingClientRect(), x = e.clientX - r.left;
+    const hit = lineHits.find(h => x >= h.x0 && x < h.x1);
+    if (hit) { document.getElementById('lineOverlay').classList.remove('show'); openSpecForTower(hit.t); }
+  });
+  document.getElementById('creditOpenBtn').addEventListener('click', () => document.getElementById('creditOverlay').classList.add('show'));
+  document.getElementById('creditCloseBtn').addEventListener('click', () => document.getElementById('creditOverlay').classList.remove('show'));
 
   // === v4.0 Diorama Town Builder helpers ===
   const TOWN_SPECS = {
@@ -9649,7 +10241,7 @@
         flower_rose: 2.8 + Math.random() * 1.1,
         flower_sun: 2.7 + Math.random() * 1.0
       };
-      seasonalProps.push({ x: wx, y: wy, r: radMap[townTool] || 3.6, kind: townTool, tint: tintMap[townTool] || '#4b733e' });
+      seasonalProps.push({ born: gameYear, x: wx, y: wy, r: radMap[townTool] || 3.6, kind: townTool, tint: tintMap[townTool] || '#4b733e' });
       spawnDust(wx, wy, 4, 'rgba(136, 168, 108, 0.75)', 8);
       showPoem(pick(TOWN_QUOTES[townTool] || TOWN_QUOTES.cypress), 'normal', 2600);
       updateTownUI();
@@ -9694,6 +10286,7 @@
       const pal = pick(TOWN_PALETTES[sp.type] || TOWN_PALETTES.house);
       lowBuildings.push({
         ...sp, x: wx, y: wy, rot: townRot, pal,
+        sub: sp.type === 'stall' ? stallSeq++ : sp.type === 'fountain' ? fountainSeq++ : undefined,
         hasChimney: Math.random() < 0.78,
         chimneySide: Math.random() < 0.5 ? -1 : 1,
         awningCol: Math.random() < 0.5 ? '#c2432e' : '#2e5d4b',
@@ -9778,6 +10371,7 @@
   const evalCloseBtn = document.getElementById('evalCloseBtn');
 
   function openTownEval() {
+    updateCombos();
     const churches = lowBuildings.filter(b => b.type === 'church').length;
     const cathedrals = lowBuildings.filter(b => b.type === 'cathedral').length;
     const markets = lowBuildings.filter(b => b.type === 'market' || b.type === 'stall').length;
@@ -9841,7 +10435,11 @@
       `<div><strong>建物：</strong>${lowBuildings.length}棟（聖堂${churches} / 市・露店${markets} / 宮殿${palaces} / 水場${fountains}）</div>`,
       `<div><strong>道・水路：</strong>石畳 ${cityRoads.length}本 / 柱廊 ${cityPorticos.length}本 / 運河 ${cityCanals.length}本 / 広場 ${cityPlazas.length}面</div>`,
       `<div><strong>斜塔の懐：</strong>塔下区画 ${underTowerCount}軒 ／ 採石場 ${getSupplyCounts().quarries} / レンガ窯 ${getSupplyCounts().kilns}（同時上限${unlimitedMode ? '制限なし' : getMaxActiveBuilds() + '本'}）</div>`,
-      `<div><strong>緑と郊外：</strong>植物・花 ${seasonalProps.length}箇所 / 城外建築 ${suburbCount}棟</div>`
+      `<div><strong>緑と郊外：</strong>植物・花 ${seasonalProps.length}箇所 / 城外建築 ${suburbCount}棟</div>`,
+      relaxMode ? '' : '<div style="margin-top:6px;border-top:1px solid rgba(76,52,32,0.25);padding-top:4px;"><strong>組み合わせ</strong>' + COMBOS.map(d => {
+        const n = (activeCombos[d.id] || []).length;
+        return `<div style="font-size:11.5px;${n ? 'color:#8a3a22;' : 'opacity:0.75;'}">${n ? '◆' : '◇'} ${d.secret && !n ? '？？？' : d.name}${n > 1 ? ' ×' + n : ''}<br><span style="font-size:10.5px;">${d.hint}</span></div>`;
+      }).join('') + '</div>'
     ].join('');
     evalCommentEl.textContent = comment;
     evalOverlay.classList.add('show');
@@ -9868,7 +10466,7 @@
       version: '4.2',
       savedAt: new Date().toLocaleString('ja-JP'),
       gameYear, seasonIndex, dayTime, score, towersLocked, unlimitedMode,
-      towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
+      soilSeed, surveyed, rankIndex, questsDone, towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
     };
   }
   function loadCitySnapshot(snap) {
@@ -9892,6 +10490,9 @@
     cityCanals = Array.isArray(snap.cityCanals) ? snap.cityCanals : [];
     cityPlazas = Array.isArray(snap.cityPlazas) ? snap.cityPlazas : [];
     seasonalProps = Array.isArray(snap.seasonalProps) ? snap.seasonalProps : [];
+    if (snap.soilSeed) newSoil(snap.soilSeed);
+    surveyed = Array.isArray(snap.surveyed) ? snap.surveyed : []; soilCanvas = null; rankIndex = snap.rankIndex || 0; questsDone = snap.questsDone || 0;
+    resetQuest();
     canalBoats = []; streetTravelers = [];
     mode = 'playing';
     updateTownUI();
