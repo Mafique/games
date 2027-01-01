@@ -1,1670 +1,1098 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ベイブレード おうちトーナメント</title>
-  <style>
-    :root {
-      --bg-dark: #061126;
-      --bg-panel: #0d1c38;
-      --bg-card: #15284c;
-      --border: #2c4a7d;
-      --accent: #00d4ff;
-      --orange: #ff8c00;
-      --amber: #ffd43b;
-      --rose: #ff476f;
-      --green: #00e07b;
-      --text: #f8fafc;
-      --text-muted: #9eb4d6;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(255, 140, 0, 0.12) 0%, transparent 42%),
-        var(--bg-dark);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      outline: none;
-      color: inherit;
-      touch-action: manipulation;
-    }
-
-    input {
-      font-family: inherit;
-      outline: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(6, 17, 38, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-title span {
-      color: var(--accent);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      background: var(--bg-panel);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      padding: 12px 22px;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 16px;
-      font-weight: 800;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(0, 212, 255, 0.28), rgba(37, 99, 235, 0.42));
-      color: #ffffff;
-      border: 1px solid var(--accent);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 18px 20px 44px;
-    }
-
-    .panel {
-      background: rgba(13, 28, 56, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .toolbar-info h2 {
-      font-size: 19px;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .toolbar-info p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* Buttons */
-    .btn-primary {
-      padding: 14px 26px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #020617;
-      font-size: 16px;
-      font-weight: 900;
-      box-shadow: 0 4px 16px rgba(0, 212, 255, 0.35);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.96);
-    }
-
-    .btn-orange {
-      padding: 14px 24px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--amber), var(--orange));
-      color: #020617;
-      font-size: 16px;
-      font-weight: 900;
-      box-shadow: 0 4px 16px rgba(255, 140, 0, 0.35);
-    }
-
-    .btn-orange:active {
-      transform: scale(0.96);
-    }
-
-    .btn-secondary {
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: #1d3258;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .btn-danger {
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: rgba(255, 71, 111, 0.18);
-      border: 1px solid var(--rose);
-      color: #ff9cb2;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    /* Bracket */
-    .bracket-scroll {
-      overflow-x: auto;
-      padding: 10px 4px 16px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .bracket-tree {
-      display: flex;
-      align-items: stretch;
-      gap: 24px;
-      min-width: max-content;
-    }
-
-    .round-col {
-      display: flex;
-      flex-direction: column;
-      min-width: 248px;
-    }
-
-    .round-title {
-      text-align: center;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--accent);
-      padding: 8px 10px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    .round-title.final {
-      color: var(--amber);
-      border-bottom-color: var(--amber);
-    }
-
-    .round-matches {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      gap: 14px;
-    }
-
-    .match-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .match-card.playable {
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
-    }
-
-    .match-slot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 9px;
-      background: rgba(6, 17, 38, 0.65);
-      font-size: 14px;
-    }
-
-    .match-slot.winner {
-      background: rgba(255, 212, 59, 0.18);
-      border: 1px solid rgba(255, 212, 59, 0.7);
-      color: var(--amber);
-      font-weight: 900;
-    }
-
-    .match-slot.loser {
-      opacity: 0.52;
-    }
-
-    .match-slot.empty {
-      color: #6b84ab;
-      font-style: italic;
-    }
-
-    .slot-names {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .slot-bey {
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slot-player {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .win-badge {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--amber);
-      flex-shrink: 0;
-    }
-
-    .btn-battle {
-      margin-top: 4px;
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--orange), #ff4d4f);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      box-shadow: 0 4px 12px rgba(255, 77, 79, 0.35);
-    }
-
-    .btn-battle:active {
-      transform: scale(0.96);
-    }
-
-    .champion-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-width: 210px;
-      padding: 20px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(255, 212, 59, 0.16), rgba(13, 28, 56, 0.92));
-      border: 2px solid rgba(255, 212, 59, 0.65);
-      text-align: center;
-      gap: 10px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 50px 20px;
-      color: var(--text-muted);
-      font-size: 16px;
-    }
-
-    .empty-state .big-icon {
-      font-size: 56px;
-      margin-bottom: 12px;
-    }
-
-    /* VS Modal (Full-screen iPad Landscape) */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(4, 10, 24, 0.96);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .vs-container {
-      width: 100%;
-      max-width: 1220px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .vs-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .vs-round-badge {
-      padding: 8px 20px;
-      border-radius: 999px;
-      background: rgba(255, 212, 59, 0.16);
-      border: 2px solid var(--amber);
-      color: var(--amber);
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-    }
-
-    .vs-arena {
-      display: flex;
-      flex-direction: row;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .fighter-card {
-      flex: 1;
-      border-radius: 24px;
-      padding: 30px 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      gap: 18px;
-      border: 3px solid var(--accent);
-      background: linear-gradient(180deg, rgba(0, 212, 255, 0.14), #0a162c);
-      box-shadow: 0 0 28px rgba(0, 212, 255, 0.18);
-    }
-
-    .fighter-card.right {
-      border-color: var(--orange);
-      background: linear-gradient(180deg, rgba(255, 140, 0, 0.16), #0a162c);
-      box-shadow: 0 0 28px rgba(255, 140, 0, 0.18);
-    }
-
-    .fighter-emblem {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 52px;
-      background: rgba(6, 17, 38, 0.85);
-      border: 3px solid var(--accent);
-    }
-
-    .fighter-card.right .fighter-emblem {
-      border-color: var(--orange);
-    }
-
-    .fighter-player {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .fighter-card.right .fighter-player {
-      color: var(--amber);
-    }
-
-    .fighter-bey {
-      font-size: 30px;
-      font-weight: 900;
-      line-height: 1.25;
-      word-break: break-word;
-    }
-
-    .btn-win {
-      width: 100%;
-      padding: 20px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #020617;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-    }
-
-    .fighter-card.right .btn-win {
-      background: linear-gradient(135deg, var(--amber), var(--orange));
-    }
-
-    .btn-win:active {
-      transform: scale(0.96);
-    }
-
-    .vs-center {
-      width: 240px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      flex-shrink: 0;
-    }
-
-    .vs-text {
-      font-size: 72px;
-      font-weight: 900;
-      font-style: italic;
-      background: linear-gradient(180deg, #fff59d, #ff8c00, #ff476f);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(255, 140, 0, 0.55));
-      line-height: 1;
-    }
-
-    .btn-countdown {
-      width: 100%;
-      padding: 22px 14px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #ffd43b, #ff6d00);
-      color: #020617;
-      font-size: 18px;
-      font-weight: 900;
-      line-height: 1.35;
-      box-shadow: 0 0 24px rgba(255, 140, 0, 0.5);
-    }
-
-    .btn-countdown:active {
-      transform: scale(0.95);
-    }
-
-    /* Countdown Overlay (No Audio - Pure Visual Impact) */
-    .countdown-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: radial-gradient(circle at center, rgba(16, 32, 68, 0.97) 0%, rgba(2, 6, 16, 0.99) 70%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .countdown-overlay.flash-go {
-      animation: bgFlashGo 0.7s ease-out forwards;
-    }
-
-    .countdown-overlay.shake {
-      animation: screenShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-
-    .shockwave-ring {
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      border: 14px solid rgba(0, 212, 255, 0.95);
-      box-shadow: 0 0 60px rgba(0, 212, 255, 0.95), inset 0 0 40px rgba(255, 212, 59, 0.85);
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    .shockwave-ring.burst {
-      animation: shockwaveExpand 0.8s ease-out forwards;
-    }
-
-    .countdown-number {
-      position: relative;
-      z-index: 2;
-      font-size: 170px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.04em;
-      white-space: pre-line;
-      animation: slamIn 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .countdown-number.c-three {
-      color: #ff476f;
-      text-shadow: 0 0 50px rgba(255, 71, 111, 0.95), 0 8px 0 #7f1d1d;
-    }
-
-    .countdown-number.c-two {
-      color: #ff9f1c;
-      text-shadow: 0 0 50px rgba(255, 140, 0, 0.95), 0 8px 0 #7c2d12;
-    }
-
-    .countdown-number.c-one {
-      color: #ffe600;
-      text-shadow: 0 0 55px rgba(255, 230, 0, 0.95), 0 8px 0 #713f12;
-    }
-
-    .countdown-number.go {
-      font-size: 98px;
-      line-height: 1.05;
-      color: #ffffff;
-      background: linear-gradient(180deg, #ffffff 0%, #00d4ff 45%, #ffd43b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 38px rgba(0, 212, 255, 0.95)) drop-shadow(0 10px 0 rgba(0, 40, 80, 0.85));
-      animation: goExplode 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .countdown-hint {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(255, 255, 255, 0.55);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    @keyframes slamIn {
-      0% { transform: scale(2.5) rotate(-6deg); opacity: 0; }
-      22% { transform: scale(0.95) rotate(1deg); opacity: 1; }
-      38% { transform: scale(1.05) rotate(0deg); opacity: 1; }
-      82% { transform: scale(1.0) rotate(0deg); opacity: 1; }
-      100% { transform: scale(0.85) rotate(0deg); opacity: 0; }
-    }
-
-    @keyframes goExplode {
-      0% { transform: scale(0.25); opacity: 0; }
-      18% { transform: scale(1.22); opacity: 1; }
-      34% { transform: scale(1.02); opacity: 1; }
-      85% { transform: scale(1.08); opacity: 1; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-
-    @keyframes shockwaveExpand {
-      0% { transform: scale(0.4); opacity: 1; border-width: 24px; }
-      100% { transform: scale(12); opacity: 0; border-width: 2px; }
-    }
-
-    @keyframes bgFlashGo {
-      0% { background: radial-gradient(circle at center, rgba(255, 255, 255, 0.96) 0%, rgba(0, 212, 255, 0.85) 35%, rgba(2, 6, 16, 0.99) 75%); }
-      100% { background: radial-gradient(circle at center, rgba(16, 32, 68, 0.97) 0%, rgba(2, 6, 16, 0.99) 70%); }
-    }
-
-    @keyframes screenShake {
-      10%, 90% { transform: translate3d(-5px, 2px, 0); }
-      20%, 80% { transform: translate3d(7px, -4px, 0); }
-      30%, 50%, 70% { transform: translate3d(-10px, 6px, 0); }
-      40%, 60% { transform: translate3d(10px, -6px, 0); }
-    }
-
-    /* Champion Modal */
-    .champion-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(2, 6, 16, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .champion-card {
-      position: relative;
-      z-index: 92;
-      width: 100%;
-      max-width: 560px;
-      border-radius: 28px;
-      border: 3px solid var(--amber);
-      background: linear-gradient(180deg, #163066, #091326);
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 0 45px rgba(255, 212, 59, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .trophy-icon {
-      font-size: 96px;
-      line-height: 1;
-      animation: floatY 2s ease-in-out infinite;
-    }
-
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 91;
-    }
-
-    /* Bey Management */
-    .add-bey-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .text-input {
-      flex: 1;
-      min-width: 180px;
-      padding: 13px 14px;
-      border-radius: 10px;
-      background: #061126;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .text-input:focus {
-      border-color: var(--accent);
-    }
-
-    .bey-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-
-    .bey-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .bey-item.inactive {
-      opacity: 0.48;
-    }
-
-    .bey-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .bey-toggle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .bey-toggle input {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--accent);
-    }
-
-    .mini-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .mini-input {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      background: #061126;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    /* Tables & History */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 560px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    th {
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 800;
-      background: rgba(6, 17, 38, 0.7);
-    }
-
-    td.num, th.num {
-      text-align: center;
-    }
-
-    .rate-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 12px;
-      background: rgba(0, 212, 255, 0.16);
-      color: var(--accent);
-    }
-
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-      font-size: 14px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      background: #0d1c38;
-      border: 2px solid var(--accent);
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 800;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    @media (max-width: 720px) {
-      .vs-arena {
-        flex-direction: column;
-      }
-      .vs-center {
-        width: 100%;
-        flex-direction: row;
-        justify-content: center;
-      }
-      .countdown-number {
-        font-size: 110px;
-      }
-      .countdown-number.go {
-        font-size: 54px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ベイブレード おうちトーナメント</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel2: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #f59e0b;
+    --danger: #ef4444;
+    --win: #22c55e;
+    --s-color: #38bdf8;
+    --o-color: #f59e0b;
+    --b-color: #ef4444;
+    --x-color: #a855f7;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: #0b1220;
+    border-bottom: 2px solid #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  nav { display: flex; gap: 8px; }
+  nav button {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--panel);
+    color: var(--muted);
+  }
+  nav button.active { background: var(--accent); color: #082f49; }
+
+  main { padding: 14px 18px 40px; max-width: 1400px; margin: 0 auto; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--panel2);
+    color: var(--text);
+    transition: transform 0.08s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: var(--accent); color: #082f49; }
+  .btn-gold { background: var(--accent2); color: #451a03; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-win { background: var(--win); color: #052e16; }
+
+  /* Bracket */
+  .bracket-wrap {
+    overflow-x: auto;
+    padding-bottom: 16px;
+  }
+  .bracket {
+    display: flex;
+    gap: 22px;
+    align-items: stretch;
+    min-width: max-content;
+  }
+  .round-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    min-width: 240px;
+    gap: 14px;
+  }
+  .round-title {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--panel);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .match-card {
+    background: var(--panel);
+    border: 2px solid #334155;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .match-card.ready { border-color: var(--accent); }
+  .match-card.done { border-color: #166534; opacity: 0.92; }
+  .slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    min-height: 36px;
+    gap: 6px;
+  }
+  .slot.winner { background: #14532d; border: 1px solid var(--win); font-weight: 800; }
+  .slot.loser { opacity: 0.55; }
+  .slot .bey-name { font-weight: 700; }
+  .slot .blader-name { font-size: 11px; color: var(--muted); display: block; }
+  .match-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .finish-mini {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .f-S { background: var(--s-color); color: #082f49 !important; }
+  .f-O { background: var(--o-color); color: #451a03 !important; }
+  .f-B { background: var(--b-color); }
+  .f-X { background: var(--x-color); }
+
+  /* Champion Banner */
+  .champion-banner {
+    display: none;
+    text-align: center;
+    padding: 24px 16px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #451a03, #78350f, #1e293b);
+    border: 3px solid var(--accent2);
+  }
+  .champion-banner.show { display: block; }
+  .trophy { font-size: 64px; line-height: 1.1; }
+  .champ-name { font-size: 32px; font-weight: 900; color: #fde68a; margin: 6px 0 4px; }
+  .champ-blader { font-size: 18px; color: #fef3c7; }
+
+  /* VS Modal (iPad Landscape Optimized) */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .vs-modal {
+    width: 100%;
+    max-width: 1180px;
+    background: var(--panel);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 16px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .vs-arena {
+    display: grid;
+    grid-template-columns: 1fr 220px 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .fighter-card {
+    background: #0f172a;
+    border: 3px solid #334155;
+    border-radius: 16px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    min-height: 250px;
+  }
+  .fighter-card.p1 { border-color: #38bdf8; }
+  .fighter-card.p2 { border-color: #f43f5e; }
+  .fighter-bey { font-size: 28px; font-weight: 900; line-height: 1.2; margin: 6px 0; }
+  .fighter-blader { font-size: 16px; color: var(--muted); font-weight: 700; }
+  .fighter-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
+    border: 3px solid currentColor;
+  }
+  .p1 .fighter-badge { color: #38bdf8; }
+  .p2 .fighter-badge { color: #f43f5e; }
+  .vs-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .vs-text {
+    font-size: 52px;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--accent2);
+    text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+    line-height: 1;
+  }
+  .go-btn {
+    width: 100%;
+    padding: 16px 10px;
+    font-size: 18px;
+    font-weight: 900;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+  }
+  .go-btn:active { transform: scale(0.95); }
+
+  /* Finish Selector */
+  .finish-section {
+    margin-top: 14px;
+    background: #0f172a;
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .finish-title {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .finish-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .finish-btn {
+    border: 2px solid #334155;
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .finish-btn.selected[data-f="S"] { border-color: var(--s-color); background: rgba(56,189,248,0.16); }
+  .finish-btn.selected[data-f="O"] { border-color: var(--o-color); background: rgba(245,158,11,0.16); }
+  .finish-btn.selected[data-f="B"] { border-color: var(--b-color); background: rgba(239,68,68,0.16); }
+  .finish-btn.selected[data-f="X"] { border-color: var(--x-color); background: rgba(168,85,247,0.16); }
+  .finish-code { font-size: 16px; font-weight: 900; }
+  .finish-name { font-size: 12px; font-weight: 700; }
+  .finish-desc { font-size: 10px; color: var(--muted); line-height: 1.25; }
+
+  .win-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 900;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* Countdown Overlay (No Audio, Visual FX Only) */
+  .countdown-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(2, 6, 23, 0.88);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .countdown-overlay.active { display: flex; }
+  .cd-ring {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 12px solid rgba(56, 189, 248, 0.8);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cd-text {
+    font-weight: 900;
+    font-style: italic;
+    text-align: center;
+    user-select: none;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 36px rgba(255,255,255,0.65);
+    line-height: 1.05;
+  }
+  .cd-num { font-size: 200px; color: #38bdf8; }
+  .cd-go { font-size: 92px; color: #fde047; letter-spacing: 0.04em; }
+
+  @keyframes slamIn {
+    0% { transform: scale(2.4); opacity: 0; }
+    35% { transform: scale(0.95); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes ringBlast {
+    0% { transform: scale(0.3); opacity: 0.95; }
+    100% { transform: scale(5.5); opacity: 0; }
+  }
+  @keyframes flashBg {
+    0% { background: rgba(255, 255, 255, 0.85); }
+    100% { background: rgba(2, 6, 23, 0.88); }
+  }
+  @keyframes shakeScreen {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-14px, 10px); }
+    30% { transform: translate(14px, -10px); }
+    45% { transform: translate(-12px, -8px); }
+    60% { transform: translate(12px, 8px); }
+    75% { transform: translate(-6px, 6px); }
+  }
+  .anim-slam { animation: slamIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .anim-ring { animation: ringBlast 0.65s ease-out forwards; }
+  .anim-flash { animation: flashBg 0.45s ease-out forwards; }
+  .anim-shake { animation: shakeScreen 0.45s ease-in-out; }
+
+  /* Tables */
+  .card {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
+  th { color: var(--accent); font-size: 12px; }
+  input[type="text"] {
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    width: 100%;
+  }
+  .add-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  /* Inline Toast / Confirm Banner (no alert/confirm) */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    border: 2px solid var(--accent);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 400;
+    display: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .toast.show { display: block; }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -12px;
+    width: 10px;
+    height: 14px;
+    z-index: 300;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0.9; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="brand">
-      <div class="brand-icon">🌀</div>
-      <div class="brand-title">ベイブレード <span>おうちトーナメント</span></div>
+<header>
+  <h1>⚡ ベイブレード おうちトーナメント</h1>
+  <nav>
+    <button id="tabBtnTournament" class="active" onclick="switchTab('tournament')">トーナメント</button>
+    <button id="tabBtnBeys" onclick="switchTab('beys')">ベイ管理</button>
+    <button id="tabBtnStats" onclick="switchTab('stats')">戦績・履歴</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Tournament Tab -->
+  <section id="tab-tournament" class="tab active">
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="createNewTournament()">🎲 ランダムでトーナメント作成</button>
+      <span id="tournamentMeta" style="color:var(--muted); font-size:13px;"></span>
     </div>
-    <nav class="tabs">
-      <button id="tab-tournament" class="tab-btn active" onclick="switchTab('tournament')">🏆 トーナメント</button>
-      <button id="tab-beys" class="tab-btn" onclick="switchTab('beys')">⚙️ ベイ管理</button>
-      <button id="tab-stats" class="tab-btn" onclick="switchTab('stats')">📊 戦績・履歴</button>
-    </nav>
-  </header>
 
-  <main class="container">
-    <!-- TAB 1: TOURNAMENT -->
-    <section id="view-tournament">
-      <div class="panel">
-        <div class="toolbar">
-          <div class="toolbar-info">
-            <h2>トーナメント表</h2>
-            <p id="active-count-text">参加ベイ: 18個（ベイ管理タブで変更できます）</p>
-          </div>
-          <button class="btn-primary" onclick="createRandomTournament()">🎲 ランダムでトーナメント作成</button>
+    <div id="championBanner" class="champion-banner">
+      <div class="trophy">🏆</div>
+      <div style="font-size:16px; color:#fcd34d; font-weight:800;">🎉 優勝！パンパカパーン！ 🎉</div>
+      <div id="champBey" class="champ-name"></div>
+      <div id="champBlader" class="champ-blader"></div>
+    </div>
+
+    <div class="bracket-wrap">
+      <div id="bracket" class="bracket"></div>
+    </div>
+  </section>
+
+  <!-- Bey Management Tab -->
+  <section id="tab-beys" class="tab">
+    <div class="card">
+      <div class="add-row">
+        <input id="newBeyName" type="text" placeholder="ベイ名（例：ドランバスター）">
+        <input id="newBladerName" type="text" placeholder="キャラ / ブレーダー名（任意）">
+        <button class="btn btn-primary" onclick="addBey()">＋ 追加</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:13px; color:var(--muted);">登録ベイ数: <strong id="beyCount">0</strong></span>
+        <button id="resetAllBtn" class="btn btn-danger" onclick="requestResetAllData()">全データ初期化（18ベイに戻す）</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>No.</th><th>ベイ名</th><th>キャラ / ブレーダー名</th><th style="width:90px;">操作</th></tr>
+        </thead>
+        <tbody id="beyTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Stats & History Tab -->
+  <section id="tab-stats" class="tab">
+    <div class="card">
+      <h3 style="margin:0 0 10px;">ベイごとの対戦成績</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ベイ名</th><th>キャラ</th><th>試合</th><th>勝</th><th>負</th><th>勝率</th>
+            <th>S</th><th>O</th><th>B</th><th>X</th>
+          </tr>
+        </thead>
+        <tbody id="statsTableBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;">対戦履歴</h3>
+      <table>
+        <thead>
+          <tr><th>日時</th><th>カード</th><th>勝者</th><th>勝ち方</th></tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- VS Modal -->
+<div id="vsModalBg" class="modal-bg">
+  <div class="vs-modal">
+    <div class="vs-header">
+      <strong id="vsRoundLabel" style="color:var(--accent); font-size:16px;"></strong>
+      <button class="btn" onclick="closeVsModal()">✕ 閉じる</button>
+    </div>
+
+    <div class="vs-arena">
+      <div class="fighter-card p1">
+        <div class="fighter-badge">P1</div>
+        <div>
+          <div id="p1Bey" class="fighter-bey"></div>
+          <div id="p1Blader" class="fighter-blader"></div>
         </div>
+        <button class="win-btn btn-primary" onclick="recordWinner(1)">🏆 P1 の勝ち！</button>
       </div>
 
-      <div class="panel">
-        <div id="bracket-empty" class="empty-state">
-          <div class="big-icon">🏆</div>
-          <p>「ランダムでトーナメント作成」ボタンを押して<br>おうち大会をスタートしよう！</p>
-        </div>
-        <div id="bracket-scroll" class="bracket-scroll hidden">
-          <div id="bracket-tree" class="bracket-tree"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: BEY MANAGEMENT -->
-    <section id="view-beys" class="hidden">
-      <div class="panel">
-        <div class="toolbar" style="margin-bottom:14px;">
-          <div class="toolbar-info">
-            <h2>ベイ・ブレーダー管理</h2>
-            <p>チェックを入れたベイがトーナメントに参加します。</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-secondary" onclick="setAllActive(true)">すべて参加</button>
-            <button class="btn-secondary" onclick="setAllActive(false)">すべて解除</button>
-            <button class="btn-danger" onclick="resetDefaultBeys()">初期18個に戻す</button>
-          </div>
-        </div>
-
-        <div class="add-bey-form">
-          <input id="new-bey-name" class="text-input" type="text" placeholder="新しいベイ名（例: ドランブレイブ）">
-          <input id="new-player-name" class="text-input" type="text" placeholder="ブレーダー名（例: パパ / ゆうた）">
-          <button class="btn-orange" onclick="addBey()">＋ 追加する</button>
-        </div>
-
-        <div id="bey-list-grid" class="bey-grid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: STATS & HISTORY -->
-    <section id="view-stats" class="hidden">
-      <div class="panel">
-        <div class="toolbar" style="margin-bottom:14px;">
-          <div class="toolbar-info">
-            <h2>ベイ別 対戦成績ランキング</h2>
-            <p>勝率 → 勝利数の順で表示しています。</p>
-          </div>
-          <button class="btn-danger" onclick="clearHistoryAndStats()">🗑️ 戦績・履歴をクリア</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>順位</th>
-                <th>ベイ名</th>
-                <th>ブレーダー</th>
-                <th class="num">試合数</th>
-                <th class="num">勝ち</th>
-                <th class="num">負け</th>
-                <th class="num">勝率</th>
-                <th class="num">優勝</th>
-              </tr>
-            </thead>
-            <tbody id="stats-tbody"></tbody>
-          </table>
-        </div>
+      <div class="vs-center">
+        <div class="vs-text">VS</div>
+        <button class="go-btn" onclick="startCountdown()">3, 2, 1,<br>GO SHOOT!!!!</button>
       </div>
 
-      <div class="panel">
-        <div class="toolbar-info" style="margin-bottom:12px;">
-          <h2>対戦履歴</h2>
+      <div class="fighter-card p2">
+        <div class="fighter-badge">P2</div>
+        <div>
+          <div id="p2Bey" class="fighter-bey"></div>
+          <div id="p2Blader" class="fighter-blader"></div>
         </div>
-        <div id="history-list"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- VS MODAL (Full-screen iPad Landscape) -->
-  <div id="vs-modal" class="modal-overlay hidden">
-    <div class="vs-container">
-      <div class="vs-header">
-        <span id="vs-round-badge" class="vs-round-badge">1回戦</span>
-        <button class="btn-secondary" onclick="closeVsModal()">✕ とじる</button>
-      </div>
-
-      <div class="vs-arena">
-        <!-- Left Fighter -->
-        <div class="fighter-card">
-          <div id="vs-p1-emblem" class="fighter-emblem">⚔️</div>
-          <div>
-            <div id="vs-p1-player" class="fighter-player">プレイヤー1</div>
-            <div id="vs-p1-bey" class="fighter-bey">ベイ名1</div>
-          </div>
-          <button class="btn-win" onclick="selectWinner(1)">P1 勝利</button>
-        </div>
-
-        <!-- Center VS & Countdown -->
-        <div class="vs-center">
-          <div class="vs-text">VS</div>
-          <button class="btn-countdown" onclick="startCountdown()">
-            3, 2, 1,<br>GO SHOOT!!!!
-          </button>
-        </div>
-
-        <!-- Right Fighter -->
-        <div class="fighter-card right">
-          <div id="vs-p2-emblem" class="fighter-emblem">🔥</div>
-          <div>
-            <div id="vs-p2-player" class="fighter-player">プレイヤー2</div>
-            <div id="vs-p2-bey" class="fighter-bey">ベイ名2</div>
-          </div>
-          <button class="btn-win" onclick="selectWinner(2)">P2 勝利</button>
-        </div>
+        <button class="win-btn btn-danger" onclick="recordWinner(2)">🏆 P2 の勝ち！</button>
       </div>
     </div>
-  </div>
 
-  <!-- COUNTDOWN OVERLAY (Pure Visual, No Audio) -->
-  <div id="countdown-overlay" class="countdown-overlay hidden" onclick="cancelCountdown()">
-    <div id="shockwave-ring" class="shockwave-ring"></div>
-    <div id="countdown-text" class="countdown-number c-three">3</div>
-    <div class="countdown-hint">画面タップでキャンセル</div>
-  </div>
+    <div class="finish-section">
+      <div class="finish-title">勝ち方（フィニッシュ）を選択してから「勝ち！」ボタンを押してください</div>
+      <div class="finish-grid">
+        <button class="finish-btn" data-f="S" onclick="selectFinish('S')">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="14" stroke="#38bdf8" stroke-width="3" stroke-dasharray="16 6"/>
+            <path d="M20 8a12 12 0 1 1-9 4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="3" fill="#38bdf8"/>
+          </svg>
+          <span class="finish-code" style="color:var(--s-color);">S：スピン</span>
+          <span class="finish-desc">長く回り続ける</span>
+        </button>
 
-  <!-- CHAMPION MODAL -->
-  <div id="champion-modal" class="champion-overlay hidden">
-    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
-    <div class="champion-card">
-      <div style="font-size:15px; font-weight:900; letter-spacing:0.25em; color:var(--amber);">CHAMPION</div>
-      <div class="trophy-icon">🏆</div>
-      <div id="champ-player" style="font-size:18px; font-weight:800; color:var(--accent);">ブレーダー</div>
-      <div id="champ-bey" style="font-size:34px; font-weight:900; color:var(--amber);">優勝ベイ</div>
-      <p style="font-size:16px; color:#dce7f7; font-weight:700;">おめでとう！トーナメント優勝！！</p>
-      <button class="btn-primary" style="margin-top:8px;" onclick="closeChampionModal()">トーナメントへ戻る</button>
+        <button class="finish-btn" data-f="O" onclick="selectFinish('O')">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <rect x="21" y="18" width="14" height="16" rx="2" stroke="#f59e0b" stroke-width="2.5"/>
+            <path d="M7 22C12 10 22 10 28 21" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24 20l4 2 1-5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="finish-code" style="color:var(--o-color);">O：オーバー</span>
+          <span class="finish-desc">スタジオの箱の中に飛ばす</span>
+        </button>
+
+        <button class="finish-btn" data-f="B" onclick="selectFinish('B')">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <polygon points="20,4 23,13 33,10 27,19 36,24 25,25 27,35 19,28 11,35 13,25 4,22 13,18 9,9 18,13" stroke="#ef4444" stroke-width="2.2" fill="rgba(239,68,68,0.2)"/>
+          </svg>
+          <span class="finish-code" style="color:var(--b-color);">B：バースト</span>
+          <span class="finish-desc">ベイが分解する</span>
+        </button>
+
+        <button class="finish-btn" data-f="X" onclick="selectFinish('X')">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <path d="M5 30L35 10" stroke="#a855f7" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+            <path d="M5 30L35 10" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+            <path d="M28 9l7 1-1 7" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="finish-code" style="color:var(--x-color);">X：エクストリーム</span>
+          <span class="finish-desc">エクストリームライン（長い隙間）に入れる</span>
+        </button>
+      </div>
     </div>
   </div>
+</div>
 
-  <!-- TOAST -->
-  <div id="toast" class="toast hidden"></div>
+<!-- Countdown Overlay (Visual FX Only) -->
+<div id="countdownOverlay" class="countdown-overlay" onclick="cancelCountdown()">
+  <div id="cdRing" class="cd-ring"></div>
+  <div id="cdText" class="cd-text cd-num">3</div>
+</div>
 
-  <script>
-    (function () {
-      'use strict';
+<!-- Toast Message Box -->
+<div id="toast" class="toast"></div>
 
-      var STORAGE_BEYS = 'bey_home_v3_beys';
-      var STORAGE_STATS = 'bey_home_v3_stats';
-      var STORAGE_HISTORY = 'bey_home_v3_history';
-      var STORAGE_BRACKET = 'bey_home_v3_bracket';
+<script>
+const STORAGE_KEY = 'bey_tournament_v5';
 
-      var DEFAULT_BEYS = [
-        { id: 'b1', name: 'ドランバスター (1)', player: 'プレイヤー1', emoji: '⚔️', active: true },
-        { id: 'b2', name: 'ドランバスター (2)', player: 'プレイヤー2', emoji: '🗡️', active: true },
-        { id: 'b3', name: 'ヘルズサイズv2', player: 'プレイヤー3', emoji: '🔥', active: true },
-        { id: 'b4', name: 'シャークスケイル', player: 'プレイヤー4', emoji: '🦈', active: true },
-        { id: 'b5', name: 'フェニックスフォース', player: 'プレイヤー5', emoji: '🦅', active: true },
-        { id: 'b6', name: 'ウィザードロッド', player: 'プレイヤー6', emoji: '✨', active: true },
-        { id: 'b7', name: 'ドランストライク', player: 'プレイヤー7', emoji: '⚡', active: true },
-        { id: 'b8', name: 'ペガサスブラスト', player: 'プレイヤー8', emoji: '🪽', active: true },
-        { id: 'b9', name: 'コバルトドラグーン', player: 'プレイヤー9', emoji: '🐉', active: true },
-        { id: 'b10', name: 'ドランソード', player: 'プレイヤー10', emoji: '🔷', active: true },
-        { id: 'b11', name: 'バハムートブリッツ', player: 'プレイヤー11', emoji: '🛡️', active: true },
-        { id: 'b12', name: 'シルバーウルフ', player: 'プレイヤー12', emoji: '🐺', active: true },
-        { id: 'b13', name: 'ウルフハント', player: 'プレイヤー13', emoji: '🌙', active: true },
-        { id: 'b14', name: 'バニッシュルシファー', player: 'プレイヤー14', emoji: '😈', active: true },
-        { id: 'b15', name: 'サムライセイバー', player: 'プレイヤー15', emoji: '⛩️', active: true },
-        { id: 'b16', name: 'ナイトフォートレス', player: 'プレイヤー16', emoji: '🏰', active: true },
-        { id: 'b17', name: 'フォックスブラスト', player: 'プレイヤー17', emoji: '🦊', active: true },
-        { id: 'b18', name: 'インパクトドレイク', player: 'プレイヤー18', emoji: '💥', active: true }
-      ];
+const DEFAULT_BEYS = [
+  'ドランバスター①',
+  'ドランバスター②',
+  'ヘルズサイズv2',
+  'シャークスケイル',
+  'フェニックスフォース',
+  'ウィザードロッド',
+  'ドランストライク',
+  'ペガサスブラスト',
+  'コバルトドラグーン',
+  'ドランソード',
+  'バハムートブリッツ',
+  'シルバーウルフ',
+  'ウルフハント',
+  'バニッシュルシファー',
+  'サムライセイバー',
+  'ナイトフォートレス',
+  'フォックスブラスト',
+  'インパクトドレイク'
+].map((name, i) => ({
+  id: 'bey_' + (i + 1),
+  name: name,
+  blader: 'ブレーダー' + (i + 1)
+}));
 
-      var EMOJI_POOL = ['🌀', '⚔️', '🔥', '⚡', '🐉', '🦈', '🦅', '🐺', '🦊', '🛡️', '💥', '✨'];
+const FINISH_INFO = {
+  S: { code: 'S', label: 'スピンフィニッシュ', desc: '長く回り続ける' },
+  O: { code: 'O', label: 'オーバーフィニッシュ', desc: 'スタジオの箱の中に飛ばす' },
+  B: { code: 'B', label: 'バーストフィニッシュ', desc: 'ベイが分解する' },
+  X: { code: 'X', label: 'エクストリームフィニッシュ', desc: 'エクストリームライン（長い隙間）に入れる' }
+};
 
-      var beys = [];
-      var stats = {};
-      var history = [];
-      var bracket = [];
-      var activeMatch = null;
-      var countdownTimers = [];
-      var confettiFrame = null;
-      var toastTimer = null;
+let state = loadState();
+let activeMatchRef = null;
+let selectedFinish = null;
+let cdTimers = [];
+let toastTimer = null;
+let resetConfirmTimer = null;
+let resetArmed = false;
 
-      function cloneDefaultBeys() {
-        return JSON.parse(JSON.stringify(DEFAULT_BEYS));
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.beys)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    beys: DEFAULT_BEYS.map(b => ({ ...b })),
+    rounds: [],
+    history: [],
+    championId: null
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function getBeyById(id) {
+  return state.beys.find(b => b.id === id) || null;
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const map = { tournament: 'tabBtnTournament', beys: 'tabBtnBeys', stats: 'tabBtnStats' };
+  document.getElementById(map[name]).classList.add('active');
+  if (name === 'beys') renderBeys();
+  if (name === 'stats') renderStats();
+  if (name === 'tournament') renderTournament();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function createNewTournament() {
+  if (state.beys.length < 2) {
+    showToast('ベイを2つ以上登録してください。');
+    return;
+  }
+  const pool = shuffle(state.beys.map(b => b.id));
+  let size = 1;
+  while (size < pool.length) size *= 2;
+  const totalRounds = Math.log2(size);
+  const rounds = [];
+
+  for (let r = 0; r < totalRounds; r++) {
+    const matchCount = size / Math.pow(2, r + 1);
+    const matches = [];
+    for (let m = 0; m < matchCount; m++) {
+      matches.push({ p1: null, p2: null, winner: null, finish: null });
+    }
+    rounds.push(matches);
+  }
+
+  for (let i = 0; i < size / 2; i++) {
+    const p1 = pool[i * 2] || null;
+    const p2 = pool[i * 2 + 1] || null;
+    rounds[0][i].p1 = p1;
+    rounds[0][i].p2 = p2;
+    if (p1 && !p2) rounds[0][i].winner = p1;
+    else if (!p1 && p2) rounds[0][i].winner = p2;
+  }
+
+  state.rounds = rounds;
+  state.championId = null;
+  propagateByes();
+  saveState();
+  renderTournament();
+}
+
+function propagateByes() {
+  for (let r = 0; r < state.rounds.length - 1; r++) {
+    for (let m = 0; m < state.rounds[r].length; m++) {
+      const match = state.rounds[r][m];
+      if (match.winner) {
+        const nextMatch = state.rounds[r + 1][Math.floor(m / 2)];
+        if (m % 2 === 0) nextMatch.p1 = match.winner;
+        else nextMatch.p2 = match.winner;
       }
+    }
+  }
+  const lastRound = state.rounds[state.rounds.length - 1];
+  if (lastRound && lastRound[0] && lastRound[0].winner) {
+    state.championId = lastRound[0].winner;
+  }
+}
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
+function getRoundName(r, total) {
+  const diff = total - r;
+  if (diff === 1) return '決勝';
+  if (diff === 2) return '準決勝';
+  if (diff === 3) return '準々決勝';
+  return (r + 1) + '回戦';
+}
 
-      function showToast(msg) {
-        var el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.add('hidden');
-        }, 2200);
-      }
+function renderTournament() {
+  const bracket = document.getElementById('bracket');
+  const meta = document.getElementById('tournamentMeta');
+  const banner = document.getElementById('championBanner');
 
-      function saveData() {
-        try {
-          localStorage.setItem(STORAGE_BEYS, JSON.stringify(beys));
-          localStorage.setItem(STORAGE_STATS, JSON.stringify(stats));
-          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
-          localStorage.setItem(STORAGE_BRACKET, JSON.stringify(bracket));
-        } catch (e) {}
-      }
+  if (!state.rounds || state.rounds.length === 0) {
+    bracket.innerHTML = '<div class="card">「ランダムでトーナメント作成」ボタンを押してください。</div>';
+    meta.textContent = '';
+    banner.classList.remove('show');
+    return;
+  }
 
-      function loadData() {
-        try {
-          var savedBeys = localStorage.getItem(STORAGE_BEYS);
-          beys = savedBeys ? JSON.parse(savedBeys) : cloneDefaultBeys();
-          if (!Array.isArray(beys) || beys.length === 0) beys = cloneDefaultBeys();
+  meta.textContent = `参加ベイ数: ${state.beys.length} / ラウンド数: ${state.rounds.length}`;
 
-          var savedStats = localStorage.getItem(STORAGE_STATS);
-          stats = savedStats ? JSON.parse(savedStats) : {};
+  if (state.championId) {
+    const cb = getBeyById(state.championId);
+    if (cb) {
+      document.getElementById('champBey').textContent = cb.name;
+      document.getElementById('champBlader').textContent = cb.blader || '';
+      banner.classList.add('show');
+    }
+  } else {
+    banner.classList.remove('show');
+  }
 
-          var savedHistory = localStorage.getItem(STORAGE_HISTORY);
-          history = savedHistory ? JSON.parse(savedHistory) : [];
+  let html = '';
+  for (let r = 0; r < state.rounds.length; r++) {
+    html += `<div class="round-col"><div class="round-title">${getRoundName(r, state.rounds.length)}</div>`;
+    for (let m = 0; m < state.rounds[r].length; m++) {
+      const match = state.rounds[r][m];
+      const b1 = match.p1 ? getBeyById(match.p1) : null;
+      const b2 = match.p2 ? getBeyById(match.p2) : null;
+      const isReady = b1 && b2 && !match.winner;
+      const isDone = Boolean(match.winner);
+      const cls = isDone ? 'done' : (isReady ? 'ready' : '');
 
-          var savedBracket = localStorage.getItem(STORAGE_BRACKET);
-          bracket = savedBracket ? JSON.parse(savedBracket) : [];
-        } catch (e) {
-          beys = cloneDefaultBeys();
-          stats = {};
-          history = [];
-          bracket = [];
+      const p1Cls = match.winner ? (match.winner === match.p1 ? 'winner' : 'loser') : '';
+      const p2Cls = match.winner ? (match.winner === match.p2 ? 'winner' : 'loser') : '';
+
+      html += `<div class="match-card ${cls}">`;
+      html += `<div class="slot ${p1Cls}"><div><span class="bey-name">${b1 ? escapeHtml(b1.name) : (b2 && match.winner ? 'シード' : '未定')}</span>${b1 ? `<span class="blader-name">${escapeHtml(b1.blader)}</span>` : ''}</div></div>`;
+      html += `<div class="slot ${p2Cls}"><div><span class="bey-name">${b2 ? escapeHtml(b2.name) : (b1 && match.winner ? 'シード' : '未定')}</span>${b2 ? `<span class="blader-name">${escapeHtml(b2.blader)}</span>` : ''}</div></div>`;
+
+      html += `<div class="match-footer">`;
+      if (isReady) {
+        html += `<button class="btn btn-primary" style="width:100%; padding:8px;" onclick="openVsModal(${r}, ${m})">⚔ 対決！</button>`;
+      } else if (isDone && match.finish) {
+        html += `<span class="finish-mini f-${match.finish}">${match.finish}：${FINISH_INFO[match.finish].label}</span>`;
+        if (b1 && b2) {
+          html += `<button class="btn" style="padding:4px 8px; font-size:11px;" onclick="openVsModal(${r}, ${m})">修正</button>`;
         }
-      }
-
-      // Tabs
-      window.switchTab = function (tab) {
-        var views = ['tournament', 'beys', 'stats'];
-        for (var i = 0; i < views.length; i++) {
-          var v = views[i];
-          document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
-          document.getElementById('tab-' + v).classList.toggle('active', v === tab);
-        }
-        if (tab === 'beys') renderBeyList();
-        if (tab === 'stats') renderStatsAndHistory();
-        updateActiveCountText();
-      };
-
-      function updateActiveCountText() {
-        var activeCount = 0;
-        for (var i = 0; i < beys.length; i++) {
-          if (beys[i].active) activeCount++;
-        }
-        var el = document.getElementById('active-count-text');
-        if (el) {
-          el.textContent = '参加ベイ: ' + activeCount + '個 / 全' + beys.length + '個（ベイ管理タブで変更できます）';
-        }
-      }
-
-      // Tournament Logic
-      function shuffleArray(arr) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
-        }
-        return copy;
-      }
-
-      function getRoundName(roundIdx, totalRounds) {
-        var remain = totalRounds - roundIdx;
-        if (remain === 1) return '決勝戦';
-        if (remain === 2) return '準決勝';
-        if (remain === 3) return '準々決勝';
-        return (roundIdx + 1) + '回戦';
-      }
-
-      function advanceWinner(roundIdx, matchIdx, winner) {
-        if (roundIdx + 1 < bracket.length) {
-          var nextMatch = Math.floor(matchIdx / 2);
-          if (matchIdx % 2 === 0) {
-            bracket[roundIdx + 1][nextMatch].p1 = winner;
-          } else {
-            bracket[roundIdx + 1][nextMatch].p2 = winner;
-          }
-        }
-      }
-
-      window.createRandomTournament = function () {
-        var active = beys.filter(function (b) { return b.active; });
-        if (active.length < 2) {
-          showToast('2つ以上のベイを参加状態にしてね！');
-          return;
-        }
-
-        var shuffled = shuffleArray(active);
-        var size = Math.pow(2, Math.ceil(Math.log2(shuffled.length)));
-        var totalRounds = Math.round(Math.log2(size));
-        var byeCount = size - shuffled.length;
-
-        var slots = [];
-        var idx = 0;
-        for (var i = 0; i < size / 2; i++) {
-          slots.push(shuffled[idx++]);
-          if (i < byeCount) {
-            slots.push({ isBye: true });
-          } else {
-            slots.push(shuffled[idx++]);
-          }
-        }
-
-        bracket = [];
-        for (var r = 0; r < totalRounds; r++) {
-          var count = size / Math.pow(2, r + 1);
-          var roundMatches = [];
-          for (var m = 0; m < count; m++) {
-            roundMatches.push({ p1: null, p2: null, winner: null });
-          }
-          bracket.push(roundMatches);
-        }
-
-        for (var m1 = 0; m1 < size / 2; m1++) {
-          var a = slots[m1 * 2];
-          var b = slots[m1 * 2 + 1];
-          bracket[0][m1].p1 = a;
-          bracket[0][m1].p2 = b;
-          if (b && b.isBye) {
-            bracket[0][m1].winner = a;
-            advanceWinner(0, m1, a);
-          }
-        }
-
-        saveData();
-        renderBracket();
-        showToast('ランダムトーナメントを作成しました！');
-      };
-
-      function isPlayable(m) {
-        return m.p1 && !m.p1.isBye && m.p2 && !m.p2.isBye && !m.winner;
-      }
-
-      function renderSlot(participant, match) {
-        if (!participant) {
-          return '<div class="match-slot empty"><span class="slot-bey">待機中</span></div>';
-        }
-        if (participant.isBye) {
-          return '<div class="match-slot empty"><span class="slot-bey">シード</span></div>';
-        }
-        var isWin = match.winner && match.winner.id === participant.id;
-        var isLose = match.winner && match.winner.id !== participant.id;
-        var cls = 'match-slot' + (isWin ? ' winner' : isLose ? ' loser' : '');
-        var html = '<div class="' + cls + '">';
-        html += '<div class="slot-names">';
-        html += '<span class="slot-bey">' + escapeHtml(participant.emoji) + ' ' + escapeHtml(participant.name) + '</span>';
-        html += '<span class="slot-player">' + escapeHtml(participant.player) + '</span>';
-        html += '</div>';
-        if (isWin) html += '<span class="win-badge">WIN</span>';
-        html += '</div>';
-        return html;
-      }
-
-      function renderBracket() {
-        var emptyEl = document.getElementById('bracket-empty');
-        var scrollEl = document.getElementById('bracket-scroll');
-        var tree = document.getElementById('bracket-tree');
-
-        if (!bracket || bracket.length === 0) {
-          emptyEl.classList.remove('hidden');
-          scrollEl.classList.add('hidden');
-          return;
-        }
-
-        emptyEl.classList.add('hidden');
-        scrollEl.classList.remove('hidden');
-
-        var totalRounds = bracket.length;
-        var html = '';
-
-        for (var r = 0; r < totalRounds; r++) {
-          var isFinal = (r === totalRounds - 1);
-          html += '<div class="round-col">';
-          html += '<div class="round-title' + (isFinal ? ' final' : '') + '">' + getRoundName(r, totalRounds) + '</div>';
-          html += '<div class="round-matches">';
-
-          for (var m = 0; m < bracket[r].length; m++) {
-            var match = bracket[r][m];
-            var playable = isPlayable(match);
-            html += '<div class="match-card' + (playable ? ' playable' : '') + '">';
-            html += renderSlot(match.p1, match);
-            html += renderSlot(match.p2, match);
-            if (playable) {
-              html += '<button class="btn-battle" onclick="openVsModal(' + r + ',' + m + ')">⚔️ 対決！</button>';
-            }
-            html += '</div>';
-          }
-
-          html += '</div></div>';
-        }
-
-        // Champion Column
-        var finalMatch = bracket[totalRounds - 1][0];
-        var champ = finalMatch ? finalMatch.winner : null;
-        html += '<div class="round-col" style="min-width:220px; justify-content:center;">';
-        html += '<div class="round-title final">🏆 優勝</div>';
-        html += '<div class="champion-box">';
-        if (champ) {
-          html += '<div style="font-size:58px;">🏆</div>';
-          html += '<div style="font-size:18px; font-weight:900; color:var(--amber);">' + escapeHtml(champ.emoji) + ' ' + escapeHtml(champ.name) + '</div>';
-          html += '<div style="font-size:14px; color:var(--accent); font-weight:800;">' + escapeHtml(champ.player) + '</div>';
+      } else if (isDone) {
+        if (b1 && b2) {
+          html += `<button class="btn" style="padding:4px 8px; font-size:11px;" onclick="openVsModal(${r}, ${m})">修正</button>`;
         } else {
-          html += '<div style="font-size:46px; opacity:0.35;">🏆</div>';
-          html += '<div style="font-size:14px; color:var(--text-muted);">決勝戦の勝者を待機中</div>';
-        }
-        html += '</div></div>';
-
-        tree.innerHTML = html;
-      }
-
-      // VS Modal
-      window.openVsModal = function (roundIdx, matchIdx) {
-        var match = bracket[roundIdx] && bracket[roundIdx][matchIdx];
-        if (!match || !isPlayable(match)) return;
-        activeMatch = { roundIdx: roundIdx, matchIdx: matchIdx };
-
-        document.getElementById('vs-round-badge').textContent = getRoundName(roundIdx, bracket.length);
-        document.getElementById('vs-p1-emblem').textContent = match.p1.emoji;
-        document.getElementById('vs-p1-player').textContent = match.p1.player;
-        document.getElementById('vs-p1-bey').textContent = match.p1.name;
-
-        document.getElementById('vs-p2-emblem').textContent = match.p2.emoji;
-        document.getElementById('vs-p2-player').textContent = match.p2.player;
-        document.getElementById('vs-p2-bey').textContent = match.p2.name;
-
-        document.getElementById('vs-modal').classList.remove('hidden');
-      };
-
-      window.closeVsModal = function () {
-        cancelCountdown();
-        activeMatch = null;
-        document.getElementById('vs-modal').classList.add('hidden');
-      };
-
-      function ensureStat(id) {
-        if (!stats[id]) stats[id] = { wins: 0, losses: 0, championships: 0 };
-      }
-
-      window.selectWinner = function (side) {
-        if (!activeMatch) return;
-        var r = activeMatch.roundIdx;
-        var m = activeMatch.matchIdx;
-        var match = bracket[r][m];
-        var winner = side === 1 ? match.p1 : match.p2;
-        var loser = side === 1 ? match.p2 : match.p1;
-        var roundName = getRoundName(r, bracket.length);
-        var isFinal = (r === bracket.length - 1);
-
-        match.winner = winner;
-        advanceWinner(r, m, winner);
-
-        ensureStat(winner.id);
-        ensureStat(loser.id);
-        stats[winner.id].wins += 1;
-        stats[loser.id].losses += 1;
-        if (isFinal) {
-          stats[winner.id].championships += 1;
-        }
-
-        var now = new Date();
-        var stamp = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
-                    String(now.getHours()).padStart(2, '0') + ':' +
-                    String(now.getMinutes()).padStart(2, '0');
-        history.unshift({
-          timestamp: stamp,
-          round: roundName,
-          winnerName: winner.name,
-          winnerPlayer: winner.player,
-          loserName: loser.name,
-          loserPlayer: loser.player
-        });
-
-        saveData();
-        closeVsModal();
-        renderBracket();
-
-        if (isFinal) {
-          openChampionModal(winner);
-        } else {
-          showToast(winner.name + ' の勝利！');
-        }
-      };
-
-      // Countdown (Pure Visual, Zero Audio APIs)
-      window.startCountdown = function () {
-        cancelCountdown();
-
-        var overlay = document.getElementById('countdown-overlay');
-        var textEl = document.getElementById('countdown-text');
-        var ringEl = document.getElementById('shockwave-ring');
-        overlay.classList.remove('hidden', 'flash-go', 'shake');
-        ringEl.classList.remove('burst');
-
-        var steps = [
-          { label: '3', cls: 'c-three', delay: 0, go: false },
-          { label: '2', cls: 'c-two', delay: 900, go: false },
-          { label: '1', cls: 'c-one', delay: 1800, go: false },
-          { label: 'GO\nSHOOT!!!!', cls: 'go', delay: 2700, go: true }
-        ];
-
-        for (var i = 0; i < steps.length; i++) {
-          (function (step) {
-            var t = setTimeout(function () {
-              // Reset animation class and force reflow so every step re-triggers cleanly on iPad Safari
-              textEl.className = 'countdown-number';
-              textEl.style.animation = 'none';
-              textEl.textContent = step.label;
-              void textEl.offsetWidth;
-              textEl.style.animation = '';
-              textEl.className = 'countdown-number ' + step.cls;
-
-              if (step.go) {
-                overlay.classList.remove('flash-go', 'shake');
-                void overlay.offsetWidth;
-                overlay.classList.add('flash-go', 'shake');
-                ringEl.classList.remove('burst');
-                void ringEl.offsetWidth;
-                ringEl.classList.add('burst');
-              }
-            }, step.delay);
-            countdownTimers.push(t);
-          })(steps[i]);
-        }
-
-        var endT = setTimeout(function () {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('flash-go', 'shake');
-          ringEl.classList.remove('burst');
-        }, 4000);
-        countdownTimers.push(endT);
-      };
-
-      window.cancelCountdown = function () {
-        for (var i = 0; i < countdownTimers.length; i++) {
-          clearTimeout(countdownTimers[i]);
-        }
-        countdownTimers = [];
-        var overlay = document.getElementById('countdown-overlay');
-        if (overlay) {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('flash-go', 'shake');
-        }
-        var ringEl = document.getElementById('shockwave-ring');
-        if (ringEl) ringEl.classList.remove('burst');
-      };
-
-      // Champion Modal + Confetti
-      function openChampionModal(champ) {
-        document.getElementById('champ-player').textContent = champ.player;
-        document.getElementById('champ-bey').textContent = champ.emoji + ' ' + champ.name;
-        document.getElementById('champion-modal').classList.remove('hidden');
-        startConfetti();
-      }
-
-      window.closeChampionModal = function () {
-        document.getElementById('champion-modal').classList.add('hidden');
-        stopConfetti();
-      };
-
-      function startConfetti() {
-        stopConfetti();
-        var canvas = document.getElementById('confetti-canvas');
-        if (!canvas) return;
-        var ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        var colors = ['#ffd43b', '#00d4ff', '#ff476f', '#00e07b', '#ff8c00', '#ffffff'];
-        var pieces = [];
-        for (var i = 0; i < 120; i++) {
-          pieces.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height - canvas.height,
-            w: 6 + Math.random() * 8,
-            h: 4 + Math.random() * 6,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            vy: 2.5 + Math.random() * 4,
-            rot: Math.random() * 360,
-            vr: (Math.random() - 0.5) * 8
-          });
-        }
-
-        function loop() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          for (var i = 0; i < pieces.length; i++) {
-            var p = pieces[i];
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-            p.y += p.vy;
-            p.rot += p.vr;
-            if (p.y > canvas.height + 20) {
-              p.y = -20;
-              p.x = Math.random() * canvas.width;
-            }
-          }
-          confettiFrame = requestAnimationFrame(loop);
-        }
-        loop();
-      }
-
-      function stopConfetti() {
-        if (confettiFrame) {
-          cancelAnimationFrame(confettiFrame);
-          confettiFrame = null;
-        }
-        var canvas = document.getElementById('confetti-canvas');
-        if (canvas) {
-          var ctx = canvas.getContext('2d');
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          html += `<span style="font-size:11px; color:var(--muted);">不戦勝</span>`;
         }
       }
+      html += `</div></div>`;
+    }
+    html += `</div>`;
+  }
+  bracket.innerHTML = html;
+}
 
-      // Bey Management
-      function renderBeyList() {
-        var grid = document.getElementById('bey-list-grid');
-        var html = '';
-        for (var i = 0; i < beys.length; i++) {
-          var b = beys[i];
-          html += '<div class="bey-item' + (b.active ? '' : ' inactive') + '">';
-          html += '<div class="bey-item-top">';
-          html += '<label class="bey-toggle">';
-          html += '<input type="checkbox"' + (b.active ? ' checked' : '') + ' onchange="toggleBeyActive(' + i + ', this.checked)">';
-          html += '<span>' + escapeHtml(b.emoji) + ' 参加する</span>';
-          html += '</label>';
-          html += '<button class="btn-danger" style="padding:6px 12px; font-size:12px;" onclick="deleteBey(' + i + ')">削除</button>';
-          html += '</div>';
-          html += '<div class="mini-label">ベイ名</div>';
-          html += '<input class="mini-input" type="text" value="' + escapeHtml(b.name) + '" onchange="updateBeyField(' + i + ', \'name\', this.value)">';
-          html += '<div class="mini-label">ブレーダー名</div>';
-          html += '<input class="mini-input" type="text" value="' + escapeHtml(b.player) + '" onchange="updateBeyField(' + i + ', \'player\', this.value)">';
-          html += '</div>';
-        }
-        grid.innerHTML = html;
-        updateActiveCountText();
+function openVsModal(r, m) {
+  const match = state.rounds[r][m];
+  const b1 = getBeyById(match.p1);
+  const b2 = getBeyById(match.p2);
+  if (!b1 || !b2) return;
+
+  activeMatchRef = { r, m };
+  selectedFinish = match.finish || null;
+
+  document.getElementById('vsRoundLabel').textContent = `${getRoundName(r, state.rounds.length)} 第${m + 1}試合`;
+  document.getElementById('p1Bey').textContent = b1.name;
+  document.getElementById('p1Blader').textContent = b1.blader || '';
+  document.getElementById('p2Bey').textContent = b2.name;
+  document.getElementById('p2Blader').textContent = b2.blader || '';
+
+  updateFinishButtons();
+  document.getElementById('vsModalBg').classList.add('open');
+}
+
+function closeVsModal() {
+  cancelCountdown();
+  document.getElementById('vsModalBg').classList.remove('open');
+  activeMatchRef = null;
+}
+
+function selectFinish(code) {
+  selectedFinish = code;
+  updateFinishButtons();
+}
+
+function updateFinishButtons() {
+  document.querySelectorAll('.finish-btn').forEach(btn => {
+    btn.classList.toggle('selected', btn.getAttribute('data-f') === selectedFinish);
+  });
+}
+
+function recordWinner(playerNum) {
+  if (!activeMatchRef) return;
+  const { r, m } = activeMatchRef;
+  const match = state.rounds[r][m];
+  const winnerId = playerNum === 1 ? match.p1 : match.p2;
+  const loserId = playerNum === 1 ? match.p2 : match.p1;
+  const finish = selectedFinish || null;
+
+  match.winner = winnerId;
+  match.finish = finish;
+
+  if (r < state.rounds.length - 1) {
+    const nextMatch = state.rounds[r + 1][Math.floor(m / 2)];
+    if (m % 2 === 0) nextMatch.p1 = winnerId;
+    else nextMatch.p2 = winnerId;
+  } else {
+    state.championId = winnerId;
+    launchConfetti();
+  }
+
+  state.history.unshift({
+    time: new Date().toLocaleString('ja-JP'),
+    p1: match.p1,
+    p2: match.p2,
+    winner: winnerId,
+    loser: loserId,
+    finish: finish
+  });
+
+  saveState();
+  closeVsModal();
+  renderTournament();
+}
+
+/* Countdown (Visual FX only, ZERO Audio / Speech APIs) */
+function cancelCountdown() {
+  cdTimers.forEach(t => clearTimeout(t));
+  cdTimers = [];
+  const overlay = document.getElementById('countdownOverlay');
+  overlay.classList.remove('active', 'anim-flash', 'anim-shake');
+}
+
+function showCdStep(text, isGo) {
+  const overlay = document.getElementById('countdownOverlay');
+  const textEl = document.getElementById('cdText');
+  const ringEl = document.getElementById('cdRing');
+
+  textEl.className = 'cd-text ' + (isGo ? 'cd-go' : 'cd-num');
+  textEl.textContent = text;
+  ringEl.className = 'cd-ring';
+  overlay.classList.remove('anim-flash', 'anim-shake');
+
+  void textEl.offsetWidth;
+  textEl.classList.add('anim-slam');
+  ringEl.classList.add('anim-ring');
+
+  if (isGo) {
+    overlay.classList.add('anim-flash', 'anim-shake');
+  }
+}
+
+function startCountdown() {
+  cancelCountdown();
+  const overlay = document.getElementById('countdownOverlay');
+  overlay.classList.add('active');
+
+  showCdStep('3', false);
+  cdTimers.push(setTimeout(() => showCdStep('2', false), 850));
+  cdTimers.push(setTimeout(() => showCdStep('1', false), 1700));
+  cdTimers.push(setTimeout(() => showCdStep('GO SHOOT!!!!', true), 2550));
+  cdTimers.push(setTimeout(() => cancelCountdown(), 3800));
+}
+
+function launchConfetti() {
+  const colors = ['#fde047', '#38bdf8', '#f43f5e', '#4ade80', '#a855f7', '#fb923c'];
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    el.style.animationDelay = (Math.random() * 0.6) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+}
+
+/* Bey Management */
+function renderBeys() {
+  document.getElementById('beyCount').textContent = state.beys.length;
+  const tbody = document.getElementById('beyTableBody');
+  tbody.innerHTML = state.beys.map((b, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><input type="text" value="${escapeHtml(b.name)}" onchange="updateBey('${b.id}','name',this.value)"></td>
+      <td><input type="text" value="${escapeHtml(b.blader)}" onchange="updateBey('${b.id}','blader',this.value)"></td>
+      <td><button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteBey('${b.id}')">削除</button></td>
+    </tr>
+  `).join('');
+}
+
+function addBey() {
+  const nameInput = document.getElementById('newBeyName');
+  const bladerInput = document.getElementById('newBladerName');
+  const name = nameInput.value.trim();
+  if (!name) {
+    showToast('ベイ名を入力してください。');
+    return;
+  }
+  state.beys.push({
+    id: 'bey_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    name,
+    blader: bladerInput.value.trim() || 'ブレーダー'
+  });
+  nameInput.value = '';
+  bladerInput.value = '';
+  saveState();
+  renderBeys();
+  showToast(`「${name}」を追加しました`);
+}
+
+function updateBey(id, field, val) {
+  const b = getBeyById(id);
+  if (b) {
+    b[field] = val.trim();
+    saveState();
+  }
+}
+
+function deleteBey(id) {
+  const b = getBeyById(id);
+  state.beys = state.beys.filter(item => item.id !== id);
+  saveState();
+  renderBeys();
+  if (b) showToast(`「${b.name}」を削除しました`);
+}
+
+function requestResetAllData() {
+  const btn = document.getElementById('resetAllBtn');
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.textContent = '本当に初期化する？（もう一度タップ）';
+    clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = setTimeout(() => {
+      resetArmed = false;
+      btn.textContent = '全データ初期化（18ベイに戻す）';
+    }, 4000);
+    return;
+  }
+  clearTimeout(resetConfirmTimer);
+  resetArmed = false;
+  btn.textContent = '全データ初期化（18ベイに戻す）';
+  state = {
+    beys: DEFAULT_BEYS.map(b => ({ ...b })),
+    rounds: [],
+    history: [],
+    championId: null
+  };
+  saveState();
+  createNewTournament();
+  renderBeys();
+  showToast('初期の18ベイに戻しました');
+}
+
+/* Stats & History */
+function renderStats() {
+  const stats = {};
+  state.beys.forEach(b => {
+    stats[b.id] = { id: b.id, name: b.name, blader: b.blader, w: 0, l: 0, S: 0, O: 0, B: 0, X: 0 };
+  });
+  state.history.forEach(h => {
+    if (stats[h.winner]) {
+      stats[h.winner].w++;
+      if (h.finish && stats[h.winner][h.finish] !== undefined) {
+        stats[h.winner][h.finish]++;
       }
+    }
+    if (stats[h.loser]) stats[h.loser].l++;
+  });
 
-      window.toggleBeyActive = function (idx, checked) {
-        beys[idx].active = checked;
-        saveData();
-        renderBeyList();
-      };
+  const rows = Object.values(stats).sort((a, b) => (b.w - a.w) || (a.l - b.l));
+  document.getElementById('statsTableBody').innerHTML = rows.map(s => {
+    const total = s.w + s.l;
+    const rate = total ? Math.round((s.w / total) * 100) + '%' : '-';
+    return `<tr>
+      <td><strong>${escapeHtml(s.name)}</strong></td>
+      <td>${escapeHtml(s.blader)}</td>
+      <td>${total}</td>
+      <td style="color:var(--win); font-weight:700;">${s.w}</td>
+      <td style="color:var(--danger);">${s.l}</td>
+      <td>${rate}</td>
+      <td>${s.S}</td><td>${s.O}</td><td>${s.B}</td><td>${s.X}</td>
+    </tr>`;
+  }).join('');
 
-      window.updateBeyField = function (idx, field, value) {
-        var v = String(value || '').trim();
-        if (v) {
-          beys[idx][field] = v;
-          saveData();
-        }
-      };
+  document.getElementById('historyTableBody').innerHTML = state.history.map(h => {
+    const p1 = getBeyById(h.p1);
+    const p2 = getBeyById(h.p2);
+    const w = getBeyById(h.winner);
+    const badge = h.finish ? `<span class="finish-mini f-${h.finish}">${h.finish}：${FINISH_INFO[h.finish].label}</span>` : '-';
+    return `<tr>
+      <td style="font-size:11px; color:var(--muted);">${escapeHtml(h.time)}</td>
+      <td>${p1 ? escapeHtml(p1.name) : '?'} vs ${p2 ? escapeHtml(p2.name) : '?'}</td>
+      <td><strong>${w ? escapeHtml(w.name) : '?'}</strong></td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+}
 
-      window.addBey = function () {
-        var nameEl = document.getElementById('new-bey-name');
-        var playerEl = document.getElementById('new-player-name');
-        var name = nameEl.value.trim();
-        var player = playerEl.value.trim() || 'ブレーダー';
-        if (!name) {
-          showToast('ベイ名を入力してね！');
-          return;
-        }
-        var emoji = EMOJI_POOL[Math.floor(Math.random() * EMOJI_POOL.length)];
-        beys.push({
-          id: 'b_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-          name: name,
-          player: player,
-          emoji: emoji,
-          active: true
-        });
-        nameEl.value = '';
-        playerEl.value = '';
-        saveData();
-        renderBeyList();
-        showToast(name + ' を追加しました！');
-      };
-
-      window.deleteBey = function (idx) {
-        var removed = beys.splice(idx, 1)[0];
-        saveData();
-        renderBeyList();
-        if (removed) showToast(removed.name + ' を削除しました');
-      };
-
-      window.setAllActive = function (flag) {
-        for (var i = 0; i < beys.length; i++) {
-          beys[i].active = flag;
-        }
-        saveData();
-        renderBeyList();
-      };
-
-      window.resetDefaultBeys = function () {
-        beys = cloneDefaultBeys();
-        saveData();
-        renderBeyList();
-        showToast('初期リスト（18個）に戻しました！');
-      };
-
-      // Stats & History
-      function renderStatsAndHistory() {
-        var rows = beys.map(function (b) {
-          var s = stats[b.id] || { wins: 0, losses: 0, championships: 0 };
-          var matches = s.wins + s.losses;
-          var rate = matches > 0 ? Math.round((s.wins / matches) * 100) : 0;
-          return {
-            name: b.name,
-            player: b.player,
-            emoji: b.emoji,
-            matches: matches,
-            wins: s.wins,
-            losses: s.losses,
-            rate: rate,
-            championships: s.championships || 0
-          };
-        });
-
-        rows.sort(function (a, b) {
-          if (b.rate !== a.rate) return b.rate - a.rate;
-          if (b.wins !== a.wins) return b.wins - a.wins;
-          return b.championships - a.championships;
-        });
-
-        var tbody = document.getElementById('stats-tbody');
-        var tHtml = '';
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          var rank = (i === 0 && r.matches > 0) ? '🥇' :
-                     (i === 1 && r.matches > 0) ? '🥈' :
-                     (i === 2 && r.matches > 0) ? '🥉' : (i + 1);
-          tHtml += '<tr>';
-          tHtml += '<td style="font-weight:900;">' + rank + '</td>';
-          tHtml += '<td style="font-weight:800;">' + escapeHtml(r.emoji) + ' ' + escapeHtml(r.name) + '</td>';
-          tHtml += '<td style="color:var(--text-muted);">' + escapeHtml(r.player) + '</td>';
-          tHtml += '<td class="num">' + r.matches + '</td>';
-          tHtml += '<td class="num" style="color:var(--accent); font-weight:800;">' + r.wins + '</td>';
-          tHtml += '<td class="num" style="color:var(--rose); font-weight:800;">' + r.losses + '</td>';
-          tHtml += '<td class="num"><span class="rate-pill">' + r.rate + '%</span></td>';
-          tHtml += '<td class="num" style="color:var(--amber); font-weight:800;">' + (r.championships > 0 ? '🏆 ' + r.championships : '-') + '</td>';
-          tHtml += '</tr>';
-        }
-        tbody.innerHTML = tHtml;
-
-        var hList = document.getElementById('history-list');
-        if (history.length === 0) {
-          hList.innerHTML = '<div class="empty-state" style="padding:24px;">まだ対戦履歴がありません。</div>';
-        } else {
-          var hHtml = '';
-          for (var j = 0; j < history.length; j++) {
-            var h = history[j];
-            hHtml += '<div class="history-item">';
-            hHtml += '<div><strong style="color:var(--amber);">🏆 ' + escapeHtml(h.winnerName) + '</strong> (' + escapeHtml(h.winnerPlayer) + ') <span style="color:var(--text-muted); margin:0 6px;">vs</span> ' + escapeHtml(h.loserName) + ' (' + escapeHtml(h.loserPlayer) + ')</div>';
-            hHtml += '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(h.round) + '・' + escapeHtml(h.timestamp) + '</div>';
-            hHtml += '</div>';
-          }
-          hList.innerHTML = hHtml;
-        }
-      }
-
-      window.clearHistoryAndStats = function () {
-        stats = {};
-        history = [];
-        saveData();
-        renderStatsAndHistory();
-        showToast('戦績と履歴をクリアしました');
-      };
-
-      // Boot
-      loadData();
-      updateActiveCountText();
-      renderBracket();
-      renderBeyList();
-      renderStatsAndHistory();
-    })();
-  </script>
+if (!state.rounds || state.rounds.length === 0) {
+  createNewTournament();
+} else {
+  renderTournament();
+}
+</script>
 </body>
 </html>
