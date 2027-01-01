@@ -22,43 +22,26 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
   }
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 18px;
-    background: #0b1220;
-    border-bottom: 2px solid #1e293b;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px; background: #0b1220; border-bottom: 2px solid #1e293b;
+    position: sticky; top: 0; z-index: 50;
   }
   header h1 {
-    margin: 0;
-    font-size: 18px;
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    margin: 0; font-size: 18px; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px;
   }
   nav { display: flex; gap: 8px; }
   nav button {
-    border: none;
-    border-radius: 10px;
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    background: var(--panel);
-    color: var(--muted);
+    border: none; border-radius: 10px; padding: 10px 16px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    background: var(--panel); color: var(--muted);
   }
   nav button.active { background: var(--accent); color: #082f49; }
 
@@ -67,99 +50,50 @@
   .tab.active { display: block; }
 
   .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 14px;
-    background: var(--panel);
-    padding: 12px 14px;
-    border-radius: 12px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 14px; background: var(--panel); padding: 12px 14px; border-radius: 12px;
   }
   .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    background: var(--panel2);
-    color: var(--text);
+    border: none; border-radius: 10px; padding: 10px 16px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    background: var(--panel2); color: var(--text);
     transition: transform 0.08s ease;
   }
   .btn:active { transform: scale(0.96); }
   .btn-primary { background: var(--accent); color: #082f49; }
-  .btn-gold { background: var(--accent2); color: #451a03; }
   .btn-danger { background: var(--danger); color: #fff; }
-  .btn-win { background: var(--win); color: #052e16; }
 
   /* Bracket */
-  .bracket-wrap {
-    overflow-x: auto;
-    padding-bottom: 16px;
-  }
-  .bracket {
-    display: flex;
-    gap: 22px;
-    align-items: stretch;
-    min-width: max-content;
-  }
+  .bracket-wrap { overflow-x: auto; padding-bottom: 16px; }
+  .bracket { display: flex; gap: 20px; align-items: stretch; min-width: max-content; }
   .round-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    min-width: 240px;
-    gap: 14px;
+    display: flex; flex-direction: column; justify-content: space-around;
+    min-width: 235px; gap: 12px;
   }
   .round-title {
-    text-align: center;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent);
-    background: var(--panel);
-    padding: 6px 10px;
-    border-radius: 8px;
-    margin-bottom: 4px;
+    text-align: center; font-size: 13px; font-weight: 800; color: var(--accent);
+    background: var(--panel); padding: 6px 10px; border-radius: 8px; margin-bottom: 4px;
   }
   .match-card {
-    background: var(--panel);
-    border: 2px solid #334155;
-    border-radius: 12px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    background: var(--panel); border: 2px solid #334155; border-radius: 12px;
+    padding: 8px; display: flex; flex-direction: column; gap: 6px;
   }
   .match-card.ready { border-color: var(--accent); }
-  .match-card.done { border-color: #166534; opacity: 0.92; }
+  .match-card.done { border-color: #166534; opacity: 0.94; }
   .slot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #0f172a;
-    padding: 6px 8px;
-    border-radius: 8px;
-    font-size: 13px;
-    min-height: 36px;
-    gap: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f172a; padding: 6px 8px; border-radius: 8px; font-size: 13px;
+    min-height: 36px; gap: 6px;
   }
   .slot.winner { background: #14532d; border: 1px solid var(--win); font-weight: 800; }
   .slot.loser { opacity: 0.55; }
   .slot .bey-name { font-weight: 700; }
   .slot .blader-name { font-size: 11px; color: var(--muted); display: block; }
   .match-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-top: 2px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px;
   }
   .finish-mini {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    color: #fff;
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; color: #fff;
   }
   .f-S { background: var(--s-color); color: #082f49 !important; }
   .f-O { background: var(--o-color); color: #451a03 !important; }
@@ -168,10 +102,7 @@
 
   /* Champion Banner */
   .champion-banner {
-    display: none;
-    text-align: center;
-    padding: 24px 16px;
-    margin-bottom: 18px;
+    display: none; text-align: center; padding: 24px 16px; margin-bottom: 18px;
     border-radius: 18px;
     background: linear-gradient(135deg, #451a03, #78350f, #1e293b);
     border: 3px solid var(--accent2);
@@ -183,177 +114,97 @@
 
   /* VS Modal (iPad Landscape Optimized) */
   .modal-bg {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.92);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
+    display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92);
+    z-index: 100; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-bg.open { display: flex; }
   .vs-modal {
-    width: 100%;
-    max-width: 1180px;
-    background: var(--panel);
-    border: 2px solid var(--accent);
-    border-radius: 20px;
-    padding: 16px 20px;
-    position: relative;
-    overflow: hidden;
+    width: 100%; max-width: 1180px; background: var(--panel);
+    border: 2px solid var(--accent); border-radius: 20px; padding: 16px 20px;
+    position: relative; overflow: hidden;
   }
   .vs-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
   }
   .vs-arena {
-    display: grid;
-    grid-template-columns: 1fr 220px 1fr;
-    gap: 16px;
-    align-items: stretch;
+    display: grid; grid-template-columns: 1fr 220px 1fr; gap: 16px; align-items: stretch;
   }
   .fighter-card {
-    background: #0f172a;
-    border: 3px solid #334155;
-    border-radius: 16px;
-    padding: 18px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    text-align: center;
-    min-height: 250px;
+    background: #0f172a; border: 3px solid #334155; border-radius: 16px;
+    padding: 18px 14px; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; text-align: center; min-height: 250px;
   }
   .fighter-card.p1 { border-color: #38bdf8; }
   .fighter-card.p2 { border-color: #f43f5e; }
   .fighter-bey { font-size: 28px; font-weight: 900; line-height: 1.2; margin: 6px 0; }
   .fighter-blader { font-size: 16px; color: var(--muted); font-weight: 700; }
   .fighter-badge {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    font-weight: 900;
+    width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 30px; font-weight: 900;
     background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
     border: 3px solid currentColor;
   }
   .p1 .fighter-badge { color: #38bdf8; }
   .p2 .fighter-badge { color: #f43f5e; }
   .vs-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   }
   .vs-text {
-    font-size: 52px;
-    font-weight: 900;
-    font-style: italic;
-    color: var(--accent2);
-    text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+    font-size: 52px; font-weight: 900; font-style: italic;
+    color: var(--accent2); text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
     line-height: 1;
   }
   .go-btn {
-    width: 100%;
-    padding: 16px 10px;
-    font-size: 18px;
-    font-weight: 900;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    color: #fff;
+    width: 100%; padding: 16px 10px; font-size: 18px; font-weight: 900;
+    border: none; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
     box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
   }
   .go-btn:active { transform: scale(0.95); }
 
   /* Finish Selector */
   .finish-section {
-    margin-top: 14px;
-    background: #0f172a;
-    border-radius: 14px;
-    padding: 12px;
+    margin-top: 14px; background: #0f172a; border-radius: 14px; padding: 12px;
   }
   .finish-title {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 700;
-    margin-bottom: 8px;
-    text-align: center;
+    font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 8px; text-align: center;
   }
   .finish-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
   }
   .finish-btn {
-    border: 2px solid #334155;
-    background: var(--panel);
-    color: var(--text);
-    border-radius: 12px;
-    padding: 10px 8px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    text-align: center;
+    border: 2px solid #334155; background: var(--panel); color: var(--text);
+    border-radius: 12px; padding: 10px 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
   }
   .finish-btn.selected[data-f="S"] { border-color: var(--s-color); background: rgba(56,189,248,0.16); }
   .finish-btn.selected[data-f="O"] { border-color: var(--o-color); background: rgba(245,158,11,0.16); }
   .finish-btn.selected[data-f="B"] { border-color: var(--b-color); background: rgba(239,68,68,0.16); }
   .finish-btn.selected[data-f="X"] { border-color: var(--x-color); background: rgba(168,85,247,0.16); }
   .finish-code { font-size: 16px; font-weight: 900; }
-  .finish-name { font-size: 12px; font-weight: 700; }
   .finish-desc { font-size: 10px; color: var(--muted); line-height: 1.25; }
 
   .win-btn {
-    width: 100%;
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 900;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    margin-top: 10px;
+    width: 100%; padding: 14px; font-size: 16px; font-weight: 900;
+    border: none; border-radius: 12px; cursor: pointer; margin-top: 10px;
   }
 
-  /* Countdown Overlay (No Audio, Visual FX Only) */
+  /* Countdown Overlay (Visual FX Only) */
   .countdown-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 200;
+    display: none; position: fixed; inset: 0; z-index: 200;
     background: rgba(2, 6, 23, 0.88);
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
+    align-items: center; justify-content: center; flex-direction: column;
     overflow: hidden;
   }
   .countdown-overlay.active { display: flex; }
   .cd-ring {
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
+    position: absolute; width: 220px; height: 220px; border-radius: 50%;
     border: 12px solid rgba(56, 189, 248, 0.8);
-    opacity: 0;
-    pointer-events: none;
+    opacity: 0; pointer-events: none;
   }
   .cd-text {
-    font-weight: 900;
-    font-style: italic;
-    text-align: center;
-    user-select: none;
-    position: relative;
-    z-index: 2;
+    font-weight: 900; font-style: italic; text-align: center;
+    user-select: none; position: relative; z-index: 2;
     text-shadow: 0 0 36px rgba(255,255,255,0.65);
     line-height: 1.05;
   }
@@ -388,58 +239,37 @@
 
   /* Tables */
   .card {
-    background: var(--panel);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 14px;
+    background: var(--panel); border-radius: 14px; padding: 14px; margin-bottom: 14px;
   }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
   th { color: var(--accent); font-size: 12px; }
   input[type="text"] {
-    background: #0f172a;
-    color: var(--text);
-    border: 1px solid #475569;
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 13px;
-    width: 100%;
+    background: #0f172a; color: var(--text); border: 1px solid #475569;
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; width: 100%;
   }
   .add-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 10px;
-    margin-bottom: 12px;
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 12px;
   }
 
-  /* Inline Toast / Confirm Banner (no alert/confirm) */
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1e293b;
-    border: 2px solid var(--accent);
-    color: var(--text);
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-    z-index: 400;
-    display: none;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  /* Inline Alert / Confirm Modal (no native alert/confirm) */
+  .dialog-bg {
+    display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+    z-index: 250; align-items: center; justify-content: center; padding: 16px;
   }
-  .toast.show { display: block; }
+  .dialog-bg.open { display: flex; }
+  .dialog-box {
+    width: 100%; max-width: 420px; background: var(--panel);
+    border: 2px solid var(--accent); border-radius: 16px; padding: 20px;
+    text-align: center;
+  }
+  .dialog-msg { font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
+  .dialog-actions { display: flex; justify-content: center; gap: 10px; }
 
   /* Confetti */
   .confetti {
-    position: fixed;
-    top: -12px;
-    width: 10px;
-    height: 14px;
-    z-index: 300;
-    pointer-events: none;
-    animation: fall linear forwards;
+    position: fixed; top: -12px; width: 10px; height: 14px; z-index: 300;
+    pointer-events: none; animation: fall linear forwards;
   }
   @keyframes fall {
     to { transform: translateY(105vh) rotate(720deg); opacity: 0.9; }
@@ -461,7 +291,7 @@
   <!-- Tournament Tab -->
   <section id="tab-tournament" class="tab active">
     <div class="toolbar">
-      <button class="btn btn-primary" onclick="createNewTournament()">🎲 ランダムでトーナメント作成</button>
+      <button class="btn btn-primary" onclick="createNewTournament()">🎲 16ベイ抽選トーナメント作成</button>
       <span id="tournamentMeta" style="color:var(--muted); font-size:13px;"></span>
     </div>
 
@@ -485,9 +315,9 @@
         <input id="newBladerName" type="text" placeholder="キャラ / ブレーダー名（任意）">
         <button class="btn btn-primary" onclick="addBey()">＋ 追加</button>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
-        <span style="font-size:13px; color:var(--muted);">登録ベイ数: <strong id="beyCount">0</strong></span>
-        <button id="resetAllBtn" class="btn btn-danger" onclick="requestResetAllData()">全データ初期化（18ベイに戻す）</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <span style="font-size:13px; color:var(--muted);">登録ベイ数: <strong id="beyCount">0</strong>（トーナメントはランダム16ベイ抽出）</span>
+        <button class="btn btn-danger" onclick="resetAllData()">全データ初期化（18ベイに戻す）</button>
       </div>
       <table>
         <thead>
@@ -608,11 +438,20 @@
   <div id="cdText" class="cd-text cd-num">3</div>
 </div>
 
-<!-- Toast Message Box -->
-<div id="toast" class="toast"></div>
+<!-- Custom Message / Confirm Dialog -->
+<div id="dialogBg" class="dialog-bg">
+  <div class="dialog-box">
+    <div id="dialogMsg" class="dialog-msg"></div>
+    <div class="dialog-actions">
+      <button id="dialogCancelBtn" class="btn" onclick="closeDialog()">キャンセル</button>
+      <button id="dialogOkBtn" class="btn btn-primary" onclick="confirmDialog()">OK</button>
+    </div>
+  </div>
+</div>
 
 <script>
-const STORAGE_KEY = 'bey_tournament_v5';
+const STORAGE_KEY = 'bey_tournament_v6_16';
+const BRACKET_SIZE = 16;
 
 const DEFAULT_BEYS = [
   'ドランバスター①',
@@ -650,17 +489,35 @@ let state = loadState();
 let activeMatchRef = null;
 let selectedFinish = null;
 let cdTimers = [];
-let toastTimer = null;
-let resetConfirmTimer = null;
-let resetArmed = false;
+let dialogCallback = null;
 
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+function showMessage(msg) {
+  dialogCallback = null;
+  document.getElementById('dialogMsg').textContent = msg;
+  document.getElementById('dialogCancelBtn').style.display = 'none';
+  document.getElementById('dialogOkBtn').textContent = 'OK';
+  document.getElementById('dialogOkBtn').className = 'btn btn-primary';
+  document.getElementById('dialogBg').classList.add('open');
+}
+
+function showConfirm(msg, onConfirm) {
+  dialogCallback = onConfirm;
+  document.getElementById('dialogMsg').textContent = msg;
+  document.getElementById('dialogCancelBtn').style.display = 'inline-block';
+  document.getElementById('dialogOkBtn').textContent = 'はい';
+  document.getElementById('dialogOkBtn').className = 'btn btn-danger';
+  document.getElementById('dialogBg').classList.add('open');
+}
+
+function closeDialog() {
+  document.getElementById('dialogBg').classList.remove('open');
+  dialogCallback = null;
+}
+
+function confirmDialog() {
+  const cb = dialogCallback;
+  closeDialog();
+  if (typeof cb === 'function') cb();
 }
 
 function loadState() {
@@ -674,15 +531,14 @@ function loadState() {
   return {
     beys: DEFAULT_BEYS.map(b => ({ ...b })),
     rounds: [],
+    entryIds: [],
     history: [],
     championId: null
   };
 }
 
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 function getBeyById(id) {
@@ -718,18 +574,16 @@ function shuffle(arr) {
 }
 
 function createNewTournament() {
-  if (state.beys.length < 2) {
-    showToast('ベイを2つ以上登録してください。');
+  if (state.beys.length < BRACKET_SIZE) {
+    showMessage(`16ベイ抽選トーナメントにはベイが${BRACKET_SIZE}個以上必要です（現在${state.beys.length}個）。`);
     return;
   }
-  const pool = shuffle(state.beys.map(b => b.id));
-  let size = 1;
-  while (size < pool.length) size *= 2;
-  const totalRounds = Math.log2(size);
+  const picked = shuffle(state.beys.map(b => b.id)).slice(0, BRACKET_SIZE);
+  const totalRounds = Math.log2(BRACKET_SIZE); // 4 rounds: 1回戦(8) -> 準々決勝(4) -> 準決勝(2) -> 決勝(1)
   const rounds = [];
 
   for (let r = 0; r < totalRounds; r++) {
-    const matchCount = size / Math.pow(2, r + 1);
+    const matchCount = BRACKET_SIZE / Math.pow(2, r + 1);
     const matches = [];
     for (let m = 0; m < matchCount; m++) {
       matches.push({ p1: null, p2: null, winner: null, finish: null });
@@ -737,37 +591,16 @@ function createNewTournament() {
     rounds.push(matches);
   }
 
-  for (let i = 0; i < size / 2; i++) {
-    const p1 = pool[i * 2] || null;
-    const p2 = pool[i * 2 + 1] || null;
-    rounds[0][i].p1 = p1;
-    rounds[0][i].p2 = p2;
-    if (p1 && !p2) rounds[0][i].winner = p1;
-    else if (!p1 && p2) rounds[0][i].winner = p2;
+  for (let i = 0; i < BRACKET_SIZE / 2; i++) {
+    rounds[0][i].p1 = picked[i * 2];
+    rounds[0][i].p2 = picked[i * 2 + 1];
   }
 
+  state.entryIds = picked;
   state.rounds = rounds;
   state.championId = null;
-  propagateByes();
   saveState();
   renderTournament();
-}
-
-function propagateByes() {
-  for (let r = 0; r < state.rounds.length - 1; r++) {
-    for (let m = 0; m < state.rounds[r].length; m++) {
-      const match = state.rounds[r][m];
-      if (match.winner) {
-        const nextMatch = state.rounds[r + 1][Math.floor(m / 2)];
-        if (m % 2 === 0) nextMatch.p1 = match.winner;
-        else nextMatch.p2 = match.winner;
-      }
-    }
-  }
-  const lastRound = state.rounds[state.rounds.length - 1];
-  if (lastRound && lastRound[0] && lastRound[0].winner) {
-    state.championId = lastRound[0].winner;
-  }
 }
 
 function getRoundName(r, total) {
@@ -783,14 +616,15 @@ function renderTournament() {
   const meta = document.getElementById('tournamentMeta');
   const banner = document.getElementById('championBanner');
 
-  if (!state.rounds || state.rounds.length === 0) {
-    bracket.innerHTML = '<div class="card">「ランダムでトーナメント作成」ボタンを押してください。</div>';
+  if (!state.rounds || state.rounds.length !== 4) {
+    bracket.innerHTML = '<div class="card">「16ベイ抽選トーナメント作成」ボタンを押してください。</div>';
     meta.textContent = '';
     banner.classList.remove('show');
     return;
   }
 
-  meta.textContent = `参加ベイ数: ${state.beys.length} / ラウンド数: ${state.rounds.length}`;
+  const outCount = Math.max(0, state.beys.length - BRACKET_SIZE);
+  meta.textContent = `出場: 16ベイ（登録${state.beys.length}個中 ${outCount}個は今回お休み） / 1回戦8試合・空き枠なし`;
 
   if (state.championId) {
     const cb = getBeyById(state.championId);
@@ -810,7 +644,7 @@ function renderTournament() {
       const match = state.rounds[r][m];
       const b1 = match.p1 ? getBeyById(match.p1) : null;
       const b2 = match.p2 ? getBeyById(match.p2) : null;
-      const isReady = b1 && b2 && !match.winner;
+      const isReady = Boolean(b1 && b2 && !match.winner);
       const isDone = Boolean(match.winner);
       const cls = isDone ? 'done' : (isReady ? 'ready' : '');
 
@@ -818,22 +652,20 @@ function renderTournament() {
       const p2Cls = match.winner ? (match.winner === match.p2 ? 'winner' : 'loser') : '';
 
       html += `<div class="match-card ${cls}">`;
-      html += `<div class="slot ${p1Cls}"><div><span class="bey-name">${b1 ? escapeHtml(b1.name) : (b2 && match.winner ? 'シード' : '未定')}</span>${b1 ? `<span class="blader-name">${escapeHtml(b1.blader)}</span>` : ''}</div></div>`;
-      html += `<div class="slot ${p2Cls}"><div><span class="bey-name">${b2 ? escapeHtml(b2.name) : (b1 && match.winner ? 'シード' : '未定')}</span>${b2 ? `<span class="blader-name">${escapeHtml(b2.blader)}</span>` : ''}</div></div>`;
+      html += `<div class="slot ${p1Cls}"><div><span class="bey-name">${b1 ? escapeHtml(b1.name) : '未定'}</span>${b1 ? `<span class="blader-name">${escapeHtml(b1.blader)}</span>` : ''}</div></div>`;
+      html += `<div class="slot ${p2Cls}"><div><span class="bey-name">${b2 ? escapeHtml(b2.name) : '未定'}</span>${b2 ? `<span class="blader-name">${escapeHtml(b2.blader)}</span>` : ''}</div></div>`;
 
       html += `<div class="match-footer">`;
       if (isReady) {
         html += `<button class="btn btn-primary" style="width:100%; padding:8px;" onclick="openVsModal(${r}, ${m})">⚔ 対決！</button>`;
-      } else if (isDone && match.finish) {
-        html += `<span class="finish-mini f-${match.finish}">${match.finish}：${FINISH_INFO[match.finish].label}</span>`;
-        if (b1 && b2) {
-          html += `<button class="btn" style="padding:4px 8px; font-size:11px;" onclick="openVsModal(${r}, ${m})">修正</button>`;
-        }
       } else if (isDone) {
+        if (match.finish) {
+          html += `<span class="finish-mini f-${match.finish}">${match.finish}：${FINISH_INFO[match.finish].label}</span>`;
+        } else {
+          html += `<span style="font-size:11px; color:var(--muted);">記録済</span>`;
+        }
         if (b1 && b2) {
           html += `<button class="btn" style="padding:4px 8px; font-size:11px;" onclick="openVsModal(${r}, ${m})">修正</button>`;
-        } else {
-          html += `<span style="font-size:11px; color:var(--muted);">不戦勝</span>`;
         }
       }
       html += `</div></div>`;
@@ -913,7 +745,7 @@ function recordWinner(playerNum) {
   renderTournament();
 }
 
-/* Countdown (Visual FX only, ZERO Audio / Speech APIs) */
+/* Countdown (Visual FX only, no audio/speech) */
 function cancelCountdown() {
   cdTimers.forEach(t => clearTimeout(t));
   cdTimers = [];
@@ -984,10 +816,7 @@ function addBey() {
   const nameInput = document.getElementById('newBeyName');
   const bladerInput = document.getElementById('newBladerName');
   const name = nameInput.value.trim();
-  if (!name) {
-    showToast('ベイ名を入力してください。');
-    return;
-  }
+  if (!name) return;
   state.beys.push({
     id: 'bey_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
     name,
@@ -997,7 +826,6 @@ function addBey() {
   bladerInput.value = '';
   saveState();
   renderBeys();
-  showToast(`「${name}」を追加しました`);
 }
 
 function updateBey(id, field, val) {
@@ -1009,38 +837,26 @@ function updateBey(id, field, val) {
 }
 
 function deleteBey(id) {
-  const b = getBeyById(id);
-  state.beys = state.beys.filter(item => item.id !== id);
-  saveState();
-  renderBeys();
-  if (b) showToast(`「${b.name}」を削除しました`);
+  showConfirm('このベイを削除しますか？', () => {
+    state.beys = state.beys.filter(b => b.id !== id);
+    saveState();
+    renderBeys();
+  });
 }
 
-function requestResetAllData() {
-  const btn = document.getElementById('resetAllBtn');
-  if (!resetArmed) {
-    resetArmed = true;
-    btn.textContent = '本当に初期化する？（もう一度タップ）';
-    clearTimeout(resetConfirmTimer);
-    resetConfirmTimer = setTimeout(() => {
-      resetArmed = false;
-      btn.textContent = '全データ初期化（18ベイに戻す）';
-    }, 4000);
-    return;
-  }
-  clearTimeout(resetConfirmTimer);
-  resetArmed = false;
-  btn.textContent = '全データ初期化（18ベイに戻す）';
-  state = {
-    beys: DEFAULT_BEYS.map(b => ({ ...b })),
-    rounds: [],
-    history: [],
-    championId: null
-  };
-  saveState();
-  createNewTournament();
-  renderBeys();
-  showToast('初期の18ベイに戻しました');
+function resetAllData() {
+  showConfirm('すべての戦績・履歴を消して初期の18ベイに戻しますか？', () => {
+    state = {
+      beys: DEFAULT_BEYS.map(b => ({ ...b })),
+      rounds: [],
+      entryIds: [],
+      history: [],
+      championId: null
+    };
+    saveState();
+    createNewTournament();
+    renderBeys();
+  });
 }
 
 /* Stats & History */
@@ -1088,7 +904,7 @@ function renderStats() {
   }).join('');
 }
 
-if (!state.rounds || state.rounds.length === 0) {
+if (!state.rounds || state.rounds.length !== 4) {
   createNewTournament();
 } else {
   renderTournament();
