@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>ベイブレード おうちトーナメント</title>
 <style>
   :root {
@@ -15,264 +16,156 @@
     --accent2: #f59e0b;
     --danger: #ef4444;
     --win: #22c55e;
-    --s-color: #38bdf8;
-    --o-color: #f59e0b;
-    --b-color: #ef4444;
-    --x-color: #a855f7;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    min-height: 100vh; overflow-x: hidden;
   }
   header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 18px; background: #0b1220; border-bottom: 2px solid #1e293b;
-    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    padding: 10px 16px; background: #0b1220; border-bottom: 2px solid #1e293b;
+    position: sticky; top: 0; z-index: 40;
   }
-  header h1 {
-    margin: 0; font-size: 18px; letter-spacing: 0.04em;
-    display: flex; align-items: center; gap: 8px;
-  }
-  nav { display: flex; gap: 8px; }
-  nav button {
-    border: none; border-radius: 10px; padding: 10px 16px;
-    font-size: 14px; font-weight: 700; cursor: pointer;
-    background: var(--panel); color: var(--muted);
+  header h1 { margin: 0; font-size: 17px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav button, .btn {
+    border: none; border-radius: 10px; padding: 8px 14px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    background: var(--panel); color: var(--text);
   }
   nav button.active { background: var(--accent); color: #082f49; }
-
-  main { padding: 14px 18px 40px; max-width: 1400px; margin: 0 auto; }
-  .tab { display: none; }
-  .tab.active { display: block; }
-
-  .toolbar {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    margin-bottom: 14px; background: var(--panel); padding: 12px 14px; border-radius: 12px;
-  }
-  .btn {
-    border: none; border-radius: 10px; padding: 10px 16px;
-    font-size: 14px; font-weight: 700; cursor: pointer;
-    background: var(--panel2); color: var(--text);
-    transition: transform 0.08s ease;
-  }
-  .btn:active { transform: scale(0.96); }
   .btn-primary { background: var(--accent); color: #082f49; }
   .btn-danger { background: var(--danger); color: #fff; }
+  .btn-bgm.on { background: #16a34a; color: #fff; }
 
-  /* Bracket */
-  .bracket-wrap { overflow-x: auto; padding-bottom: 16px; }
-  .bracket { display: flex; gap: 20px; align-items: stretch; min-width: max-content; }
-  .round-col {
-    display: flex; flex-direction: column; justify-content: space-around;
-    min-width: 235px; gap: 12px;
+  main { padding: 14px 16px 36px; max-width: 1380px; margin: 0 auto; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--panel); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
   }
+
+  .champion-banner {
+    display: none; text-align: center; padding: 18px; margin-bottom: 14px;
+    border-radius: 16px; background: linear-gradient(135deg, #451a03, #78350f);
+    border: 3px solid var(--accent2);
+  }
+  .champion-banner.show { display: block; }
+
+  .bracket-wrap { overflow-x: auto; padding-bottom: 12px; }
+  .bracket { display: flex; gap: 18px; min-width: max-content; }
+  .round-col { display: flex; flex-direction: column; justify-content: space-around; min-width: 230px; gap: 10px; }
   .round-title {
     text-align: center; font-size: 13px; font-weight: 800; color: var(--accent);
-    background: var(--panel); padding: 6px 10px; border-radius: 8px; margin-bottom: 4px;
+    background: var(--panel); padding: 6px; border-radius: 8px;
   }
   .match-card {
     background: var(--panel); border: 2px solid #334155; border-radius: 12px;
     padding: 8px; display: flex; flex-direction: column; gap: 6px;
   }
   .match-card.ready { border-color: var(--accent); }
-  .match-card.done { border-color: #166534; opacity: 0.94; }
-  .slot {
-    display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 6px 8px; border-radius: 8px; font-size: 13px;
-    min-height: 36px; gap: 6px;
-  }
+  .match-card.done { border-color: #16a344; }
+  .slot { background: #0f172a; padding: 6px 8px; border-radius: 8px; font-size: 13px; }
   .slot.winner { background: #14532d; border: 1px solid var(--win); font-weight: 800; }
   .slot.loser { opacity: 0.55; }
-  .slot .bey-name { font-weight: 700; }
-  .slot .blader-name { font-size: 11px; color: var(--muted); display: block; }
-  .match-footer {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px;
-  }
-  .finish-mini {
-    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; color: #fff;
-  }
-  .f-S { background: var(--s-color); color: #082f49 !important; }
-  .f-O { background: var(--o-color); color: #451a03 !important; }
-  .f-B { background: var(--b-color); }
-  .f-X { background: var(--x-color); }
+  .sub { display: block; font-size: 11px; color: var(--muted); }
 
-  /* Champion Banner */
-  .champion-banner {
-    display: none; text-align: center; padding: 24px 16px; margin-bottom: 18px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #451a03, #78350f, #1e293b);
-    border: 3px solid var(--accent2);
-  }
-  .champion-banner.show { display: block; }
-  .trophy { font-size: 64px; line-height: 1.1; }
-  .champ-name { font-size: 32px; font-weight: 900; color: #fde68a; margin: 6px 0 4px; }
-  .champ-blader { font-size: 18px; color: #fef3c7; }
-
-  /* VS Modal (iPad Landscape Optimized) */
+  /* VS Modal */
   .modal-bg {
     display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92);
-    z-index: 100; align-items: center; justify-content: center; padding: 14px;
+    z-index: 100; align-items: center; justify-content: center; padding: 12px;
   }
   .modal-bg.open { display: flex; }
   .vs-modal {
-    width: 100%; max-width: 1180px; background: var(--panel);
-    border: 2px solid var(--accent); border-radius: 20px; padding: 16px 20px;
-    position: relative; overflow: hidden;
+    width: 100%; max-width: 1160px; background: var(--panel);
+    border: 2px solid var(--accent); border-radius: 18px; padding: 14px 18px;
   }
-  .vs-header {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  .vs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .round-badge { font-size: 18px; font-weight: 900; color: var(--accent); }
+  .round-badge.final { font-size: 32px; color: #fde047; letter-spacing: 0.08em; }
+
+  .ai-box {
+    background: #0b1220; border: 2px solid #38bdf8; border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 12px;
   }
-  .vs-arena {
-    display: grid; grid-template-columns: 1fr 220px 1fr; gap: 16px; align-items: stretch;
+  .ai-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 900; font-size: 16px; }
+  .ai-bar { height: 12px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 8px; display: flex; }
+  .ai-p1 { background: #38bdf8; height: 100%; }
+  .ai-p2 { background: #f43f5e; height: 100%; }
+
+  .vs-arena { display: grid; grid-template-columns: 1fr 200px 1fr; gap: 14px; align-items: stretch; }
+  .fighter {
+    background: #0f172a; border: 3px solid #334155; border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
   }
-  .fighter-card {
-    background: #0f172a; border: 3px solid #334155; border-radius: 16px;
-    padding: 18px 14px; display: flex; flex-direction: column; align-items: center;
-    justify-content: space-between; text-align: center; min-height: 250px;
-  }
-  .fighter-card.p1 { border-color: #38bdf8; }
-  .fighter-card.p2 { border-color: #f43f5e; }
-  .fighter-bey { font-size: 28px; font-weight: 900; line-height: 1.2; margin: 6px 0; }
-  .fighter-blader { font-size: 16px; color: var(--muted); font-weight: 700; }
-  .fighter-badge {
-    width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-size: 30px; font-weight: 900;
-    background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
-    border: 3px solid currentColor;
-  }
-  .p1 .fighter-badge { color: #38bdf8; }
-  .p2 .fighter-badge { color: #f43f5e; }
-  .vs-center {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  }
-  .vs-text {
-    font-size: 52px; font-weight: 900; font-style: italic;
-    color: var(--accent2); text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
-    line-height: 1;
-  }
-  .go-btn {
-    width: 100%; padding: 16px 10px; font-size: 18px; font-weight: 900;
-    border: none; border-radius: 14px; cursor: pointer;
+  .fighter.p1 { border-color: #38bdf8; }
+  .fighter.p2 { border-color: #f43f5e; }
+  .fighter-name { font-size: 24px; font-weight: 900; margin: 6px 0 2px; }
+  .vs-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .vs-word { font-size: 48px; font-weight: 900; font-style: italic; color: var(--accent2); }
+  .start-btn {
+    width: 100%; padding: 16px 10px; border: none; border-radius: 14px;
+    font-size: 20px; font-weight: 900; cursor: pointer;
     background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
   }
-  .go-btn:active { transform: scale(0.95); }
 
-  /* Finish Selector */
-  .finish-section {
-    margin-top: 14px; background: #0f172a; border-radius: 14px; padding: 12px;
-  }
-  .finish-title {
-    font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 8px; text-align: center;
-  }
-  .finish-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-  }
+  .finish-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
   .finish-btn {
-    border: 2px solid #334155; background: var(--panel); color: var(--text);
-    border-radius: 12px; padding: 10px 8px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+    background: #0f172a; border: 2px solid #334155; color: var(--text);
+    border-radius: 10px; padding: 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
   }
-  .finish-btn.selected[data-f="S"] { border-color: var(--s-color); background: rgba(56,189,248,0.16); }
-  .finish-btn.selected[data-f="O"] { border-color: var(--o-color); background: rgba(245,158,11,0.16); }
-  .finish-btn.selected[data-f="B"] { border-color: var(--b-color); background: rgba(239,68,68,0.16); }
-  .finish-btn.selected[data-f="X"] { border-color: var(--x-color); background: rgba(168,85,247,0.16); }
-  .finish-code { font-size: 16px; font-weight: 900; }
-  .finish-desc { font-size: 10px; color: var(--muted); line-height: 1.25; }
+  .finish-btn.selected { border-color: #fde047; background: #1e293b; }
+  .win-btn { width: 100%; padding: 11px; border: none; border-radius: 10px; font-size: 15px; font-weight: 900; cursor: pointer; margin-top: 8px; }
 
-  .win-btn {
-    width: 100%; padding: 14px; font-size: 16px; font-weight: 900;
-    border: none; border-radius: 12px; cursor: pointer; margin-top: 10px;
-  }
-
-  /* Countdown Overlay (Visual FX Only) */
-  .countdown-overlay {
+  /* 6-Stage Call Overlay */
+  .call-overlay {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(2, 6, 23, 0.88);
-    align-items: center; justify-content: center; flex-direction: column;
-    overflow: hidden;
+    background: rgba(2, 6, 23, 0.92); align-items: center; justify-content: center;
+    flex-direction: column; padding: 20px; text-align: center;
   }
-  .countdown-overlay.active { display: flex; }
-  .cd-ring {
-    position: absolute; width: 220px; height: 220px; border-radius: 50%;
-    border: 12px solid rgba(56, 189, 248, 0.8);
-    opacity: 0; pointer-events: none;
+  .call-overlay.active { display: flex; }
+  .call-stage { font-size: 28px; color: #94a3b8; font-weight: 800; margin-bottom: 10px; }
+  .call-main { font-size: 112px; font-weight: 900; font-style: italic; color: #38bdf8; line-height: 1.05; }
+  .call-main.go { font-size: 88px; color: #fde047; }
+  .shake { animation: shakeAnim 0.4s ease-in-out; }
+  @keyframes shakeAnim {
+    0%,100% { transform: translate(0,0); }
+    25% { transform: translate(-12px,8px); }
+    50% { transform: translate(12px,-8px); }
+    75% { transform: translate(-8px,-6px); }
   }
-  .cd-text {
-    font-weight: 900; font-style: italic; text-align: center;
-    user-select: none; position: relative; z-index: 2;
-    text-shadow: 0 0 36px rgba(255,255,255,0.65);
-    line-height: 1.05;
-  }
-  .cd-num { font-size: 200px; color: #38bdf8; }
-  .cd-go { font-size: 92px; color: #fde047; letter-spacing: 0.04em; }
 
-  @keyframes slamIn {
-    0% { transform: scale(2.4); opacity: 0; }
-    35% { transform: scale(0.95); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-  @keyframes ringBlast {
-    0% { transform: scale(0.3); opacity: 0.95; }
-    100% { transform: scale(5.5); opacity: 0; }
-  }
-  @keyframes flashBg {
-    0% { background: rgba(255, 255, 255, 0.85); }
-    100% { background: rgba(2, 6, 23, 0.88); }
-  }
-  @keyframes shakeScreen {
-    0%, 100% { transform: translate(0, 0); }
-    15% { transform: translate(-14px, 10px); }
-    30% { transform: translate(14px, -10px); }
-    45% { transform: translate(-12px, -8px); }
-    60% { transform: translate(12px, 8px); }
-    75% { transform: translate(-6px, 6px); }
-  }
-  .anim-slam { animation: slamIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  .anim-ring { animation: ringBlast 0.65s ease-out forwards; }
-  .anim-flash { animation: flashBg 0.45s ease-out forwards; }
-  .anim-shake { animation: shakeScreen 0.45s ease-in-out; }
-
-  /* Tables */
-  .card {
-    background: var(--panel); border-radius: 14px; padding: 14px; margin-bottom: 14px;
-  }
+  .card { background: var(--panel); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
-  th { color: var(--accent); font-size: 12px; }
-  input[type="text"] {
-    background: #0f172a; color: var(--text); border: 1px solid #475569;
-    border-radius: 8px; padding: 8px 10px; font-size: 13px; width: 100%;
-  }
-  .add-row {
-    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 12px;
-  }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #334155; text-align: left; }
+  th { color: var(--accent); }
+  input[type="text"] { background: #0f172a; color: var(--text); border: 1px solid #475569; border-radius: 8px; padding: 6px 8px; width: 100%; }
 
-  /* Inline Alert / Confirm Modal (no native alert/confirm) */
-  .dialog-bg {
-    display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
-    z-index: 250; align-items: center; justify-content: center; padding: 16px;
-  }
-  .dialog-bg.open { display: flex; }
-  .dialog-box {
-    width: 100%; max-width: 420px; background: var(--panel);
-    border: 2px solid var(--accent); border-radius: 16px; padding: 20px;
-    text-align: center;
-  }
-  .dialog-msg { font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
-  .dialog-actions { display: flex; justify-content: center; gap: 10px; }
-
-  /* Confetti */
-  .confetti {
-    position: fixed; top: -12px; width: 10px; height: 14px; z-index: 300;
-    pointer-events: none; animation: fall linear forwards;
-  }
-  @keyframes fall {
-    to { transform: translateY(105vh) rotate(720deg); opacity: 0.9; }
+  /* iPad */
+  button { touch-action: manipulation; font-family: inherit; }
+  nav button, .btn { min-height: 44px; font-size: 14px; }
+  .win-btn { min-height: 52px; }
+  .modal-bg { overflow-y: auto; align-items: flex-start; }
+  .vs-modal { margin: auto; }
+  .card { overflow-x: auto; }
+  th { white-space: nowrap; }
+  input[type="text"] { font-size: 16px; min-width: 130px; }
+  .slot { display: flex; align-items: center; gap: 8px; min-height: 46px; }
+  .art { display: block; flex: none; }
+  img.art { border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+  .photo-btn { display: inline-flex; align-items: center; margin-right: 6px; white-space: nowrap; }
+  .fighter-name { overflow-wrap: anywhere; }
+  .call-main { font-size: min(112px, 13vw); }
+  .call-main.go { font-size: min(88px, 10vw); }
+  @media (max-width: 900px) {
+    .finish-grid { grid-template-columns: repeat(2, 1fr); }
+    .vs-arena { grid-template-columns: 1fr 130px 1fr; gap: 10px; }
+    .fighter { padding: 10px; }
+    .fighter-name { font-size: 20px; }
   }
 </style>
 </head>
@@ -281,287 +174,301 @@
 <header>
   <h1>⚡ ベイブレード おうちトーナメント</h1>
   <nav>
-    <button id="tabBtnTournament" class="active" onclick="switchTab('tournament')">トーナメント</button>
-    <button id="tabBtnBeys" onclick="switchTab('beys')">ベイ管理</button>
-    <button id="tabBtnStats" onclick="switchTab('stats')">戦績・履歴</button>
+    <button id="btn-tournament" class="active" onclick="switchTab('tournament')">トーナメント</button>
+    <button id="btn-beys" onclick="switchTab('beys')">ベイ管理</button>
+    <button id="btn-stats" onclick="switchTab('stats')">戦績・履歴</button>
+    <button id="btn-bgm" class="btn-bgm" onclick="toggleBgm()">🎵 BGM: OFF</button>
   </nav>
 </header>
 
 <main>
-  <!-- Tournament Tab -->
   <section id="tab-tournament" class="tab active">
     <div class="toolbar">
       <button class="btn btn-primary" onclick="createNewTournament()">🎲 16ベイ抽選トーナメント作成</button>
-      <span id="tournamentMeta" style="color:var(--muted); font-size:13px;"></span>
+      <span id="metaText" style="color:var(--muted); font-size:13px;"></span>
     </div>
-
     <div id="championBanner" class="champion-banner">
-      <div class="trophy">🏆</div>
-      <div style="font-size:16px; color:#fcd34d; font-weight:800;">🎉 優勝！パンパカパーン！ 🎉</div>
-      <div id="champBey" class="champ-name"></div>
-      <div id="champBlader" class="champ-blader"></div>
+      <div style="font-size:56px;">🏆</div>
+      <div style="font-size:18px; color:#fde68a; font-weight:900;">優勝！パンパカパーン！</div>
+      <div id="champName" style="font-size:30px; font-weight:900; color:#fff;"></div>
+      <div id="champBlader" style="color:#fef3c7;"></div>
     </div>
-
-    <div class="bracket-wrap">
-      <div id="bracket" class="bracket"></div>
-    </div>
+    <div class="bracket-wrap"><div id="bracket" class="bracket"></div></div>
   </section>
 
-  <!-- Bey Management Tab -->
   <section id="tab-beys" class="tab">
     <div class="card">
-      <div class="add-row">
-        <input id="newBeyName" type="text" placeholder="ベイ名（例：ドランバスター）">
-        <input id="newBladerName" type="text" placeholder="キャラ / ブレーダー名（任意）">
-        <button class="btn btn-primary" onclick="addBey()">＋ 追加</button>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <span style="font-size:13px; color:var(--muted);">登録ベイ数: <strong id="beyCount">0</strong>（トーナメントはランダム16ベイ抽出）</span>
-        <button class="btn btn-danger" onclick="resetAllData()">全データ初期化（18ベイに戻す）</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+        <span id="beyCountText" style="color:var(--muted); font-size:13px;"></span>
+        <button class="btn btn-danger" onclick="resetAll()">全データ初期化（18ベイに戻す）</button>
       </div>
       <table>
-        <thead>
-          <tr><th>No.</th><th>ベイ名</th><th>キャラ / ブレーダー名</th><th style="width:90px;">操作</th></tr>
-        </thead>
-        <tbody id="beyTableBody"></tbody>
+        <thead><tr><th>No.</th><th>絵</th><th>写真</th><th>ベイ名</th><th>キャラ</th><th>基準パワー</th></tr></thead>
+        <tbody id="beyBody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- Stats & History Tab -->
   <section id="tab-stats" class="tab">
     <div class="card">
-      <h3 style="margin:0 0 10px;">ベイごとの対戦成績</h3>
+      <h3 style="margin:0 0 8px;">ベイごとの対戦成績・入賞回数</h3>
       <table>
         <thead>
           <tr>
-            <th>ベイ名</th><th>キャラ</th><th>試合</th><th>勝</th><th>負</th><th>勝率</th>
-            <th>S</th><th>O</th><th>B</th><th>X</th>
+            <th>ベイ名</th><th>試合</th><th>勝</th><th>負</th><th>勝率</th>
+            <th>優勝</th><th>準優勝</th><th>ベスト4</th><th>S</th><th>O</th><th>B</th><th>X</th>
           </tr>
         </thead>
-        <tbody id="statsTableBody"></tbody>
+        <tbody id="statsBody"></tbody>
       </table>
     </div>
     <div class="card">
-      <h3 style="margin:0 0 10px;">対戦履歴</h3>
+      <h3 style="margin:0 0 8px;">対戦履歴</h3>
       <table>
-        <thead>
-          <tr><th>日時</th><th>カード</th><th>勝者</th><th>勝ち方</th></tr>
-        </thead>
-        <tbody id="historyTableBody"></tbody>
+        <thead><tr><th>日時</th><th>カード</th><th>勝者</th><th>勝ち方</th></tr></thead>
+        <tbody id="historyBody"></tbody>
       </table>
     </div>
   </section>
 </main>
 
 <!-- VS Modal -->
-<div id="vsModalBg" class="modal-bg">
+<div id="vsModal" class="modal-bg">
   <div class="vs-modal">
     <div class="vs-header">
-      <strong id="vsRoundLabel" style="color:var(--accent); font-size:16px;"></strong>
+      <div id="vsRoundBadge" class="round-badge"></div>
       <button class="btn" onclick="closeVsModal()">✕ 閉じる</button>
     </div>
 
+    <div class="ai-box">
+      <div class="ai-top">
+        <span id="aiWinnerText">AI勝者予想</span>
+        <span id="aiRatioText" style="font-size:13px; color:#cbd5e1;"></span>
+      </div>
+      <div class="ai-bar">
+        <div id="aiBar1" class="ai-p1" style="width:50%;"></div>
+        <div id="aiBar2" class="ai-p2" style="width:50%;"></div>
+      </div>
+    </div>
+
     <div class="vs-arena">
-      <div class="fighter-card p1">
-        <div class="fighter-badge">P1</div>
+      <div class="fighter p1">
+        <div id="p1Svg"></div>
         <div>
-          <div id="p1Bey" class="fighter-bey"></div>
-          <div id="p1Blader" class="fighter-blader"></div>
+          <div id="p1Name" class="fighter-name"></div>
+          <div id="p1Blader" class="sub"></div>
+          <div id="p1Power" class="sub"></div>
         </div>
         <button class="win-btn btn-primary" onclick="recordWinner(1)">🏆 P1 の勝ち！</button>
       </div>
 
       <div class="vs-center">
-        <div class="vs-text">VS</div>
-        <button class="go-btn" onclick="startCountdown()">3, 2, 1,<br>GO SHOOT!!!!</button>
+        <div class="vs-word">VS</div>
+        <button class="start-btn" onclick="runSixStageCall()">START</button>
       </div>
 
-      <div class="fighter-card p2">
-        <div class="fighter-badge">P2</div>
+      <div class="fighter p2">
+        <div id="p2Svg"></div>
         <div>
-          <div id="p2Bey" class="fighter-bey"></div>
-          <div id="p2Blader" class="fighter-blader"></div>
+          <div id="p2Name" class="fighter-name"></div>
+          <div id="p2Blader" class="sub"></div>
+          <div id="p2Power" class="sub"></div>
         </div>
         <button class="win-btn btn-danger" onclick="recordWinner(2)">🏆 P2 の勝ち！</button>
       </div>
     </div>
 
-    <div class="finish-section">
-      <div class="finish-title">勝ち方（フィニッシュ）を選択してから「勝ち！」ボタンを押してください</div>
-      <div class="finish-grid">
-        <button class="finish-btn" data-f="S" onclick="selectFinish('S')">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="14" stroke="#38bdf8" stroke-width="3" stroke-dasharray="16 6"/>
-            <path d="M20 8a12 12 0 1 1-9 4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="20" cy="20" r="3" fill="#38bdf8"/>
-          </svg>
-          <span class="finish-code" style="color:var(--s-color);">S：スピン</span>
-          <span class="finish-desc">長く回り続ける</span>
-        </button>
-
-        <button class="finish-btn" data-f="O" onclick="selectFinish('O')">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-            <rect x="21" y="18" width="14" height="16" rx="2" stroke="#f59e0b" stroke-width="2.5"/>
-            <path d="M7 22C12 10 22 10 28 21" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-            <path d="M24 20l4 2 1-5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="finish-code" style="color:var(--o-color);">O：オーバー</span>
-          <span class="finish-desc">スタジオの箱の中に飛ばす</span>
-        </button>
-
-        <button class="finish-btn" data-f="B" onclick="selectFinish('B')">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-            <polygon points="20,4 23,13 33,10 27,19 36,24 25,25 27,35 19,28 11,35 13,25 4,22 13,18 9,9 18,13" stroke="#ef4444" stroke-width="2.2" fill="rgba(239,68,68,0.2)"/>
-          </svg>
-          <span class="finish-code" style="color:var(--b-color);">B：バースト</span>
-          <span class="finish-desc">ベイが分解する</span>
-        </button>
-
-        <button class="finish-btn" data-f="X" onclick="selectFinish('X')">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-            <path d="M5 30L35 10" stroke="#a855f7" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
-            <path d="M5 30L35 10" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
-            <path d="M28 9l7 1-1 7" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="finish-code" style="color:var(--x-color);">X：エクストリーム</span>
-          <span class="finish-desc">エクストリームライン（長い隙間）に入れる</span>
-        </button>
-      </div>
+    <div class="finish-grid">
+      <button class="finish-btn" data-f="S" onclick="selectFinish('S')">
+        <svg width="28" height="28" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="14 6"/></svg>
+        <strong>S：スピン</strong><span class="sub">長く回り続ける</span>
+      </button>
+      <button class="finish-btn" data-f="O" onclick="selectFinish('O')">
+        <svg width="28" height="28" viewBox="0 0 36 36"><rect x="18" y="16" width="12" height="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/><path d="M6 20 Q16 6 24 18" fill="none" stroke="#f59e0b" stroke-width="2.5"/></svg>
+        <strong>O：オーバー</strong><span class="sub">スタジオの箱の中に飛ばす</span>
+      </button>
+      <button class="finish-btn" data-f="B" onclick="selectFinish('B')">
+        <svg width="28" height="28" viewBox="0 0 36 36"><polygon points="18,3 21,12 31,10 25,18 33,24 23,25 24,34 17,27 10,33 12,24 4,21 12,17 9,9 17,12" fill="#ef4444"/></svg>
+        <strong>B：バースト</strong><span class="sub">ベイが分解する</span>
+      </button>
+      <button class="finish-btn" data-f="X" onclick="selectFinish('X')">
+        <svg width="28" height="28" viewBox="0 0 36 36"><line x1="6" y1="28" x2="30" y2="8" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/></svg>
+        <strong>X：エクストリーム</strong><span class="sub">エクストリームライン（長い隙間）に入れる</span>
+      </button>
     </div>
   </div>
 </div>
 
-<!-- Countdown Overlay (Visual FX Only) -->
-<div id="countdownOverlay" class="countdown-overlay" onclick="cancelCountdown()">
-  <div id="cdRing" class="cd-ring"></div>
-  <div id="cdText" class="cd-text cd-num">3</div>
-</div>
-
-<!-- Custom Message / Confirm Dialog -->
-<div id="dialogBg" class="dialog-bg">
-  <div class="dialog-box">
-    <div id="dialogMsg" class="dialog-msg"></div>
-    <div class="dialog-actions">
-      <button id="dialogCancelBtn" class="btn" onclick="closeDialog()">キャンセル</button>
-      <button id="dialogOkBtn" class="btn btn-primary" onclick="confirmDialog()">OK</button>
-    </div>
-  </div>
+<!-- 6-Stage Call Overlay -->
+<div id="callOverlay" class="call-overlay" onclick="stopCall()">
+  <div id="callStage" class="call-stage"></div>
+  <div id="callMain" class="call-main"></div>
+  <div class="sub" style="margin-top:16px;">タップでスキップ</div>
 </div>
 
 <script>
-const STORAGE_KEY = 'bey_tournament_v6_16';
-const BRACKET_SIZE = 16;
-
-const DEFAULT_BEYS = [
-  'ドランバスター①',
-  'ドランバスター②',
-  'ヘルズサイズv2',
-  'シャークスケイル',
-  'フェニックスフォース',
-  'ウィザードロッド',
-  'ドランストライク',
-  'ペガサスブラスト',
-  'コバルトドラグーン',
-  'ドランソード',
-  'バハムートブリッツ',
-  'シルバーウルフ',
-  'ウルフハント',
-  'バニッシュルシファー',
-  'サムライセイバー',
-  'ナイトフォートレス',
-  'フォックスブラスト',
-  'インパクトドレイク'
-].map((name, i) => ({
-  id: 'bey_' + (i + 1),
-  name: name,
-  blader: 'ブレーダー' + (i + 1)
-}));
-
-const FINISH_INFO = {
-  S: { code: 'S', label: 'スピンフィニッシュ', desc: '長く回り続ける' },
-  O: { code: 'O', label: 'オーバーフィニッシュ', desc: 'スタジオの箱の中に飛ばす' },
-  B: { code: 'B', label: 'バーストフィニッシュ', desc: 'ベイが分解する' },
-  X: { code: 'X', label: 'エクストリームフィニッシュ', desc: 'エクストリームライン（長い隙間）に入れる' }
+const STORAGE_KEY = 'bey_home_tournament_v7';
+const POWER_MAP = {
+  'ドランバスター①': 92, 'ドランバスター②': 92, 'ヘルズサイズv2': 84,
+  'シャークスケイル': 86, 'フェニックスフォース': 90, 'ウィザードロッド': 95,
+  'ドランストライク': 88, 'ペガサスブラスト': 89, 'コバルトドラグーン': 91,
+  'ドランソード': 85, 'バハムートブリッツ': 87, 'シルバーウルフ': 90,
+  'ウルフハント': 83, 'バニッシュルシファー': 86, 'サムライセイバー': 88,
+  'ナイトフォートレス': 82, 'フォックスブラスト': 85, 'インパクトドレイク': 91
 };
+const CHARA_MAP = {
+  'ドランバスター①': '黒須エクス', 'ドランバスター②': '刃威斗', 'ヘルズサイズv2': '風見バード',
+  'シャークスケイル': '冥殿メイコ', 'フェニックスフォース': '不死原バーン', 'ウィザードロッド': '七色マルチ',
+  'ドランストライク': '黒須エクス', 'ペガサスブラスト': '白星オメガ', 'コバルトドラグーン': '龍宮クロム',
+  'ドランソード': '黒須エクス', 'バハムートブリッツ': '黒須ワン', 'シルバーウルフ': '銀狼',
+  'ウルフハント': '銀狼', 'バニッシュルシファー': '未設定', 'サムライセイバー': '白星テンカ',
+  'ナイトフォートレス': '七色マルチ', 'フォックスブラスト': '未設定', 'インパクトドレイク': '龍宮クロム'
+};
+const DEFAULT_BEYS = Object.keys(POWER_MAP).map((name, i) => ({
+  id: 'b_' + (i + 1),
+  name,
+  blader: CHARA_MAP[name],
+  power: POWER_MAP[name]
+}));
+const FINISH_LABEL = { S: 'スピン', O: 'オーバー', B: 'バースト', X: 'エクストリーム' };
 
 let state = loadState();
-let activeMatchRef = null;
+let activeRef = null;
 let selectedFinish = null;
-let cdTimers = [];
-let dialogCallback = null;
-
-function showMessage(msg) {
-  dialogCallback = null;
-  document.getElementById('dialogMsg').textContent = msg;
-  document.getElementById('dialogCancelBtn').style.display = 'none';
-  document.getElementById('dialogOkBtn').textContent = 'OK';
-  document.getElementById('dialogOkBtn').className = 'btn btn-primary';
-  document.getElementById('dialogBg').classList.add('open');
-}
-
-function showConfirm(msg, onConfirm) {
-  dialogCallback = onConfirm;
-  document.getElementById('dialogMsg').textContent = msg;
-  document.getElementById('dialogCancelBtn').style.display = 'inline-block';
-  document.getElementById('dialogOkBtn').textContent = 'はい';
-  document.getElementById('dialogOkBtn').className = 'btn btn-danger';
-  document.getElementById('dialogBg').classList.add('open');
-}
-
-function closeDialog() {
-  document.getElementById('dialogBg').classList.remove('open');
-  dialogCallback = null;
-}
-
-function confirmDialog() {
-  const cb = dialogCallback;
-  closeDialog();
-  if (typeof cb === 'function') cb();
-}
+let callTimers = [];
+let audioCtx = null;
+let bgmTimer = null;
+let bgmOn = false;
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.beys)) return parsed;
+      const p = JSON.parse(raw);
+      if (p && Array.isArray(p.beys) && p.beys.length >= 16) {
+        // 以前の仮の名前だけキャラ名に置き換える（戦績は残す）
+        p.beys.forEach(b => { if (/^ブレーダー\d+$/.test(b.blader)) b.blader = CHARA_MAP[b.name] || '未設定'; });
+        return p;
+      }
     }
   } catch (e) {}
   return {
-    beys: DEFAULT_BEYS.map(b => ({ ...b })),
+    beys: DEFAULT_BEYS.map(x => ({ ...x })),
     rounds: [],
-    entryIds: [],
     history: [],
+    placements: {},
     championId: null
   };
 }
 
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
 }
 
-function getBeyById(id) {
-  return state.beys.find(b => b.id === id) || null;
+function getBey(id) { return state.beys.find(b => b.id === id) || null; }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+// オリジナルのマンガ風コマ絵（実物の製品デザインとは無関係）
+function beySvg(bey, size) {
+  const n = Number(String(bey.id).split('_')[1]) || 1;
+  const hue = (n * 137) % 360;
+  const blades = 3 + (n % 5);
+  const paths = [
+    'M50 50 L44 14 L70 20 L62 34 Z',
+    'M50 50 C34 30 44 12 68 16 C58 24 66 38 50 50 Z',
+    'M50 50 L38 20 L50 10 L62 20 Z',
+    'M50 50 L40 16 L52 22 L56 11 L70 30 Z'
+  ];
+  let wings = '';
+  for (let i = 0; i < blades; i++) {
+    wings += `<path d="${paths[n % 4]}" transform="rotate(${i * 360 / blades} 50 50)" fill="hsl(${hue},85%,55%)" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+  let lines = '';
+  for (let i = 0; i < 28; i++) {
+    const a = i * Math.PI * 2 / 28, r = i % 2 ? 43 : 46;
+    lines += `<line x1="${50 + r * Math.cos(a)}" y1="${50 + r * Math.sin(a)}" x2="${50 + 50 * Math.cos(a + .08)}" y2="${50 + 50 * Math.sin(a + .08)}" stroke="#111" stroke-width="${i % 3 ? 1 : 2.2}"/>`;
+  }
+  return `<svg class="art" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="50" fill="#fff"/>${lines}
+    <circle cx="50" cy="50" r="33" fill="hsl(${(hue + 180) % 360},70%,80%)" stroke="#111" stroke-width="3"/>
+    ${wings}
+    <circle cx="50" cy="50" r="13" fill="#fff" stroke="#111" stroke-width="3"/>
+    <circle cx="50" cy="50" r="5" fill="hsl(${hue},85%,45%)" stroke="#111" stroke-width="2"/>
+    <path d="M24 38 Q32 22 47 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
 }
 
-function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function beyArt(bey, size) {
+  if (bey.photo && bey.photo.startsWith('data:image/')) {
+    return `<img class="art" src="${esc(bey.photo)}" width="${size}" height="${size}" alt="">`;
+  }
+  return beySvg(bey, size);
 }
 
-function switchTab(name) {
-  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  const map = { tournament: 'tabBtnTournament', beys: 'tabBtnBeys', stats: 'tabBtnStats' };
-  document.getElementById(map[name]).classList.add('active');
-  if (name === 'beys') renderBeys();
-  if (name === 'stats') renderStats();
-  if (name === 'tournament') renderTournament();
+// 撮った写真をマンガ風に変換する（色数を減らして黒い輪郭線を足す）
+function toManga(img) {
+  const S = 260;
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const ctx = c.getContext('2d');
+  const side = Math.min(img.naturalWidth, img.naturalHeight);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, S, S);
+  ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, S, S);
+  const d = ctx.getImageData(0, 0, S, S).data;
+  const out = ctx.createImageData(S, S);
+  const o = out.data;
+  const gray = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) gray[i] = d[i*4] * .3 + d[i*4+1] * .59 + d[i*4+2] * .11;
+  const g = (x, y) => gray[Math.max(0, Math.min(S-1, y)) * S + Math.max(0, Math.min(S-1, x))];
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const i = y * S + x;
+      const gx = g(x+1,y-1) + 2*g(x+1,y) + g(x+1,y+1) - g(x-1,y-1) - 2*g(x-1,y) - g(x-1,y+1);
+      const gy = g(x-1,y+1) + 2*g(x,y+1) + g(x+1,y+1) - g(x-1,y-1) - 2*g(x,y-1) - g(x+1,y-1);
+      const edge = Math.hypot(gx, gy) > 130;
+      const dot = gray[i] < 90 && x % 5 < 2 && y % 5 < 2;
+      for (let k = 0; k < 3; k++) {
+        const v = gray[i] + (d[i*4+k] - gray[i]) * 1.5;  // 彩度アップ
+        const flat = Math.round(Math.max(0, Math.min(255, v + 15)) / 64) * 64;
+        o[i*4+k] = edge ? 15 : (dot ? flat * .55 : Math.min(255, flat));
+      }
+      o[i*4+3] = 255;
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+
+function setPhoto(id, input) {
+  const file = input.files && input.files[0];
+  const bey = getBey(id);
+  if (!file || !bey) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    bey.photo = toManga(img);
+    URL.revokeObjectURL(url);
+    if (!saveState()) alert('写真を保存できませんでした。ページを閉じると消えます。');
+    renderBeys();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); alert('この画像は読み込めませんでした'); };
+  img.src = url;
+}
+
+function removePhoto(id) {
+  const bey = getBey(id);
+  if (bey) { delete bey.photo; saveState(); renderBeys(); }
+}
+
+function switchTab(t) {
+  ['tournament','beys','stats'].forEach(k => {
+    document.getElementById('tab-' + k).classList.toggle('active', k === t);
+    document.getElementById('btn-' + k).classList.toggle('active', k === t);
+  });
+  if (t === 'beys') renderBeys();
+  if (t === 'stats') renderStats();
+  if (t === 'tournament') renderTournament();
 }
 
 function shuffle(arr) {
@@ -574,341 +481,283 @@ function shuffle(arr) {
 }
 
 function createNewTournament() {
-  if (state.beys.length < BRACKET_SIZE) {
-    showMessage(`16ベイ抽選トーナメントにはベイが${BRACKET_SIZE}個以上必要です（現在${state.beys.length}個）。`);
-    return;
-  }
-  const picked = shuffle(state.beys.map(b => b.id)).slice(0, BRACKET_SIZE);
-  const totalRounds = Math.log2(BRACKET_SIZE); // 4 rounds: 1回戦(8) -> 準々決勝(4) -> 準決勝(2) -> 決勝(1)
-  const rounds = [];
-
-  for (let r = 0; r < totalRounds; r++) {
-    const matchCount = BRACKET_SIZE / Math.pow(2, r + 1);
-    const matches = [];
-    for (let m = 0; m < matchCount; m++) {
-      matches.push({ p1: null, p2: null, winner: null, finish: null });
-    }
-    rounds.push(matches);
-  }
-
-  for (let i = 0; i < BRACKET_SIZE / 2; i++) {
+  if (state.beys.length < 16) { alert('16ベイ以上必要です'); return; }
+  const picked = shuffle(state.beys.map(b => b.id)).slice(0, 16);
+  const rounds = [8, 4, 2, 1].map(cnt => Array.from({ length: cnt }, () => ({ p1: null, p2: null, winner: null, finish: null })));
+  for (let i = 0; i < 8; i++) {
     rounds[0][i].p1 = picked[i * 2];
     rounds[0][i].p2 = picked[i * 2 + 1];
   }
-
-  state.entryIds = picked;
   state.rounds = rounds;
   state.championId = null;
   saveState();
   renderTournament();
 }
 
-function getRoundName(r, total) {
-  const diff = total - r;
-  if (diff === 1) return '決勝';
-  if (diff === 2) return '準決勝';
-  if (diff === 3) return '準々決勝';
-  return (r + 1) + '回戦';
+function roundTitle(r) {
+  if (r === 0) return '第1回戦';
+  if (r === 1) return '第2回戦';
+  if (r === 2) return '準決勝';
+  return '決勝戦';
 }
 
 function renderTournament() {
+  const meta = document.getElementById('metaText');
   const bracket = document.getElementById('bracket');
-  const meta = document.getElementById('tournamentMeta');
   const banner = document.getElementById('championBanner');
 
   if (!state.rounds || state.rounds.length !== 4) {
-    bracket.innerHTML = '<div class="card">「16ベイ抽選トーナメント作成」ボタンを押してください。</div>';
-    meta.textContent = '';
-    banner.classList.remove('show');
+    createNewTournament();
     return;
   }
-
-  const outCount = Math.max(0, state.beys.length - BRACKET_SIZE);
-  meta.textContent = `出場: 16ベイ（登録${state.beys.length}個中 ${outCount}個は今回お休み） / 1回戦8試合・空き枠なし`;
+  meta.textContent = `16ベイ抽選出場（登録${state.beys.length}個中 ${Math.max(0, state.beys.length - 16)}個はお休み）`;
 
   if (state.championId) {
-    const cb = getBeyById(state.championId);
+    const cb = getBey(state.championId);
     if (cb) {
-      document.getElementById('champBey').textContent = cb.name;
-      document.getElementById('champBlader').textContent = cb.blader || '';
+      document.getElementById('champName').textContent = cb.name;
+      document.getElementById('champBlader').textContent = cb.blader;
       banner.classList.add('show');
     }
   } else {
     banner.classList.remove('show');
   }
 
-  let html = '';
-  for (let r = 0; r < state.rounds.length; r++) {
-    html += `<div class="round-col"><div class="round-title">${getRoundName(r, state.rounds.length)}</div>`;
-    for (let m = 0; m < state.rounds[r].length; m++) {
-      const match = state.rounds[r][m];
-      const b1 = match.p1 ? getBeyById(match.p1) : null;
-      const b2 = match.p2 ? getBeyById(match.p2) : null;
-      const isReady = Boolean(b1 && b2 && !match.winner);
-      const isDone = Boolean(match.winner);
-      const cls = isDone ? 'done' : (isReady ? 'ready' : '');
-
-      const p1Cls = match.winner ? (match.winner === match.p1 ? 'winner' : 'loser') : '';
-      const p2Cls = match.winner ? (match.winner === match.p2 ? 'winner' : 'loser') : '';
-
-      html += `<div class="match-card ${cls}">`;
-      html += `<div class="slot ${p1Cls}"><div><span class="bey-name">${b1 ? escapeHtml(b1.name) : '未定'}</span>${b1 ? `<span class="blader-name">${escapeHtml(b1.blader)}</span>` : ''}</div></div>`;
-      html += `<div class="slot ${p2Cls}"><div><span class="bey-name">${b2 ? escapeHtml(b2.name) : '未定'}</span>${b2 ? `<span class="blader-name">${escapeHtml(b2.blader)}</span>` : ''}</div></div>`;
-
-      html += `<div class="match-footer">`;
-      if (isReady) {
-        html += `<button class="btn btn-primary" style="width:100%; padding:8px;" onclick="openVsModal(${r}, ${m})">⚔ 対決！</button>`;
-      } else if (isDone) {
-        if (match.finish) {
-          html += `<span class="finish-mini f-${match.finish}">${match.finish}：${FINISH_INFO[match.finish].label}</span>`;
-        } else {
-          html += `<span style="font-size:11px; color:var(--muted);">記録済</span>`;
-        }
-        if (b1 && b2) {
-          html += `<button class="btn" style="padding:4px 8px; font-size:11px;" onclick="openVsModal(${r}, ${m})">修正</button>`;
-        }
-      }
-      html += `</div></div>`;
-    }
-    html += `</div>`;
-  }
-  bracket.innerHTML = html;
+  bracket.innerHTML = state.rounds.map((matches, r) => `
+    <div class="round-col">
+      <div class="round-title">${roundTitle(r)}</div>
+      ${matches.map((m, i) => {
+        const b1 = getBey(m.p1), b2 = getBey(m.p2);
+        const ready = b1 && b2 && !m.winner;
+        const cls = m.winner ? 'done' : (ready ? 'ready' : '');
+        return `<div class="match-card ${cls}">
+          <div class="slot ${m.winner ? (m.winner===m.p1?'winner':'loser') : ''}">${b1 ? `${beyArt(b1, 36)}<div><strong>${esc(b1.name)}</strong><span class="sub">${esc(b1.blader)}</span></div>` : '未定'}</div>
+          <div class="slot ${m.winner ? (m.winner===m.p2?'winner':'loser') : ''}">${b2 ? `${beyArt(b2, 36)}<div><strong>${esc(b2.name)}</strong><span class="sub">${esc(b2.blader)}</span></div>` : '未定'}</div>
+          ${ready ? `<button class="btn btn-primary" onclick="openVs(${r},${i})">⚔ 対決</button>` : (m.finish ? `<span class="sub">${m.finish}：${FINISH_LABEL[m.finish]}</span>` : '')}
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('');
 }
 
-function openVsModal(r, m) {
-  const match = state.rounds[r][m];
-  const b1 = getBeyById(match.p1);
-  const b2 = getBeyById(match.p2);
+function openVs(r, i) {
+  const m = state.rounds[r][i];
+  const b1 = getBey(m.p1), b2 = getBey(m.p2);
   if (!b1 || !b2) return;
+  activeRef = { r, i };
+  selectedFinish = m.finish || null;
 
-  activeMatchRef = { r, m };
-  selectedFinish = match.finish || null;
+  const badge = document.getElementById('vsRoundBadge');
+  if (r === 3) {
+    badge.textContent = '決勝戦';
+    badge.className = 'round-badge final';
+  } else {
+    badge.textContent = `${roundTitle(r)} 第${i + 1}試合`;
+    badge.className = 'round-badge';
+  }
 
-  document.getElementById('vsRoundLabel').textContent = `${getRoundName(r, state.rounds.length)} 第${m + 1}試合`;
-  document.getElementById('p1Bey').textContent = b1.name;
-  document.getElementById('p1Blader').textContent = b1.blader || '';
-  document.getElementById('p2Bey').textContent = b2.name;
-  document.getElementById('p2Blader').textContent = b2.blader || '';
+  document.getElementById('p1Svg').innerHTML = beyArt(b1, 140);
+  document.getElementById('p2Svg').innerHTML = beyArt(b2, 140);
+  document.getElementById('p1Name').textContent = b1.name;
+  document.getElementById('p2Name').textContent = b2.name;
+  document.getElementById('p1Blader').textContent = b1.blader;
+  document.getElementById('p2Blader').textContent = b2.blader;
+  document.getElementById('p1Power').textContent = `基準パワー: ${b1.power || 85}`;
+  document.getElementById('p2Power').textContent = `基準パワー: ${b2.power || 85}`;
 
-  updateFinishButtons();
-  document.getElementById('vsModalBg').classList.add('open');
+  const wins = {};
+  state.history.forEach(h => { wins[h.winner] = (wins[h.winner] || 0) + 1; });
+  const s1 = (b1.power || 85) + (wins[b1.id] || 0) * 3;
+  const s2 = (b2.power || 85) + (wins[b2.id] || 0) * 3;
+  const p1Pct = Math.round((s1 / (s1 + s2)) * 100);
+  const p2Pct = 100 - p1Pct;
+  document.getElementById('aiWinnerText').textContent = p1Pct >= p2Pct ? `🤖 AI予想：${b1.name} 有利（${p1Pct}%）` : `🤖 AI予想：${b2.name} 有利（${p2Pct}%）`;
+  document.getElementById('aiRatioText').textContent = `P1 ${p1Pct}% / P2 ${p2Pct}%`;
+  document.getElementById('aiBar1').style.width = p1Pct + '%';
+  document.getElementById('aiBar2').style.width = p2Pct + '%';
+
+  updateFinishUi();
+  document.getElementById('vsModal').classList.add('open');
 }
 
 function closeVsModal() {
-  cancelCountdown();
-  document.getElementById('vsModalBg').classList.remove('open');
-  activeMatchRef = null;
+  stopCall();
+  document.getElementById('vsModal').classList.remove('open');
+  activeRef = null;
 }
 
-function selectFinish(code) {
-  selectedFinish = code;
-  updateFinishButtons();
+function selectFinish(f) { selectedFinish = f; updateFinishUi(); }
+function updateFinishUi() {
+  document.querySelectorAll('.finish-btn').forEach(b => b.classList.toggle('selected', b.dataset.f === selectedFinish));
 }
 
-function updateFinishButtons() {
-  document.querySelectorAll('.finish-btn').forEach(btn => {
-    btn.classList.toggle('selected', btn.getAttribute('data-f') === selectedFinish);
-  });
-}
-
-function recordWinner(playerNum) {
-  if (!activeMatchRef) return;
-  const { r, m } = activeMatchRef;
-  const match = state.rounds[r][m];
-  const winnerId = playerNum === 1 ? match.p1 : match.p2;
-  const loserId = playerNum === 1 ? match.p2 : match.p1;
-  const finish = selectedFinish || null;
-
-  match.winner = winnerId;
-  match.finish = finish;
-
-  if (r < state.rounds.length - 1) {
-    const nextMatch = state.rounds[r + 1][Math.floor(m / 2)];
-    if (m % 2 === 0) nextMatch.p1 = winnerId;
-    else nextMatch.p2 = winnerId;
-  } else {
-    state.championId = winnerId;
-    launchConfetti();
-  }
+function recordWinner(side) {
+  if (!activeRef) return;
+  const { r, i } = activeRef;
+  const m = state.rounds[r][i];
+  const winId = side === 1 ? m.p1 : m.p2;
+  const loseId = side === 1 ? m.p2 : m.p1;
+  m.winner = winId;
+  m.finish = selectedFinish;
 
   state.history.unshift({
     time: new Date().toLocaleString('ja-JP'),
-    p1: match.p1,
-    p2: match.p2,
-    winner: winnerId,
-    loser: loserId,
-    finish: finish
+    p1: m.p1, p2: m.p2, winner: winId, loser: loseId, finish: selectedFinish
   });
+
+  if (r < 3) {
+    const next = state.rounds[r + 1][Math.floor(i / 2)];
+    if (i % 2 === 0) next.p1 = winId; else next.p2 = winId;
+  } else {
+    state.championId = winId;
+    const semi = state.rounds[2];
+    const finalists = [semi[0].p1, semi[0].p2, semi[1].p1, semi[1].p2].filter(Boolean);
+    finalists.forEach(id => {
+      state.placements[id] = state.placements[id] || { champ: 0, runner: 0, top4: 0 };
+      state.placements[id].top4++;
+    });
+    state.placements[winId].champ++;
+    state.placements[loseId].runner++;
+  }
 
   saveState();
   closeVsModal();
   renderTournament();
 }
 
-/* Countdown (Visual FX only, no audio/speech) */
-function cancelCountdown() {
-  cdTimers.forEach(t => clearTimeout(t));
-  cdTimers = [];
-  const overlay = document.getElementById('countdownOverlay');
-  overlay.classList.remove('active', 'anim-flash', 'anim-shake');
+function ensureAudio() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
 }
 
-function showCdStep(text, isGo) {
-  const overlay = document.getElementById('countdownOverlay');
-  const textEl = document.getElementById('cdText');
-  const ringEl = document.getElementById('cdRing');
+function playTone(freq, dur, type = 'sine', gainVal = 0.14) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    g.gain.setValueAtTime(gainVal, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
 
-  textEl.className = 'cd-text ' + (isGo ? 'cd-go' : 'cd-num');
-  textEl.textContent = text;
-  ringEl.className = 'cd-ring';
-  overlay.classList.remove('anim-flash', 'anim-shake');
+function playGoShootSound() {
+  playTone(220, 0.16, 'sawtooth', 0.18);
+  setTimeout(() => playTone(440, 0.18, 'square', 0.16), 90);
+  setTimeout(() => playTone(880, 0.35, 'sawtooth', 0.2), 180);
+}
 
-  void textEl.offsetWidth;
-  textEl.classList.add('anim-slam');
-  ringEl.classList.add('anim-ring');
-
-  if (isGo) {
-    overlay.classList.add('anim-flash', 'anim-shake');
+function toggleBgm() {
+  bgmOn = !bgmOn;
+  const btn = document.getElementById('btn-bgm');
+  btn.textContent = bgmOn ? '🎵 BGM: ON' : '🎵 BGM: OFF';
+  btn.classList.toggle('on', bgmOn);
+  clearInterval(bgmTimer);
+  if (bgmOn) {
+    ensureAudio();
+    const notes = [293.66, 349.23, 440, 523.25, 440, 349.23, 392, 587.33];
+    let idx = 0;
+    bgmTimer = setInterval(() => {
+      if (!bgmOn) return;
+      playTone(notes[idx % notes.length], 0.14, 'triangle', 0.06);
+      idx++;
+    }, 240);
   }
 }
 
-function startCountdown() {
-  cancelCountdown();
-  const overlay = document.getElementById('countdownOverlay');
-  overlay.classList.add('active');
-
-  showCdStep('3', false);
-  cdTimers.push(setTimeout(() => showCdStep('2', false), 850));
-  cdTimers.push(setTimeout(() => showCdStep('1', false), 1700));
-  cdTimers.push(setTimeout(() => showCdStep('GO SHOOT!!!!', true), 2550));
-  cdTimers.push(setTimeout(() => cancelCountdown(), 3800));
+function stopCall() {
+  callTimers.forEach(clearTimeout);
+  callTimers = [];
+  document.getElementById('callOverlay').classList.remove('active');
 }
 
-function launchConfetti() {
-  const colors = ['#fde047', '#38bdf8', '#f43f5e', '#4ade80', '#a855f7', '#fb923c'];
-  for (let i = 0; i < 90; i++) {
-    const el = document.createElement('div');
-    el.className = 'confetti';
-    el.style.left = Math.random() * 100 + 'vw';
-    el.style.background = colors[i % colors.length];
-    el.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
-    el.style.animationDelay = (Math.random() * 0.6) + 's';
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 5000);
-  }
+function runSixStageCall() {
+  if (!activeRef) return;
+  ensureAudio(); // iPadはタップした瞬間に音を有効にする必要がある
+  stopCall();
+  const { r, i } = activeRef;
+  const label = r === 3 ? '決勝戦' : `${roundTitle(r)} 第${i + 1}試合`;
+  const steps = [
+    { stage: '1 / 6', main: label, go: false, tone: null },
+    { stage: '2 / 6', main: 'READY SET!', go: false, tone: null },
+    { stage: '3 / 6', main: '3', go: false, tone: 520 },
+    { stage: '4 / 6', main: '2', go: false, tone: 520 },
+    { stage: '5 / 6', main: '1', go: false, tone: 520 },
+    { stage: '6 / 6', main: 'GO SHOOT!!!!', go: true, tone: 'GO' }
+  ];
+  const ov = document.getElementById('callOverlay');
+  ov.classList.add('active');
+  steps.forEach((s, idx) => {
+    callTimers.push(setTimeout(() => {
+      document.getElementById('callStage').textContent = s.stage;
+      const m = document.getElementById('callMain');
+      m.textContent = s.main;
+      m.className = 'call-main' + (s.go ? ' go shake' : '');
+      if (s.tone === 'GO') playGoShootSound();
+      else if (s.tone) playTone(s.tone, 0.16, 'sine', 0.18);
+    }, idx * 750));
+  });
+  callTimers.push(setTimeout(stopCall, steps.length * 750 + 600));
 }
 
-/* Bey Management */
 function renderBeys() {
-  document.getElementById('beyCount').textContent = state.beys.length;
-  const tbody = document.getElementById('beyTableBody');
-  tbody.innerHTML = state.beys.map((b, i) => `
+  document.getElementById('beyCountText').textContent = `登録ベイ数: ${state.beys.length}個`;
+  document.getElementById('beyBody').innerHTML = state.beys.map((b, i) => `
     <tr>
       <td>${i + 1}</td>
-      <td><input type="text" value="${escapeHtml(b.name)}" onchange="updateBey('${b.id}','name',this.value)"></td>
-      <td><input type="text" value="${escapeHtml(b.blader)}" onchange="updateBey('${b.id}','blader',this.value)"></td>
-      <td><button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteBey('${b.id}')">削除</button></td>
+      <td>${beyArt(b, 56)}</td>
+      <td style="white-space:nowrap;">
+        <label class="btn btn-primary photo-btn">📷 撮る/選ぶ<input type="file" accept="image/*" hidden onchange="setPhoto('${b.id}', this)"></label>
+        ${b.photo ? `<button class="btn" onclick="removePhoto('${b.id}')">戻す</button>` : ''}
+      </td>
+      <td><input type="text" value="${esc(b.name)}" onchange="editBey('${b.id}','name',this.value)"></td>
+      <td><input type="text" value="${esc(b.blader)}" onchange="editBey('${b.id}','blader',this.value)"></td>
+      <td>${b.power || 85}</td>
     </tr>
   `).join('');
 }
 
-function addBey() {
-  const nameInput = document.getElementById('newBeyName');
-  const bladerInput = document.getElementById('newBladerName');
-  const name = nameInput.value.trim();
-  if (!name) return;
-  state.beys.push({
-    id: 'bey_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-    name,
-    blader: bladerInput.value.trim() || 'ブレーダー'
-  });
-  nameInput.value = '';
-  bladerInput.value = '';
-  saveState();
+function editBey(id, k, v) {
+  const b = getBey(id);
+  if (b) { b[k] = v.trim(); saveState(); }
+}
+
+function resetAll() {
+  if (!confirm('初期の18ベイに戻しますか？戦績と写真も消えます。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  createNewTournament();
   renderBeys();
 }
 
-function updateBey(id, field, val) {
-  const b = getBeyById(id);
-  if (b) {
-    b[field] = val.trim();
-    saveState();
-  }
-}
-
-function deleteBey(id) {
-  showConfirm('このベイを削除しますか？', () => {
-    state.beys = state.beys.filter(b => b.id !== id);
-    saveState();
-    renderBeys();
-  });
-}
-
-function resetAllData() {
-  showConfirm('すべての戦績・履歴を消して初期の18ベイに戻しますか？', () => {
-    state = {
-      beys: DEFAULT_BEYS.map(b => ({ ...b })),
-      rounds: [],
-      entryIds: [],
-      history: [],
-      championId: null
-    };
-    saveState();
-    createNewTournament();
-    renderBeys();
-  });
-}
-
-/* Stats & History */
 function renderStats() {
-  const stats = {};
-  state.beys.forEach(b => {
-    stats[b.id] = { id: b.id, name: b.name, blader: b.blader, w: 0, l: 0, S: 0, O: 0, B: 0, X: 0 };
-  });
+  const map = {};
+  state.beys.forEach(b => map[b.id] = { name: b.name, g:0, w:0, l:0, S:0, O:0, B:0, X:0 });
   state.history.forEach(h => {
-    if (stats[h.winner]) {
-      stats[h.winner].w++;
-      if (h.finish && stats[h.winner][h.finish] !== undefined) {
-        stats[h.winner][h.finish]++;
-      }
-    }
-    if (stats[h.loser]) stats[h.loser].l++;
+    if (map[h.winner]) { map[h.winner].g++; map[h.winner].w++; if (h.finish) map[h.winner][h.finish]++; }
+    if (map[h.loser]) { map[h.loser].g++; map[h.loser].l++; }
   });
-
-  const rows = Object.values(stats).sort((a, b) => (b.w - a.w) || (a.l - b.l));
-  document.getElementById('statsTableBody').innerHTML = rows.map(s => {
-    const total = s.w + s.l;
-    const rate = total ? Math.round((s.w / total) * 100) + '%' : '-';
-    return `<tr>
-      <td><strong>${escapeHtml(s.name)}</strong></td>
-      <td>${escapeHtml(s.blader)}</td>
-      <td>${total}</td>
-      <td style="color:var(--win); font-weight:700;">${s.w}</td>
-      <td style="color:var(--danger);">${s.l}</td>
-      <td>${rate}</td>
-      <td>${s.S}</td><td>${s.O}</td><td>${s.B}</td><td>${s.X}</td>
-    </tr>`;
+  document.getElementById('statsBody').innerHTML = Object.entries(map).map(([id, s]) => {
+    const p = state.placements[id] || { champ: 0, runner: 0, top4: 0 };
+    const rate = s.g ? Math.round((s.w / s.g) * 100) + '%' : '-';
+    return `<tr><td><strong>${esc(s.name)}</strong></td><td>${s.g}</td><td>${s.w}</td><td>${s.l}</td><td>${rate}</td><td>${p.champ}</td><td>${p.runner}</td><td>${p.top4}</td><td>${s.S}</td><td>${s.O}</td><td>${s.B}</td><td>${s.X}</td></tr>`;
   }).join('');
-
-  document.getElementById('historyTableBody').innerHTML = state.history.map(h => {
-    const p1 = getBeyById(h.p1);
-    const p2 = getBeyById(h.p2);
-    const w = getBeyById(h.winner);
-    const badge = h.finish ? `<span class="finish-mini f-${h.finish}">${h.finish}：${FINISH_INFO[h.finish].label}</span>` : '-';
-    return `<tr>
-      <td style="font-size:11px; color:var(--muted);">${escapeHtml(h.time)}</td>
-      <td>${p1 ? escapeHtml(p1.name) : '?'} vs ${p2 ? escapeHtml(p2.name) : '?'}</td>
-      <td><strong>${w ? escapeHtml(w.name) : '?'}</strong></td>
-      <td>${badge}</td>
-    </tr>`;
+  document.getElementById('historyBody').innerHTML = state.history.map(h => {
+    const p1 = getBey(h.p1), p2 = getBey(h.p2), w = getBey(h.winner);
+    return `<tr><td>${esc(h.time)}</td><td>${p1?esc(p1.name):'?'} vs ${p2?esc(p2.name):'?'}</td><td><strong>${w?esc(w.name):'?'}</strong></td><td>${h.finish ? h.finish + '：' + FINISH_LABEL[h.finish] : '-'}</td></tr>`;
   }).join('');
 }
 
-if (!state.rounds || state.rounds.length !== 4) {
-  createNewTournament();
-} else {
-  renderTournament();
-}
+renderTournament();
 </script>
 </body>
 </html>
