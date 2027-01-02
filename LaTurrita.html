@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ボローニャの斜塔 — La Turrita ver 7.6</title>
+<title>ボローニャの斜塔 — La Turrita ver 8.0</title>
 <meta property="og:title" content="ボローニャの斜塔 — La Turrita">
 <meta property="og:description" content="中世ボローニャの羊皮紙地図に、傾き曲がる百の塔を築くモバイル都市建設パズル。">
 <meta property="og:type" content="website">
@@ -1246,7 +1246,9 @@
   .compass-mini svg { transition:none; }
   .nr-letter { font-family:"IM Fell English SC","IM Fell English","Cormorant Garamond",Georgia,serif; font-weight:700; }
   .build-wrap .build-btn { padding-bottom:7px; }
-  .save-top { position:fixed; z-index:6; left:98px; top:calc(env(safe-area-inset-top, 0px) + 45px); height:31px; width:48px; padding:0; border:1.5px solid #4a2d08; border-radius:8px; background:linear-gradient(#f3e3bc,#cfae74); color:#3a2410; font:bold 12.5px inherit; font-family:inherit; box-shadow:0 2px 5px rgba(0,0,0,.35); display:none; }
+  .save-top { position:fixed; z-index:6; left:98px; top:calc(env(safe-area-inset-top, 0px) + 45px); height:31px; width:56px; padding:0; display:none; align-items:center; justify-content:center; gap:2px; border:1.5px solid #d9ad4a; border-radius:11px 4px; background:radial-gradient(ellipse at 50% 0%,#3d5a86,#121f3a 80%); color:#f8e8bc; font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:.04em; text-shadow:0 1px 2px #000; box-shadow:0 0 0 1.5px #3a2408, inset 0 0 0 1.5px rgba(20,12,4,.65), inset 0 0 0 2.5px rgba(232,196,106,.6), 0 3px 6px rgba(0,0,0,.4); cursor:pointer; }
+  .save-top svg { width:17px; height:17px; flex:none; }
+  .save-top:active { transform:translateY(1px); }
   #tutBox { display:none; position:fixed; z-index:35; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + 84px); width:min(352px, calc(100vw - 24px)); box-sizing:border-box; padding:11px 14px 10px; background:linear-gradient(#f6e9c8,#e4cd99); border:2px solid #6a4416; border-radius:8px; box-shadow:0 0 0 3px #d9a93f, 0 8px 22px rgba(0,0,0,.45); color:#2f2013; }
   #tutBox .tut-name { font-size:10.5px; color:#8a3a22; letter-spacing:.08em; margin-bottom:4px; }
   #tutBox .tut-text { font-size:12.5px; line-height:1.72; }
@@ -1342,11 +1344,11 @@
   <!-- Heavy medieval Finish button cleanly separated above scale plaque -->
   <button id="soilBtn" class="side-pill" type="button" style="left:12px;" aria-pressed="false">地盤</button>
   <button id="lineBtn" class="side-pill" type="button" style="left:70px;">系譜</button>
-  <div id="soilLegend" class="soil-legend"><span style="background:#b03a22"></span>軟弱 <span style="background:#e2cc8c"></span>普通 <span style="background:#345c7a"></span>堅固 <span style="background:#6c6054"></span>未調査<br>予定地：<b></b></div>
+  <div id="soilLegend" class="soil-legend"><span style="background:#b03a22"></span>軟弱 <span style="background:#e2cc8c"></span>普通 <span style="background:#345c7a"></span>堅固 <span style="background:#6c6054"></span>未調査<br>予定地：<b></b><small style="display:block;font-size:10px;opacity:.85;">薄い斜線＝古老の参考図（実際とは違う）</small></div>
   <button id="questBtn" class="quest-crest" type="button" aria-label="貴族の依頼を見る" aria-expanded="false"><svg viewBox="0 0 40 46" width="34" height="39" aria-hidden="true"><path d="M3 4H37V24C37 35 28 41 20 44C12 41 3 35 3 24Z" fill="#6e1424" stroke="#e6c577" stroke-width="2.4"/><path d="M7 8H33V24C33 32 27 37 20 40C13 37 7 32 7 24Z" fill="none" stroke="#b8933f" stroke-width="1"/><path d="M11 27L9 15L15 20L20 12L25 20L31 15L29 27Z" fill="#f0d48c"/><rect x="11" y="28.5" width="18" height="3" fill="#f0d48c"/></svg><span>依頼</span></button>
   <div id="questPill" class="quest-pill"></div>
   <div id="rankTag" class="rank-tag"></div>
-  <button id="saveTopBtn" class="save-top" type="button" aria-label="街を記録帳に保存する">保存</button>
+  <button id="saveTopBtn" class="save-top" type="button" aria-label="街を記録帳に保存する"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5C7 3 10 3.6 12 5.4 14 3.6 17 3 20 4.5V18c-3-1.3-6-1-8 1-2-2-5-2.3-8-1z" fill="#f4e6bc" stroke="#e0b44a" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 5.4V19M6.2 8h3.4M6.2 11h3.4M14.4 8h3.4" stroke="#6a4a1c" stroke-width="1"/><path d="M15 3.8v9l1.8-1.7 1.8 1.7V3.6z" fill="#b3271a"/></svg>保存</button>
   <button id="finishBtn" class="finish-btn" type="button" title="街を完成させて銅版画を刻む" aria-label="街を完成させる">完成</button>
 
   <!-- Heavy Medieval Brass & Iron Scale Plaque (updates dynamically with zoom) -->
@@ -1530,6 +1532,7 @@
       <div class="crest-line" style="text-align:center;">Cronaca delle Versioni · 更新履歴</div>
       <h3 class="modal-title" style="font-size:19px;text-align:center;margin-bottom:8px;">これまでの歩み</h3>
       <div style="overflow-y:auto;padding-right:6px;margin-bottom:12px;font-size:11.5px;line-height:1.62;color:#332316;display:flex;flex-direction:column;gap:8px;">
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 8.0</strong>　崩落しても街は続く「静寂の時代」。崩落の銅版画と、言い伝えになる系譜。貴族の依頼は三件まで。地物の重ね置きを禁止。二本の塔は折れない。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.6</strong>　石工の師匠の手ほどき。百塔達成後に、名を冠した101本目の塔。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.5</strong>　広場の重ね置きと誉れの繰り返し獲得を修正。組み合わせの通知を大きく。保存ボタンを上に。年代記の自動回転を停止。塔の窓を固定。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.4</strong>　四季の遠景と野と川（銅版画の質感）。冬の樅の木・灯り・雪だるま。季節の行事。食堂と名物図鑑。中世絵画風の太陽と月。</div>
@@ -1583,6 +1586,15 @@
       <input id="nameInput" type="text" maxlength="12" placeholder="名を刻む（12字まで）" aria-label="塔に刻む名" autocomplete="off">
       <button class="primary-btn" id="nameOkBtn" type="button" style="width:100%;padding:10px;font-size:14px;margin:10px 0 8px;">この名で建てる</button>
       <button class="primary-btn" id="nameSkipBtn" type="button" style="width:100%;padding:8px;font-size:12.5px;">名を刻まずに終える</button>
+    </div>
+  </div>
+  <div class="overlay" id="ruinOverlay">
+    <div class="modal-card" style="max-width:350px;padding:18px 16px;">
+      <div class="crest-line" style="text-align:center;">La Rovina · 崩落の記</div>
+      <canvas id="ruinArt" style="display:block;width:100%;height:auto;margin:6px 0 10px;border:2px solid #6a4c24;"></canvas>
+      <p id="ruinText" style="font-size:13px;line-height:1.75;margin:0 0 8px;text-align:center;color:#2f2013;"></p>
+      <div id="ruinRules" style="text-align:left;font-size:12px;line-height:1.75;margin:0 0 12px;color:#332316;"></div>
+      <button class="primary-btn" id="ruinOkBtn" type="button" style="width:100%;padding:10px;font-size:14px;">それでも街は続く</button>
     </div>
   </div>
   <div class="overlay" id="helpOverlay">
@@ -1685,7 +1697,7 @@
       </div>
       <div class="best-tag" id="titleBest"></div>
       <button id="creditOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer;">奥書（作者 Mafique ・ 仮想の物語です）</button>
-      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 7.6）</button>
+      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 8.0）</button>
     </div>
   </div>
 
@@ -3245,6 +3257,7 @@
         const dx0 = a.x - b.x, dy0 = a.y - b.y;
         const maxR = reachA + reachB;
         if (dx0 * dx0 + dy0 * dy0 > maxR * maxR) continue;
+        if (a.broken && b.broken) continue;
         const res = checkPairClearance(a, a.x, a.y, ha, b, hb);
         if (res.hit) {
           return { a, b, contactWorld: res.contactWorld, z: res.z };
@@ -4484,6 +4497,7 @@
         const p = comboPos(a);
         if (comboLog.some(k => k.id === def.id && Math.hypot(k.x - p.x, k.y - p.y) < (def.id === 'poet' ? 20 : 60))) continue;
         comboLog.push({ id: def.id, x: p.x, y: p.y });
+        if (cooled) continue;
         score += def.pts;
         nobleReplyUntil = questOpenUntil = performance.now() + 7000; questSeen = true;
         setTimeout(syncQuestUI, 30); setTimeout(syncQuestUI, 7100);
@@ -4662,8 +4676,13 @@
         for (const q of surveyed) see = Math.max(see, Math.min(1, (SURVEY_R - Math.hypot(q.x - i * 4 - 2, q.y - j * 4 - 2)) / 10));
         see = Math.max(0, see);
         const hatch = (i + j) % 4 === 0 ? 150 : 112;
-        img.data[p] = stops[k][0] * see + 104 * (1 - see); img.data[p + 1] = stops[k][1] * see + 96 * (1 - see); img.data[p + 2] = stops[k][2] * see + 84 * (1 - see);
-        img.data[p + 3] = (k === 2 ? 80 : 150) * see + hatch * (1 - see);
+        // 古老の参考図: わざと場所がずれ、粗い
+        const gx = Math.floor(i / 5) * 20 + 10, gy = Math.floor(j / 5) * 20 + 10;
+        const h = Math.max(0, Math.min(1, soilAt(gx + 46 + 18 * Math.sin(gy / 37), gy - 38 + 18 * Math.cos(gx / 41)) + 0.2 * Math.sin(gx / 53 + soilSeed % 7) * Math.cos(gy / 47)));
+        const hk = h < 0.25 ? 0 : h < 0.42 ? 1 : h < 0.6 ? 2 : h < 0.77 ? 3 : 4;
+        const ink = (i - j + 1350) % 4 === 0 ? 0.55 : 1, old = [0, 1, 2].map(c => (stops[hk][c] * 0.62 + [214, 192, 150][c] * 0.38) * ink);
+        for (let c = 0; c < 3; c++) img.data[p + c] = stops[k][c] * see + old[c] * (1 - see);
+        img.data[p + 3] = (k === 2 ? 80 : 150) * see + (ink < 1 ? 150 : hk === 2 ? 60 : 108) * (1 - see);
       }
       g.putImageData(img, 0, 0);
     }
@@ -4698,15 +4717,15 @@
   let gatePainter = null;
 
   // --- 貴族の依頼 (一度に一件。失敗しても罰はない)
-  let quest = null, questWait = 3, questLog = [];
-  function resetQuest() { quest = null; questWait = 3; }
+  let quests = [], questWait = 3, questLog = [];
+  function resetQuest() { quests = []; questWait = 3; }
   function ownTowers() { return towers.filter(t => !t.isHistoric && !t.abandoned); }
   function roadSide(t) {
     const y = MAIN_ROAD.y1 + (t.x - MAIN_ROAD.x1) * (MAIN_ROAD.y2 - MAIN_ROAD.y1) / (MAIN_ROAD.x2 - MAIN_ROAD.x1);
     return t.y < y ? '北' : '南';
   }
   function makeQuest() {
-    for (let i = 0; i < 12; i++) { const q = drawQuest(); if (!questLog.includes(q.text)) return q; }
+    for (let i = 0; i < 16; i++) { const q = drawQuest(); if (!questLog.includes(q.text) && !quests.some(o => o.text === q.text)) return q; }
     return null;
   }
   function drawQuest() {
@@ -4715,7 +4734,8 @@
     const civicFree = (type) => townUnlocked(type);
     const kinds = ['side', 'solid'];
     if (mine.length) kinds.push('near', 'taller', 'near');
-    const kind = pick(kinds);
+    const kind = cooled ? 'near' : pick(kinds);
+    if (cooled && !mine.length) kinds.length = 0;
     const q = { house, kind, due: gameYear + 12, start: gameYear, known: new Set(towers.filter(t => t.buildProgress >= 1).map(t => t.id)) };
     if (kind === 'side') {
       q.side = Math.random() < 0.5 ? '北' : '南'; q.min = pick([55, 60, 70]); q.pts = 200 + (q.min - 55) * 8;
@@ -4727,12 +4747,12 @@
       q.match = (t) => (t.soil || 0) >= 0.6 && (t.buildProgress >= 1 ? t.tiltAngle : t.fate) <= 2;
     } else if (kind === 'near') {
       const target = pick(mine);
-      const wants = [['stall', '露店', 150], ['fountain', '噴水', 220], ['market', '市場', 200], ['church', '小聖堂', 280]].filter(w => civicFree(w[0]));
-      const want = wants.length ? pick(wants) : ['house', '町家', 120];
+      const wants = (cooled ? [['fountain', '噴水', 0], ['church', '小聖堂', 0]] : [['stall', '露店', 150], ['fountain', '噴水', 220], ['market', '市場', 200], ['church', '小聖堂', 280]]).filter(w => civicFree(w[0]));
+      const want = wants.length ? pick(wants) : ['house', '町家', cooled ? 0 : 120];
       q.pts = want[2]; q.target = target;
       q.text = `${target.name}のそばに、新しい${want[1]}を`;
       const before = new Set(lowBuildings);
-      q.ok = () => !!(q.hit = lowBuildings.find(b => !before.has(b) && b.type === want[0] && Math.hypot(b.x - target.x, b.y - target.y) < 55));
+      q.ok = () => !!(q.hit = lowBuildings.find(b => !before.has(b) && !b.patron && b.type === want[0] && Math.hypot(b.x - target.x, b.y - target.y) < 55));
     } else {
       const target = pick(mine);
       q.pts = 260; q.target = target;
@@ -4746,43 +4766,46 @@
   function townUnlocked(type) { return towers.length >= (TOWN_UNLOCK_REQ[type] || 0); }
   const QUEST_FAIL = ['「返事がないのも返事だ。当家は別の石工を探す。」', '「待つうちに、当主の髭が白くなった。」', '「依頼は取り下げる。夢を見たのはこちらだ。」'];
   function checkQuest() {
-    if (!quest || mode !== 'playing' || relaxMode || !quest.ok()) return false;
-    const pts = Math.round(quest.pts * ((activeCombos.noble || []).length ? 1.5 : 1));
-    score += pts; questsDone++; questLog.push(quest.text);
-    const hit = quest.hit;
+    if (mode !== 'playing' || relaxMode) return false;
+    const q = quests.find(o => o.ok());
+    if (!q) return false;
+    const pts = cooled ? 0 : Math.round(q.pts * ((activeCombos.noble || []).length ? 1.5 : 1));
+    score += pts; questsDone++; questLog.push(q.text);
+    const hit = q.hit;
     let gift = '';
-    if (hit && quest.match) {
-      hit.name = quest.house.replace(/家$/, '') + 'の塔'; hit.dedicated = true;
+    if (hit && q.match) {
+      hit.name = q.house.replace(/家$/, '') + 'の塔'; hit.dedicated = true;
       gift = `・塔は「${hit.name}」と名付けられた`;
-    } else if (hit) hit.patron = quest.house;
-    const word = hit ? pick(NOBLE_REPLY[nobleGrade(quest, hit)]) : NOBLE_REPLY.fair[0];
-    nobleReplyUntil = questOpenUntil = performance.now() + 11000; questSeen = true;
-    setTimeout(syncQuestUI, 30); setTimeout(syncQuestUI, 11100);
-    nobleFrame(`❦ ${quest.house}当主 ❦`, word, `誉れ +${pts}${gift}`);
+    } else if (hit) hit.patron = q.house;
+    const word = hit ? pick(NOBLE_REPLY[nobleGrade(q, hit)]) : NOBLE_REPLY.fair[0];
+    nobleReplyUntil = questOpenUntil = performance.now() + 9000; questSeen = true;
+    setTimeout(syncQuestUI, 30); setTimeout(syncQuestUI, 9100);
+    nobleFrame(`❦ ${q.house}当主 ❦`, word, (cooled ? '当主は静かに頷いた' : `誉れ +${pts}`) + gift);
     playCheer(); updateHUD();
-    quest = null; questWait = 16;
+    quests = quests.filter(o => o !== q); questWait = cooled ? 40 : 14;
     return true;
   }
   function updateQuest() {
-    const el = document.getElementById('questPill');
     const active = mode === 'playing' && !relaxMode && !towersLocked;
     if (!active) { syncQuestUI(); return; }
-    if (!quest) {
-      if (ownTowers().length >= 2 && (questWait -= 0.7) <= 0) {
-        quest = makeQuest(); if (!quest) { questWait = 30; return; } questSeen = false; questOpenUntil = 0;
-        showPoem(`${quest.house}からの依頼「${quest.text}」`, 'gold', 4800);
+    checkQuest();
+    const late = quests.find(q => gameYear >= q.due);
+    if (late) { showPoem(pick(QUEST_FAIL), 'warn', 4200); quests = quests.filter(q => q !== late); questWait = Math.max(questWait, 10); }
+    if (quests.length < (cooled ? 1 : 3) && ownTowers().length >= 2 && (questWait -= 0.7) <= 0) {
+      const q = makeQuest();
+      questWait = cooled ? 40 : 18;
+      if (q) {
+        quests.push(q); questSeen = false; questOpenUntil = 0;
+        showPoem(`${q.house}からの依頼「${q.text}」`, 'gold', 4800);
         playUnlockChime();
       }
-    } else if (checkQuest()) {
-      // 果たした
-    } else if (gameYear >= quest.due) {
-      showPoem(pick(QUEST_FAIL), 'warn', 4200);
-      quest = null; questWait = 14;
     }
-    if (quest) {
-      const rising = quest.match && towers.some(t => !t.isHistoric && !quest.known.has(t.id) && t.buildProgress < 1 && !t.abandoned && quest.match(t));
-      const terms = quest.match ? '果たせば、その塔は当家の名を冠する' : '果たせば、当家の御用達となる';
-      nobleFrame(`❦ ${quest.house}の御依頼 ❦`, quest.text, `${terms}　｜　${rising ? '建設中・竣工で達成' : 'あと' + Math.max(0, quest.due - gameYear) + '年'}`);
+    if (quests.length && performance.now() >= nobleReplyUntil) {
+      const lines = quests.map(q => {
+        const rising = q.match && towers.some(t => !t.isHistoric && !q.known.has(t.id) && t.buildProgress < 1 && !t.abandoned && q.match(t));
+        return `<div style="margin:3px 0;">${q.text}<small style="display:block;opacity:.75;">${q.house}　${rising ? '建設中・竣工で達成' : 'あと' + Math.max(0, q.due - gameYear) + '年'}</small></div>`;
+      }).join('');
+      nobleFrame(`❦ 貴族の御依頼（${quests.length}件） ❦`, lines, cooled ? '礼は言葉だけ' : '塔の依頼を果たせば、当家の名を冠する');
     }
     syncQuestUI();
   }
@@ -4832,6 +4855,8 @@
     for (let i = 0; i < W / 2; i++) { const x = r() * W, y = base + 1 + r() * 5; line(x, y, x + 3 + r() * 6, y + 0.6, 0.6); }
     lineHits = [];
     list.forEach((t, i) => {
+      c.save();
+      if (t.legend) { c.globalAlpha = 0.46; c.setLineDash([2.5, 2]); }
       const x = 38 + i * COL, h = stageHeight(t) / top * 235, w = Math.max(11, Math.min(20, (t.radius || 7) * 2));
       const dir = Math.cos((t.tiltDir || 0) * Math.PI / 180) >= 0 ? 1 : -1;
       const off = Math.tan((t.tiltAngle || 0) * Math.PI / 180) * h * dir, ty = base - h;
@@ -4856,7 +4881,11 @@
       for (const q of [face, side]) { path(q); c.strokeStyle = INK; c.lineWidth = 1.1; c.stroke(); }
       // 頂き
       const tx = x + off, tw = w * 0.8, cs = t.crownStyle;
-      if (t.buildProgress < 1) {
+      if (t.broken) {
+        const jg = [[tx - tw * 0.64, ty], [tx - tw * 0.5, ty - 9], [tx - tw * 0.22, ty - 2], [tx, ty - 13], [tx + tw * 0.2, ty - 4], [tx + tw * 0.46, ty - 7], [tx + tw * 0.64, ty]];
+        path(jg); c.fillStyle = PAPER; c.fill(); hatch(jg, 2, 0.6, 0.7, 0.8); path(jg); c.strokeStyle = INK; c.lineWidth = 1.1; c.stroke();
+        for (let k = 0; k < 5; k++) { const bx = tx + (r() - 0.5) * tw * 2, by = ty - 12 - r() * 14; path([[bx, by], [bx + 4, by + 1], [bx + 2, by + 4]]); c.fillStyle = INK; c.fill(); }
+      } else if (t.buildProgress < 1) {
         for (const s of [-1, 1]) line(tx + s * tw * 0.75, ty + 20, tx + s * tw * 0.75, ty - 9, 1);
         line(tx - tw * 0.85, ty - 2, tx + tw * 0.85, ty - 2, 1.2); line(tx - tw * 0.75, ty + 16, tx + tw * 0.75, ty - 2, 0.6);
       } else if (cs === 'pyramidal' || cs === 'dome' || cs === 'goldenSpire' || cs === 'silverSpire' || cs === 'belfry') {
@@ -4870,14 +4899,25 @@
         if (cs !== 'flat') for (const s of [-1, 0, 1]) { c.fillStyle = INK; c.fillRect(tx + s * tw * 0.46 - 1.7, ty - 9, 3.4, 5); }
       }
       c.fillStyle = INK; c.font = 'bold 10px serif';
-      c.fillText(Math.round(stageHeight(t)) + 'm', x, base + 18);
+      c.fillText(t.legend ? '約' + Math.max(10, Math.round(stageHeight(t) / 10) * 10) + 'm' : Math.round(stageHeight(t)) + 'm', x, base + 18);
       c.font = 'italic 10px Georgia, serif';
-      c.fillText(t.tiltAngle >= 0.05 ? t.tiltAngle.toFixed(1) + '°' : '鉛直', x, base + 30);
-      c.fillText(t.startYear ? String(t.startYear) : '—', x, base + 42);
+      c.fillText(t.broken ? '折損' : t.legend ? '？' : t.tiltAngle >= 0.05 ? t.tiltAngle.toFixed(1) + '°' : '鉛直', x, base + 30);
+      c.fillText(t.broken ? String(t.broken.year) + '崩' : t.legend ? Math.floor((t.startYear || gameYear) / 10) * 10 + '頃' : t.startYear ? String(t.startYear) : '—', x, base + 42);
       c.font = '10px "Hiragino Mincho ProN", "Yu Mincho", serif';
-      [...t.name.replace(/の塔$/, '')].slice(0, 9).forEach((ch, j) => c.fillText(ch === 'ー' ? '｜' : ch, x, base + 57 + j * 9.6));
+      [...(t.legend ? 'ある家' : t.name.replace(/の塔$/, ''))].slice(0, 9).forEach((ch, j) => c.fillText(ch === 'ー' ? '｜' : ch, x, base + 57 + j * 9.6));
       lineHits.push({ x0: x - COL / 2, x1: x + COL / 2, t });
+      c.restore();
     });
+    const edge = lineSort === 'order' ? list.findIndex(t => t.legend) : -1;
+    if (edge >= 0) {
+      const x = 38 + edge * COL - COL / 2;
+      c.save(); c.strokeStyle = '#8c2414'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, 8);
+      for (let y = 16; y < H - 8; y += 9) c.lineTo(x + (r() - 0.5) * 7, y);
+      c.stroke();
+      c.font = 'bold 10px "Hiragino Mincho ProN", "Yu Mincho", serif';
+      [...'ここより先記録は定かならず'].forEach((ch, j) => { c.fillStyle = PAPER; c.fillRect(x + 5, 16 + j * 11 - 9, 12, 11); c.fillStyle = '#8c2414'; c.fillText(ch, x + 11, 16 + j * 11); });
+      c.restore();
+    }
     line(0, base, W, base, 1.6);
     // 版の汚れと二重の枠
     for (let i = 0; i < W * H / 38; i++) { c.fillStyle = r() < 0.7 ? 'rgba(36,25,15,.28)' : 'rgba(255,250,236,.5)'; c.fillRect(r() * W, r() * H, 0.9, 0.9); }
@@ -4938,6 +4978,7 @@
   function updateRank() {
     const el = document.getElementById('rankTag');
     if (mode !== 'playing' || relaxMode) { el.style.display = 'none'; if (relaxMode) document.getElementById('resultRank').textContent = ''; return; }
+    if (cooled) return;
     const g = cityGrowth();
     let i = rankIndex;
     while (i + 1 < RANKS.length && g >= RANKS[i + 1][0]) i++;
@@ -5115,7 +5156,7 @@
     const el = document.getElementById('questPill'), btn = document.getElementById('questBtn');
     const now = performance.now();
     const active = mode === 'playing' && !relaxMode && !towersLocked;
-    const has = active && (!!quest || now < nobleReplyUntil);
+    const has = active && (quests.length > 0 || now < nobleReplyUntil);
     btn.style.display = has ? 'block' : 'none';
     btn.classList.toggle('fresh', has && !questSeen);
     const open = has && now < questOpenUntil;
@@ -5125,6 +5166,8 @@
   function toggleQuest() {
     questOpenUntil = performance.now() < questOpenUntil ? 0 : performance.now() + 9000;
     questSeen = true;
+    if (questOpenUntil) nobleReplyUntil = 0;
+    updateQuest();
     syncQuestUI();
     setTimeout(syncQuestUI, 9100);
   }
@@ -5419,7 +5462,7 @@
   };
   let newsSeason = '', newsAt = 0;
   function seasonNews() {
-    saveTopBtn.style.display = mode === 'playing' && !relaxMode ? 'block' : 'none';
+    saveTopBtn.style.display = mode === 'playing' && !relaxMode ? 'flex' : 'none';
     if (mode !== 'playing') { newsSeason = ''; return; }
     const now = performance.now();
     if (newsSeason !== skey()) { newsSeason = skey(); newsAt = now + 7000; }
@@ -6358,6 +6401,19 @@
   function drawCrown(c, t, tx, ty, R, ry, front, side, top, rim) {
     const style = t.isGolden || t.isSilver ? t.crownStyle : (t.crownStyle === 'dome' ? 'pyramidal' : (t.crownStyle || 'guelf'));
     const K = towerCorners();
+    if (t.crownStyle === 'broken') {
+      const at = (v, h) => ({ x: tx + v.x * R, y: ty + v.y * ry - h });
+      const jag = (a, b, fill, hs) => {
+        const p0 = at(a, 0), p1 = at(b, 0);
+        c.beginPath(); c.moveTo(p0.x, p0.y);
+        hs.forEach((h, i) => { const u = i / (hs.length - 1); c.lineTo(p0.x + (p1.x - p0.x) * u, p0.y + (p1.y - p0.y) * u - h * viewScale); });
+        c.lineTo(p1.x, p1.y); c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = rim; c.lineWidth = 0.75; c.stroke();
+      };
+      c.beginPath(); [K.L, K.F, K.R, K.B].forEach((v, i) => { const p = at(v, 0); if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.closePath(); c.fillStyle = '#2a170e'; c.fill();
+      jag(K.L, K.B, side, [3, 7, 2, 5, 1]); jag(K.B, K.R, side, [1, 4, 9, 3, 2]);
+      jag(K.L, K.F, front, [3, 1, 6, 0, 2]); jag(K.F, K.R, side, [2, 0, 3, 1, 2]);
+      return;
+    }
     const base = (scale, lift) => [K.L, K.F, K.R, K.B].map(v => ({ x: tx + v.x * R * scale, y: ty + v.y * ry * scale - lift }));
     const poly = (pts, fill) => {
       c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath();
@@ -7547,6 +7603,14 @@
         ? (t.completedYear ? `${t.completedYear}${t.completedSeason ? ' ' + t.completedSeason : ''}` : '記録不明')
         : (t.startYear ? `${t.abandoned ? '未完（着工 ' : '建設中（着工 '}${t.startYear}年）` : (t.abandoned ? '未完' : '建設中')));
     specTitle.textContent = t.name;
+    if (t.legend) {
+      const h = stageHeight(t);
+      specTitle.textContent = 'ある家の塔';
+      specRows.innerHTML = `<div><strong>高さ：</strong>およそ${Math.max(10, Math.round(h / 10) * 10)}m（一説には）</div><div><strong>年代：</strong>${Math.floor((t.startYear || gameYear) / 10) * 10}年の頃</div><div style="margin-top:4px;">${LEGEND_TALES[Math.floor(hash01(t.x + t.y) * LEGEND_TALES.length) % LEGEND_TALES.length](h)}</div>`;
+      specGuildNote.textContent = '「ここより先、記録は定かならず。」';
+      specOverlay.classList.add('show');
+      return;
+    }
     specRows.innerHTML = [
       `<div><strong>状態：</strong>${stateStr}</div>`,
       `<div><strong>竣工年：</strong>${yearStr}</div>`,
@@ -7555,6 +7619,7 @@
       leanRow(t, isDone),
       t.isHistoric ? '' : `<div><strong>地盤：</strong>${soilLabel(t.x, t.y)}</div>`,
       t.dedicated ? `<div><strong>由緒：</strong>貴族の依頼により築かれ、献じられた塔</div>` : '',
+      t.broken ? `<div style="color:#9a241b;"><strong>崩落の記録：</strong>${t.broken.year}年 ${t.broken.season}、${t.broken.with}と触れ、上の${t.broken.lost}mを失う</div>` : '',
       t.shiftAmt > 0 ? `<div style="color:#9a241b;"><strong>地盤変動：</strong>途中で向きが変わった</div>` : ''
     ].join('');
 
@@ -7566,7 +7631,8 @@
       '「組合の親方が眉をひそめていたぞ。もっと美しく積めぬものか。」'
     ];
     let note = pick(standardNotes);
-    if (t.shortened1353) note = '「1353年、危険な傾きのため上部12mが切り落とされた（60m→48m）。今や低く、なお劇的に傾くボローニャの象徴だ。」';
+    if (t.broken) note = '「折れた所から、空がよく見えるようになった。誰もそれを喜ばない。」';
+    else if (t.shortened1353) note = '「1353年、危険な傾きのため上部12mが切り落とされた（60m→48m）。今や低く、なお劇的に傾くボローニャの象徴だ。」';
     else if (t.abandoned) note = '「見事な資金ショートだ。借金取りより先に雨風が崩すだろうな。」';
     else if (t.isGolden) note = '「黄金で垂直とは、嫌味なほど完璧だ。他の貴族が夜な夜な妬むぞ。」';
     else if (t.isSilver) note = '「細すぎて鳥が止まるだけで折れそうだが、美学だけは認めよう。」';
@@ -7690,9 +7756,7 @@
       3500
     );
 
-    setTimeout(() => {
-      showGameOver(byGrowth);
-    }, 1150);
+    setTimeout(() => { if (mode === 'collapsing') collapseTowers(collisionInfo); }, 1100);
   }
 
   function placeCurrentTower() {
@@ -7738,6 +7802,13 @@
       displayHeight: 4
     };
     applySoil(newTower);
+    if (hitsDueTorri(newTower, pos.x, pos.y)) {
+      showPoem('「アシネッリとガリセンダに触れる塔は、建てることを許されぬ。」', 'warn', 3600);
+      return;
+    }
+    const refusal = cooledRefusal(newTower, pos.x, pos.y);
+    if (refusal) { showPoem(refusal, 'warn', 4200); return; }
+    if (cooled) newTower.legend = true;
 
     let shiftedTower = null;
     let abandonedTower = null;
@@ -7749,7 +7820,7 @@
 
     // 3. Check ALL pairs at their NEW current heights!
     const col = findAnyTowerCollision();
-    if (col && !relaxMode) {
+    if (col && !relaxMode && !(col.a.broken && col.b.broken)) {
       const hitNewBase = (col.a === newTower || col.b === newTower) && col.z < stageHeight(newTower, 1) * 0.9;
       triggerCollapse(col, !hitNewBase);
       return;
@@ -7780,13 +7851,18 @@
     const spawnedCivic = maybeSpawnCivicBuilding();
 
     const count = towers.length;
-    if (!relaxMode) saveBest(ownTowers().length);
+    if (!relaxMode && !cooled) saveBest(ownTowers().length);
 
     // 100 TOWERS REACHED -> GAME CLEAR (in relaxMode, keep watching city expand until 1400!)
     if (count >= 100) {
       if (relaxMode) {
         playUnlockChime();
         showPoem('祝！100本の斜塔が揃った。街の移り変わりを眺めよう。', 'gold', 5200);
+      } else if (cooled) {
+        mode = 'gameover';
+        buildBtn.disabled = true;
+        showGameOver(false, false, true);
+        return;
       } else if (!towers.some(t => t.isNamed)) {
         nextTower = null;
         playPlaceSound(97, true, true);
@@ -7847,7 +7923,7 @@
       labelCol = '#ff7b7b';
     }
 
-    score = Math.max(0, score + gainPts);
+    if (cooled) { label = '静かに着工'; labelCol = '#d8d0c0'; } else score = Math.max(0, score + gainPts);
 
     const isNearMiss = baseNearMiss || upperNearMiss;
     const isMilestone = Boolean(POEMS.milestones[count]);
@@ -8009,6 +8085,7 @@
       }
     }
     goPoem.textContent = lastPoemText;
+    if (cooled && !relaxMode) { goSubtitle.textContent = `${cooled.year}年の崩落より、静寂の時代`; goTitle.textContent = towers.length >= 100 ? '言い伝えの百塔' : '静かな塔の街'; goPoem.textContent = '「数えれば足りる。確かめようとすれば、足りない。それでも塔は、そこに立っている。」'; }
     if (named && !relaxMode) { goTitle.textContent = named.name; goSubtitle.textContent = 'La Centunesima · 101本目、天に立つ'; }
     showCrowd();
 
@@ -8277,7 +8354,7 @@
     watchSpeed(ts);
     const asking = document.getElementById('confirmOverlay').classList.contains('show');
     tutTick();
-    const dt = asking || tutPaused() || nameOverlay.classList.contains('show') ? 0 : Math.min(0.05, (ts - lastFrame) / 1000 || 0.016);
+    const dt = asking || tutPaused() || nameOverlay.classList.contains('show') || ruinOverlay.classList.contains('show') ? 0 : Math.min(0.05, (ts - lastFrame) / 1000 || 0.016);
     const simDt = dt * timeSpeed;
     lastFrame = ts;
     comboTimer -= dt;
@@ -8554,7 +8631,7 @@
           if (!t.checkedBend && t.buildProgress >= 0.38) {
             t.checkedBend = true;
             const shiftChance = t.height >= 78 ? 0.48 : (t.height >= 64 ? 0.30 : 0.0);
-            if (!t.isGolden && !t.isSilver && shiftChance > 0 && Math.random() < shiftChance) {
+            if (!t.isGolden && !t.isSilver && !nearDueTorri(t) && shiftChance > 0 && Math.random() < shiftChance) {
               const dAng = (Math.random() < 0.5 ? -1 : 1) * (32 + Math.random() * 58);
               t.shiftDir = (t.tiltDir + dAng + 360) % 360;
               t.shiftAmt = (t.shiftAmt || 0) + 7 + Math.random() * 9;
@@ -11088,6 +11165,10 @@
       return;
     }
     if (TOWN_PLANT_TOOLS.has(townTool)) {
+      if (seasonalProps.some(p => p.kind !== 'snow' && Math.hypot(p.x - wx, p.y - wy) < 5) || lowBuildings.some(b => Math.hypot(b.x - wx, b.y - wy) < Math.min(b.w, b.h) / 2)) {
+        showPoem('「そこにはもう何かある。」', 'warn', 2200);
+        return;
+      }
       const tintMap = {
         cypress: pick(['#2c5234', '#38613d', '#24462b']),
         olive: pick(['#7e9472', '#6d8462', '#8fa382']),
@@ -11112,6 +11193,10 @@
     }
     const sp = TOWN_SPECS[townTool];
     if (sp) {
+      if (lowBuildings.some(b => Math.hypot(b.x - wx, b.y - wy) < (Math.min(b.w, b.h) + Math.min(sp.w, sp.h)) / 2 + 2)) {
+        showPoem('「そこには先客がある。同じ場所に重ねては建てられぬ。」', 'warn', 2800);
+        return;
+      }
       if (!inInnerWall) {
         const onGateRoad = GATES.some(g => {
           const ang = Math.atan2(g.y - CY, g.x - CX);
@@ -11332,7 +11417,7 @@
       version: '4.2',
       savedAt: new Date().toLocaleString('ja-JP'),
       gameYear, seasonIndex, dayTime, score, towersLocked, unlimitedMode,
-      soilSeed, surveyed, rankIndex, questsDone, comboLog, questLog, towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
+      soilSeed, surveyed, rankIndex, questsDone, comboLog, questLog, cooled, collapseLog, towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
     };
   }
   function loadCitySnapshot(snap) {
@@ -11359,6 +11444,7 @@
     if (snap.soilSeed) newSoil(snap.soilSeed);
     surveyed = Array.isArray(snap.surveyed) ? snap.surveyed : []; soilCanvas = null; rankIndex = snap.rankIndex || 0; questsDone = snap.questsDone || 0;
     questLog = snap.questLog || [];
+    cooled = snap.cooled || null; collapseLog = snap.collapseLog || []; quests = []; questWait = 10;
     // 旧い記録は、成立済みの組み合わせから復元する
     comboLog = snap.comboLog || [...(snap.lowBuildings || []), ...(snap.cityPlazas || []), ...(snap.cityPorticos || []), ...(snap.towers || [])].flatMap(o => COMBOS.filter(d => o['done_' + d.id]).map(d => ({ id: d.id, ...comboPos(o) })));
     resetQuest();
@@ -11591,7 +11677,7 @@
   // ==================== 7.6 石工の師匠の手ほどき・101本目の塔 ====================
   const TUT_KEY = 'turrita_tutorial_done';
   const TUT = [
-    { text: 'ようこそ、若き石工よ。この街で競うのはただ一つ。<b>塔と塔をぶつけずに、できるだけ多く建てること</b>だ。<br>建てるほど、そして寄せて建てるほど<b>誉れ</b>が上がる。ぶつかれば、そこで熱は冷める。<br>百本を建てきった者には、<b>101本目に己の名を冠した塔</b>を許そう。', next: '教わる' },
+    { text: 'ようこそ、若き石工よ。この街で競うのはただ一つ。<b>塔と塔をぶつけずに、できるだけ多く建てること</b>だ。<br>建てるほど、そして寄せて建てるほど<b>誉れ</b>が上がる。ぶつかれば二本は折れ、塔への熱は冷める（街は続くが、誉れは増えない）。<br>百本を建てきった者には、<b>101本目に己の名を冠した塔</b>を許そう。', next: '教わる' },
     { text: 'まず<b>画面をなぞって</b>みよ。点線の影が、塔の<b>予定地</b>だ。影が赤ければ、そこではぶつかる。', next: '次へ', done: (s) => Math.hypot(ghostPos.x - s.gx, ghostPos.y - s.gy) > 35 },
     { text: '下の札を見よ。次に建つ塔の<b>高さ・傾きと向き・幅</b>が書いてある。高く傾く塔ほど、上の方で隣に当たりやすい。', target: '#hudBottom .blueprint-card', next: '次へ' },
     { text: '「<b>地盤</b>」を押してみよ。赤い土は軟らかく、塔は大きく傾く。青い土は固い。見えるのは塔を建てた周りだけだ。', target: '#soilBtn', next: '次へ', done: () => soilShow },
@@ -11681,6 +11767,117 @@
   }
   document.getElementById('nameOkBtn').addEventListener('click', () => { ensureAudio(); beginNamedTower(); });
   document.getElementById('nameSkipBtn').addEventListener('click', () => { nameOverlay.classList.remove('show'); isGameClear = true; buildBtn.disabled = true; showGameOver(false, true); });
+
+  // ==================== 8.0 崩落のあと: 静寂の時代 ====================
+  let cooled = null, collapseLog = [];
+  const ruinOverlay = document.getElementById('ruinOverlay');
+  const isBuiltNow = (t) => !(t.isHistoric && typeof t.buildProgress === 'number' && t.buildProgress <= 0);
+  // 古くからの二本は、何があっても折れない
+  function hitsDueTorri(c, x, y) {
+    const probe = { ...c, tiltAngle: Math.max(c.tiltAngle || 0, c.fate || 0) };
+    return towers.some(t => (t.id === 'asinelli' || t.id === 'garisenda') && checkPairClearance(probe, x, y, probe.height, t, t.height).hit);
+  }
+  const nearDueTorri = (t) => towers.some(o => (o.id === 'asinelli' || o.id === 'garisenda') && Math.hypot(o.x - t.x, o.y - t.y) < 75);
+  // 崩落後の市民の反対
+  function cooledRefusal(c, x, y) {
+    if (!cooled) return '';
+    if (towers.some(t => isBuiltNow(t) && Math.hypot(t.x - x, t.y - y) - t.radius - c.radius < 15)) return '「市民の署名が突きつけられた。『塔のすぐそば（15m以内）に建てるな』と。」';
+    if (c.height > 50 && soilAt(x, y) < 0.42 && soilLabel(x, y) !== '未調査') return '「軟らかいと知れた土地に50mを超える塔は、もう誰も認めない。」';
+    return '';
+  }
+  function breakTower(t, other, z) {
+    const before = t.height;
+    let h = Math.max(5, Math.min(before, Math.floor(z * 0.86)));
+    const hits = () => { t.height = h; return checkPairClearance(t, t.x, t.y, h, other, other.height).hit; };
+    t.buildProgress = 1; t.stage = t.maxStages || 3; t.abandoned = false;
+    while (hits() && h > 5) h = Math.max(5, h - 3);
+    t.height = h; t.designHeight = before; t.crownStyle = 'broken'; t.isGolden = t.isSilver = false;
+    t.broken = { year: gameYear, season: currentSeason.name, with: other.name, lost: Math.round(before - h) };
+    t.completedYear = t.completedYear || `${gameYear}年`;
+    spawnDust(t.x, t.y, h, 'rgba(188, 150, 118, 0.92)', 30);
+    return t.broken.lost;
+  }
+  function collapseTowers(col) {
+    const pair = [col.a, col.b], z = col.z;
+    const lost = pair.map((t, i) => (t.id === 'asinelli' || t.id === 'garisenda') ? 0 : breakTower(t, pair[1 - i], z));
+    const first = !cooled;
+    if (first) cooled = { year: gameYear, towers: towers.length };
+    collapseLog.push({ year: gameYear, season: currentSeason.name, a: pair[0].name, b: pair[1].name, lost });
+    if (nextTower && (nextTower.isNamed || towers.some(t => t.id === nextTower.id))) nextTower = null;
+    nameOverlay.classList.remove('show');
+    isGameClear = false;
+    quests = quests.slice(0, 1); questWait = 30;
+    mode = 'playing';
+    collisionInfo = null;
+    buildBtn.disabled = false;
+    updateHUD();
+    showRuin(col, lost, first);
+  }
+  function showRuin(col, lost, first) {
+    const names = [col.a.name, col.b.name];
+    const parts = names.map((n, i) => lost[i] > 0 ? `${n}は上の${lost[i]}m` : '').filter(Boolean);
+    document.getElementById('ruinText').innerHTML = `<b>${gameYear}年 ${currentSeason.name}</b>、${names[0]}と${names[1]}が触れた。<br>${parts.join('、')}を失った。`;
+    document.getElementById('ruinRules').innerHTML = first
+      ? '塔への熱は冷めた。街は続くが、これより先は<b>静寂の時代</b>。<ul><li>誉れはもう増えない</li><li>101本目の塔は建てられない</li><li>塔のすぐそば（15m以内）には建てられない</li><li>軟らかいと分かった土地に50mを超える塔は建てられない</li><li>貴族の依頼は控えめに、一件ずつ</li><li>この後の塔は、系譜では言い伝えになる</li></ul>'
+      : '市民は黙って瓦礫を運んだ。';
+    paintRuin(document.getElementById('ruinArt'), names);
+    ruinOverlay.classList.add('show');
+  }
+  // 崩落の銅版画
+  function paintRuin(cv, names) {
+    const W = 300, H = 210;
+    cv.width = W * 2; cv.height = H * 2;
+    const c = cv.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0);
+    const r = seededRnd(1187 + collapseLog.length * 31);
+    const INK = '#24170c';
+    parchment(c, W, H);
+    c.strokeStyle = INK; c.lineJoin = c.lineCap = 'round';
+    for (let y = 4; y < 170; y += 3) { c.globalAlpha = 0.34 * (1 - y / 180); c.lineWidth = 0.6; c.beginPath(); for (let x = 0; x <= W; x += 20) c.lineTo(x, y + Math.sin(x * 0.04 + y) * 1.2); c.stroke(); }
+    c.globalAlpha = 1;
+    const shape = (pts, fill, lw = 1) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = fill; c.fill(); c.lineWidth = lw; c.stroke(); };
+    const hatch = (pts, gap) => { c.save(); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.clip(); c.lineWidth = 0.6; c.beginPath(); for (let x = -H; x < W; x += gap) { c.moveTo(x, H); c.lineTo(x + H, 0); } c.stroke(); c.restore(); };
+    // 遠くの屋根
+    for (let x = -8; x < W; x += 22) { const h = 12 + r() * 14; shape([[x, 178], [x, 178 - h], [x + 11, 178 - h - 9], [x + 22, 178 - h], [x + 22, 178]], '#d8c396', 0.6); }
+    const tower = (x, lean, top) => {
+      const wTop = 30, body = [[x - 20, 188], [x - 20 + lean, top + 10], [x - 12 + lean, top - 4], [x - 5 + lean, top + 12], [x + 3 + lean, top - 10], [x + 9 + lean, top + 6], [x + 14 + lean, top], [x + 20, 188]];
+      shape(body, '#cfa574', 1.3);
+      for (let y = top + 20; y < 186; y += 6) { const u = (188 - y) / (188 - top); c.lineWidth = 0.5; c.beginPath(); c.moveTo(x - 20 + lean * u, y); c.lineTo(x + 20 - (20 - lean - 15) * u * 0.6, y); c.stroke(); }
+      hatch([[x + 4 + lean, top + 14], [x + 14 + lean, top + 2], [x + 20, 188], [x + 5, 188]], 3);
+      for (let y = top + 30; y < 172; y += 26) { const u = (188 - y) / (188 - top); c.fillStyle = INK; c.beginPath(); c.moveTo(x - 6 + lean * u, y + 8); c.lineTo(x - 6 + lean * u, y); c.arc(x - 3 + lean * u, y, 3, Math.PI, 0); c.lineTo(x + lean * u, y + 8); c.fill(); }
+      return wTop;
+    };
+    tower(96, 24, 72); tower(206, -24, 58);
+    // 砕けて落ちる塊と土煙
+    for (let i = 0; i < 34; i++) {
+      const x = 150 + (r() - 0.5) * 120 * (0.4 + r()), y = 30 + r() * 140, s = 2 + r() * 8, a = r() * 6;
+      shape([0, 1, 2, 3].map(k => [x + Math.cos(a + k * 1.57) * s * (0.7 + r() * 0.5), y + Math.sin(a + k * 1.57) * s * 0.6]), i % 3 ? '#b98a5c' : '#e0c292', 0.7);
+      c.lineWidth = 0.4; c.beginPath(); c.moveTo(x, y - s - 3); c.lineTo(x - 2, y - s - 10 - r() * 8); c.stroke();
+    }
+    for (let i = 0; i < 46; i++) {
+      const x = 40 + r() * 220, y = 172 + r() * 20, R = 5 + r() * 13;
+      c.fillStyle = 'rgba(238,224,190,0.88)'; c.beginPath(); c.arc(x, y, R, Math.PI * 0.9, Math.PI * 2.1); c.fill(); c.lineWidth = 0.6; c.stroke();
+      c.lineWidth = 0.4; c.beginPath(); c.arc(x, y, R * 0.65, 0.1, 1.6); c.stroke();
+    }
+    shape([[0, 188], [W, 188], [W, H], [0, H]], '#b99a68', 0.8); hatch([[0, 190], [W, 190], [W, H], [0, H]], 5);
+    // 逃げる人々
+    for (const [x, d] of [[34, -1], [54, -1], [252, 1], [270, 1], [284, 1]]) {
+      shape([[x - 5, 204], [x - d * 1, 190], [x + 5, 204]], INK, 0.8); c.fillStyle = INK; c.beginPath(); c.arc(x + d * 1.5, 187, 2.8, 0, Math.PI * 2); c.fill();
+      c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, 193); c.lineTo(x + d * 7, 188); c.stroke();
+    }
+    // 舞い上がる鴉
+    for (let i = 0; i < 9; i++) { const x = 20 + r() * 260, y = 14 + r() * 44, s = 3 + r() * 3; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x - s, y - s * 0.4); c.quadraticCurveTo(x - s * 0.4, y - s * 0.8, x, y); c.quadraticCurveTo(x + s * 0.4, y - s * 0.8, x + s, y - s * 0.4); c.stroke(); }
+    grainOver(c, W, H);
+    c.lineWidth = 1.5; c.strokeRect(3, 3, W - 6, H - 6); c.lineWidth = 0.6; c.strokeRect(7, 7, W - 14, H - 14);
+  }
+  document.getElementById('ruinOkBtn').addEventListener('click', () => { ensureAudio(); ruinOverlay.classList.remove('show'); });
+
+  // 言い伝えの証言
+  const LEGEND_TALES = [
+    (h) => `老婆は「${Math.round(h * 3.3)}尺あった」と言い、孫は「雲に届いた」と言う。`,
+    (h) => `ある写本には${Math.max(5, Math.round(h / 10) * 10 - 10)}m、別の写本には${Math.round(h / 10) * 10 + 20}mと記されている。`,
+    () => '建てた石工の名は、酒場で三通りに語られる。',
+    () => '「そんな塔は無かった」と言い張る者もいる。'
+  ];
 
   // ==================== INIT ====================
   window.addEventListener('load', () => {
