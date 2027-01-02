@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ボローニャの斜塔 — La Turrita ver 7.3.1</title>
+<title>ボローニャの斜塔 — La Turrita ver 7.6</title>
 <meta property="og:title" content="ボローニャの斜塔 — La Turrita">
 <meta property="og:description" content="中世ボローニャの羊皮紙地図に、傾き曲がる百の塔を築くモバイル都市建設パズル。">
 <meta property="og:type" content="website">
@@ -1246,6 +1246,17 @@
   .compass-mini svg { transition:none; }
   .nr-letter { font-family:"IM Fell English SC","IM Fell English","Cormorant Garamond",Georgia,serif; font-weight:700; }
   .build-wrap .build-btn { padding-bottom:7px; }
+  .save-top { position:fixed; z-index:6; left:98px; top:calc(env(safe-area-inset-top, 0px) + 45px); height:31px; width:48px; padding:0; border:1.5px solid #4a2d08; border-radius:8px; background:linear-gradient(#f3e3bc,#cfae74); color:#3a2410; font:bold 12.5px inherit; font-family:inherit; box-shadow:0 2px 5px rgba(0,0,0,.35); display:none; }
+  #tutBox { display:none; position:fixed; z-index:35; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + 84px); width:min(352px, calc(100vw - 24px)); box-sizing:border-box; padding:11px 14px 10px; background:linear-gradient(#f6e9c8,#e4cd99); border:2px solid #6a4416; border-radius:8px; box-shadow:0 0 0 3px #d9a93f, 0 8px 22px rgba(0,0,0,.45); color:#2f2013; }
+  #tutBox .tut-name { font-size:10.5px; color:#8a3a22; letter-spacing:.08em; margin-bottom:4px; }
+  #tutBox .tut-text { font-size:12.5px; line-height:1.72; }
+  #tutBox .tut-row { display:flex; justify-content:space-between; margin-top:8px; }
+  #tutBox button { font-family:inherit; font-size:12.5px; border-radius:6px; padding:6px 16px; border:1.5px solid #6a4416; cursor:pointer; }
+  #tutBox .tut-skip { background:transparent; color:#6a4a28; }
+  #tutBox .tut-next { background:linear-gradient(#a83a28,#6a1a10); color:#f8e6bc; font-weight:700; }
+  #tutRing { display:none; position:fixed; z-index:34; pointer-events:none; border:3px solid #ffd45a; border-radius:12px; box-shadow:0 0 14px 4px rgba(255,200,60,.85); animation:tutPulse 1s ease-in-out infinite alternate; }
+  @keyframes tutPulse { from { opacity:.45; } to { opacity:1; } }
+  #nameInput { width:100%; box-sizing:border-box; font-family:inherit; font-size:18px; text-align:center; padding:9px; border:2px solid #8a6c34; border-radius:6px; background:#fbf3dc; color:#2f2013; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap">
 <style>
@@ -1335,6 +1346,7 @@
   <button id="questBtn" class="quest-crest" type="button" aria-label="貴族の依頼を見る" aria-expanded="false"><svg viewBox="0 0 40 46" width="34" height="39" aria-hidden="true"><path d="M3 4H37V24C37 35 28 41 20 44C12 41 3 35 3 24Z" fill="#6e1424" stroke="#e6c577" stroke-width="2.4"/><path d="M7 8H33V24C33 32 27 37 20 40C13 37 7 32 7 24Z" fill="none" stroke="#b8933f" stroke-width="1"/><path d="M11 27L9 15L15 20L20 12L25 20L31 15L29 27Z" fill="#f0d48c"/><rect x="11" y="28.5" width="18" height="3" fill="#f0d48c"/></svg><span>依頼</span></button>
   <div id="questPill" class="quest-pill"></div>
   <div id="rankTag" class="rank-tag"></div>
+  <button id="saveTopBtn" class="save-top" type="button" aria-label="街を記録帳に保存する">保存</button>
   <button id="finishBtn" class="finish-btn" type="button" title="街を完成させて銅版画を刻む" aria-label="街を完成させる">完成</button>
 
   <!-- Heavy Medieval Brass & Iron Scale Plaque (updates dynamically with zoom) -->
@@ -1427,7 +1439,7 @@
 <path d="M0 -17C4.5 -11 5 -6 1.6 0H-1.6C-5 -6 -4.5 -11 0 -17Z"/>
 <path d="M-1.8 -1C-4 -9 -11 -10 -11.5 -4.5C-11.7 -1.5 -8.6 -.6 -7.6 -3C-6.4 -6 -3 -4 -2.6 1Z"/>
 <path d="M1.8 -1C4 -9 11 -10 11.5 -4.5C11.7 -1.5 8.6 -.6 7.6 -3C6.4 -6 3 -4 2.6 1Z"/>
-<rect x="-5" y="0" width="10" height="2.8" rx="1"/></g><g transform="translate(46 0)"><circle r="8.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="6.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="11.5" fill="#3a2314">E</text></g><g transform="translate(0 46)"><circle r="8.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="6.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="11.5" fill="#3a2314">S</text></g><g transform="translate(-46 0)"><circle r="8.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="6.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="11.5" fill="#3a2314">W</text></g><g transform="translate(0 -43)"><circle r="10.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="8.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="14.5" fill="#9a2416">N</text></g>
+<rect x="-5" y="0" width="10" height="2.8" rx="1"/></g><g transform="translate(46 0)"><circle r="8.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="6.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="11.5" fill="#3a2314">E</text></g><g transform="translate(0 46)"><circle r="8.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="6.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="11.5" fill="#1d4f9e">S</text></g><g transform="translate(-46 0)"><circle r="8.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="6.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="11.5" fill="#3a2314">W</text></g><g transform="translate(0 -43)"><circle r="10.5" fill="url(#nrParch)" stroke="#4a2c14" stroke-width="1.4"/><circle r="8.3" fill="none" stroke="#8a642e" stroke-width=".6"/><text class="nr-letter" text-anchor="middle" dominant-baseline="central" font-size="14.5" fill="#9a2416">N</text></g>
         </g>
       </svg>
     </div>
@@ -1442,6 +1454,7 @@
       <button class="town-tool-chip" data-tool="plaza" type="button">広場</button>
       <button class="town-tool-chip" data-tool="house" type="button">町家</button>
       <button class="town-tool-chip" data-tool="rowhouse" type="button">連棟家屋</button>
+      <button class="town-tool-chip" data-tool="osteria" type="button">食堂</button>
       <button class="town-tool-chip" data-tool="market" type="button">市場</button>
       <button class="town-tool-chip" data-tool="stall" type="button">露店</button>
       <button class="town-tool-chip" data-tool="palace" type="button">宮殿</button>
@@ -1484,6 +1497,7 @@
       <canvas id="specArt" style="display:none;width:100%;max-width:280px;height:auto;margin:0 auto 10px;border:2px solid #8a6c34;border-radius:3px;"></canvas>
       <div id="specRows" style="font-size:12.5px;line-height:1.85;color:#2f2116;border-top:1px solid rgba(76,52,32,0.25);border-bottom:1px solid rgba(76,52,32,0.25);padding:8px 2px;margin-bottom:10px;font-variant-numeric:tabular-nums;"></div>
       <p class="poem-quote" id="specGuildNote" style="font-size:12px;margin:0 0 12px;text-align:center;"></p>
+      <button class="primary-btn" id="dishBtn" type="button" style="display:none;width:100%;padding:9px 14px;font-size:14px;margin-bottom:8px;">次の名物を見る</button>
       <button class="primary-btn" id="specCloseBtn" type="button" style="padding:9px 14px;font-size:14px;">閉じる</button>
     </div>
   </div>
@@ -1516,6 +1530,10 @@
       <div class="crest-line" style="text-align:center;">Cronaca delle Versioni · 更新履歴</div>
       <h3 class="modal-title" style="font-size:19px;text-align:center;margin-bottom:8px;">これまでの歩み</h3>
       <div style="overflow-y:auto;padding-right:6px;margin-bottom:12px;font-size:11.5px;line-height:1.62;color:#332316;display:flex;flex-direction:column;gap:8px;">
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.6</strong>　石工の師匠の手ほどき。百塔達成後に、名を冠した101本目の塔。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.5</strong>　広場の重ね置きと誉れの繰り返し獲得を修正。組み合わせの通知を大きく。保存ボタンを上に。年代記の自動回転を停止。塔の窓を固定。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.4</strong>　四季の遠景と野と川（銅版画の質感）。冬の樅の木・灯り・雪だるま。季節の行事。食堂と名物図鑑。中世絵画風の太陽と月。</div>
+        <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.3.2</strong>　民家・露店・城壁・木々にも雪。柱廊の形を修正。方角の S を青に。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.3.1</strong>　方角の輪を羊皮紙風の N・E・S・W と百合紋の矢に。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.3</strong>　三角屋根の雪を修正。建設ボタンに回る方角の輪。</div>
         <div style="border-left:2.5px solid #8a3a22;padding-left:8px;"><strong>ver 7.2</strong>　回すと塔の四つの面が現れる。雪は屋根と天端に。貴族の枠と返礼、塔の献名。言葉の表示を長く。地盤の判明範囲を調整。</div>
@@ -1555,6 +1573,18 @@
   </div>
 
   <!-- Rules / Help Modal -->
+  <div id="tutRing"></div>
+  <div id="tutBox" role="dialog" aria-label="手ほどき"><div class="tut-name"></div><div class="tut-text"></div><div class="tut-row"><button type="button" class="tut-skip">飛ばす</button><button type="button" class="tut-next">次へ</button></div></div>
+  <div class="overlay" id="nameOverlay">
+    <div class="modal-card" style="max-width:340px;text-align:center;padding:20px 18px;">
+      <div class="crest-line">La Centunesima Torre · 101本目</div>
+      <h3 class="modal-title" style="font-size:21px;margin:4px 0 10px;">百塔、成る</h3>
+      <p style="font-size:12.5px;line-height:1.8;margin:0 0 12px;color:#332316;">ぶつけずに百の塔を建てた石工よ。<br>101本目は、お前の名を冠した塔だ。</p>
+      <input id="nameInput" type="text" maxlength="12" placeholder="名を刻む（12字まで）" aria-label="塔に刻む名" autocomplete="off">
+      <button class="primary-btn" id="nameOkBtn" type="button" style="width:100%;padding:10px;font-size:14px;margin:10px 0 8px;">この名で建てる</button>
+      <button class="primary-btn" id="nameSkipBtn" type="button" style="width:100%;padding:8px;font-size:12.5px;">名を刻まずに終える</button>
+    </div>
+  </div>
   <div class="overlay" id="helpOverlay">
     <div class="modal-card" style="max-width:360px;text-align:left;padding:18px 18px 16px;">
       <div class="crest-line" style="text-align:center;">Guida del Costruttore · あそびかた</div>
@@ -1570,6 +1600,7 @@
         <li><strong>災いと奇跡</strong>：高い塔は途中で別の方向へ曲がったり、資金難で廃墟（未完）になることも。稀にパトロンを得て再着工します。塔は鉛直に設計されますが、傾くかどうかは大地しだい。後から傾くこともあります。黄金・白銀の塔は自由建築版と年代記だけに各1本。</li>
         <li><strong>道具</strong>：🔍で各建築の台帳を閲覧（もう一度押して解除）。解体は最初0回で、5年ごとに1回ふえます（最大3回・二塔は不可）。「完成」でいつでも銅版画を刻めます。</li>
       </ul>
+      <button class="primary-btn" id="tutAgainBtn" type="button" style="width:100%;padding:9px 14px;font-size:14px;margin-bottom:8px;">師匠の手ほどきを受ける</button>
       <button class="primary-btn" id="helpCloseBtn" type="button" style="padding:9px 14px;font-size:14px;">閉じる</button>
     </div>
   </div>
@@ -1654,7 +1685,7 @@
       </div>
       <div class="best-tag" id="titleBest"></div>
       <button id="creditOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer;">奥書（作者 Mafique ・ 仮想の物語です）</button>
-      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 7.3.1）</button>
+      <button id="changelogOpenBtn" type="button" style="margin-top:8px;background:none;border:none;padding:2px 6px;color:#6e4928;font-family:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0.9;">更新履歴（ver 1.0 〜 7.6）</button>
     </div>
   </div>
 
@@ -3590,6 +3621,7 @@
         for (let s = 0; s < 4; s++) { px += (rnd() - 0.45) * 5; py += 3 + rnd() * h * 0.09; c.lineTo(px, py); }
         c.stroke();
       }
+      cragSeason(c, x, w, h, y, seededRnd(Math.round(x * 7 + h)));
       c.restore();
     };
     const mist = (y, h, a) => {
@@ -3607,7 +3639,8 @@
     mist(base - 8, 24, 0.66);
 
     // 湖
-    c.fillStyle = grad(base - 30, base + 6, [[0, col('rgba(168,196,186,0.85)', 'rgba(84,112,146,0.85)')], [1, col('rgba(96,134,128,0.8)', 'rgba(38,62,94,0.85)')]]);
+    const LS = LAND_SEASON[skey()];
+    c.fillStyle = grad(base - 30, base + 6, [[0, col(LS.lake[0], 'rgba(84,112,146,0.85)')], [1, col(LS.lake[1], 'rgba(38,62,94,0.85)')]]);
     c.beginPath(); c.moveTo(W * 0.3, base - 8);
     c.bezierCurveTo(W * 0.4, base - 34, W * 0.55, base - 20, W * 0.66, base - 27);
     c.bezierCurveTo(W * 0.76, base - 16, W * 0.62, base - 2, W * 0.52, base + 4);
@@ -3625,7 +3658,7 @@
       c.lineTo(W, H); c.closePath();
       c.fillStyle = grad(y - amp, H, [[0, top], [0.55, bottom], [1, col('rgba(170,160,110,0)', 'rgba(40,52,56,0)')]]); c.fill();
     };
-    hill(base - 8, 8, 1.2, col('rgba(112,112,70,0.8)', 'rgba(34,50,56,0.85)'), col('rgba(156,142,92,0.6)', 'rgba(36,48,54,0.6)'));
+    hill(base - 8, 8, 1.2, col(LS.h1[0], skey() === 'winter' ? '#7c8aa0' : 'rgba(34,50,56,0.85)'), col(LS.h1[1], skey() === 'winter' ? '#5c6a82' : 'rgba(36,48,54,0.6)'));
 
     // 曲がりくねる土の道
     c.strokeStyle = col('rgba(202,164,104,0.85)', 'rgba(116,112,120,0.6)'); c.lineCap = 'round';
@@ -3696,58 +3729,96 @@
       c.fillStyle = col('#3e4a26', '#142428'); c.beginPath(); c.ellipse(x + 21, y - 8, 2.4, 9, 0, 0, Math.PI * 2); c.fill();
     }
 
-    hill(base + 8, 6, 3.6, col('rgba(84,88,50,0.85)', 'rgba(24,38,42,0.9)'), col('rgba(150,138,88,0.55)', 'rgba(34,46,50,0.55)'));
+    hill(base + 8, 6, 3.6, col(LS.h2[0], skey() === 'winter' ? '#8a98ae' : 'rgba(24,38,42,0.9)'), col(LS.h2[1], skey() === 'winter' ? '#5a6880' : 'rgba(34,46,50,0.55)'));
     // 糸杉と木立
     for (let k = 0; k < 46; k++) {
       const x = rnd() * W, y = base + 2 + rnd() * 12;
       if (Math.abs(x - W * 0.5) < W * 0.12) continue;
-      c.fillStyle = col('rgba(56,70,36,0.85)', 'rgba(16,30,32,0.9)');
+      c.fillStyle = col(LS.tree || ['#a8381c', '#d97a22', '#e0a82e', '#6a6a28'][k % 4], 'rgba(16,30,32,0.9)');
       c.beginPath();
       if (k % 3 === 0) c.ellipse(x, y - 7, 2.2, 8 + rnd() * 3, 0, 0, Math.PI * 2); else c.ellipse(x, y - 2, 4 + rnd() * 2, 3.4, 0, 0, Math.PI * 2);
       c.fill();
     }
+    landDetails(c, W, base, H, night);
     // 下端と左右をぼかす
     c.globalCompositeOperation = 'destination-out';
     c.fillStyle = grad(base + 16, H, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,1)']]); c.fillRect(0, base + 16, W, H - base - 16);
     return cv;
   }
 
-  // 横目でこちらをうかがう太陽
+  // 中世写本の太陽（重いまぶた、動かぬ口もと）
+  const sunFaceCache = {};
+  function crackle(m, R, seed) {
+    const r = seededRnd(seed);
+    for (let i = 0; i < 420; i++) {
+      const a = r() * 7, d = Math.sqrt(r()) * R;
+      m.fillStyle = r() < 0.62 ? `rgba(44,22,6,${0.14 + r() * 0.34})` : `rgba(255,236,180,${0.12 + r() * 0.28})`;
+      m.fillRect(Math.cos(a) * d, Math.sin(a) * d, 0.35 + r() * 0.6, 0.35 + r() * 0.6);
+    }
+    m.strokeStyle = 'rgba(40,20,6,0.34)'; m.lineWidth = 0.28;
+    for (let i = 0; i < 14; i++) {
+      let x = (r() - 0.5) * R * 1.7, y = (r() - 0.5) * R * 1.7;
+      m.beginPath(); m.moveTo(x, y);
+      for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 6; y += (r() - 0.35) * 5; m.lineTo(x, y); }
+      m.stroke();
+    }
+  }
   function drawSunFace(c, x, y, r, dusk) {
-    const t = performance.now() * 0.0004;
-    const look = Math.sin(t) * 0.5 + Math.sin(t * 2.3) * 0.5;
+    const key = dusk ? 'dusk' : 'day';
+    if (!sunFaceCache[key]) {
+      const cv = sunFaceCache[key] = document.createElement('canvas');
+      cv.width = cv.height = 176;
+      const m = cv.getContext('2d');
+      m.scale(4, 4); m.translate(22, 22);
+      m.beginPath(); m.arc(0, 0, 20.4, 0, Math.PI * 2); m.clip();
+      const g = m.createRadialGradient(-5, -6, 2, 0, 0, 22);
+      g.addColorStop(0, dusk ? '#e8b87a' : '#e9cf86'); g.addColorStop(0.62, dusk ? '#b4622c' : '#b98a30'); g.addColorStop(1, dusk ? '#5e2410' : '#684414');
+      m.fillStyle = g; m.fillRect(-22, -22, 44, 44);
+      const ink = '#2a1406';
+      m.strokeStyle = ink; m.lineCap = 'round';
+      // 輪郭に沿う陰の線刻
+      m.lineWidth = 0.4;
+      for (let i = 0; i < 16; i++) { m.globalAlpha = 0.5; m.beginPath(); m.arc(-3 - i * 0.12, -2, 12 + i * 0.6, -0.5, 1.5); m.stroke(); }
+      m.globalAlpha = 0.65;
+      for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { m.beginPath(); m.moveTo(s * (7.5 + i * 1.5), 1.5 + i * 0.5); m.lineTo(s * (5 + i * 1.4), 10 - i * 0.3); m.stroke(); }
+      m.globalAlpha = 1;
+      for (const s of [-1, 1]) {
+        const ex = s * 7, ey = -3.6;
+        const sh = m.createRadialGradient(ex, ey, 1, ex, ey, 7); sh.addColorStop(0, 'rgba(50,20,4,0.55)'); sh.addColorStop(1, 'rgba(50,20,4,0)');
+        m.fillStyle = sh; m.fillRect(ex - 7, ey - 7, 14, 14);
+        m.fillStyle = '#d8c9a0'; m.beginPath(); m.moveTo(ex - 4.6, ey); m.quadraticCurveTo(ex, ey - 3.4, ex + 4.6, ey); m.quadraticCurveTo(ex, ey + 2.6, ex - 4.6, ey); m.fill();
+        // 眉から鼻へ続く一本の線
+        m.lineWidth = 1.1; m.beginPath(); m.moveTo(s * 12.6, -5.6); m.quadraticCurveTo(s * 7.5, -11, s * 2, -7); m.quadraticCurveTo(s * 1.2, -2, s * 1.5, 4); m.stroke();
+        m.lineWidth = 0.6; m.beginPath(); m.moveTo(ex - 4.6, ey + 3.4); m.quadraticCurveTo(ex, ey + 5.6, ex + 4.6, ey + 2.8); m.moveTo(ex - 3.4, ey + 5.6); m.quadraticCurveTo(ex, ey + 7, ex + 3.4, ey + 5.2); m.stroke();
+      }
+      m.lineWidth = 0.9; m.beginPath(); m.moveTo(1.5, 4); m.quadraticCurveTo(3, 6.4, 0.6, 6.4); m.quadraticCurveTo(-0.6, 7.6, -2.6, 5.8); m.stroke();
+      // への字に結んだ小さな口
+      m.fillStyle = '#6e2412'; m.beginPath(); m.moveTo(-5.2, 11.4); m.quadraticCurveTo(-2, 8.6, 0, 9.8); m.quadraticCurveTo(2, 8.6, 5.2, 11.4); m.quadraticCurveTo(0, 10.4, -5.2, 11.4); m.fill();
+      m.beginPath(); m.moveTo(-5.6, 11.8); m.quadraticCurveTo(0, 9.8, 5.6, 11.8); m.stroke();
+      m.lineWidth = 0.5; m.beginPath(); m.moveTo(-3, 13.4); m.quadraticCurveTo(0, 12.4, 3, 13.4); m.moveTo(-2.4, 16.4); m.quadraticCurveTo(0, 15, 2.4, 16.4); m.stroke();
+      crackle(m, 20.4, 801);
+    }
+    const t = performance.now() * 0.0003;
+    const look = Math.max(-1, Math.min(1, Math.sin(t) * 1.8));
     c.save();
     c.translate(x, y);
     c.scale(r / 21, r / 21);
-    const ink = '#4a250c';
-    c.strokeStyle = ink; c.lineCap = 'round';
-    // 頬の陰影
-    c.lineWidth = 0.5; c.beginPath();
-    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { c.moveTo(s * (10 + i * 1.8), 2 + i); c.lineTo(s * (8 + i * 1.8), 8 + i * 0.6); }
-    c.stroke();
+    c.drawImage(sunFaceCache[key], -22, -22, 44, 44);
     for (const s of [-1, 1]) {
-      const ex = s * 7.2, ey = -4;
-      c.fillStyle = '#fdf3d2';
-      c.beginPath(); c.moveTo(ex - 5, ey); c.quadraticCurveTo(ex, ey - 4.4, ex + 5, ey); c.quadraticCurveTo(ex, ey + 2.8, ex - 5, ey); c.fill();
-      c.lineWidth = 0.8; c.stroke();
-      c.fillStyle = ink; c.beginPath(); c.arc(ex + look * 2.4, ey - 0.4, 1.7, 0, Math.PI * 2); c.fill();
-      // 重いまぶたと眉
-      c.fillStyle = dusk ? '#d98a40' : '#e6b84e';
-      c.beginPath(); c.moveTo(ex - 5, ey); c.quadraticCurveTo(ex, ey - 4.4, ex + 5, ey); c.quadraticCurveTo(ex, ey - 1.6, ex - 5, ey); c.fill();
-      c.lineWidth = 1; c.beginPath(); c.moveTo(ex - 5, ey); c.quadraticCurveTo(ex, ey - 1.6, ex + 5, ey); c.stroke();
-      c.lineWidth = 1.5; c.beginPath(); c.moveTo(ex - s * 4.8, ey - 5); c.quadraticCurveTo(ex + s * 0.5, ey - 9, ex + s * 5.6, ey - 6); c.stroke();
-      c.lineWidth = 0.6; c.beginPath(); c.moveTo(ex - 4, ey + 3.4); c.quadraticCurveTo(ex, ey + 5.2, ex + 4, ey + 3.4); c.stroke();
+      const ex = s * 7, ey = -3.6;
+      c.save();
+      c.beginPath(); c.moveTo(ex - 4.6, ey); c.quadraticCurveTo(ex, ey - 3.4, ex + 4.6, ey); c.quadraticCurveTo(ex, ey + 2.6, ex - 4.6, ey); c.clip();
+      c.fillStyle = '#1c0d04'; c.beginPath(); c.arc(ex + look * 2.5, ey - 0.5, 1.75, 0, Math.PI * 2); c.fill();
+      c.fillStyle = dusk ? '#9a5426' : '#a27a2c'; c.fillRect(ex - 5, ey - 5, 10, 3.9);
+      c.restore();
+      c.strokeStyle = '#2a1406'; c.lineWidth = 0.9;
+      c.beginPath(); c.moveTo(ex - 4.6, ey - 0.4); c.quadraticCurveTo(ex, ey - 1.7, ex + 4.6, ey - 0.4); c.stroke();
+      c.lineWidth = 0.6; c.beginPath(); c.moveTo(ex - 4.6, ey); c.quadraticCurveTo(ex, ey + 2.6, ex + 4.6, ey); c.moveTo(ex - 4.6, ey - 0.8); c.quadraticCurveTo(ex, ey - 4.6, ex + 4.6, ey - 0.8); c.stroke();
     }
-    // 長い鼻
-    c.lineWidth = 1; c.beginPath();
-    c.moveTo(-2.2, -7); c.quadraticCurveTo(-0.6, -1, -2.6, 4.6); c.quadraticCurveTo(-2.4, 7, 0.4, 6); c.quadraticCurveTo(2.4, 7.2, 3, 4.8); c.stroke();
-    // 片端だけ上がる薄笑い
-    c.lineWidth = 1.2; c.beginPath(); c.moveTo(-7, 11.4); c.bezierCurveTo(-3, 9.6, -1, 11.2, 0.4, 10.8); c.bezierCurveTo(3, 12.6, 6, 11, 8.4, 8); c.stroke();
-    c.lineWidth = 0.7; c.beginPath(); c.moveTo(-3, 14); c.quadraticCurveTo(0.6, 15.4, 4, 13.6); c.moveTo(8, 6.4); c.quadraticCurveTo(10, 7.6, 9.4, 9.6); c.stroke();
     c.restore();
   }
 
-  // 横顔の三日月
+  // 中世写本の月（こけた横顔の三日月）
   let moonFaceCanvas = null;
   function drawMoonFace(c) {
     if (!moonFaceCanvas) {
@@ -3755,28 +3826,41 @@
       moonFaceCanvas.width = moonFaceCanvas.height = 176;
       const m = moonFaceCanvas.getContext('2d');
       m.scale(4, 4); m.translate(22, 22);
-      const g = m.createRadialGradient(-12, -4, 2, -4, 0, 22);
-      g.addColorStop(0, '#fffdf2'); g.addColorStop(0.6, '#e6dcc0'); g.addColorStop(1, '#a89e86');
-      m.fillStyle = g; m.strokeStyle = '#3c342a'; m.lineWidth = 0.8; m.lineCap = 'round';
+      const g = m.createRadialGradient(-13, -5, 2, -4, 0, 23);
+      g.addColorStop(0, '#e9e2c6'); g.addColorStop(0.55, '#b4ac8c'); g.addColorStop(1, '#5e5a48');
+      m.fillStyle = g; m.strokeStyle = '#1e1a12'; m.lineWidth = 0.9; m.lineCap = 'round';
       m.beginPath();
-      m.moveTo(8, -18.5);
-      m.bezierCurveTo(-27, -25, -27, 25, 8, 18.5);        // 外側の弧
-      m.bezierCurveTo(2, 18, -1, 15.5, -1.2, 12.5);       // とがった顎
-      m.quadraticCurveTo(3.4, 12, 0.4, 9);                // 下唇
-      m.quadraticCurveTo(-1.4, 7.8, 1.8, 6.4);            // 口
-      m.quadraticCurveTo(-0.4, 5, -0.8, 3.6);
-      m.bezierCurveTo(8.5, 3.4, 7, 0, -2.4, -6);          // かぎ鼻
-      m.quadraticCurveTo(0.2, -8.4, -1.4, -10.5);         // 眉
-      m.bezierCurveTo(-1.5, -15, 2, -18, 8, -18.5);
+      m.moveTo(9, -19);
+      m.bezierCurveTo(-28, -25.5, -28, 25.5, 9, 19);
+      m.bezierCurveTo(2, 18.6, -2.4, 17, -2.6, 13);        // 長い顎
+      m.quadraticCurveTo(1.8, 11.6, -0.6, 10);
+      m.quadraticCurveTo(-2, 8.8, 0.6, 7.6);               // 結んだ口
+      m.quadraticCurveTo(-1.6, 6.6, -1.6, 5);
+      m.bezierCurveTo(7, 5.6, 5.4, 1.6, -2.2, -6.4);       // 鼻
+      m.quadraticCurveTo(0.8, -8.6, -1, -11);
+      m.bezierCurveTo(-1.6, -15.6, 2.4, -18.6, 9, -19);
       m.closePath(); m.fill(); m.stroke();
-      // 半眼
-      m.beginPath(); m.moveTo(-10, -5.4); m.quadraticCurveTo(-6.6, -8, -3.4, -5); m.quadraticCurveTo(-6.6, -3.2, -10, -5.4); m.fillStyle = '#fffaf0'; m.fill(); m.stroke();
-      m.fillStyle = '#2c241a'; m.beginPath(); m.arc(-4.9, -5, 1.25, 0, Math.PI * 2); m.fill();
-      m.lineWidth = 1.2; m.beginPath(); m.moveTo(-10.4, -6); m.quadraticCurveTo(-6.6, -5.6, -3.2, -5.4); m.stroke();
-      m.beginPath(); m.moveTo(-11.5, -9.6); m.quadraticCurveTo(-6, -12.4, -1.8, -9.2); m.stroke();
-      m.lineWidth = 0.8; m.beginPath(); m.moveTo(-1, 6.4); m.quadraticCurveTo(-5, 8.2, -8, 4.6); m.moveTo(-9, -2.6); m.quadraticCurveTo(-6.4, -1.4, -4, -2.4); m.stroke();
-      m.fillStyle = 'rgba(130,118,96,0.3)';
-      for (const [x, y, r] of [[-15, -3, 2.2], [-13, 8, 1.8], [-8, 13, 1.3], [-11, -13, 1.1]]) { m.beginPath(); m.arc(x, y, r, 0, Math.PI * 2); m.fill(); }
+      m.save(); m.clip();
+      m.lineWidth = 0.4; m.globalAlpha = 0.55;
+      for (let i = 0; i < 20; i++) { m.beginPath(); m.arc(6, 0, 12 + i * 0.55, 1.9, 4.4); m.stroke(); i += 0; }
+      for (let i = 0; i < 12; i++) { m.beginPath(); m.moveTo(-14 + i * 0.9, 2 + i * 0.2); m.lineTo(-9 + i * 0.8, 9 + i * 0.4); m.stroke(); }
+      m.globalAlpha = 1;
+      const sh = m.createRadialGradient(-7, -5, 1, -7, -5, 6.5); sh.addColorStop(0, 'rgba(28,22,10,0.7)'); sh.addColorStop(1, 'rgba(28,22,10,0)');
+      m.fillStyle = sh; m.fillRect(-14, -12, 14, 14);
+      for (const [x, y, r] of [[-15, -3, 2.4], [-13, 9, 2], [-7, 14, 1.4], [-11, -13, 1.3], [-17, 4, 1.1]]) {
+        m.fillStyle = 'rgba(60,54,36,0.4)'; m.beginPath(); m.arc(x, y, r, 0, Math.PI * 2); m.fill();
+        m.lineWidth = 0.4; m.beginPath(); m.arc(x, y, r, 2.6, 5.6); m.stroke();
+      }
+      crackle(m, 22, 977);
+      m.restore();
+      // 伏せた重いまぶた
+      m.fillStyle = '#d9d2b4'; m.beginPath(); m.moveTo(-10.4, -5); m.quadraticCurveTo(-6.6, -7.6, -3, -4.8); m.quadraticCurveTo(-6.6, -3, -10.4, -5); m.fill();
+      m.fillStyle = '#140f08'; m.beginPath(); m.arc(-4.7, -4.6, 1.35, 0, Math.PI * 2); m.fill();
+      m.fillStyle = '#8c8468'; m.beginPath(); m.moveTo(-10.6, -5.2); m.quadraticCurveTo(-6.6, -8.4, -2.8, -5); m.quadraticCurveTo(-6.6, -5.2, -10.6, -5.2); m.fill();
+      m.lineWidth = 1; m.beginPath(); m.moveTo(-10.6, -5.1); m.quadraticCurveTo(-6.6, -5.1, -2.8, -4.9); m.moveTo(-10.4, -5); m.quadraticCurveTo(-6.6, -3, -3, -4.8); m.stroke();
+      m.beginPath(); m.moveTo(-12, -8); m.quadraticCurveTo(-6, -12.6, -1.2, -9.4); m.stroke();
+      m.lineWidth = 0.6; m.beginPath(); m.moveTo(-10, -1.6); m.quadraticCurveTo(-6.6, 0.2, -3.6, -1.6);
+      m.moveTo(-1, 7.8); m.quadraticCurveTo(-4.4, 7.6, -6.6, 9.8); m.moveTo(-2, 3.6); m.quadraticCurveTo(-5.6, 5, -7.4, 9); m.stroke();
     }
     c.drawImage(moonFaceCanvas, -22, -22, 44, 44);
   }
@@ -4321,6 +4405,7 @@
   function civicName(b) {
     if (b.type === 'stall') return STALL_KINDS[subKind(b, 4)].name;
     if (b.type === 'fountain') return FOUNTAIN_KINDS[subKind(b, 3)];
+    if (b.osteria) return '食堂（オステリア）';
     if (b.shop) return '回廊の商店';
     return b.name;
   }
@@ -4348,7 +4433,13 @@
     { id: 'noble', name: '貴族の庭', hint: '宮殿のそばに噴水と薔薇', pts: 250 },
     { id: 'poet', name: '詩人の窓辺', hint: '塔の足もとに、水と花と……', pts: 300, secret: true }
   ];
-  let activeCombos = {};
+  let activeCombos = {}, comboLog = [];
+  const comboPos = (o) => ({ x: o.x !== undefined ? o.x : (o.x1 + o.x2) / 2, y: o.y !== undefined ? o.y : (o.y1 + o.y2) / 2 });
+  function spreadOut(list) {
+    const kept = [];
+    for (const o of list) { const p = comboPos(o); if (!kept.some(k => { const q = comboPos(k); return Math.hypot(p.x - q.x, p.y - q.y) < 60; })) kept.push(o); }
+    return kept;
+  }
   function findCombos() {
     const near = (a, b, r) => Math.hypot(a.x - b.x, a.y - b.y) < r;
     const of = (...types) => lowBuildings.filter(b => types.includes(b.type));
@@ -4373,6 +4464,7 @@
     }
     if (relaxMode || mode !== 'playing') { activeCombos = {}; return; }
     activeCombos = findCombos();
+    for (const id in activeCombos) if (id !== 'poet') activeCombos[id] = spreadOut(activeCombos[id]);
     const portico = activeCombos.portico;
     for (const h of lowBuildings) {
       if (h.type !== 'house') continue;
@@ -4389,8 +4481,14 @@
         const key = 'done_' + def.id;
         if (a[key]) continue;
         a[key] = true;
+        const p = comboPos(a);
+        if (comboLog.some(k => k.id === def.id && Math.hypot(k.x - p.x, k.y - p.y) < (def.id === 'poet' ? 20 : 60))) continue;
+        comboLog.push({ id: def.id, x: p.x, y: p.y });
         score += def.pts;
-        showPoem(`${def.secret ? '隠れた物語' : '組み合わせ'}「${def.name}」！ 誉れ +${def.pts}`, 'gold', 4600);
+        nobleReplyUntil = questOpenUntil = performance.now() + 7000; questSeen = true;
+        setTimeout(syncQuestUI, 30); setTimeout(syncQuestUI, 7100);
+        nobleFrame(`❦ ${def.secret ? '隠れた物語' : '組み合わせ成立'} ❦`, `「${def.name}」`, `誉れ +${def.pts}`);
+        playUnlockChime();
         playCheer();
         updateHUD();
       }
@@ -4402,6 +4500,7 @@
   const STORIES = {
     house: ['「二階の窓から娘が塔を数える。昨日は九つ、今日は十。」', '「この家の暖炉は祖母の代から火を絶やしたことがない。」', '「屋根裏に住む学生は、家賃の代わりにラテン語の手紙を書く。」', '「猫が一匹、どの家の猫でもある顔で眠っている。」'],
     rowhouse: ['「壁一枚の向こうの喧嘩も祝い事も、長屋じゅうの持ち物だ。」', '「織工の三兄弟は、機の音で互いの機嫌がわかる。」', '「夕餉どきには五軒分の豆の匂いがひとつになる。」'],
+    osteria: ['「女将は塔の本数より、鍋の数を気にしている。」', '「石工たちの賭けは、いつもここの勘定で決着する。」'],
     shop: ['「柱廊の下の靴屋は、雨の日ほどよく喋る。」', '「代書屋の机には、出されなかった恋文が三通ある。」', '「蝋燭屋の娘は、塔の窓に灯る火をどれも自分の品だと言う。」'],
     market: ['「秤の重りを削る商人がいる。皆が知っていて、値切る口実にする。」', '「胡椒ひと袋は、ここでは一頭の驢馬より重い。」', '「塔の影が日時計になる。影が井戸に届けば店じまいだ。」'],
     stall0: ['「魚売りのベルタは、ポー川の鰻を『昨日まで詩人だった』と言って売る。」', '「猫が行列のいちばん前にいる。常連である。」'],
@@ -4468,15 +4567,16 @@
           poly([P(x0, y0), P(x0 + s, y0), P(x0 + s, y0 + s), P(x0, y0 + s)], (i + j) % 2 ? '#e9dcbd' : '#cdb48c');
         }
       } else if (kind === 'portico') {
-        const n = 6, dx = (o.x2 - o.x1) / n, dy = (o.y2 - o.y1) / n;
-        for (let i = 0; i < n; i++) {
-          const x0 = o.x1 + dx * i, y0 = o.y1 + dy * i, x1 = x0 + dx, y1 = y0 + dy;
-          poly([P(x0, y0, 9), P(x1, y1, 9), P(x1, y1, 14), P(x0, y0, 14)], '#b9603f');
-          poly([P(x0, y0, 14), P(x1, y1, 14), P(x1, y1 - 5, 17), P(x0, y0 - 5, 17)], '#8e3a26');
-          const a0 = P(x0, y0, 0), a1 = P(x0, y0, 9), m = P((x0 + x1) / 2, (y0 + y1) / 2, 11), b1 = P(x1, y1, 9), b0 = P(x1, y1, 0);
-          c.strokeStyle = '#8a5a3a'; c.lineWidth = 2.2; c.beginPath();
-          c.moveTo(a0.x, a0.y); c.lineTo(a1.x, a1.y); c.quadraticCurveTo(m.x, m.y - 6, b1.x, b1.y); c.lineTo(b0.x, b0.y); c.stroke();
-        }
+        // 中ほどを切り出して、正面から少し斜めに見る
+        const len = Math.max(1, Math.hypot(o.x2 - o.x1, o.y2 - o.y1)), ux = (o.x2 - o.x1) / len, uy = (o.y2 - o.y1) / len;
+        const half = Math.min(len / 2, 19);
+        const seg = { x1: cx - ux * half, y1: cy - uy * half, x2: cx + ux * half, y2: cy + uy * half };
+        camYaw = 0.42 - Math.atan2(uy, ux); CAM_PITCH_Y = 0.56;
+        viewScale = Math.min(6.2, 215 / (half * 2));
+        viewCX = 0; viewCY = 0;
+        const m = worldToScreen(cx, cy, 5);
+        viewCX = W / 2 - m.x; viewCY = H * 0.48 - m.y;
+        drawPortico(c, seg);
       }
     } catch (e) {
       console.warn(e);
@@ -4489,7 +4589,7 @@
     let title, key;
     if (kind === 'civic') {
       title = civicName(o);
-      key = o.shop ? 'shop' : o.type === 'stall' ? 'stall' + subKind(o, 4) : o.type === 'fountain' ? 'fountain' + subKind(o, 3) : (o.type === 'house' && o.variant === 1) ? 'rowhouse' : o.type;
+      key = o.osteria ? 'osteria' : o.shop ? 'shop' : o.type === 'stall' ? 'stall' + subKind(o, 4) : o.type === 'fountain' ? 'fountain' + subKind(o, 3) : (o.type === 'house' && o.variant === 1) ? 'rowhouse' : o.type;
       rows.push(`<div><strong>大きさ：</strong>${o.w}m × ${o.h}m</div>`);
     } else if (kind === 'prop') {
       title = PROP_NAMES[o.kind] || '草花'; key = o.kind;
@@ -4511,6 +4611,8 @@
     specRows.innerHTML = rows.join('');
     specGuildNote.textContent = storyFor(key, o);
     paintPortrait(kind, o);
+    const food = kind === 'civic' && (o.osteria || o.type === 'market' || o.type === 'stall');
+    setDishButton(food ? '名物の品書きを見る' : null, () => showDish(dishIndex, title));
     specOverlay.classList.add('show');
   }
 
@@ -4582,6 +4684,7 @@
 
   // --- 城門
   function openSpecForGate(g) {
+    setDishButton(null);
     specTitle.textContent = g.name;
     specRows.innerHTML = [
       `<div><strong>方角：</strong>街の${g.dir}</div>`,
@@ -4595,7 +4698,7 @@
   let gatePainter = null;
 
   // --- 貴族の依頼 (一度に一件。失敗しても罰はない)
-  let quest = null, questWait = 3;
+  let quest = null, questWait = 3, questLog = [];
   function resetQuest() { quest = null; questWait = 3; }
   function ownTowers() { return towers.filter(t => !t.isHistoric && !t.abandoned); }
   function roadSide(t) {
@@ -4603,6 +4706,10 @@
     return t.y < y ? '北' : '南';
   }
   function makeQuest() {
+    for (let i = 0; i < 12; i++) { const q = drawQuest(); if (!questLog.includes(q.text)) return q; }
+    return null;
+  }
+  function drawQuest() {
     const house = pick(FAMILIES) + '家';
     const mine = towers.filter(t => t.buildProgress >= 1 && !t.abandoned);
     const civicFree = (type) => townUnlocked(type);
@@ -4641,7 +4748,7 @@
   function checkQuest() {
     if (!quest || mode !== 'playing' || relaxMode || !quest.ok()) return false;
     const pts = Math.round(quest.pts * ((activeCombos.noble || []).length ? 1.5 : 1));
-    score += pts; questsDone++;
+    score += pts; questsDone++; questLog.push(quest.text);
     const hit = quest.hit;
     let gift = '';
     if (hit && quest.match) {
@@ -4662,7 +4769,7 @@
     if (!active) { syncQuestUI(); return; }
     if (!quest) {
       if (ownTowers().length >= 2 && (questWait -= 0.7) <= 0) {
-        quest = makeQuest(); questSeen = false; questOpenUntil = 0;
+        quest = makeQuest(); if (!quest) { questWait = 30; return; } questSeen = false; questOpenUntil = 0;
         showPoem(`${quest.house}からの依頼「${quest.text}」`, 'gold', 4800);
         playUnlockChime();
       }
@@ -4886,16 +4993,19 @@
     if (wide < 0.22) return;
     const wf = Math.min(1, wide / 1.1);
     const nightF = getNightFactor();
+    const built = Math.max(0.01, Math.min(1, (t.displayHeight || t.height) / t.height));
     const dark = t.abandoned ? 'rgba(22,20,18,.8)' : (t.isGolden ? 'rgba(92,58,6,.75)' : 'rgba(26,14,8,.75)');
     // 足場穴 (段ごとに並ぶ)
     if (!t.isGolden && !t.isSilver) {
       c.fillStyle = 'rgba(30,14,6,.5)';
-      const rows = Math.max(3, Math.floor(t.displayHeight / 9)), hole = Math.max(0.6, 1.05 * viewScale);
-      for (let i = 1; i < rows; i++) for (const u of [0.18, 0.82]) { const p = at(u, i / rows); c.fillRect(p.x - hole / 2, p.y, hole * wf, hole); }
+      const rows = Math.max(3, Math.floor(t.height / 9)), hole = Math.max(0.6, 1.05 * viewScale);
+      for (let i = 1; i < rows && i / rows < built * 0.97; i++) for (const u of [0.18, 0.82]) { const p = at(u, i / rows / built); c.fillRect(p.x - hole / 2, p.y, hole * wf, hole); }
     }
     for (const o of openingsOf(t)[k]) {
       if (t.windowStyle === 'none' && !o.door) continue;
-      const p = at(o.u, o.z), p0 = at(o.u - 0.12, o.z), p1 = at(o.u + 0.12, o.z);
+      const z = o.z / built;
+      if (z > (o.door ? 0.9 : 0.94)) continue;
+      const p = at(o.u, z), p0 = at(o.u - 0.12, z), p1 = at(o.u + 0.12, z);
       const slope = Math.max(-0.7, Math.min(0.7, (p1.y - p0.y) / ((p1.x - p0.x) || 1)));
       const s = viewScale * o.s;
       const hh = (o.door ? 6 : (t.windowStyle === 'slit' ? 5.2 : 4.4)) * s;
@@ -5033,9 +5143,542 @@
     if (mini) mini.style.transform = `rotate(${deg}deg)`;
   }
 
+  // ==================== 7.3.2 柱廊・街の雪 ====================
+  function drawPortico(ctx, pt) {
+    const dx = pt.x2 - pt.x1, dy = pt.y2 - pt.y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 1) return;
+    const nx = -dy / len, ny = dx / len;
+    const P = (u, side, z) => worldToScreen(pt.x1 + dx * u + nx * side, pt.y1 + dy * u + ny * side, z);
+    const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); };
+    const quad = (pts, fill, stroke) => {
+      path(pts); ctx.fillStyle = fill; ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.6; ctx.stroke(); }
+    };
+    const line = (a, b, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.6, w * viewScale); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); };
+    const front = P(0.5, 3, 0).depth >= P(0.5, -3, 0).depth ? 3 : -3;
+    const arches = Math.max(2, Math.round(len / 7.5));
+    // 床の影と奥の壁
+    quad([P(0, -3, 0), P(1, -3, 0), P(1, 3.4, 0), P(0, 3.4, 0)], 'rgba(48,30,16,0.30)');
+    quad([P(0, -front, 0), P(1, -front, 0), P(1, -front, 8), P(0, -front, 8)], '#9a6c48', '#3f2614');
+    quad([P(0, -front, 0), P(1, -front, 0), P(1, -front, 8), P(0, -front, 8)], 'rgba(40,20,10,0.28)');
+    for (let k = 0; k < arches; k++) {
+      const u = (k + 0.32) / arches, v = (k + 0.68) / arches;
+      quad([P(u, -front, 0), P(v, -front, 0), P(v, -front, 3.6), P(u, -front, 3.6)], '#3a2316');
+    }
+    // 手前の列柱と半円アーチ
+    for (let k = 0; k < arches; k++) {
+      const u0 = k / arches, u1 = (k + 1) / arches, m = (u0 + u1) / 2, half = (u1 - u0) * 0.5 - 0.6 / len;
+      const curve = [];
+      for (let i = 0; i <= 10; i++) { const a = Math.PI * (1 - i / 10); curve.push(P(m + Math.cos(a) * half, front, 4 + Math.sin(a) * 2.9)); }
+      quad([P(u0, front, 4), ...curve, P(u1, front, 4), P(u1, front, 8), P(u0, front, 8)], '#dcc29a');
+      ctx.strokeStyle = '#8a4a2c'; ctx.lineWidth = Math.max(0.6, 0.55 * viewScale);
+      ctx.beginPath(); curve.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+    }
+    line(P(0, front, 8), P(1, front, 8), '#5a3c22', 0.5);
+    for (let k = 0; k <= arches; k++) {
+      const u = k / arches;
+      line(P(u, front, 0), P(u, front, 4), '#8a7152', 1.9);
+      line(P(u, front, 0.2), P(u, front, 3.8), '#f3e4c2', 1.2);
+      const w = 0.9 / len;
+      line(P(u - w, front, 4), P(u + w, front, 4), '#f8ecd0', 0.9);
+      line(P(u - w, front, 0.3), P(u + w, front, 0.3), '#bfa57c', 1);
+    }
+    // 瓦屋根
+    const slopes = [[-front * 1.3, '#8e3622'], [front * 1.35, '#b44e32']];
+    for (const [side, col] of slopes) {
+      quad([P(0, side, 7.9), P(1, side, 7.9), P(1, 0, 11), P(0, 0, 11)], col, '#4a1b10');
+      for (let k = 1; k < arches * 4; k++) { const u = k / (arches * 4); line(P(u, side, 7.9), P(u, 0, 11), 'rgba(255,196,150,0.42)', 0.25); }
+      if (snowDepth > 0.04) {
+        const c = 0.3 + 0.66 * snowDepth, s = side * c, z = 11 - 3.1 * c;
+        quad([P(0, s, z), P(1, s, z), P(1, 0, 11.1), P(0, 0, 11.1)], `rgba(246,249,255,${0.5 + 0.45 * snowDepth})`);
+      }
+    }
+    line(P(0, 0, 11), P(1, 0, 11), snowDepth > 0.2 ? '#f6f9ff' : '#7c2c18', 0.9);
+  }
+  // 面の上側に積もる雪。a,b が軒、c,d が棟
+  function snowSlope(c, a, b, cc, d) {
+    if (snowDepth < 0.04) return;
+    const mix = (p, q, u) => ({ x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u });
+    const k = 0.28 + 0.66 * snowDepth, l = mix(d, a, k), r = mix(cc, b, k), m = mix(l, r, 0.5);
+    c.beginPath(); c.moveTo(d.x, d.y); c.lineTo(cc.x, cc.y); c.lineTo(r.x, r.y);
+    c.quadraticCurveTo(m.x, m.y + 1.2 * viewScale, l.x, l.y); c.closePath();
+    c.fillStyle = `rgba(244,248,255,${0.5 + 0.44 * snowDepth})`; c.fill();
+  }
+  function snowDab(c, x, y, rx, ry, a = 0.95) {
+    if (snowDepth < 0.04) return;
+    c.fillStyle = `rgba(246,249,255,${a * snowDepth})`;
+    c.beginPath(); c.ellipse(x, y, rx * (0.5 + 0.5 * snowDepth), ry * (0.5 + 0.5 * snowDepth), 0, 0, Math.PI * 2); c.fill();
+  }
+  // 下図の家根と木立を白くした版
+  let snowMapCache = null;
+  function snowMap() {
+    if (snowMapCache) return snowMapCache;
+    const cv = document.createElement('canvas');
+    cv.width = mapCanvas.width; cv.height = mapCanvas.height;
+    const g = cv.getContext('2d');
+    g.drawImage(mapCanvas, 0, 0);
+    const img = g.getImageData(0, 0, cv.width, cv.height), d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      const r = d[i], gr = d[i + 1], b = d[i + 2];
+      let a = 0;
+      if (r - b > 34 && r - gr > 17) a = 0.9;                       // 瓦屋根
+      else if (gr >= r - 4 && gr - b > 12) a = 0.58;                // 木と草
+      else if (r > b + 10) a = 0.15;                                // 地面
+      if (a) { d[i] = r + (244 - r) * a; d[i + 1] = gr + (247 - gr) * a; d[i + 2] = b + (253 - b) * a; }
+    }
+    g.putImageData(img, 0, 0);
+    snowMapCache = cv;
+    return cv;
+  }
+
+  // ==================== 7.4 季節の景色・祭り・名物図鑑・中世の太陽と月 ====================
+  const skey = () => (currentSeason ? currentSeason.key : 'spring');
+  function seededRnd(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+
+  // 銅版画のザラつき（点と短い線の粒子）
+  let grainTile = null;
+  function grainPattern(c) {
+    if (!grainTile) {
+      grainTile = document.createElement('canvas'); grainTile.width = grainTile.height = 160;
+      const g = grainTile.getContext('2d'), r = seededRnd(7411);
+      for (let i = 0; i < 2600; i++) {
+        g.fillStyle = r() < 0.68 ? `rgba(46,30,14,${0.25 + r() * 0.55})` : `rgba(255,246,218,${0.25 + r() * 0.5})`;
+        const s = r() < 0.94 ? 0.8 : 1.6; g.fillRect(r() * 160, r() * 160, s, s);
+      }
+      g.strokeStyle = 'rgba(46,30,14,0.35)'; g.lineWidth = 0.5;
+      for (let i = 0; i < 260; i++) { const x = r() * 160, y = r() * 160; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2 + r() * 4, y - 1 - r() * 3); g.stroke(); }
+    }
+    return c.createPattern(grainTile, 'repeat');
+  }
+
+  // ---- 遠景の季節の色 [昼, 夜]
+  const LAND_SEASON = {
+    spring: { h1: ['#7f9a4e', '#b9b974'], h2: ['#5f8038', '#a9ad68'], tree: 'rgba(72,104,44,0.9)', lake: ['#b4dcd2', '#5f9e98'], dots: ['#f6b9c8', '#fff4ea', '#f4d352', '#e98aa6'], crag: null },
+    summer: { h1: ['#3f7230', '#84a046'], h2: ['#2e5c22', '#6f8c38'], tree: 'rgba(30,70,24,0.95)', lake: ['#92cbd8', '#2f7690'], dots: ['#c9b04a', '#5e8c34'], crag: null },
+    autumn: { h1: ['#a4632a', '#c99a4a'], h2: ['#8a421e', '#b57c34'], tree: null, lake: ['#c6c4a4', '#6e7a66'], dots: ['#c0391f', '#e07a1f', '#e8b230', '#8c2a18'], crag: ['#a8451f', '#d98a2a', '#7c3418'] },
+    winter: { h1: ['#dfe4e6', '#c8ced2'], h2: ['#eef1f0', '#cdd3d4'], tree: 'rgba(54,68,66,0.92)', lake: ['#dbe8ee', '#8ea9b8'], dots: ['#ffffff'], crag: null }
+  };
+
+  // 丘に季節の点描（花・葉・雪）と、銅版画の線刻をのせる
+  function landDetails(c, W, base, H, night) {
+    const S = LAND_SEASON[skey()], r = seededRnd(9173);
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha = night ? 0.4 : 0.9;
+    const n = skey() === 'summer' ? 260 : 520;
+    for (let i = 0; i < n; i++) {
+      const x = r() * W, y = base - 12 + r() * 36;
+      c.fillStyle = S.dots[Math.floor(r() * S.dots.length)];
+      c.beginPath(); c.ellipse(x, y, 0.7 + r() * 1.1, 0.6 + r() * 0.8, 0, 0, Math.PI * 2); c.fill();
+    }
+    // 丘の線刻
+    c.globalAlpha = night ? 0.25 : 0.34; c.strokeStyle = '#3a2a12'; c.lineWidth = 0.55;
+    for (let i = 0; i < 520; i++) {
+      const x = r() * W, y = base - 24 + r() * 50, l = 3 + r() * 7;
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * 0.5, y - 2, x + l, y + (r() - 0.3) * 2); c.stroke();
+    }
+    // 空と山の横線
+    c.globalAlpha = 0.13;
+    for (let y = 4; y < base - 20; y += 3.2) { c.beginPath(); for (let x = 0; x < W; x += 26) { const j = r() * 14; c.moveTo(x + j, y); c.lineTo(x + j + 8 + r() * 12, y + (r() - 0.5)); } c.stroke(); }
+    c.globalAlpha = night ? 0.3 : 0.5;
+    c.fillStyle = grainPattern(c); c.fillRect(0, 0, W, H);
+    c.restore();
+  }
+  function cragSeason(c, x, w, h, y, rnd2) {
+    const S = LAND_SEASON[skey()];
+    if (skey() === 'winter') {
+      // 雪を頂く峰
+      c.fillStyle = 'rgba(242,246,250,0.86)';
+      c.beginPath(); c.moveTo(x - w, y - h * 0.5); c.lineTo(x - w, y - h * 1.3); c.lineTo(x + w, y - h * 1.3); c.lineTo(x + w, y - h * 0.5);
+      for (let i = 6; i >= 0; i--) c.lineTo(x - w + (2 * w * i) / 6, y - h * (0.5 + (i % 2) * 0.2));
+      c.closePath(); c.fill();
+    } else if (S.crag) {
+      for (let k = 0; k < 36; k++) {
+        c.fillStyle = S.crag[k % S.crag.length];
+        c.beginPath(); c.arc(x + (rnd2() - 0.5) * w * 1.7, y - rnd2() * h * 0.5, 1 + rnd2() * 2, 0, Math.PI * 2); c.fill();
+      }
+    }
+  }
+
+  // ---- 城外の野の季節（花・木々・雪）
+  let seasonCanvas = null, seasonCanvasKey = '';
+  function seasonLayer() {
+    const key = skey() + (getNightFactor() > 0.35 ? 'n' : '') + mapEra;
+    if (seasonCanvas && key === seasonCanvasKey) return seasonCanvas;
+    seasonCanvasKey = key;
+    const s = skey(), night = getNightFactor() > 0.35;
+    seasonCanvas = seasonCanvas || document.createElement('canvas');
+    seasonCanvas.width = seasonCanvas.height = 1500;
+    const c = seasonCanvas.getContext('2d');
+    c.setTransform(1.5, 0, 0, 1.5, 0, 0);
+    c.clearRect(0, 0, 1000, 1000);
+    c.translate(230, 230);
+    const outside = () => { c.beginPath(); c.rect(-230, -230, 1000, 1000); CITY_WALL.forEach((v, i) => { const x = CX + (v.x - CX) * 1.045, y = CY + (v.y - CY) * 1.045; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
+    c.save(); outside(); c.clip('evenodd');
+    // 地の色
+    const tint = { spring: '150,186,84', summer: '62,128,38', autumn: '190,112,34', winter: '240,245,250' }[s];
+    const wash = c.createRadialGradient(CX, CY, 190, CX, CY, 430);
+    wash.addColorStop(0, `rgba(${tint},${s === 'winter' ? 0.66 : 0.44})`); wash.addColorStop(0.7, `rgba(${tint},${s === 'winter' ? 0.55 : 0.34})`); wash.addColorStop(1, `rgba(${tint},0)`);
+    c.fillStyle = wash; c.fillRect(-230, -230, 1000, 1000);
+    const r = seededRnd(5531);
+    const roadPts = [];
+    for (const g of GATES) for (let d = 0; d <= 225; d += 7) roadPts.push(gatePoint(g, d, 0));
+    const free = (x, y, m) => !nearReno(x, y, m) && !roadPts.some(p => Math.abs(p.x - x) < 8 + m && Math.abs(p.y - y) < 8 + m);
+    const spot = () => { for (let i = 0; i < 12; i++) { const a = r() * Math.PI * 2, d = 196 + r() * 196, x = CX + Math.cos(a) * d, y = CY + Math.sin(a) * d; if (!pointInPolygon(x, y, CITY_WALL) && free(x, y, 3)) return { x, y, fade: Math.max(0.25, 1 - Math.max(0, d - 320) / 110) }; } return null; };
+    // 草むらの線刻
+    c.lineWidth = 0.6;
+    c.strokeStyle = { spring: 'rgba(52,86,28,0.65)', summer: 'rgba(24,66,16,0.7)', autumn: 'rgba(112,60,16,0.65)', winter: 'rgba(96,112,128,0.5)' }[s];
+    for (let i = 0; i < 900; i++) { const p = spot(); if (!p) continue; c.beginPath(); for (let k = -2; k <= 2; k++) { c.moveTo(p.x + k * 1.2, p.y); c.lineTo(p.x + k * 2, p.y - 2.5 - r() * 2); } c.stroke(); }
+    // 花・落ち葉・雪
+    const dots = { spring: ['#fbc4d2', '#ffffff', '#f7d548', '#e4708f', '#b59ae0'], summer: ['#f2d24a', '#d84a2a', '#ffffff'], autumn: ['#c9381c', '#e58220', '#edbc34', '#8c2c14'], winter: ['#ffffff', '#eaf2fb'] }[s];
+    const clusters = { spring: 260, summer: 90, autumn: 220, winter: 160 }[s];
+    for (let i = 0; i < clusters; i++) {
+      const p = spot(); if (!p) continue;
+      const col = dots[Math.floor(r() * dots.length)];
+      c.globalAlpha = p.fade * (night ? 0.55 : 0.95); c.fillStyle = col;
+      for (let k = 0; k < 7; k++) { c.beginPath(); c.arc(p.x + (r() - 0.5) * 13, p.y + (r() - 0.5) * 9, s === 'winter' ? 1 + r() * 2 : 0.8 + r() * 0.9, 0, Math.PI * 2); c.fill(); }
+    }
+    // 木々
+    const leaves = { spring: [['#e79ab0', '#f7c4d2', '#fde6ec'], ['#5c8a34', '#7eaa48', '#a8c868']], summer: [['#1f4a18', '#33681f', '#5a8c32'], ['#2a5a1e', '#457a26', '#74a23c']], autumn: [['#7c2412', '#b8401a', '#e07426'], ['#9a6418', '#d0942a', '#eec04a']], winter: [['#54463a', '#6c5c4c', '#eef3f8'], ['#1e3a30', '#2e5044', '#eef3f8']] }[s];
+    const trees = [];
+    for (let i = 0; i < 210; i++) { const p = spot(); if (p) trees.push(p); }
+    trees.sort((a, b) => a.y - b.y).forEach((p, i) => {
+      const t = leaves[i % 2], R = 3.2 + r() * 3.4;
+      c.globalAlpha = p.fade * (night ? 0.7 : 1);
+      c.fillStyle = 'rgba(30,20,8,0.28)'; c.beginPath(); c.ellipse(p.x + R * 0.8, p.y + 1, R * 1.1, R * 0.4, 0, 0, Math.PI * 2); c.fill();
+      if (s === 'winter' && i % 2 === 0) {
+        c.strokeStyle = t[0]; c.lineWidth = 0.9; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x, p.y - R * 2);
+        for (const [a, b] of [[-1, 1.5], [1, 1.7], [-0.7, 2.1], [0.6, 2.2]]) { c.moveTo(p.x, p.y - R * 0.9); c.lineTo(p.x + a * R, p.y - R * b); }
+        c.stroke();
+        c.fillStyle = t[2]; for (const [a, b] of [[-1, 1.6], [1, 1.8], [0, 2.1]]) { c.beginPath(); c.arc(p.x + a * R * 0.8, p.y - R * b, 1, 0, Math.PI * 2); c.fill(); }
+      } else if (s === 'winter') {
+        for (let k = 0; k < 3; k++) {
+          const yy = p.y - R * 0.7 * k, w = R * (1.05 - k * 0.26);
+          c.fillStyle = t[1]; c.beginPath(); c.moveTo(p.x - w, yy); c.lineTo(p.x, yy - R * 1.25); c.lineTo(p.x + w, yy); c.closePath(); c.fill();
+          c.fillStyle = t[2]; c.beginPath(); c.moveTo(p.x - w * 0.5, yy - R * 0.65); c.lineTo(p.x, yy - R * 1.25); c.lineTo(p.x + w * 0.5, yy - R * 0.65); c.closePath(); c.fill();
+        }
+      } else {
+        for (const [ox, oy, k, q] of [[0, 1.1, 1, 0], [-0.55, 1.35, 0.75, 1], [0.5, 1.4, 0.7, 0], [-0.15, 1.8, 0.65, 1], [-0.35, 1.95, 0.34, 2]]) { c.fillStyle = t[q]; c.beginPath(); c.arc(p.x + ox * R, p.y - oy * R, R * k, 0, Math.PI * 2); c.fill(); }
+        c.strokeStyle = 'rgba(40,24,8,0.4)'; c.lineWidth = 0.5; c.beginPath(); c.arc(p.x, p.y - R * 1.1, R, 0.1, 2.2); c.stroke();
+      }
+    });
+    c.globalAlpha = night ? 0.25 : 0.45; c.fillStyle = grainPattern(c); c.fillRect(-230, -230, 1000, 1000);
+    // 川の上は塗らない
+    c.globalAlpha = 1; c.globalCompositeOperation = 'destination-out';
+    riverRibbon(c, RENO, 1.1, 0.1, 29); c.fillStyle = '#000'; c.fill();
+    c.restore();
+    return seasonCanvas;
+  }
+
+  // ---- レーノ川の水の色と岸辺
+  const RIVER_SEASON = {
+    spring: { day: ['#c4e6dc', '#58aaa0', '#2f7c78'], bank: 'rgba(112,152,56,0.62)', flowers: ['#fbc4d2', '#ffffff', '#f7d548'] },
+    summer: { day: ['#a8d4e4', '#3a86a8', '#1e567c'], bank: 'rgba(48,110,30,0.66)', flowers: ['#3f7a24', '#5c9632'] },
+    autumn: { day: ['#c9c4a0', '#7d8760', '#4c5e46'], bank: 'rgba(168,92,28,0.62)', flowers: ['#c9381c', '#e58220', '#edbc34'] },
+    winter: { day: ['#e4eef3', '#93afbf', '#5c7c92'], bank: 'rgba(236,242,248,0.85)', flowers: ['#ffffff'] }
+  };
+  function riverSeasonDeco(c, pts) {
+    const s = skey(), R = RIVER_SEASON[s], r = seededRnd(3321);
+    // 岸の花・葉
+    for (let i = 2; i < pts.length - 2; i++) {
+      for (const side of [-1, 1]) {
+        const p = pts[i], d = p.w * (0.68 + r() * 0.18);
+        c.fillStyle = R.flowers[Math.floor(r() * R.flowers.length)];
+        for (let k = 0; k < 2; k++) { c.beginPath(); c.arc(p.x - p.ty * d * side + (r() - 0.5) * 7, p.y + p.tx * d * side + (r() - 0.5) * 7, 0.9 + r(), 0, Math.PI * 2); c.fill(); }
+      }
+    }
+    // 水面に浮くもの（花びら・落ち葉・氷）
+    if (s === 'summer') return;
+    for (let i = 0; i < 70; i++) {
+      const p = pts[Math.floor(r() * pts.length)], off = (r() - 0.5) * p.w * 0.6;
+      c.save(); c.translate(p.x - p.ty * off, p.y + p.tx * off); c.rotate(r() * 6);
+      c.fillStyle = s === 'winter' ? 'rgba(248,252,255,0.82)' : R.flowers[i % R.flowers.length];
+      c.beginPath(); c.ellipse(0, 0, s === 'winter' ? 2 + r() * 3.5 : 1.7, s === 'winter' ? 1.4 + r() * 1.6 : 0.9, 0, 0, Math.PI * 2); c.fill(); c.restore();
+    }
+  }
+
+  // ==================== 祭りと冬の飾り ====================
+  const FESTS = {
+    tree: { title: '降誕祭の樅の木', rows: [['季節', '冬（降誕祭から年の瀬）']], art: 'tree',
+      note: '「灯がともると、塔の番人まで降りてくる。」', info: 'ボローニャでは今も年末、マッジョーレ広場で大きな人形「ヴェッキオーネ（古い年）」を燃やして新年を迎えます。※飾り付けた樅の木は、この時代より後の習慣です。' },
+    snowman: { title: '雪だるま', rows: [['作者', '近所の子ども']], art: 'snowman', note: '「鼻は人参ではなく、煉瓦のかけら。」', info: '塔の街の子どもは、雪の日も煉瓦で遊びます。' },
+    sanluca: { title: 'サン・ルーカの聖母の行列', rows: [['季節', '春（昇天祭の頃・5月）']], art: 'procession',
+      note: '「丘の聖母が街へ降りると、雨も遠慮して止むという。」', info: '丘の聖堂の聖母のイコンを街へ迎える行事。1433年、長雨がやむよう祈ったのが始まりと伝わり、今も毎年続いています。' },
+    porchetta: { title: 'ポルケッタ祭り', rows: [['日', '8月24日（聖バルトロメオの日）']], art: 'porchetta',
+      note: '「宮殿の窓から豚の丸焼きが降る。受けとめる腕は広く。」', info: '中世から1796年頃まで続いた、マッジョーレ広場の夏祭り。豚の丸焼きなどが宮殿の窓から民衆にふるまわれました。' },
+    petronio: { title: '聖ペトロニオの祝日', rows: [['日', '10月4日']], art: 'banner',
+      note: '「赤い十字の旗が、秋の風をいちばん先に知る。」', info: '聖ペトロニオはボローニャの守護聖人。5世紀の司教で、10月4日は街を挙げて祝います。広場の大聖堂は彼に捧げられたものです（着工1390年）。' }
+  };
+  const SEASON_NEWS = {
+    spring: '春。サン・ルーカの聖母の行列が、南西の門から街へ向かいます。',
+    summer: '夏。マッジョーレ広場はポルケッタ祭りの匂いでいっぱいです。',
+    autumn: '秋。守護聖人ペトロニオの祝日。広場に旗が立ちました。',
+    winter: '冬。広場に樅の木と灯り。通りには雪だるま。'
+  };
+  let newsSeason = '', newsAt = 0;
+  function seasonNews() {
+    saveTopBtn.style.display = mode === 'playing' && !relaxMode ? 'block' : 'none';
+    if (mode !== 'playing') { newsSeason = ''; return; }
+    const now = performance.now();
+    if (newsSeason !== skey()) { newsSeason = skey(); newsAt = now + 7000; }
+    else if (newsAt && now > newsAt) { newsAt = 0; showPoem(`「${SEASON_NEWS[skey()]}」`, 'normal', 4600); }
+  }
+  // 塔や建物と重ならない場所を選ぶ
+  function freeSpot(x, y, m) {
+    for (const [ox, oy] of [[0, 0], [16, 8], [-18, 6], [8, -18], [-10, -20], [24, -10], [-26, -8], [4, 26]]) {
+      const px = x + ox, py = y + oy;
+      if (!towers.some(t => Math.hypot(t.x - px, t.y - py) < m) && !lowBuildings.some(b => Math.hypot(b.x - px, b.y - py) < m + 4)) return { x: px, y: py };
+    }
+    return null;
+  }
+  function festivalItems() {
+    const out = [], P = PIAZZE[0], s = skey();
+    const add = (kind, x, y, extra) => { const p = freeSpot(x, y, 11); if (p) out.push({ kind, x: p.x, y: p.y, ...extra }); };
+    if (s === 'winter') {
+      add('tree', P.x, P.y, { k: 1 });
+      add('tree', PIAZZE[1].x - 20, PIAZZE[1].y - 6, { k: 0.62 });
+      for (const [x, y] of [[170, 225], [355, 330], [215, 380], [360, 190], [135, 320]]) add('snowman', x, y);
+    } else if (s === 'spring') {
+      const g = GATES.find(v => v.name === 'Porta Saragozza');
+      const u = (performance.now() * 0.000012) % 1, len = Math.hypot(P.x - g.x, P.y - g.y);
+      for (let i = 0; i < 7; i++) {
+        const v = Math.max(0, Math.min(1, u * 1.25 - i * 11 / len));
+        out.push({ kind: 'sanluca', i, x: g.x + (P.x - g.x) * v, y: g.y + (P.y - g.y) * v });
+      }
+    } else if (s === 'summer') add('porchetta', P.x, P.y);
+    else if (s === 'autumn') for (const dx of [-20, 0, 20]) add('petronio', P.x + dx, P.y);
+    return out;
+  }
+  // (x, y) を足元にして描く。u は 1m あたりの画素数
+  function paintFest(c, f, x, y, u) {
+    const now = performance.now();
+    const ink = '#3a2410';
+    c.save(); c.translate(x, y); c.scale(u, u); c.lineWidth = 0.45; c.strokeStyle = ink; c.lineJoin = 'round';
+    const dot = (dx, dy, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(dx, dy, r, 0, Math.PI * 2); c.fill(); };
+    const shape = (pts, col) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = col; c.fill(); c.stroke(); };
+    c.fillStyle = 'rgba(30,20,8,0.25)'; c.beginPath(); c.ellipse(1, 0, f.kind === 'tree' ? 9 * f.k : 5, f.kind === 'tree' ? 3 * f.k : 1.6, 0, 0, Math.PI * 2); c.fill();
+    if (f.kind === 'tree') {
+      c.scale(f.k, f.k);
+      shape([[-1.4, 0], [1.4, 0], [1.2, -4], [-1.2, -4]], '#6a4424');
+      for (let i = 0; i < 4; i++) {
+        const b = -3 - i * 5, w = 10.5 - i * 1.9;
+        shape([[-w, b], [-w * 0.5, b - 1], [0, b - 9], [w * 0.5, b - 1], [w, b], [0, b + 1.2]], i % 2 ? '#2c5238' : '#23452f');
+        c.strokeStyle = 'rgba(248,250,255,0.9)'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-w * 0.8, b - 0.6); c.quadraticCurveTo(0, b - 3, w * 0.5, b - 2); c.stroke(); c.strokeStyle = ink; c.lineWidth = 0.45;
+        for (let k = 0; k < 5; k++) {
+          const dx = -w * 0.75 + k * w * 0.37, dy = b - 1.5 - Math.sin(k * 1.4) * 1.5;
+          const on = 0.55 + 0.45 * Math.sin(now * 0.004 + i * 2 + k * 1.7);
+          dot(dx, dy, 1.7, `rgba(255,214,120,${0.25 * on})`);
+          dot(dx, dy, 0.75, ['#ffd86a', '#e0432c', '#f4e6c0'][(i + k) % 3]);
+        }
+      }
+      shape([[0, -31], [1, -28.6], [3.4, -28.4], [1.5, -26.8], [2.2, -24.4], [0, -25.8], [-2.2, -24.4], [-1.5, -26.8], [-3.4, -28.4], [-1, -28.6]], '#f2c84a');
+    } else if (f.kind === 'snowman') {
+      dot(0, -2.2, 2.4, '#f6f9fc'); c.stroke(); dot(0, -5.6, 1.7, '#fbfdff'); c.stroke();
+      dot(-0.6, -6, 0.3, ink); dot(0.6, -6, 0.3, ink);
+      shape([[0, -5.5], [2, -5], [0, -4.9]], '#a8442a'); shape([[-1.5, -7], [1.5, -7], [0.9, -8.8], [-0.9, -8.8]], '#5c3a28');
+      c.beginPath(); c.moveTo(-2, -3); c.lineTo(-4.4, -4.6); c.moveTo(2, -3); c.lineTo(4.4, -4.2); c.stroke();
+    } else if (f.kind === 'sanluca') {
+      const bob = Math.sin(now * 0.006 + f.i * 1.9) * 0.4;
+      c.translate(0, bob);
+      const robe = ['#e9ddc0', '#6a3a28', '#3c4a66', '#e9ddc0', '#7c2a20', '#54432e', '#e9ddc0'][f.i];
+      shape([[-2.2, 0], [2.2, 0], [1.3, -5], [-1.3, -5]], robe); dot(0, -6.2, 1.25, '#d9a67c'); c.stroke();
+      if (f.i === 2) {
+        c.beginPath(); c.moveTo(-3.4, 0); c.lineTo(-3.4, -12); c.moveTo(3.4, 0); c.lineTo(3.4, -12); c.stroke();
+        shape([[-4.6, -12], [4.6, -12], [3.4, -15], [-3.4, -15]], '#a8281c');
+        shape([[-2, -7.5], [2, -7.5], [2, -12], [-2, -12]], '#d9a938'); dot(0, -10.3, 0.9, '#7a3a22'); dot(0, -8.8, 1.2, '#24355e');
+      } else {
+        c.beginPath(); c.moveTo(2.4, -1); c.lineTo(2.4, -8); c.stroke(); dot(2.4, -8.6, 0.65, '#ffcc55');
+      }
+    } else if (f.kind === 'porchetta') {
+      c.beginPath(); c.moveTo(-9, 0); c.lineTo(-9, -12); c.moveTo(9, 0); c.lineTo(9, -12); c.stroke();
+      for (let i = 0; i < 6; i++) shape([[-11 + i * 3.67, -15], [-11 + (i + 1) * 3.67, -15], [-11 + (i + 1) * 3.67, -11.5], [-9.2 + i * 3.67, -10], [-11 + i * 3.67, -11.5]], i % 2 ? '#f1e2bc' : '#b33a24');
+      c.beginPath(); c.moveTo(-8, -4.5); c.lineTo(8, -4.5); c.stroke();
+      c.fillStyle = '#b8612a'; c.beginPath(); c.ellipse(0, -4.5, 5.6, 2.7, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      dot(5.6, -5.4, 1.9, '#a8521f'); c.stroke(); shape([[5.4, -7], [6, -8.8], [7, -6.8]], '#8c3f18');
+      for (let i = 0; i < 5; i++) { const fl = Math.sin(now * 0.012 + i * 2) * 0.7; shape([[-6 + i * 3 - 1.2, 0], [-6 + i * 3, -2.6 - fl], [-6 + i * 3 + 1.2, 0]], i % 2 ? '#ffb13a' : '#e5621f'); }
+      for (let i = 0; i < 3; i++) { const t = (now * 0.0004 + i / 3) % 1; dot(-2 + Math.sin(t * 7) * 2, -10 - t * 14, 1 + t * 2.2, `rgba(220,214,204,${0.4 * (1 - t)})`); }
+    } else if (f.kind === 'petronio') {
+      c.lineWidth = 0.8; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -20); c.stroke(); c.lineWidth = 0.45;
+      const w = Math.sin(now * 0.003 + f.x) * 0.8;
+      shape([[0, -20], [9, -19 + w], [9, -11 + w], [4.5, -13 + w * 0.5], [0, -11]], '#f4ecd8');
+      shape([[3.6, -19.6 + w * 0.4], [5.4, -19.4 + w * 0.6], [5.4, -12.6 + w * 0.6], [3.6, -12.8 + w * 0.4]], '#b3271a');
+      shape([[0, -16.6], [9, -15.8 + w], [9, -14 + w], [0, -14.8]], '#b3271a');
+      dot(0, -20.6, 0.9, '#e0b23c');
+    }
+    c.restore();
+  }
+  function drawFest(c, f) {
+    const p = worldToScreen(f.x, f.y, 0);
+    paintFest(c, f, p.x, p.y, viewScale * 1.05);
+  }
+  // 冬の家々を結ぶ灯り
+  function drawWinterLights(c, b) {
+    if (skey() !== 'winter' || b.type === 'quarry' || b.type === 'kiln' || b.type === 'well' || b.type === 'fountain') return;
+    const cs = Math.cos(b.rot || 0), sn = Math.sin(b.rot || 0), z = b.type === 'stall' ? 7 : 9;
+    const ny = (cs * Math.cos(camYaw) - sn * Math.sin(camYaw)) >= 0 ? 1 : -1;
+    const at = (u) => worldToScreen(b.x + (u * b.w / 2) * cs - (ny * b.h / 2) * sn, b.y + (u * b.w / 2) * sn + (ny * b.h / 2) * cs, z - (1 - u * u) * 2.4);
+    const now = performance.now();
+    c.strokeStyle = 'rgba(36,66,40,0.9)'; c.lineWidth = Math.max(0.6, 0.9 * viewScale); c.beginPath();
+    for (let i = 0; i <= 8; i++) { const p = at(-1 + i / 4); if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }
+    c.stroke();
+    for (let i = 0; i <= 6; i++) {
+      const p = at(-1 + i / 3), on = 0.6 + 0.4 * Math.sin(now * 0.004 + i * 2.1 + b.x);
+      c.fillStyle = `rgba(255,208,110,${0.28 * on})`; c.beginPath(); c.arc(p.x, p.y, 2.6 * viewScale, 0, Math.PI * 2); c.fill();
+      c.fillStyle = ['#ffd86a', '#e8482e', '#f6ecd0'][i % 3]; c.beginPath(); c.arc(p.x, p.y, Math.max(0.9, 0.9 * viewScale), 0, Math.PI * 2); c.fill();
+    }
+  }
+  function openSpecForFest(f) {
+    const F = FESTS[f.kind];
+    specTitle.textContent = F.title;
+    specRows.innerHTML = F.rows.map(([k, v]) => `<div><strong>${k}：</strong>${v}</div>`).join('') + `<div style="margin-top:4px;">${F.info}</div>`;
+    specGuildNote.textContent = F.note;
+    setDishButton(null);
+    const cv = document.getElementById('specArt');
+    cv.width = 560; cv.height = 320; cv.style.display = 'block';
+    const c = cv.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0);
+    parchment(c, 280, 160, f.kind === 'tree' ? '#3a4460' : null);
+    if (f.kind === 'sanluca') for (let i = 0; i < 5; i++) paintFest(c, { ...f, i }, 55 + i * 42, 138, 6);
+    else if (f.kind === 'petronio') for (let i = 0; i < 3; i++) paintFest(c, { ...f, x: i * 40 }, 55 + i * 75, 145, 5.8);
+    else paintFest(c, { ...f, k: 1 }, 140, f.kind === 'tree' ? 152 : 138, { tree: 4.6, snowman: 12, porchetta: 7 }[f.kind]);
+    grainOver(c, 280, 160);
+    specOverlay.classList.add('show');
+  }
+  function parchment(c, w, h, dark) {
+    const bg = c.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, dark || '#f1e2bd'); bg.addColorStop(1, dark ? '#8a8270' : '#d5bd8a');
+    c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  }
+  function grainOver(c, w, h) {
+    c.save(); c.globalAlpha = 0.42; c.fillStyle = grainPattern(c); c.fillRect(0, 0, w, h);
+    const v = c.createRadialGradient(w / 2, h / 2, h * 0.4, w / 2, h / 2, w * 0.65);
+    c.globalAlpha = 1; v.addColorStop(0, 'rgba(60,36,12,0)'); v.addColorStop(1, 'rgba(60,36,12,0.38)'); c.fillStyle = v; c.fillRect(0, 0, w, h); c.restore();
+  }
+
+  // ==================== ボローニャ名物図鑑 ====================
+  const DISHES = [
+    { key: 'mortadella', name: 'モルタデッラ', it: 'Mortadella di Bologna', note: '「薄く切るほど、香りは厚くなる。」',
+      text: '豚肉を細かく挽き、角切りの脂と香辛料を加えて、ゆっくり加熱した大きなソーセージ。1661年、ファルネーゼ枢機卿の布告で作り方が定められました。' },
+    { key: 'tortellini', name: 'トルテッリーニ', it: 'Tortellini in brodo', note: '「宿の主人が鍵穴から見た、女神のおへそ。」',
+      text: '肉やチーズを包んだ小さな詰めもののパスタ。熱いブロード（出汁）に浮かべ、降誕祭の食卓に欠かせません。形は「ヴィーナスのおへそ」という伝説で知られ、詰めもののレシピは1974年に商工会議所に登録されました。' },
+    { key: 'tagliatelle', name: 'タリアテッレのラグー', it: 'Tagliatelle al ragù', note: '「世にいうボロネーゼ。本場ではスパゲッティにあらず。」',
+      text: '平たい卵麺に、肉をじっくり煮込んだラグー。ラグーのレシピは1982年に商工会議所に登録され、2023年に改訂されました。※トマトがヨーロッパに来るのは16世紀、この塔の時代にはまだありません。' },
+    { key: 'lasagne', name: '緑のラザーニャ', it: 'Lasagne verdi alla bolognese', note: '「層を重ねる。塔も料理も、下が肝心。」',
+      text: 'ほうれん草を練り込んだ緑の生地に、ラグー、ベシャメル、パルミジャーノを何層にも重ねて焼きます。「ラザーニャ」の名は中世の文献にも見えますが、今の姿はずっと後のものです。' },
+    { key: 'cotoletta', name: 'ボローニャ風カツレツ', it: 'Cotoletta alla bolognese', note: '「衣の上に、もう一枚ぜいたくを。」',
+      text: '仔牛のカツレツに生ハムとパルミジャーノをのせ、ブロードで仕上げます。レシピは2004年に商工会議所に登録されました。' },
+    { key: 'crescentine', name: 'クレシェンティーネ', it: 'Crescentine fritte', note: '「ふくらむ生地を、子どもが息を止めて見ている。」',
+      text: '小麦の生地を油で揚げ、ぷっくりふくらんだところへハムやモルタデッラ、やわらかいチーズを添えて食べます。' },
+    { key: 'certosino', name: 'チェルトジーノ', it: 'Certosino / Panspeziale', note: '「薬種商の香りは、冬の夜に似合う。」',
+      text: '蜂蜜、木の実、果物の砂糖漬け、香辛料を詰めた降誕祭の菓子。中世には薬種商（スペツィアーレ）が作り「パンスペツィアーレ」と呼ばれ、のちに修道院が受け継ぎました。' }
+  ];
+  function paintDish(c, key) {
+    const r = seededRnd(1200 + key.length * 97);
+    const ink = '#3a2210';
+    parchment(c, 280, 160);
+    // 木の食卓
+    c.fillStyle = '#7c5230'; c.fillRect(0, 104, 280, 56);
+    c.strokeStyle = 'rgba(40,20,6,0.5)'; c.lineWidth = 0.7;
+    for (let i = 0; i < 90; i++) { const x = r() * 280, y = 108 + r() * 50; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 12, y + (r() - 0.5) * 4, x + 20 + r() * 20, y); c.stroke(); }
+    c.strokeStyle = ink; c.lineWidth = 1.1; c.lineJoin = c.lineCap = 'round';
+    const ell = (x, y, a, b, col, rot = 0, st = true) => { c.beginPath(); c.ellipse(x, y, a, b, rot, 0, Math.PI * 2); c.fillStyle = col; c.fill(); if (st) c.stroke(); };
+    const shape = (pts, col) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = col; c.fill(); c.stroke(); };
+    const plate = (x, y, a) => { ell(x + 6, y + 6, a, a * 0.36, 'rgba(30,14,4,0.35)', 0, false); ell(x, y, a, a * 0.38, '#e8dcc0'); ell(x, y - 1, a * 0.78, a * 0.27, '#d6c6a0'); };
+    const bits = (x, y, a, b, n, cols, s) => { for (let i = 0; i < n; i++) { const t = r() * 7, d = Math.sqrt(r()); ell(x + Math.cos(t) * a * d, y + Math.sin(t) * b * d, s * (0.6 + r()), s * (0.5 + r() * 0.6), cols[i % cols.length], r() * 3, false); } };
+    if (key === 'mortadella') {
+      ell(150, 128, 104, 14, 'rgba(30,14,4,0.35)', 0, false);
+      // 大きな一本と切り口
+      c.beginPath(); c.moveTo(70, 56); c.bezierCurveTo(30, 52, 30, 122, 70, 122); c.lineTo(150, 122); c.lineTo(150, 56); c.closePath(); c.fillStyle = '#b86a52'; c.fill(); c.stroke();
+      for (const x of [72, 100, 128]) { c.strokeStyle = '#e8d4a0'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, 89, 9, 33, 0, -1.4, 1.4); c.stroke(); }
+      c.strokeStyle = ink; c.lineWidth = 1.1;
+      const slice = (x, y, a, b) => { ell(x, y, a, b, '#d9827a'); bits(x, y, a * 0.82, b * 0.82, 30, ['#f6e6d2', '#f6e6d2', '#f6e6d2', '#6f8a3a', '#3a2a20'], 2.2); };
+      slice(150, 89, 20, 33); slice(194, 112, 34, 16); slice(222, 126, 34, 15);
+    } else if (key === 'tortellini') {
+      plate(140, 110, 98);
+      ell(140, 105, 70, 21, '#d39a3a');
+      for (let i = 0; i < 17; i++) {
+        const t = i * 2.4, d = Math.sqrt((i + 0.6) / 17), x = 140 + Math.cos(t) * 54 * d, y = 105 + Math.sin(t) * 13 * d;
+        ell(x, y, 10, 6.5, '#f0cc70', (r() - 0.5)); ell(x + 1, y - 0.5, 2.8, 2, '#b9802e'); c.beginPath(); c.moveTo(x - 7, y + 2); c.quadraticCurveTo(x, y + 7, x + 7, y + 1); c.stroke();
+      }
+      for (let i = 0; i < 4; i++) { c.strokeStyle = 'rgba(255,250,235,0.75)'; c.lineWidth = 2; c.beginPath(); const x = 105 + i * 24; c.moveTo(x, 78); c.bezierCurveTo(x - 10, 62, x + 12, 50, x, 30); c.stroke(); }
+    } else if (key === 'tagliatelle') {
+      plate(140, 114, 100);
+      for (let i = 0; i < 46; i++) {
+        const x = 140 + (r() - 0.5) * 92, y = 104 + (r() - 0.5) * 20 - Math.max(0, 30 - Math.abs(x - 140)) * 0.5;
+        for (const [w, col] of [[6.4, ink], [4.8, i % 2 ? '#efc45a' : '#e2ac42']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - 20, y + 6); c.bezierCurveTo(x - 6, y - 14 + (i % 3) * 6, x + 8, y + 16 - (i % 4) * 5, x + 22, y); c.stroke(); }
+      }
+      c.strokeStyle = ink; c.lineWidth = 1.1;
+      ell(140, 83, 30, 12, '#8c3418', 0, false); bits(140, 83, 34, 13, 70, ['#a8461f', '#6a2410', '#c05a28', '#7e3a1a'], 2.6);
+      bits(140, 79, 22, 7, 22, ['#f6ead0'], 1.2);
+    } else if (key === 'lasagne') {
+      plate(140, 118, 100);
+      const L = 84, R = 190;
+      for (let i = 0; i < 6; i++) {
+        const y = 112 - i * 9;
+        shape([[L, y], [R, y], [R, y - 5], [L, y - 5]], '#6f8c36');
+        shape([[L, y - 5], [R, y - 5], [R, y - 9], [L, y - 9]], i % 2 ? '#a8401c' : '#f2e2b4');
+        shape([[R, y], [R + 24, y - 14], [R + 24, y - 23], [R, y - 9]], i % 2 ? '#7a3214' : '#c9b47c');
+      }
+      shape([[L, 58], [R, 58], [R + 24, 44], [L + 24, 44]], '#d89a3c');
+      bits(147, 51, 48, 6, 46, ['#a8461f', '#f0d488', '#8a4a18', '#c86a28'], 3);
+    } else if (key === 'cotoletta') {
+      plate(140, 112, 104);
+      c.beginPath(); c.moveTo(72, 106); c.bezierCurveTo(66, 82, 110, 74, 142, 80); c.bezierCurveTo(196, 74, 220, 96, 204, 112); c.bezierCurveTo(190, 132, 96, 132, 72, 106); c.closePath(); c.fillStyle = '#c8892e'; c.fill(); c.stroke();
+      bits(140, 104, 62, 22, 220, ['#e4ac48', '#a86a1c', '#d89838'], 1.6);
+      c.beginPath(); c.moveTo(92, 98); c.bezierCurveTo(112, 82, 132, 104, 150, 88); c.bezierCurveTo(172, 80, 194, 96, 184, 108); c.bezierCurveTo(160, 100, 142, 118, 120, 108); c.bezierCurveTo(108, 114, 92, 108, 92, 98); c.closePath(); c.fillStyle = '#b8574a'; c.fill(); c.stroke();
+      for (const [x, y] of [[112, 97], [134, 99], [156, 92], [172, 99]]) shape([[x - 11, y], [x + 2, y - 7], [x + 13, y - 1], [x - 1, y + 5]], '#f1dc9a');
+      shape([[218, 118], [246, 108], [236, 128]], '#e8cc3a');
+    } else if (key === 'crescentine') {
+      plate(140, 118, 106);
+      for (const [x, y, a] of [[96, 100, -0.2], [150, 88, 0.15], [122, 118, 0.05], [182, 108, 0.35]]) {
+        c.save(); c.translate(x, y); c.rotate(a);
+        c.beginPath(); c.moveTo(-32, 4); c.bezierCurveTo(-30, -22, 24, -26, 32, -4); c.bezierCurveTo(36, 16, -20, 22, -32, 4); c.closePath(); c.fillStyle = '#d99c3c'; c.fill(); c.stroke();
+        ell(-4, -6, 17, 9, '#edbd5a', 0, false); bits(0, -1, 24, 11, 26, ['#a8661c', '#f6d488'], 1.4); c.restore();
+      }
+      for (const [x, y] of [[206, 126], [80, 128]]) { c.beginPath(); c.moveTo(x - 22, y); c.bezierCurveTo(x - 12, y - 16, x, y + 2, x + 10, y - 9); c.bezierCurveTo(x + 28, y - 6, x + 12, y + 10, x - 22, y); c.fillStyle = '#c85a50'; c.fill(); c.stroke(); bits(x, y - 3, 12, 3, 8, ['#f2d8c8'], 1.4); }
+    } else {
+      plate(140, 118, 104);
+      c.beginPath(); c.moveTo(66, 92); c.lineTo(66, 112); c.bezierCurveTo(90, 136, 190, 136, 214, 112); c.lineTo(214, 92); c.closePath(); c.fillStyle = '#4e2a14'; c.fill(); c.stroke();
+      ell(140, 92, 74, 24, '#7a4620');
+      ell(140, 92, 17, 7, '#c8402c'); ell(140, 90, 9, 4, '#e06a34');
+      for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6, x = 140 + Math.cos(t) * 50, y = 92 + Math.sin(t) * 16; ell(x, y, i % 2 ? 8 : 10, i % 2 ? 5 : 4, ['#e6cf96', '#7a9a38', '#e6cf96', '#d8822a'][i % 4], t); }
+      bits(140, 92, 64, 20, 50, ['#3a1e0c', '#e0b458'], 1.3);
+    }
+    // 陰の線刻
+    c.save(); c.strokeStyle = 'rgba(40,20,6,0.22)'; c.lineWidth = 0.6;
+    for (let x = -40; x < 60; x += 5) { c.beginPath(); c.moveTo(x, 104); c.lineTo(x + 56, 160); c.stroke(); c.beginPath(); c.moveTo(280 - x, 104); c.lineTo(224 - x, 160); c.stroke(); }
+    c.restore();
+    grainOver(c, 280, 160);
+    c.strokeStyle = 'rgba(70,42,16,0.6)'; c.lineWidth = 1; c.strokeRect(4.5, 4.5, 271, 151);
+  }
+  let dishIndex = 0;
+  const dishSeen = new Set();
+  function showDish(i, shopName) {
+    dishIndex = (i + DISHES.length) % DISHES.length;
+    const d = DISHES[dishIndex];
+    dishSeen.add(d.key);
+    specTitle.textContent = d.name;
+    specRows.innerHTML = `<div style="font-style:italic;text-align:center;">${d.it}</div><div style="margin-top:4px;">${d.text}</div>` +
+      `<div style="text-align:right;font-size:11px;color:#7a5a34;">${shopName || '食堂'}の品書き　図鑑 ${dishSeen.size} / ${DISHES.length}</div>`;
+    specGuildNote.textContent = d.note;
+    const cv = document.getElementById('specArt');
+    cv.width = 560; cv.height = 320; cv.style.display = 'block';
+    const c = cv.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0);
+    paintDish(c, d.key);
+    setDishButton('次の名物を見る', () => showDish(dishIndex + 1, shopName));
+    specOverlay.classList.add('show');
+  }
+  function setDishButton(label, fn) {
+    const b = document.getElementById('dishBtn');
+    b.style.display = label ? 'block' : 'none';
+    if (label) { b.textContent = label; b.onclick = fn; }
+  }
+
   // ==================== STATIC MEDIEVAL MAP ====================
   function buildStaticMap() {
     const scale = 2;
+    snowMapCache = null;
     mapCanvas.width = WORLD_W * scale;
     mapCanvas.height = WORLD_H * scale;
     const c = mapCtx;
@@ -5409,7 +6052,7 @@
   function riverTree(c, x, y, r, seed, night) {
     c.fillStyle = 'rgba(30,24,12,0.22)';
     c.beginPath(); c.ellipse(x + r * 0.7, y + r * 0.15, r * 1.1, r * 0.38, 0, 0, Math.PI * 2); c.fill();
-    const tones = night ? ['#26382f', '#31463a', '#41584a'] : ['#465f2f', '#5f7a3b', '#8a9d52'];
+    const tones = night ? ['#26382f', '#31463a', '#41584a'] : ({ spring: ['#4e7a30', '#78a446', '#f2b8c6'], summer: ['#27501a', '#3d7224', '#639a34'], autumn: ['#8a3016', '#c05a1c', '#e4a232'], winter: ['#4a5a56', '#72827e', '#eef3f8'] })[skey()];
     for (let k = 0; k < 9; k++) {
       const lv = k < 3 ? 0 : (k < 7 ? 1 : 2);
       c.fillStyle = tones[lv];
@@ -5425,15 +6068,16 @@
     c.globalAlpha = a;
     c.lineCap = 'round';
     // 湿った土手 → 砂州 → 水
-    riverRibbon(c, pts, 1.62, 0.34, 3); c.fillStyle = night ? 'rgba(48,56,44,0.42)' : 'rgba(112,116,62,0.36)'; c.fill();
+    riverRibbon(c, pts, 1.62, 0.34, 3); c.fillStyle = night ? 'rgba(48,56,44,0.42)' : o.season ? RIVER_SEASON[skey()].bank : 'rgba(112,116,62,0.36)'; c.fill();
     riverRibbon(c, pts, 1.3, 0.26, 17); c.fillStyle = night ? '#6d6a5c' : '#c3aa78'; c.fill();
     riverRibbon(c, pts, 1.08, 0.12, 29); c.fillStyle = night ? '#1d2a33' : '#5d5c3e'; c.fill();
     riverRibbon(c, pts, 0.94, 0.08, 29);
     const ys = pts.map(p => p.y), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const g = c.createLinearGradient(0, y0, 0, y1);
-    g.addColorStop(0, night ? '#465f7c' : '#a9c4bd');
-    g.addColorStop(0.45, night ? '#2b4563' : '#5f938f');
-    g.addColorStop(1, night ? '#1c3048' : '#376e73');
+    const RS = o.season && !night ? RIVER_SEASON[skey()].day : null;
+    g.addColorStop(0, night ? '#465f7c' : RS ? RS[0] : '#a9c4bd');
+    g.addColorStop(0.45, night ? '#2b4563' : RS ? RS[1] : '#5f938f');
+    g.addColorStop(1, night ? '#1c3048' : RS ? RS[2] : '#376e73');
     c.fillStyle = g; c.fill();
     c.save();
     c.clip();
@@ -5555,15 +6199,16 @@
   let renoCanvas = null, renoNight = null;
   function renoLayer() {
     const night = getNightFactor() > 0.35;
-    if (renoCanvas && renoNight === night) return renoCanvas;
-    renoNight = night;
+    if (renoCanvas && renoNight === night + skey()) return renoCanvas;
+    renoNight = night + skey();
     renoCanvas = renoCanvas || document.createElement('canvas');
     renoCanvas.width = renoCanvas.height = 1500;
     const c = renoCanvas.getContext('2d');
     c.setTransform(1.5, 0, 0, 1.5, 0, 0);
     c.clearRect(0, 0, 1000, 1000);
     c.translate(230, 230);
-    paintRiver(c, RENO, { night, ripples: 60, trees: 0.3 });
+    paintRiver(c, RENO, { night, ripples: 60, trees: 0.3, season: true });
+    riverSeasonDeco(c, RENO);
     // 街道が川を渡る所に石橋
     for (const g of GATES) {
       let done = false;
@@ -6983,7 +7628,7 @@
     // Generate seasonal decorative flora / snow inside city walls!
     seasonalProps = [];
     newSoil(); resetQuest();
-    surveyed = []; questOpenUntil = 0; questSeen = true; nobleReplyUntil = 0; poemShownAt = 0; clearTimeout(poemNext); rankIndex = 0; questsDone = 0;
+    surveyed = []; questOpenUntil = 0; questSeen = true; nobleReplyUntil = 0; poemShownAt = 0; clearTimeout(poemNext); rankIndex = 0; questsDone = 0; comboLog = []; questLog = [];
     activeCombos = {}; championCypress = null; stallSeq = 0; fountainSeq = 0;
     const propCount = 58;
     for (let i = 0; i < propCount; i++) {
@@ -7053,6 +7698,7 @@
   function placeCurrentTower() {
     if (mode !== 'playing' || !nextTower) return;
     ensureAudio();
+    if (nextTower.isNamed) { placeNamedTower(); return; }
 
     const pos = clampInsideCity(ghostPos.x, ghostPos.y, nextTower.radius);
     if (towersLocked) {
@@ -7141,12 +7787,10 @@
       if (relaxMode) {
         playUnlockChime();
         showPoem('祝！100本の斜塔が揃った。街の移り変わりを眺めよう。', 'gold', 5200);
-      } else {
-        isGameClear = true;
-        mode = 'gameover';
-        buildBtn.disabled = true;
+      } else if (!towers.some(t => t.isNamed)) {
+        nextTower = null;
         playPlaceSound(97, true, true);
-        showGameOver(false, true);
+        offerNamedTower();
         return;
       }
     }
@@ -7331,6 +7975,8 @@
     const tallest = Math.max(...towers.map(t => t.height));
 
     goCount.textContent = String(builtCount);
+    const named = towers.find(t => t.isNamed);
+    if (named && !relaxMode) setTimeout(() => showPoem(`「百一本目、${named.name}。」`, 'gold', 6000), 300);
     goBest.textContent = bestCount ? bestCount + '本' : 'なし';
     const mine = relaxMode ? [] : ownTowers();
     goTallest.textContent = mine.length ? Math.round(Math.max(...mine.map(t => t.height))) + 'm' : 'なし';
@@ -7363,6 +8009,7 @@
       }
     }
     goPoem.textContent = lastPoemText;
+    if (named && !relaxMode) { goTitle.textContent = named.name; goSubtitle.textContent = 'La Centunesima · 101本目、天に立つ'; }
     showCrowd();
 
     lastResultStats = { builtCount, tallest };
@@ -7395,6 +8042,7 @@
       return true;
     };
     const placeTownPiece = (tKey, x, y, rot) => {
+      if (tKey === 'stall' && Math.random() < 0.22) tKey = 'osteria';
       const sp = TOWN_SPECS[tKey];
       if (!sp) return false;
       const pal = pick(TOWN_PALETTES[sp.type] || TOWN_PALETTES.house);
@@ -7548,7 +8196,7 @@
     landHY = Math.round(Math.min(cityTop + 4, 262));
     const night = getNightFactor() > 0.35;
     if (landHY > 70) {
-      const lk = [Wv, night, dpr].join();
+      const lk = [Wv, night, dpr, skey()].join();
       if (lk !== landKey) { landKey = lk; landCanvas = paintLandscape(Wv, night); }
       ctx.drawImage(landCanvas, -60 - Math.sin(camYaw) * 52, landHY - LAND_TOP, Wv + 120, LAND_TOP + 50);
     }
@@ -7597,6 +8245,8 @@
       }
       ctx.drawImage(renoLayer(), -CX - 230, -CY - 230, 1000, 1000);
       ctx.drawImage(mapCanvas, -CX, -CY, WORLD_W, WORLD_H);
+      ctx.drawImage(seasonLayer(), -CX - 230, -CY - 230, 1000, 1000);
+      if (snowDepth > 0.05) { ctx.save(); ctx.globalAlpha = Math.min(1, snowDepth) * 0.74; ctx.drawImage(snowMap(), -CX, -CY, WORLD_W, WORLD_H); ctx.restore(); }
       drawAntiqueCompassRose(ctx, -206, -198, 24);
       ctx.restore();
       if (ctx !== screenCtx) {
@@ -7626,7 +8276,8 @@
   function render(ts) {
     watchSpeed(ts);
     const asking = document.getElementById('confirmOverlay').classList.contains('show');
-    const dt = asking ? 0 : Math.min(0.05, (ts - lastFrame) / 1000 || 0.016);
+    tutTick();
+    const dt = asking || tutPaused() || nameOverlay.classList.contains('show') ? 0 : Math.min(0.05, (ts - lastFrame) / 1000 || 0.016);
     const simDt = dt * timeSpeed;
     lastFrame = ts;
     comboTimer -= dt;
@@ -7798,13 +8449,6 @@
 
     // Relax (auto-watch) mode director: slowly rotates view, safely places up to 100 towers & grows suburbs!
     if (mode === 'playing' && relaxMode) {
-      // Gentle occasional rotation sweeps so you can admire the skyline from every angle
-      relaxYawTimer -= dt;
-      if (relaxYawTimer <= 0) {
-        targetYaw += (Math.random() < 0.5 ? 1 : -1) * (Math.PI * 0.22);
-        relaxYawTimer = 11 + Math.random() * 9;
-      }
-
       // Auto-build safe towers up to 100
       if (!towersLocked && !towerEraEnded && gameYear <= 1257 && towers.length < 100 && nextTower) {
         relaxTowerTimer -= dt * Math.min(timeSpeed, 1.5);
@@ -8004,7 +8648,7 @@
       if (demolishesLeft !== had) updateHUD();
     }
     if (mode === 'playing' && !demolishMode && performance.now() - lastPoemAt > 17000) showPoem(nextVoice(), 'normal', 5200);
-    const gKey = [canvas.width, canvas.height, dpr, camYaw.toFixed(4), viewScale.toFixed(4), CAM_PITCH_Y.toFixed(4), viewCX, viewCY, getNightFactor() > 0.35, mapEra, mapBuilt].join();
+    const gKey = [canvas.width, canvas.height, dpr, camYaw.toFixed(4), viewScale.toFixed(4), CAM_PITCH_Y.toFixed(4), viewCX, viewCY, getNightFactor() > 0.35, mapEra, mapBuilt, Math.round(snowDepth * 5), skey()].join();
     if (gKey !== groundKey) {
       groundKey = gKey;
       groundCanvas = groundCanvas || document.createElement('canvas');
@@ -8031,7 +8675,7 @@
     ctx.restore();
 
     // Ghost evaluation (also safely regenerate nextTower if missing while unlocked)
-    if (mode === 'playing' && !towersLocked && !nextTower) {
+    if (mode === 'playing' && !towersLocked && !nextTower && !nameOverlay.classList.contains('show')) {
       nextTower = rollNextTower();
       updateHUD();
     }
@@ -8174,8 +8818,21 @@
           ctx.closePath(); ctx.fill(); ctx.stroke();
         }
       };
-      propPainter = drawProp;
-      for (const sp of seasonalProps) drawProp(ctx, sp);
+      const drawSnowOnProp = (ctx, sp) => {
+        if (snowDepth < 0.04) return;
+        const p = worldToScreen(sp.x, sp.y, 0), r = sp.r * viewScale * (sp.kind === 'cypress' ? cypressInfo(sp).k : 1);
+        if (sp.kind === 'cypress') {
+          snowDab(ctx, p.x, p.y - r * 2.85, r * 0.17, r * 0.3);
+          for (const [ox, oy, w] of [[-0.2, 2.35, 0.26], [0.18, 1.95, 0.28], [-0.3, 1.55, 0.34], [0.26, 1.15, 0.32], [-0.24, 0.8, 0.3]]) snowDab(ctx, p.x + ox * r, p.y - oy * r, r * w, r * 0.13);
+        } else if (sp.kind === 'olive' || sp.kind === 'tree' || sp.kind === 'autumn') {
+          for (const [ox, oy, w] of [[0, 2.22, 0.55], [-0.6, 1.9, 0.42], [0.58, 1.88, 0.4], [-0.15, 1.65, 0.34], [0.35, 1.45, 0.28], [-0.75, 1.4, 0.26]]) snowDab(ctx, p.x + ox * r, p.y - oy * r, r * w, r * w * 0.48);
+        } else if (sp.kind === 'pine') {
+          snowDab(ctx, p.x - r * 0.08, p.y - r * 2.34, r * 1.12, r * 0.28);
+        } else return;
+        snowDab(ctx, p.x, p.y + 0.6, r * 0.8, r * 0.26, 0.8);
+      };
+      propPainter = (c, sp) => { drawProp(c, sp); drawSnowOnProp(c, sp); };
+      for (const sp of seasonalProps) { drawProp(ctx, sp); drawSnowOnProp(ctx, sp); }
       ctx.restore();
     }
 
@@ -8300,42 +8957,7 @@
     if (cityPorticos.length > 0) {
       ctx.save();
       ctx.translate(sx, sy);
-      for (const pt of cityPorticos) {
-        const dx = pt.x2 - pt.x1, dy = pt.y2 - pt.y1;
-        const len = Math.hypot(dx, dy);
-        if (len < 1) continue;
-        const nx = -dy / len, ny = dx / len;
-        const P = (u, side, z) => worldToScreen(pt.x1 + dx * u + nx * side, pt.y1 + dy * u + ny * side, z);
-        const quad = (a, b, cc, d, fill, stroke) => {
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(cc.x, cc.y); ctx.lineTo(d.x, d.y); ctx.closePath();
-          ctx.fillStyle = fill; ctx.fill();
-          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.6; ctx.stroke(); }
-        };
-        quad(P(0, -3, 0), P(1, -3, 0), P(1, 3, 0), P(0, 3, 0), 'rgba(48,30,16,0.34)');
-        const arches = Math.max(2, Math.round(len / 7));
-        const front = P(0.5, 3, 0).depth >= P(0.5, -3, 0).depth ? 3 : -3;
-        // 奥の壁、手前の連続アーチ
-        quad(P(0, -front, 0), P(1, -front, 0), P(1, -front, 7), P(0, -front, 7), '#8f6a48', '#3f2614');
-        quad(P(0, front, 4.2), P(1, front, 4.2), P(1, front, 7), P(0, front, 7), '#ddc59c', '#5a3c22');
-        for (let k = 0; k <= arches; k++) {
-          const u = k / arches;
-          const a = P(u, front, 0), b = P(u, front, 4.6);
-          ctx.strokeStyle = '#f0dfba'; ctx.lineWidth = Math.max(1, 1.4 * viewScale);
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          if (k < arches) {
-            const s = P(u, front, 3.2), m = P(u + 0.5 / arches, front, 6.6), e = P(u + 1 / arches, front, 3.2);
-            ctx.fillStyle = '#8f6a48';
-            ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.quadraticCurveTo(m.x, m.y, e.x, e.y); ctx.closePath(); ctx.fill();
-          }
-        }
-        quad(P(0, front * 1.3, 6.8), P(1, front * 1.3, 6.8), P(1, 0, 9.6), P(0, 0, 9.6), '#b44e32', '#4a1b10');
-        quad(P(0, 0, 9.6), P(1, 0, 9.6), P(1, -front * 1.3, 6.8), P(0, -front * 1.3, 6.8), '#8e3622', '#4a1b10');
-        ctx.strokeStyle = 'rgba(255,196,150,0.5)'; ctx.lineWidth = 0.7;
-        for (let k = 1; k < arches * 3; k++) {
-          const u = k / (arches * 3), a = P(u, front * 1.3, 6.8), b = P(u, 0, 9.6);
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
+      for (const pt of cityPorticos) drawPortico(ctx, pt);
       ctx.restore();
     }
 
@@ -8497,8 +9119,8 @@
             ctx.bezierCurveTo(6.2, -sunR - 10, 1.8, -sunR - 5, 2.6, -sunR + 1);
             ctx.closePath();
             const rg = ctx.createLinearGradient(0, -sunR, 0, -rLen);
-            rg.addColorStop(0, isDusk ? '#d6682c' : '#e0a938');
-            rg.addColorStop(1, isDusk ? '#f8cf86' : '#fff0b2');
+            rg.addColorStop(0, isDusk ? '#8e3a16' : '#8c6420');
+            rg.addColorStop(1, isDusk ? '#d99a52' : '#d8b664');
             ctx.fillStyle = rg;
             ctx.strokeStyle = 'rgba(72, 38, 14, 0.68)';
             ctx.lineWidth = 0.7;
@@ -8512,7 +9134,7 @@
             ctx.lineTo(0, -rLen);
             ctx.lineTo(1.8, -sunR + 1);
             ctx.closePath();
-            ctx.fillStyle = isDusk ? '#c25224' : '#c98f2a';
+            ctx.fillStyle = isDusk ? '#6e2a12' : '#6a4a16';
             ctx.strokeStyle = 'rgba(64, 34, 12, 0.65)';
             ctx.lineWidth = 0.65;
             ctx.fill();
@@ -8834,6 +9456,7 @@
         }
         for (let k = 1; k < 5; k++) line(lerpP(p0, p3, k / 5), lerpP(p1, p2, k / 5), 'rgba(58,20,8,0.34)', lw(0.6));
         poly([p0, p1, p2, p3], shade(light), '#3f170c', 0.8);
+        snowSlope(c, p0, p1, p2, p3);
         line(p0, p1, 'rgba(236,170,124,0.75)', lw(0.9));
       };
       const gableRoof = (hw, hd, z, rise, r1, r2, cx = 0, cy = 0) => {
@@ -9034,6 +9657,7 @@
               poly([lo[i], lo[j], hi[j], hi[i]], shade(f.light), 'rgba(70,50,30,0.6)', 0.6);
             });
           poly(hi, top, '#6a4e34', 0.8);
+          if (snowDepth > 0.04) poly(hi, `rgba(246,249,255,${0.75 * snowDepth})`);
         };
         c.fillStyle = 'rgba(28,20,12,0.26)';
         c.beginPath(); c.ellipse(p.x + 2, p.y + 2, 11 * viewScale, 11 * viewScale * CAM_PITCH_Y, 0, 0, Math.PI * 2); c.fill();
@@ -9118,6 +9742,7 @@
           const col = s % 2 ? '#f4e6c4' : colA;
           poly([corner(x0, -hd - 1, 11.4), corner(x1, -hd - 1, 11.4), corner(x1, hd + 1.4, 9.2), corner(x0, hd + 1.4, 9.2)], col, 'rgba(76,44,22,0.45)', 0.5);
           poly([corner(x0, hd + 1.4, 9.2), corner(x1, hd + 1.4, 9.2), corner((x0 + x1) / 2, hd + 1.6, 7.2)], col, 'rgba(76,44,22,0.45)', 0.5);
+          snowSlope(c, corner(x0, hd + 1.4, 9.2), corner(x1, hd + 1.4, 9.2), corner(x1, -hd - 1, 11.5), corner(x0, -hd - 1, 11.5));
         }
       } else {
         const hw = b.w * 0.5, hd = b.h * 0.5;
@@ -9243,7 +9868,21 @@
         if (type === 'house') {
           gableRoof(hw, hd, h, rise, pal.r1, pal.r2);
           if (b.hasChimney !== false) chimney((b.chimneySide || 1) * hw * 0.46, hd * 0.4, h + 1, h + rise + 4);
-          if (b.shop) {
+          if (b.osteria) {
+            for (const side of [1, -1]) {
+              if (!facing(0, side).front) continue;
+              for (let s = 0; s < 6; s++) {
+                const x0 = -hw * 0.8 + hw * 1.6 * s / 6, x1 = x0 + hw * 1.6 / 6;
+                poly([corner(x0, hd * side, 8.4), corner(x1, hd * side, 8.4), corner(x1, (hd + 5) * side, 5.8), corner(x0, (hd + 5) * side, 5.8)], s % 2 ? '#f4e6c4' : '#8a2a1c', 'rgba(76,44,22,0.5)', 0.5);
+              }
+              const q = corner(hw * 0.92, (hd + 4) * side, 10), rr = 3.4 * viewScale;
+              line(corner(hw * 0.92, hd * side, 13), q, '#3a2410', lw(0.7));
+              c.fillStyle = '#e8c35a'; c.strokeStyle = '#3a2410'; c.lineWidth = lw(0.6);
+              c.beginPath(); c.arc(q.x, q.y + rr * 0.4, rr, 0, Math.PI * 2); c.fill(); c.stroke();
+              c.fillStyle = '#7e2414'; c.beginPath(); c.moveTo(q.x - rr * 0.55, q.y); c.quadraticCurveTo(q.x, q.y + rr * 1.3, q.x + rr * 0.55, q.y); c.closePath(); c.fill();
+              line({ x: q.x, y: q.y + rr * 0.6 }, { x: q.x, y: q.y + rr * 1.2 }, '#7e2414', lw(0.6));
+            }
+          } else if (b.shop) {
             for (let s = 0; s < 4; s++) {
               const x0 = -hw * 0.85 + hw * 1.7 * s / 4, x1 = x0 + hw * 0.425;
               for (const side of [1, -1]) {
@@ -9372,6 +10011,8 @@
       }
     }
     for (const g of GATES) if (!(mapEra === 4 && g.lost)) push({ gate: g }, g.x, g.y);
+    for (const f of festivalItems()) push({ fest: f }, f.x, f.y);
+    seasonNews();
     renderList.sort((a, b) => a.depth - b.depth);
 
     const drawWallSeg3D = (c, seg) => {
@@ -9506,7 +10147,8 @@
       if (haze <= 0) return;
       const nf = Math.round(getNightFactor() * 8);
       const now = performance.now();
-      const stale = !sp || sp.nf !== nf || Math.abs(sp.yaw - camYaw) > 0.02 || Math.abs(sp.pitch - CAM_PITCH_Y) > 0.01 || Math.abs(sp.vs / viewScale - 1) > 0.03 || sp.dpr !== dpr;
+      const snowStep = Math.round(snowDepth * 6);
+      const stale = !sp || sp.snow !== snowStep || sp.nf !== nf || Math.abs(sp.yaw - camYaw) > 0.02 || Math.abs(sp.pitch - CAM_PITCH_Y) > 0.01 || Math.abs(sp.vs / viewScale - 1) > 0.03 || sp.dpr !== dpr;
       if (stale || (civicBudget > 0 && now - sp.at > 350)) {
         if (!stale) civicBudget--;
         const cv = sp ? sp.cv : document.createElement('canvas');
@@ -9514,7 +10156,7 @@
         const g = cv.getContext('2d');
         g.setTransform(dpr, 0, 0, dpr, (hw - a.x) * dpr, (up - a.y) * dpr);
         drawCivic3D(g, b);
-        sp = { cv, hw, up, w: cv.width / dpr, h: cv.height / dpr, vs: viewScale, yaw: camYaw, pitch: CAM_PITCH_Y, nf, dpr, at: now + Math.random() * 120 };
+        sp = { cv, hw, up, w: cv.width / dpr, h: cv.height / dpr, vs: viewScale, yaw: camYaw, pitch: CAM_PITCH_Y, nf, snow: snowStep, dpr, at: now + Math.random() * 120 };
         civicSprites.set(b, sp);
       }
       const k = viewScale / sp.vs;
@@ -9644,6 +10286,7 @@
         c.lineWidth = lw; c.beginPath();
         for (const u of [0.25, 0.5, 0.75]) { c.moveTo(p.x + (q.x - p.x) * u, p.y + (q.y - p.y) * u); c.lineTo(apex.x, apex.y); }
         c.stroke();
+        snowSlope(c, p, q, apex, apex);
       });
     };
 
@@ -9753,11 +10396,30 @@
     for (const item of renderList) {
       ctx.save();
       try {
-        if (item.civic) drawCivicCached(ctx, item.civic);
-        else if (item.wallSeg) drawWallSeg3D(ctx, item.wallSeg);
+        if (item.civic) { drawCivicCached(ctx, item.civic); drawWinterLights(ctx, item.civic); }
+        else if (item.fest) drawFest(ctx, item.fest);
+        else if (item.wallSeg) {
+          drawWallSeg3D(ctx, item.wallSeg);
+          if (snowDepth > 0.04 && mapEra !== 4) {
+            const s = item.wallSeg, z = WALL_STYLE[mapEra].h, p = worldToScreen(s.x1, s.y1, z), q = worldToScreen(s.x2, s.y2, z);
+            ctx.strokeStyle = `rgba(246,249,255,${0.9 * snowDepth})`; ctx.lineWidth = Math.max(1, 2.2 * viewScale * snowDepth); ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
         else if (item.gate) drawGate3D(ctx, item.gate);
-        else if (item.turret) drawCorner3D(ctx, item.turret.x, item.turret.y);
-        else if (item.vtree) drawVialeTree(ctx, item.vtree);
+        else if (item.turret) {
+          drawCorner3D(ctx, item.turret.x, item.turret.y);
+          if (mapEra === 2 || mapEra === 3) {
+            const r = mapEra === 3 ? 7 : 6, h = mapEra === 3 ? 18 : 13, tip = worldToScreen(item.turret.x, item.turret.y, h + r * 2.1), e = worldToScreen(item.turret.x, item.turret.y, h + 1);
+            const w = r * viewScale;
+            snowSlope(ctx, { x: e.x - w, y: e.y }, { x: e.x + w, y: e.y }, tip, tip);
+          }
+        }
+        else if (item.vtree) {
+          drawVialeTree(ctx, item.vtree);
+          const p = worldToScreen(item.vtree.x, item.vtree.y, 7);
+          snowDab(ctx, p.x, p.y - 2.6 * viewScale, 4 * viewScale, 2.2 * viewScale);
+        }
         else if (item.car) drawCar(ctx, item.car);
         else {
           drawTowerScreen(ctx, item.tower, { ghost: item.ghost, state: item.state });
@@ -9934,8 +10596,11 @@
       for (const pl of cityPlazas) offer('plaza', pl, pl.x, pl.y, 0, 26);
       for (const g of GATES) offer('gate', g, g.x, g.y, 9, 30);
       for (const pt of cityPorticos) for (const u of [0.15, 0.5, 0.85]) offer('portico', pt, pt.x1 + (pt.x2 - pt.x1) * u, pt.y1 + (pt.y2 - pt.y1) * u, 6, 24);
+      for (const f of festivalItems()) offer('fest', f, f.x, f.y, f.kind === 'tree' ? 14 : 6, f.kind === 'tree' ? 34 : 22);
       if (bestItem) {
-        if (bestItem.type === 'tower') openSpecForTower(bestItem.obj);
+        setDishButton(null);
+        if (bestItem.type === 'fest') openSpecForFest(bestItem.obj);
+        else if (bestItem.type === 'tower') openSpecForTower(bestItem.obj);
         else if (bestItem.type === 'gate') openSpecForGate(bestItem.obj);
         else openSpecForThing(bestItem.type, bestItem.obj);
       }
@@ -10071,9 +10736,9 @@
   });
 
   buildBtn.addEventListener('click', () => placeCurrentTower());
-  startBtn.addEventListener('click', () => { ensureAudio(); unlimitedMode = false; relaxMode = false; resetGame(); });
+  startBtn.addEventListener('click', () => { ensureAudio(); unlimitedMode = false; relaxMode = false; resetGame(); maybeTutorial(); });
   const startFreeBtn = document.getElementById('startFreeBtn');
-  if (startFreeBtn) startFreeBtn.addEventListener('click', () => { ensureAudio(); unlimitedMode = true; relaxMode = false; resetGame(); });
+  if (startFreeBtn) startFreeBtn.addEventListener('click', () => { ensureAudio(); unlimitedMode = true; relaxMode = false; resetGame(); maybeTutorial(); });
   const startRelaxBtn = document.getElementById('startRelaxBtn');
   if (startRelaxBtn) startRelaxBtn.addEventListener('click', () => {
     ensureAudio();
@@ -10173,6 +10838,7 @@
     house:    { type: 'house',    name: '町家',     w: 22, h: 16, variant: 0 },
     rowhouse: { type: 'house',    name: '連棟家屋', w: 26, h: 15, variant: 1 },
     market:   { type: 'market',   name: '市場',     w: 32, h: 22, variant: 0 },
+    osteria:  { type: 'house',    name: '食堂',     w: 26, h: 16, variant: 2, osteria: true },
     stall:    { type: 'stall',    name: '露店',     w: 14, h: 9,  variant: 0 },
     palace:   { type: 'palace',   name: '宮殿',     w: 38, h: 24, variant: 0 },
     church:    { type: 'church',    name: '小聖堂', w: 30, h: 20, variant: 0 },
@@ -10187,7 +10853,7 @@
   const TOWN_UNLOCK_REQ = {
     road: 0, house: 0, flower_sun: 0, erase: 0,
     rowhouse: 3, plaza: 3, cypress: 3, flower_rose: 3,
-    stall: 5, well: 5, olive: 5,
+    osteria: 0, stall: 5, well: 5, olive: 5,
     quarry: 6, market: 8, pine: 8, autumn: 8,
     canal: 10, kiln: 10,
     portico: 12,
@@ -10199,7 +10865,7 @@
   let prevTowerCountForUnlock = 2;
   const TOWN_TOOL_LABELS = {
     road: '石畳の道', portico: '柱廊', canal: '運河', plaza: '広場', house: '町家', rowhouse: '連棟家屋',
-    market: '市場', stall: '露店', palace: '宮殿', church: '小聖堂', cathedral: '大聖堂',
+    market: '市場', osteria: '食堂', stall: '露店', palace: '宮殿', church: '小聖堂', cathedral: '大聖堂',
     fountain: '噴水', well: '井戸', quarry: '採石場', kiln: 'レンガ窯', cypress: '糸杉', olive: 'オリーブ', pine: '傘松',
     autumn: '紅葉樹', flower_rose: '薔薇', flower_sun: '金花', erase: '撤去'
   };
@@ -10226,6 +10892,7 @@
     road: ['「石畳が一本増え、靴音と荷車の軋みが響きだした。」', '「道は街の血管だ。やがて誰かが通りを歩き始める。」'],
     house: ['「瓦屋根の町家が並んだ。夕暮れには暖炉の煙が上がるだろう。」'],
     rowhouse: ['「職人の長屋が息を吹き込む。賑やかな笑い声が聞こえそうだ。」'],
+    osteria: ['「食堂の煙突から、ラグーの匂い。虫眼鏡で品書きをのぞいてみよう。」'],
     market: ['「日除けの軒下に香辛料と織物の匂いが満ちていく。」'],
     palace: ['「中庭のある宮殿が建った。街に少しだけ気品が宿ったぞ。」'],
     church: ['「小聖堂のばら窓が街を見守る。鐘の音が塔にこだまする。」'],
@@ -10385,6 +11052,7 @@
           showPoem('「もう少し伸ばしてから柱廊を架けよう。」', 'normal', 2200);
           return;
         }
+        if (cityPorticos.some(p => Math.hypot((p.x1 + p.x2) / 2 - (townRoadStart.x + wx) / 2, (p.y1 + p.y2) / 2 - (townRoadStart.y + wy) / 2) < 14)) { townRoadStart = null; showPoem('「そこにはもう柱廊がある。」', 'warn', 3000); updateTownUI(); return; }
         cityPorticos.push({ x1: townRoadStart.x, y1: townRoadStart.y, x2: wx, y2: wy });
         spawnDust(wx, wy, 5, 'rgba(220, 148, 108, 0.85)', 10);
         townRoadStart = null;
@@ -10412,6 +11080,7 @@
       return;
     }
     if (townTool === 'plaza') {
+      if (cityPlazas.some(p => Math.hypot(p.x - wx, p.y - wy) < 24)) { showPoem('「そこはもう石畳だ。広場は重ねて敷けぬぞ。」', 'warn', 3200); return; }
       cityPlazas.push({ x: wx, y: wy, w: 26, h: 26, rot: townRot });
       spawnDust(wx, wy, 4, 'rgba(226, 214, 188, 0.85)', 10);
       showPoem(pick(TOWN_QUOTES.plaza), 'gold', 3000);
@@ -10645,6 +11314,9 @@
   const saveOverlay = document.getElementById('saveOverlay');
   const saveSlotsEl = document.getElementById('saveSlotsEl');
   const townSaveBtn = document.getElementById('townSaveBtn');
+  document.getElementById('tutAgainBtn').addEventListener('click', () => { document.getElementById('helpCloseBtn').click(); startTutorial(); });
+  const saveTopBtn = document.getElementById('saveTopBtn');
+  saveTopBtn.addEventListener('click', () => townSaveBtn.click());
   const saveCloseBtn = document.getElementById('saveCloseBtn');
   const exportJsonBtn = document.getElementById('exportJsonBtn');
 
@@ -10660,7 +11332,7 @@
       version: '4.2',
       savedAt: new Date().toLocaleString('ja-JP'),
       gameYear, seasonIndex, dayTime, score, towersLocked, unlimitedMode,
-      soilSeed, surveyed, rankIndex, questsDone, towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
+      soilSeed, surveyed, rankIndex, questsDone, comboLog, questLog, towers, lowBuildings, cityRoads, cityPorticos, cityCanals, cityPlazas, seasonalProps
     };
   }
   function loadCitySnapshot(snap) {
@@ -10686,6 +11358,9 @@
     seasonalProps = Array.isArray(snap.seasonalProps) ? snap.seasonalProps : [];
     if (snap.soilSeed) newSoil(snap.soilSeed);
     surveyed = Array.isArray(snap.surveyed) ? snap.surveyed : []; soilCanvas = null; rankIndex = snap.rankIndex || 0; questsDone = snap.questsDone || 0;
+    questLog = snap.questLog || [];
+    // 旧い記録は、成立済みの組み合わせから復元する
+    comboLog = snap.comboLog || [...(snap.lowBuildings || []), ...(snap.cityPlazas || []), ...(snap.cityPorticos || []), ...(snap.towers || [])].flatMap(o => COMBOS.filter(d => o['done_' + d.id]).map(d => ({ id: d.id, ...comboPos(o) })));
     resetQuest();
     canalBoats = []; streetTravelers = [];
     mode = 'playing';
@@ -10912,6 +11587,100 @@
   });
 
   window.addEventListener('resize', resizeCanvas);
+
+  // ==================== 7.6 石工の師匠の手ほどき・101本目の塔 ====================
+  const TUT_KEY = 'turrita_tutorial_done';
+  const TUT = [
+    { text: 'ようこそ、若き石工よ。この街で競うのはただ一つ。<b>塔と塔をぶつけずに、できるだけ多く建てること</b>だ。<br>建てるほど、そして寄せて建てるほど<b>誉れ</b>が上がる。ぶつかれば、そこで熱は冷める。<br>百本を建てきった者には、<b>101本目に己の名を冠した塔</b>を許そう。', next: '教わる' },
+    { text: 'まず<b>画面をなぞって</b>みよ。点線の影が、塔の<b>予定地</b>だ。影が赤ければ、そこではぶつかる。', next: '次へ', done: (s) => Math.hypot(ghostPos.x - s.gx, ghostPos.y - s.gy) > 35 },
+    { text: '下の札を見よ。次に建つ塔の<b>高さ・傾きと向き・幅</b>が書いてある。高く傾く塔ほど、上の方で隣に当たりやすい。', target: '#hudBottom .blueprint-card', next: '次へ' },
+    { text: '「<b>地盤</b>」を押してみよ。赤い土は軟らかく、塔は大きく傾く。青い土は固い。見えるのは塔を建てた周りだけだ。', target: '#soilBtn', next: '次へ', done: () => soilShow },
+    { text: 'では、影が安全な所で「<b>塔を建てる</b>」を押せ。塔は時をかけて伸びる。伸びる途中でぶつかることもあるぞ。', target: '#buildBtn', next: '次へ', done: (s) => towers.length > s.n },
+    { text: '見事。慣れたら塔を寄せてみよ。遠くに建てても誉れは増えぬ。<br>「<b>街づくり</b>」で道や広場を置くと、組み合わせで誉れが増える。貴族の紋章が出たら依頼を聞け。', target: '#townModeBtn', next: '次へ' },
+    { text: '街は「<b>保存</b>」で残せる。詳しいことは「？」に記した。さあ、お前の街を育てよ。', target: '#saveTopBtn', next: 'はじめる' }
+  ];
+  let tutStep = -1, tutStart = null;
+  const tutBox = document.getElementById('tutBox'), tutRing = document.getElementById('tutRing');
+  function startTutorial() {
+    if (relaxMode || mode !== 'playing') return;
+    if (townMode) setTownMode(false);
+    tutShow(0);
+  }
+  function tutShow(i) {
+    tutStep = i;
+    tutStart = { gx: ghostPos.x, gy: ghostPos.y, n: towers.length, at: 0 };
+    const s = TUT[i];
+    tutBox.querySelector('.tut-name').textContent = `石工の師匠の手ほどき　${i + 1} / ${TUT.length}`;
+    tutBox.querySelector('.tut-text').innerHTML = s.text;
+    tutBox.querySelector('.tut-next').textContent = s.next;
+    tutBox.style.display = 'block';
+  }
+  function endTutorial() {
+    tutStep = -1; tutBox.style.display = 'none'; tutRing.style.display = 'none';
+    try { localStorage.setItem(TUT_KEY, '1'); } catch (_) {}
+  }
+  const tutPaused = () => tutStep >= 0 && tutStep < 4;
+  function tutTick() {
+    if (tutStep < 0) return;
+    if (mode !== 'playing' || relaxMode) { tutStep = -1; tutBox.style.display = 'none'; tutRing.style.display = 'none'; return; }
+    const s = TUT[tutStep];
+    if (s.done && s.done(tutStart)) {
+      // 操作を確かめられる間をおいて次へ
+      if (!tutStart.at) tutStart.at = performance.now() + 1600;
+      else if (performance.now() > tutStart.at) { tutShow(tutStep + 1); return; }
+    }
+    const el = s.target && document.querySelector(s.target);
+    const r = el && el.getBoundingClientRect();
+    if (r && r.width) {
+      tutRing.style.display = 'block';
+      Object.assign(tutRing.style, { left: r.left - 5 + 'px', top: r.top - 5 + 'px', width: r.width + 10 + 'px', height: r.height + 10 + 'px' });
+    } else tutRing.style.display = 'none';
+  }
+  tutBox.querySelector('.tut-next').addEventListener('click', () => { ensureAudio(); if (tutStep + 1 < TUT.length) tutShow(tutStep + 1); else endTutorial(); });
+  tutBox.querySelector('.tut-skip').addEventListener('click', endTutorial);
+  function maybeTutorial() {
+    let seen = false;
+    try { seen = localStorage.getItem(TUT_KEY) === '1'; } catch (_) {}
+    if (!seen) startTutorial();
+  }
+
+  // ---- 101本目: 自らの名を冠する塔
+  const nameOverlay = document.getElementById('nameOverlay');
+  const nameInput = document.getElementById('nameInput');
+  function offerNamedTower() {
+    playUnlockChime();
+    nameInput.value = '';
+    nameOverlay.classList.add('show');
+  }
+  function beginNamedTower() {
+    const name = nameInput.value.replace(/[<>&"'`\\]/g, '').trim().slice(0, 12);
+    if (!name) { nameInput.focus(); return; }
+    nameOverlay.classList.remove('show');
+    nextTower = { ...rollNextTower(), id: 'named', name: `${name}の塔`, isNamed: true, height: 99, fate: 0, tiltAngle: 0, designTiltAngle: 0, shiftAmt: 0, isGolden: false, isSilver: false };
+    updateHUD();
+    showPoem(`「百の塔の上に、ただ一つ。『${name}の塔』の場所を選べ。ぶつかる場所には建てられぬ。」`, 'gold', 6000);
+  }
+  // 101本目は、ぶつかる場所を断るだけで、崩さない
+  function placeNamedTower() {
+    const pos = clampInsideCity(ghostPos.x, ghostPos.y, nextTower.radius);
+    const ev = evaluateGhost(nextTower, pos.x, pos.y);
+    if (ev.hit || ev.futureHit || ev.blockedByReserved || hitsLowBuilding(pos.x, pos.y, nextTower.radius)) {
+      showPoem('「そこでは名の塔が触れてしまう。空いた場所を探せ（撤去もできる）。」', 'warn', 3600);
+      return;
+    }
+    const t = { ...nextTower, x: pos.x, y: pos.y, buildProgress: 1, stage: 3, displayHeight: 8, completedYear: `${gameYear}年`, completedSeason: currentSeason.name };
+    towers.push(t);
+    nextTower = null;
+    isGameClear = true;
+    mode = 'crowning';
+    buildBtn.disabled = true;
+    playPlaceSound(97, true, true);
+    playCheer();
+    showPoem(`「${t.name}、天に立つ。ボローニャはこの名を忘れぬ。」`, 'gold', 4800);
+    setTimeout(() => { if (mode === 'crowning') showGameOver(false, true); }, 4200);
+  }
+  document.getElementById('nameOkBtn').addEventListener('click', () => { ensureAudio(); beginNamedTower(); });
+  document.getElementById('nameSkipBtn').addEventListener('click', () => { nameOverlay.classList.remove('show'); isGameClear = true; buildBtn.disabled = true; showGameOver(false, true); });
 
   // ==================== INIT ====================
   window.addEventListener('load', () => {
